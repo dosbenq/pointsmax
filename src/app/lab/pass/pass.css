@@ -1,0 +1,1540 @@
+/* Direction C: Boarding passes. Every selector lives under .pmx-pass. */
+
+.pmx-pass {
+  --canvas: #f2eadb;
+  --canvas-deep: #e8dcc6;
+  --paper: #fbf6ea;
+  --paper-stub: #f3ead8;
+  --ink: #1f1b15;
+  --ink-soft: #5a5145;
+  --ink-faint: #8f8474;
+  --rule: rgba(31, 27, 21, 0.14);
+  --rule-strong: rgba(31, 27, 21, 0.28);
+  --red: #c0361d;
+  --green: #1f6e48;
+  --blue: #27479b;
+  --gold: #b07a1c;
+  --q-ink: var(--ink);
+  --q-soft: var(--ink-soft);
+  --chip: rgba(31, 27, 21, 0.62);
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --shadow-pass: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.6)) drop-shadow(0 14px 22px rgba(70, 48, 18, 0.16)) drop-shadow(0 2px 3px rgba(70, 48, 18, 0.12));
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  color: var(--q-ink);
+  font-family: var(--sans);
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(176, 122, 28, 0.1), transparent 60%),
+    var(--pmx-noise, none);
+  background-size: auto, auto, 180px 180px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark .pmx-pass {
+  --canvas: #0b1120;
+  --canvas-deep: #070b16;
+  --paper: #f3ebd9;
+  --paper-stub: #e9dec7;
+  --q-ink: #f1e8d6;
+  --q-soft: #b9ae9a;
+  --chip: rgba(241, 232, 214, 0.7);
+  --rule-q: rgba(241, 232, 214, 0.18);
+  background-image:
+    radial-gradient(1000px 600px at 80% -20%, rgba(73, 98, 170, 0.35), transparent 60%),
+    radial-gradient(800px 500px at 0% 120%, rgba(192, 54, 29, 0.14), transparent 60%),
+    radial-gradient(1.2px 1.2px at 20% 30%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 70% 20%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.4px 1.4px at 45% 75%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 88% 62%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 12% 85%, rgba(255, 255, 255, 0.4), transparent),
+    var(--pmx-noise, none);
+  background-size: auto, auto, 420px 420px, 380px 380px, 520px 520px, 460px 460px, 340px 340px, 180px 180px;
+}
+
+.pmx-pass *:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.pmx-pass .shell {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+
+.pmx-pass .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.pmx-pass .brand {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--q-ink);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.pmx-pass .brand em {
+  font-style: italic;
+  color: var(--red);
+}
+
+.pmx-pass .top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pmx-pass .region {
+  display: inline-flex;
+  border: 1.5px solid var(--chip);
+  border-radius: 999px;
+  padding: 2px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.pmx-pass .region button {
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--chip);
+}
+
+.pmx-pass .region button[aria-pressed='true'] {
+  background: var(--q-ink);
+  color: var(--canvas);
+}
+
+.pmx-pass .ghost {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chip);
+  padding: 6px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pmx-pass .ghost:hover {
+  color: var(--q-ink);
+  background: rgba(127, 110, 80, 0.12);
+}
+
+/* ── Progress: tiny planes on a dotted route ───────────── */
+
+.pmx-pass .progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 24px;
+  margin-top: 2px;
+}
+
+.pmx-pass .progress ol {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 240px;
+  justify-content: space-between;
+  background-image: radial-gradient(circle, var(--chip) 1px, transparent 1.4px);
+  background-size: 7px 3px;
+  background-repeat: repeat-x;
+  background-position: 0 50%;
+}
+
+.pmx-pass .progress li {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--canvas);
+  color: var(--chip);
+  opacity: 0.55;
+}
+
+.pmx-pass .progress li[data-state='done'] {
+  opacity: 1;
+  color: var(--q-ink);
+}
+
+.pmx-pass .progress li[data-state='current'] {
+  opacity: 1;
+  color: var(--red);
+}
+
+.pmx-pass .progress .count {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--chip);
+}
+
+/* ── Stamped answer chips ──────────────────────────────── */
+
+.pmx-pass .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  min-height: 0;
+}
+
+.pmx-pass .chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chip);
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+  padding: 4px 8px 3px;
+  transform: rotate(var(--tilt, -1deg));
+  transition: transform 160ms ease, color 160ms ease;
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  -webkit-mask-image: var(--pmx-noise-mask, none);
+  mask-image: var(--pmx-noise-mask, none);
+  -webkit-mask-size: 140px 140px;
+  mask-size: 140px 140px;
+}
+
+.pmx-pass .chip b {
+  font-weight: 700;
+  color: var(--q-ink);
+}
+
+.pmx-pass .chip:hover {
+  transform: rotate(0deg) translateY(-1px);
+  color: var(--red);
+}
+
+/* ── The question ──────────────────────────────────────── */
+
+.pmx-pass .ask {
+  padding-top: 18px;
+  padding-bottom: 120px;
+}
+
+.pmx-pass .question {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(36px, 7.2vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.018em;
+  color: var(--q-ink);
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+.pmx-pass .question em {
+  font-style: italic;
+  color: var(--red);
+}
+
+.pmx-pass .hint {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--q-soft);
+  max-width: 52ch;
+}
+
+.pmx-pass .answer {
+  margin-top: 22px;
+  max-width: 640px;
+}
+
+.pmx-pass .step-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* ── Inputs ────────────────────────────────────────────── */
+
+.pmx-pass .field-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chip);
+  margin-bottom: 6px;
+}
+
+.pmx-pass .big-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--q-ink);
+  padding: 6px 0 10px;
+  font-family: var(--mono);
+  font-size: clamp(26px, 5.4vw, 40px);
+  letter-spacing: 0.02em;
+  color: var(--q-ink);
+  border-radius: 0;
+}
+
+.pmx-pass .big-input::placeholder {
+  color: var(--chip);
+  opacity: 0.55;
+  font-family: var(--sans);
+  font-size: clamp(20px, 4.4vw, 30px);
+  letter-spacing: 0;
+}
+
+.pmx-pass .big-input:focus {
+  outline: none;
+  border-bottom-color: var(--red);
+}
+
+.pmx-pass .picked {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--q-soft);
+  min-height: 20px;
+}
+
+.pmx-pass .listbox {
+  margin-top: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 6px;
+  filter: var(--shadow-pass);
+  max-height: 320px;
+  overflow: auto;
+}
+
+.pmx-pass .listbox [role='option'] {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.pmx-pass .listbox [role='option'][aria-selected='true'] {
+  background: rgba(192, 54, 29, 0.09);
+}
+
+.pmx-pass .listbox .code {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  min-width: 52px;
+}
+
+.pmx-pass .listbox .sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.pmx-pass .listbox .group-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 10px 12px 4px;
+}
+
+.pmx-pass .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+  align-self: center;
+}
+
+/* Cabin tiles + travellers */
+
+.pmx-pass .when-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.pmx-pass .cabins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .pmx-pass .cabins {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.pmx-pass .cabin {
+  position: relative;
+  text-align: left;
+  padding: 14px 14px 12px;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  filter: var(--shadow-pass);
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pmx-pass .cabin:hover {
+  transform: translateY(-2px) rotate(-0.4deg);
+}
+
+.pmx-pass .cabin:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.pmx-pass .cabin .letter {
+  display: block;
+  font-family: var(--mono);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pmx-pass .cabin .name {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.pmx-pass .cabin[aria-checked='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pmx-pass .cabin[aria-checked='true'] .name {
+  color: rgba(251, 246, 234, 0.7);
+}
+
+.pmx-pass .dark-ink .cabin[aria-checked='true'] {
+  background: var(--red);
+}
+
+.pmx-pass .row-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: end;
+}
+
+.pmx-pass .date-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--q-ink);
+  padding: 6px 0 8px;
+  font-family: var(--mono);
+  font-size: clamp(20px, 4.6vw, 30px);
+  color: var(--q-ink);
+  color-scheme: light;
+}
+
+.dark .pmx-pass .date-input {
+  color-scheme: dark;
+}
+
+.pmx-pass .date-input:focus {
+  outline: none;
+  border-bottom-color: var(--red);
+}
+
+.pmx-pass .stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 2px solid var(--q-ink);
+  padding-bottom: 4px;
+}
+
+.pmx-pass .stepper button {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--q-ink);
+  border: 1.5px solid var(--chip);
+}
+
+.pmx-pass .stepper button:disabled {
+  opacity: 0.3;
+}
+
+.pmx-pass .stepper output {
+  min-width: 34px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 28px;
+}
+
+/* ── Buttons ───────────────────────────────────────────── */
+
+.pmx-pass .cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--q-ink);
+  color: var(--canvas);
+  padding: 15px 26px 15px 22px;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.005em;
+  border-radius: 10px;
+  -webkit-mask: radial-gradient(circle 7px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 7px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 7px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 7px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), background 160ms;
+}
+
+.pmx-pass .cta:hover {
+  transform: translateY(-1px);
+  background: var(--red);
+  color: #fff8ee;
+}
+
+.pmx-pass .cta:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.pmx-pass .cta:disabled {
+  opacity: 0.35;
+  transform: none;
+  background: var(--q-ink);
+  color: var(--canvas);
+  cursor: not-allowed;
+}
+
+.pmx-pass .link-btn {
+  font-size: 14px;
+  color: var(--q-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+}
+
+.pmx-pass .link-btn:hover {
+  color: var(--q-ink);
+}
+
+/* ── Luggage tags (wallet) ─────────────────────────────── */
+
+.pmx-pass .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 14px;
+  margin-bottom: 18px;
+}
+
+.pmx-pass .tag {
+  position: relative;
+  width: min(100%, 290px);
+  background: var(--paper);
+  color: var(--ink);
+  filter: var(--shadow-pass);
+  transform: rotate(var(--tilt, -1.2deg));
+}
+
+.pmx-pass .tag-body {
+  position: relative;
+  padding: 14px 16px 22px 54px;
+  border-radius: 6px 14px 14px 6px;
+  background: var(--paper);
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 calc(100% - 22px), 0 22px);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+
+.pmx-pass .tag-stripe {
+  position: absolute;
+  left: 22px;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+}
+
+.pmx-pass .tag-hole {
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 999px;
+  background: var(--canvas);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.pmx-pass .tag-name {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.05;
+}
+
+.pmx-pass .tag-kind {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+
+.pmx-pass .tag-amount {
+  width: 100%;
+  margin-top: 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px dashed var(--rule-strong);
+  font-family: var(--mono);
+  font-size: 26px;
+  color: var(--ink);
+  padding: 2px 0 4px;
+}
+
+.pmx-pass .tag-amount:focus {
+  outline: none;
+  border-bottom-color: var(--red);
+  border-bottom-style: solid;
+}
+
+.pmx-pass .tag-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--ink-faint);
+}
+
+.pmx-pass .tag-remove:hover {
+  color: var(--red);
+  background: rgba(192, 54, 29, 0.08);
+}
+
+.pmx-pass .tag-string {
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  width: 34px;
+  height: 2px;
+  background: var(--chip);
+  transform: rotate(-12deg);
+  transform-origin: right center;
+  border-radius: 2px;
+}
+
+.pmx-pass .program-picker {
+  max-width: 460px;
+}
+
+.pmx-pass .program-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dashed var(--chip);
+  padding: 8px 0;
+  font-size: 18px;
+  color: var(--q-ink);
+}
+
+.pmx-pass .program-input::placeholder {
+  color: var(--chip);
+  opacity: 0.7;
+}
+
+.pmx-pass .program-input:focus {
+  outline: none;
+  border-bottom-style: solid;
+  border-bottom-color: var(--red);
+}
+
+/* ── Results header ────────────────────────────────────── */
+
+.pmx-pass .results {
+  padding-top: 18px;
+  padding-bottom: 120px;
+}
+
+.pmx-pass .summary {
+  font-family: var(--serif);
+  font-size: clamp(34px, 6vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--q-ink);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.pmx-pass .summary em {
+  font-style: italic;
+  color: var(--red);
+}
+
+.pmx-pass .route-line {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--chip);
+}
+
+.pmx-pass .note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--q-soft);
+  max-width: 60ch;
+}
+
+/* ── The deck ──────────────────────────────────────────── */
+
+.pmx-pass .deck {
+  margin-top: 26px;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 18px 7vw 40px;
+  margin-left: -20px;
+  margin-right: -20px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.pmx-pass .deck::-webkit-scrollbar {
+  display: none;
+}
+
+.pmx-pass .deck > li {
+  flex: 0 0 min(86vw, 380px);
+  scroll-snap-align: center;
+}
+
+.pmx-pass .deck-count {
+  margin-top: -18px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--chip);
+}
+
+@media (min-width: 900px) {
+  .pmx-pass .deck {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 34px 26px;
+    overflow: visible;
+    padding: 18px 0 40px;
+    margin: 26px 0 0;
+  }
+
+  .pmx-pass .deck > li {
+    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .pmx-pass .deck > li:nth-child(3n + 1) {
+    transform: rotate(-1.1deg);
+  }
+
+  .pmx-pass .deck > li:nth-child(3n + 2) {
+    transform: rotate(0.7deg) translateY(12px);
+  }
+
+  .pmx-pass .deck > li:nth-child(3n) {
+    transform: rotate(1.3deg) translateY(4px);
+  }
+
+  .pmx-pass .deck > li:hover,
+  .pmx-pass .deck > li:focus-within {
+    transform: rotate(0deg) translateY(-6px);
+    z-index: 2;
+  }
+
+  .pmx-pass .deck-count {
+    display: none;
+  }
+}
+
+/* ── A boarding pass ───────────────────────────────────── */
+
+.pmx-pass .pass {
+  position: relative;
+  color: var(--ink);
+  filter: var(--shadow-pass);
+  outline-offset: 6px;
+}
+
+.pmx-pass .pass:focus-visible {
+  outline: 2px solid var(--red);
+  border-radius: 16px;
+}
+
+.pmx-pass .pass-main,
+.pmx-pass .pass-stub {
+  position: relative;
+  background-color: var(--paper);
+  background-image: var(--pmx-noise, none);
+  background-size: 180px 180px;
+  background-blend-mode: multiply;
+}
+
+.pmx-pass .pass-main {
+  border-radius: 16px 16px 0 0;
+  padding: 0 20px 18px;
+  -webkit-mask: radial-gradient(circle 12px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 12px at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+
+.pmx-pass .pass-stub {
+  border-radius: 0 0 16px 16px;
+  padding: 16px 20px 18px;
+  background-color: var(--paper-stub);
+  -webkit-mask: radial-gradient(circle 12px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 12px at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 12px at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+}
+
+.pmx-pass .pass-stub::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  border-top: 2px dashed rgba(31, 27, 21, 0.22);
+}
+
+.pmx-pass .pass-band {
+  height: 7px;
+  margin: 0 -20px;
+  border-radius: 16px 16px 0 0;
+}
+
+.pmx-pass .pass-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.pmx-pass .pass-airline {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  padding-right: 10px;
+}
+
+.pmx-pass .pass-route {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.pmx-pass .pass-route .iata {
+  font-family: var(--mono);
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.pmx-pass .pass-route .city {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  font-family: var(--sans);
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.pmx-pass .pass-route .to {
+  text-align: right;
+}
+
+.pmx-pass .flightpath {
+  position: relative;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--red);
+}
+
+.pmx-pass .flightpath::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1.5px dashed var(--rule-strong);
+}
+
+.pmx-pass .flightpath svg {
+  position: relative;
+  background: var(--paper);
+  padding: 0 4px;
+  box-sizing: content-box;
+}
+
+.pmx-pass .pass-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.pmx-pass .pass-meta dt,
+.pmx-pass .miles-label,
+.pmx-pass .stub-label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.pmx-pass .pass-meta dd {
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pmx-pass .pass-miles {
+  position: relative;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.pmx-pass .miles-value {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.pmx-pass .miles-value small {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-left: 6px;
+  color: var(--ink-soft);
+}
+
+.pmx-pass .legs {
+  margin-top: 12px;
+  display: grid;
+  gap: 2px;
+}
+
+.pmx-pass .leg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-top: 1px dotted var(--rule-strong);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pmx-pass .leg-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.pmx-pass .leg-path b {
+  font-weight: 700;
+}
+
+.pmx-pass .leg-path .arrow {
+  color: var(--ink-faint);
+}
+
+.pmx-pass .leg-path .bonus {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.pmx-pass .leg-miles {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pmx-pass .airline-link {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 160ms, color 160ms, transform 160ms;
+}
+
+.pmx-pass .airline-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pmx-pass .airline-link:active {
+  transform: scale(0.985);
+}
+
+/* ── Stamps ────────────────────────────────────────────── */
+
+.pmx-pass .stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 10px 5px;
+  border: 2.5px solid currentColor;
+  border-radius: 8px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  line-height: 1.1;
+  box-shadow: inset 0 0 0 1.5px var(--paper), inset 0 0 0 3px currentColor;
+  -webkit-mask-image: var(--pmx-noise-mask, none);
+  mask-image: var(--pmx-noise-mask, none);
+  -webkit-mask-size: 120px 120px;
+  mask-size: 120px 120px;
+  mix-blend-mode: multiply;
+}
+
+.pmx-pass .stamp-big {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.pmx-pass .stamp-small {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.pmx-pass .stamp.red { color: var(--red); }
+.pmx-pass .stamp.green { color: var(--green); }
+.pmx-pass .stamp.blue { color: var(--blue); }
+.pmx-pass .stamp.ink { color: var(--ink-soft); }
+
+.pmx-pass .bonus-stamp {
+  position: absolute;
+  right: -4px;
+  top: 4px;
+  transform: rotate(-9deg);
+  z-index: 1;
+}
+
+.pmx-pass .example {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+  background: rgba(192, 54, 29, 0.08);
+  border: 1px dashed rgba(192, 54, 29, 0.45);
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+/* ── Stub (live seats) ─────────────────────────────────── */
+
+.pmx-pass .stub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pmx-pass .stub-text {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.pmx-pass .stub-strong {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.pmx-pass .stub-button {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 160ms, transform 160ms;
+}
+
+.pmx-pass .stub-button:hover {
+  background: var(--red);
+}
+
+.pmx-pass .stub-button:active {
+  transform: scale(0.97);
+}
+
+.pmx-pass .stub-info {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--red);
+  padding-left: 10px;
+}
+
+.pmx-pass .barcode {
+  height: 26px;
+  width: 86px;
+  flex: none;
+  opacity: 0.75;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 3px, var(--ink) 3px 5px, transparent 5px 6px, var(--ink) 6px 7px, transparent 7px 10px);
+}
+
+/* ── Printer (loading) ─────────────────────────────────── */
+
+.pmx-pass .printer {
+  position: relative;
+  max-width: 420px;
+  margin: 36px auto 0;
+}
+
+.pmx-pass .printer-slot {
+  position: relative;
+  z-index: 2;
+  height: 26px;
+  border-radius: 14px;
+  background: linear-gradient(#2b261f, #13110d);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.08);
+}
+
+.pmx-pass .printer-slot::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 12px;
+  height: 3px;
+  border-radius: 3px;
+  background: #000;
+}
+
+.pmx-pass .printer-out {
+  position: relative;
+  z-index: 1;
+  margin: -12px 22px 0;
+  height: 300px;
+  overflow: hidden;
+}
+
+.pmx-pass .printer-paper {
+  background: var(--paper);
+  border-radius: 0 0 12px 12px;
+  padding: 26px 18px 18px;
+  filter: var(--shadow-pass);
+  color: var(--ink);
+}
+
+.pmx-pass .skeleton {
+  height: 10px;
+  border-radius: 4px;
+  background: rgba(31, 27, 21, 0.1);
+  margin-top: 10px;
+}
+
+.pmx-pass .printer-label {
+  margin-top: 16px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--chip);
+}
+
+/* ── Edit-all ticket form ──────────────────────────────── */
+
+.pmx-pass .ticket-form {
+  margin-top: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 22px 20px 24px;
+  filter: var(--shadow-pass);
+  --q-ink: var(--ink);
+  --q-soft: var(--ink-soft);
+  --chip: rgba(31, 27, 21, 0.62);
+  --canvas: var(--paper);
+}
+
+.pmx-pass .ticket-form .form-grid {
+  display: grid;
+  gap: 22px;
+}
+
+@media (min-width: 760px) {
+  .pmx-pass .ticket-form .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pmx-pass .ticket-form .span-2 {
+    grid-column: span 2;
+  }
+}
+
+.pmx-pass .ticket-form .big-input {
+  font-size: 28px;
+}
+
+.pmx-pass .ticket-form .tag {
+  --canvas: #f2eadb;
+}
+
+.pmx-pass .error-line {
+  margin-top: 14px;
+  color: var(--red);
+  font-size: 14px;
+}
+
+.pmx-pass .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Desktop stage: question left, live pass right ────── */
+
+.pmx-pass .stage {
+  display: block;
+}
+
+.pmx-pass .aside {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .pmx-pass .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .pmx-pass .aside {
+    display: block;
+    position: sticky;
+    top: 28px;
+    padding-top: 34px;
+  }
+}
+
+.pmx-pass .live-pass {
+  transform-origin: 60% 0;
+  rotate: 2.2deg;
+}
+
+.pmx-pass .live-pass .pass {
+  pointer-events: none;
+}
+
+.pmx-pass .live-title {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 26px;
+  color: var(--ink-soft);
+}
+
+.pmx-pass .ink-blank {
+  color: rgba(31, 27, 21, 0.2);
+  letter-spacing: 0.06em;
+}
+
+.pmx-pass .live-current .ink-blank,
+.pmx-pass .live-current .live-empty {
+  color: var(--red);
+  animation: pmx-blink 1.1s steps(2, start) infinite;
+}
+
+.pmx-pass .live-current .city {
+  color: var(--red);
+}
+
+.pmx-pass .live-empty {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.pmx-pass .live-pass .swatch {
+  display: inline-block;
+  margin-right: 4px;
+}
+
+@keyframes pmx-blink {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* ── Results head: summary left, wallet right ──────────── */
+
+.pmx-pass .results-head {
+  display: block;
+}
+
+.pmx-pass .wallet-aside {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .pmx-pass .results-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .pmx-pass .wallet-aside {
+    display: block;
+    width: 400px;
+    padding-top: 6px;
+  }
+}
+
+.pmx-pass .wallet-aside-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.pmx-pass .tags.hanging {
+  padding-left: 28px;
+}
+
+.pmx-pass .tags.hanging .tag {
+  width: 176px;
+}
+
+.pmx-pass .tags.hanging .tag-name {
+  font-size: 21px;
+}
+
+.pmx-pass .tags.hanging .tag-amount {
+  font-size: 20px;
+  margin-top: 6px;
+}
+
+/* ── Phone: keep the first answer near the top ─────────── */
+
+@media (max-width: 639px) {
+  .pmx-pass .top {
+    height: 50px;
+  }
+
+  .pmx-pass .ask {
+    padding-top: 12px;
+  }
+
+  .pmx-pass .question {
+    font-size: 36px;
+  }
+
+  .pmx-pass .hint {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  .pmx-pass .hint[data-optional] {
+    display: none;
+  }
+
+  .pmx-pass .answer {
+    margin-top: 16px;
+  }
+
+  .pmx-pass .chips {
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .pmx-pass .chip {
+    font-size: 10px;
+    padding: 3px 6px 2px;
+  }
+
+  .pmx-pass .results {
+    padding-top: 12px;
+  }
+
+  .pmx-pass .summary {
+    font-size: 38px;
+  }
+
+  .pmx-pass .route-line {
+    display: none;
+  }
+
+  .pmx-pass .note {
+    font-size: 13px;
+  }
+
+  .pmx-pass .deck {
+    margin-top: 8px;
+    padding-top: 10px;
+    gap: 12px;
+  }
+
+  .pmx-pass .pass-main {
+    padding: 0 16px 14px;
+  }
+
+  .pmx-pass .pass-band {
+    margin: 0 -16px;
+  }
+
+  .pmx-pass .pass-stub {
+    padding: 14px 16px 16px;
+  }
+
+  .pmx-pass .pass-kicker {
+    margin-top: 10px;
+  }
+
+  .pmx-pass .pass-airline {
+    font-size: 25px;
+    margin-top: 4px;
+  }
+
+  .pmx-pass .pass-route {
+    margin-top: 8px;
+  }
+
+  .pmx-pass .pass-route .iata {
+    font-size: 32px;
+  }
+
+  .pmx-pass .pass-meta {
+    margin-top: 10px;
+    padding-top: 9px;
+  }
+
+  .pmx-pass .pass-meta dd {
+    font-size: 14px;
+  }
+
+  .pmx-pass .pass-miles {
+    margin-top: 10px;
+    padding-top: 9px;
+  }
+
+  .pmx-pass .miles-value {
+    font-size: 30px;
+  }
+
+  .pmx-pass .legs {
+    margin-top: 6px;
+  }
+
+  .pmx-pass .leg {
+    padding: 6px 0;
+    font-size: 11px;
+  }
+
+  .pmx-pass .airline-link {
+    margin-top: 10px;
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pmx-pass *,
+  .pmx-pass *::before,
+  .pmx-pass *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
