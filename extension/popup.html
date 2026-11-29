@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { width: 300px; margin: 0; padding: 14px; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #1c1b1a; background: #f6f1e7; }
+      h1 { font-size: 15px; margin: 0 0 6px; }
+      p { margin: 6px 0; }
+      .count { font-size: 26px; font-weight: 600; }
+      button { width: 100%; margin-top: 8px; padding: 9px; border-radius: 8px; border: 1px solid #1c1b1a; background: #1c1b1a; color: #fff; font: inherit; cursor: pointer; }
+      button.secondary { background: transparent; color: #1c1b1a; }
+      small { color: #6b665e; }
+    </style>
+  </head>
+  <body>
+    <h1>PointsMax capture (test)</h1>
+    <p><span class="count" id="count">0</span> responses captured on airindia.com</p>
+    <p><small>Run one award search on airindia.com (signed in, using points), wait for the results, then press Save. Personal fields, emails and tokens are removed before anything is stored.</small></p>
+    <button id="snapshot" class="secondary" type="button">Add this page's text</button>
+    <button id="save" type="button">Save capture file</button>
+    <button id="clear" class="secondary" type="button">Clear</button>
+    <p id="status"><small></small></p>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
