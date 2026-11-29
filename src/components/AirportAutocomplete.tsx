@@ -75,7 +75,7 @@ export function AirportAutocomplete({ value, onChange, placeholder = 'City or ai
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[var(--radix-popover-trigger-width)] rounded-xl border border-pm-border bg-pm-surface p-0 shadow-xl" sideOffset={8}>
+      <PopoverContent align="start" className="w-[min(24rem,calc(100vw-2rem))] min-w-[var(--radix-popover-trigger-width)] rounded-xl border border-pm-border bg-pm-surface p-0 shadow-xl" sideOffset={8}>
         <Command shouldFilter={false}>
           <CommandInput
             value={query}
