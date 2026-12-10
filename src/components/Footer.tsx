@@ -37,7 +37,7 @@ export default function Footer() {
 
         <div className="mt-6 flex flex-col gap-2 border-t border-pm-border pt-4 text-xs text-pm-ink-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 PointsMax</p>
-          <p>Points and miles for India and the US</p>
+          <p>Points and miles for India</p>
         </div>
       </div>
     </footer>

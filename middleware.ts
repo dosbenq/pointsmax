@@ -94,14 +94,17 @@ export async function middleware(request: NextRequest) {
   response.headers.set('x-request-id', requestId)
 
   // ── Regional Redirection Logic ────────────────────────────────
-  // Redirect / to /us or /in based on IP country
+  // India only for now: the US edition is hidden, not deleted. Temporary
+  // (307) redirects, so the US pages can come back.
   if (pathname === '/') {
-    const country = request.headers.get('x-vercel-ip-country')?.toUpperCase()
-    const region = country === 'IN' ? 'in' : 'us'
     const url = request.nextUrl.clone()
-    url.pathname = `/${region}`
-    const redirect = NextResponse.redirect(url)
-    return applySecurityHeaders(redirect)
+    url.pathname = '/in'
+    return applySecurityHeaders(NextResponse.redirect(url, 307))
+  }
+  if (pathname === '/us' || pathname.startsWith('/us/')) {
+    const url = request.nextUrl.clone()
+    url.pathname = `/in${pathname.slice('/us'.length)}`
+    return applySecurityHeaders(NextResponse.redirect(url, 307))
   }
   return applySecurityHeaders(response)
 }

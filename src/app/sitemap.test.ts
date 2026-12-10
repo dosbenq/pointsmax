@@ -5,12 +5,11 @@ process.env.NEXT_PUBLIC_APP_URL = 'https://pointsmax.com'
 const { default: sitemap } = await import('./sitemap')
 
 describe('sitemap', () => {
-  it('lists the search home of both regions', async () => {
+  it('lists the India search home and not the hidden US edition', async () => {
     const urls = (await sitemap()).map((item) => item.url)
 
-    for (const region of ['us', 'in']) {
-      expect(urls).toContain(`https://pointsmax.com/${region}`)
-    }
+    expect(urls).toContain('https://pointsmax.com/in')
+    expect(urls.filter((url) => /\/us(\/|$)/.test(url))).toEqual([])
   })
 
   it('does not list removed pages', async () => {
