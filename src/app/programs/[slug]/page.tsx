@@ -53,7 +53,7 @@ export default async function ProgrammePage({ params }: Props) {
     <SiteShell current="/programs" surface="night">
       <ProgrammeHero index={data} facts={facts} checked={RATES_CHECKED} />
 
-      <Surface tone="night" pad="tight" id="target" aria-labelledby="pt-title" className="pt-band">
+      <Surface tone="night" pad="tight" id="target" className="pt-band">
         <Container>
           <ReachTarget programme={slug} />
         </Container>

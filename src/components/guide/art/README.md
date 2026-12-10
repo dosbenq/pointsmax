@@ -50,7 +50,7 @@ Import from the file paths below (there is no barrel, so pages only pull what th
 
 ### `sky/DuskSky.tsx` (client)
 - `DuskSky({ variant?, intensity?, sun?, parallax?, enhance?, still?, as?, className?, style?, children? })`: the Night sky. `hero` (sun on the horizon, airfield silhouette, approach lights, a crossing aircraft light), `panel` (glow from below, for instrument panels), `band` (a short strip). Give it a height. `enhance` adds WebGL clouds after first paint when the device can afford it (4+ cores, 4+ GB, no Save-Data) and backs off if frames run long. Pauses off-screen and in hidden tabs; static under reduced motion or `still`.
-- `DUSK_POSTERS`: static images (`hero1440`, `hero390`, `panel1440`, `og` 1200x630 JPEG) for no-JS fallbacks and Open Graph.
+- `DUSK_POSTERS`: the static `og` poster (1200x630 JPEG) for Open Graph.
 
 ### `flight/FlightArt.tsx`
 - `PathArc({ width, height, from, to, lift?, tone?, nodes?, marker?, play?, duration?, delay?, loop?, flow?, active?, children? })`: one dashed arc with nodes and a marker flying along it (CSS motion path). Drawn 1:1 in pixels. `children` are overlaid for your card and emblem.

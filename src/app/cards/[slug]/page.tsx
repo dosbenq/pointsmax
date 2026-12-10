@@ -140,7 +140,7 @@ export default async function CardPage({ params }: Props) {
               </Container>
             </Surface>
             {numbered.length ? (
-              <Surface tone="paper-deep" pad="tight" aria-label="Anatomy">
+              <Surface tone="paper-deep" pad="tight">
                 <Container><CardAnatomy card={slug} /></Container>
               </Surface>
             ) : null}

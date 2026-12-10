@@ -197,9 +197,9 @@ export function Instrument({ title }: { title: string }) {
                 <AllowanceMeters board={board} card={card} selected={row} />
                 <Board board={board} selected={row?.programme.slug ?? null} onSelect={selectRow} arrival={arrival} />
               </div>
-              <aside className="pm-home-results__pass" aria-label="The selected destination">
+              <div className="pm-home-results__pass" role="group" aria-label="The selected destination">
                 {passProps ? <PassPanel {...passProps} idPrefix="aside" /> : null}
-              </aside>
+              </div>
             </div>
           ) : null}
           <LiveRegion text={announce} />

@@ -183,14 +183,14 @@ export function CompareTool({ example, pairs, defaultPoints }: { example: string
             </ul>
             <LiveRegion text={announce} />
           </div>
-          <aside className="cx-overlap" aria-label="Reach overlap">
+          <div className="cx-overlap" role="group" aria-label="Reach overlap">
             <Venn sides={sides.map((s) => s.side)} names={names} regions={c.regions} />
             <ul className="cx-legend">
               {sides.map(({ side, card }) => (
                 <li key={side} style={sideStyle(side)}><span aria-hidden className="cx-legend__dot" />{card.name}<span className="cx-legend__n">{formatNumber(c.sides.find((x) => x.side === side)?.reached.length ?? 0)}</span></li>
               ))}
             </ul>
-          </aside>
+          </div>
         </div>
         <div className="cx-wrap">
           <div className="cx-together">

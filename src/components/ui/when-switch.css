@@ -44,6 +44,7 @@
 .pm-when__text { font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
 .pm-when__sub { font-size: 0.6875rem; color: rgb(var(--pm-fg-muted)); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pm-when__option:has(:checked) { color: rgb(var(--pm-fg)); }
+.pm-when__option:has(:checked) .pm-when__sub { color: rgb(var(--pm-fg-soft)); }
 [data-surface='night'] .pm-when__option:has(:checked),
 .surface-night .pm-when__option:has(:checked) { color: rgb(var(--pm-c-ink)); }
 [data-surface='night'] .pm-when__option:has(:checked) .pm-when__sub,

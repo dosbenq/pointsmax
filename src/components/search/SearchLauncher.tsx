@@ -60,6 +60,7 @@ export function SearchLauncher({ guides }: { guides: GuideEntry[] }) {
         ref={button}
         type="button"
         className="pm-search-btn"
+        aria-label="Search"
         aria-haspopup="dialog"
         aria-keyshortcuts="/ Control+K Meta+K"
         onClick={show}

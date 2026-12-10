@@ -209,10 +209,7 @@ export function DuskSky({ variant = 'hero', intensity, sun = 0.62, parallax = tr
   )
 }
 
-/** Static poster images of the sky, for fallbacks, no-JS and Open Graph. Paths under /public. */
+/** The static poster of the sky used for Open Graph. Path under /public. */
 export const DUSK_POSTERS = {
-  hero1440: '/art/sky/dusk-hero-1440.webp',
-  hero390: '/art/sky/dusk-hero-390.webp',
-  panel1440: '/art/sky/dusk-panel-1440.webp',
   og: '/art/sky/dusk-og-1200x630.jpg',
 } as const

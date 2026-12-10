@@ -1,6 +1,6 @@
 'use client'
 
-import * as Sentry from '@sentry/nextjs'
+import { captureError } from '@/lib/monitoring/errors'
 import { useEffect } from 'react'
 import './globals.css'
 import { displayFont, textFont } from '@/components/guide/fonts'
@@ -8,7 +8,7 @@ import { displayFont, textFont } from '@/components/guide/fonts'
 // Replaces the root layout when it fails, so it brings its own <html> and fonts.
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
-    Sentry.captureException(error)
+    captureError(error)
   }, [error])
 
   return (

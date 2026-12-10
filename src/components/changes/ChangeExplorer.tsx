@@ -70,7 +70,7 @@ function GroupBlock({ card, shift, band, points, effective, ahead, used, onUsed 
   const fraction = band ? fractionWords(band.factor) : null
   const title = shift.group ? `Group ${shift.group}` : 'All partners'
   return (
-    <section className="pm-cx__group" aria-label={title}>
+    <div className="pm-cx__group" role="group" aria-label={title}>
       <header className="pm-cx__group-head">
         <h3 className="pm-cx__group-title">{title}{band?.tier === 'reported' ? <StatusMark tier="reported" compact /> : null}</h3>
         {fraction ? <p className="pm-cx__fraction">{fraction} {unit} per {c.pointsName.replace(/s$/, '')}</p> : null}
@@ -159,7 +159,7 @@ function GroupBlock({ card, shift, band, points, effective, ahead, used, onUsed 
           </p>
         </div>
       ) : null}
-    </section>
+    </div>
   )
 }
 

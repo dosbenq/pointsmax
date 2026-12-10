@@ -38,9 +38,8 @@ export default function PrivacyPage() {
       <LegalSection title="Error reports: Sentry">
         <p>
           If a page breaks, Sentry sends us a report so we can fix it. A report holds the error message, the page address, your
-          browser and operating system, and the clicks, page changes and network requests just before the error. In production we also send timing
-          data for one in ten page loads, so we can see slow pages. We have not turned on Sentry&apos;s option to send personal data
-          such as IP addresses.
+          browser and operating system, and the clicks, page changes and network requests just before the error. We send nothing else:
+          no page timings and no session recordings. We have not turned on Sentry&apos;s option to send personal data such as IP addresses.
         </p>
       </LegalSection>
 
