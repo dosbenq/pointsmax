@@ -34,8 +34,7 @@ jobs:
         run: npm ci
 
       - name: Security audit
-        run: npm audit --audit-level=high --production || true
-        # Using || true to not block CI, but report findings
+        run: npm audit --omit=dev --audit-level=critical
 
       - name: Lint
         run: npm run lint
