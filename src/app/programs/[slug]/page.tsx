@@ -1,30 +1,29 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Fragment } from 'react'
 import { CardArt } from '@/components/guide/CardArt'
 import { GuideCard } from '@/components/guide/GuideCard'
 import { GuideShell } from '@/components/guide/GuideShell'
 import { guideMetadata } from '@/components/guide/meta'
 import { Photo } from '@/components/guide/Photo'
-import { RankBadge } from '@/components/guide/PickBlock'
 import { REPORTED_EXPLANATION } from '@/components/guide/TransferFacts'
 import { TransferRow } from '@/components/guide/TransferRow'
-import { Eyebrow, SectionHeading, Wrap } from '@/components/guide/ui'
+import { Eyebrow, joinNames, plural, SectionHeading, Wrap } from '@/components/guide/ui'
 import { programImage } from '@/lib/guide/images'
 import { getGuideModel } from '@/lib/guide/load'
 import {
   bestTransfer,
-  convert,
-  hasRatio,
-  isBankConfirmed,
-  EXAMPLE_POINTS,
   formatDate,
-  formatNumberIN,
+  groupByRow,
   guidesForProgram,
+  isAhead,
+  isBankConfirmed,
   latestDate,
   ratioLabel,
+  tierOf,
   transfersForProgram,
-  unitWord,
 } from '@/lib/guide/model'
+import type { Card } from '@/lib/guide/types'
 
 export const dynamicParams = false
 
@@ -41,10 +40,30 @@ export async function generateMetadata({ params }: Props) {
   if (!program) return {}
   return guideMetadata({
     title: `Indian cards that transfer to ${program.name} | PointsMax`,
-    description: `Which Indian credit cards transfer points to ${program.name}, at what rate, best first, with the source for each.`,
+    description: `Which Indian credit cards transfer points to ${program.name}, at what rate, bank-confirmed routes first, with the source for each.`,
     path: `/programs/${slug}`,
     sample: transfersForProgram(model, slug).some((t) => t.sample),
   })
+}
+
+const TIERS = [
+  { tier: 0, title: 'Confirmed on the bank’s own site', intro: 'Best rate first. Partly confirmed rows are on the bank’s site with a condition we could not settle; the row says which.' },
+  { tier: 1, title: 'Reported by trackers', intro: REPORTED_EXPLANATION },
+  { tier: 2, title: 'Sources disagree', intro: 'We show these so you know the route exists, but with no rate, because our sources do not agree on one.' },
+] as const
+
+/** "Axis Magnus and Axis Reserve", "Amex Platinum, Gold and 5 more". */
+function CardNames({ cards }: { cards: Card[] }) {
+  return (
+    <>
+      {cards.map((c, i) => (
+        <Fragment key={c.slug}>
+          {i > 0 ? (i === cards.length - 1 ? ' and ' : ', ') : null}
+          <Link href={`/cards/${c.slug}`} className="hover:text-g-accent-deep">{c.name}</Link>
+        </Fragment>
+      ))}
+    </>
+  )
 }
 
 export default async function ProgramPage({ params }: Props) {
@@ -55,12 +74,15 @@ export default async function ProgramPage({ params }: Props) {
 
   const transfers = transfersForProgram(model, program.slug)
   const cardsBySlug = new Map(model.cards.map((c) => [c.slug, c]))
-  const banks = new Set(transfers.map((t) => cardsBySlug.get(t.cardSlug)?.bankSlug))
+  const banks = new Set(transfers.map((t) => t.bankSlug))
   const best = bestTransfer(transfers)
+  const bestCards = best ? transfers.filter((t) => isBankConfirmed(t) && t.ratioPoints === best.ratioPoints && t.ratioMiles === best.ratioMiles) : []
   const cardCount = new Set(transfers.map((t) => t.cardSlug)).size
-  const bestCard = best ? cardsBySlug.get(best.cardSlug) : undefined
+  const confirmedCount = new Set(transfers.filter(isBankConfirmed).map((t) => t.cardSlug)).size
   const lastChecked = latestDate(transfers.map((t) => t.checkedOn))
   const guides = guidesForProgram(model, program.slug)
+  // Cards that share every term share one row.
+  const rows = groupByRow(transfers)
 
   return (
     <GuideShell sample={model.hasSample} current="/programs">
@@ -68,68 +90,84 @@ export default async function ProgramPage({ params }: Props) {
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-text text-[0.8125rem] text-g-ink-muted">
           <Link href="/programs" className="inline-flex min-h-11 items-center hover:text-g-ink">Programmes</Link>
           <span aria-hidden>/</span>
-          <span>{program.kind === 'airline' ? 'Airlines' : 'Hotels'}</span>
+          <Link href={`/programs#${program.kind === 'airline' ? 'airlines' : 'hotels'}`} className="inline-flex min-h-11 items-center hover:text-g-ink">{program.kind === 'airline' ? 'Airlines' : 'Hotels'}</Link>
         </nav>
-        <div className="mt-4 grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-16">
+        <div className="mt-3 grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-16">
           <div>
-            <Eyebrow className="text-g-accent">{program.kind === 'airline' ? 'Airline programme' : 'Hotel programme'}</Eyebrow>
+            <Eyebrow className="text-g-accent">
+              {program.operator}
+              {program.alliance ? <> · {program.alliance}</> : null}
+            </Eyebrow>
             <h1 className="mt-4 font-display text-g-h1 font-light text-g-ink [font-variation-settings:'opsz'_144]">{program.name}</h1>
           </div>
-          <p className="font-text text-g-lead text-g-ink-soft md:pb-2">
-            {cardCount} {cardCount === 1 ? 'card' : 'cards'} from {banks.size} {banks.size === 1 ? 'bank' : 'banks'} transfer here.
-            {best && bestCard ? <> The best rate confirmed on a bank page is {ratioLabel(best)}, from the {bestCard.name}.</> : null}
-          </p>
+          <div className="font-text text-g-lead text-g-ink-soft md:pb-2">
+            <p>
+              {cardCount} {cardCount === 1 ? 'card' : 'cards'} from {banks.size} {banks.size === 1 ? 'bank' : 'banks'} transfer here
+              {confirmedCount === cardCount ? <>, all confirmed on the bank&apos;s own site.</> : confirmedCount === 0 ? <>, all reported by trackers rather than the bank.</> : <>; {confirmedCount} confirmed on the bank&apos;s own site.</>}
+            </p>
+            {best ? (
+              <p className="mt-3">
+                Best confirmed rate: <span className="font-semibold text-g-ink">{ratioLabel(best)}</span>, from{' '}
+                {joinNames(bestCards.map((t) => cardsBySlug.get(t.cardSlug)?.name ?? t.cardSlug), 3)}.
+                {bestCards.filter((t) => t.upcoming).map((t) => (
+                  <span key={t.id} className="mt-2 block font-text text-g-small text-g-accent-deep">
+                    {cardsBySlug.get(t.cardSlug)?.name}: rate {isAhead(t.upcoming?.effective ?? '') ? 'changes' : 'changed'} on {formatDate(t.upcoming?.effective ?? '')} under a notice from the bank; see its row below.
+                  </span>
+                ))}
+              </p>
+            ) : null}
+          </div>
         </div>
       </Wrap>
       <Wrap className="mt-10 md:mt-14">
-        <Photo image={programImage(program)} priority sizes="(min-width: 1280px) 1200px, 100vw" className="aspect-[16/10] md:aspect-[21/9]" />
+        <Photo image={programImage(program)} priority sizes="(min-width: 1280px) 1200px, 100vw" className="aspect-[16/9] md:aspect-[21/8]" />
       </Wrap>
 
-      <section aria-labelledby="ranked" className="mt-16 md:mt-24">
-        <Wrap>
-          <SectionHeading
-            id="ranked"
-            eyebrow="Best rate first"
-            title={`Cards that feed ${program.name}`}
-            intro={
-              <>
-                {lastChecked ? <>Checked against each bank&apos;s own page. Most recent check {formatDate(lastChecked)}.</> : null}
-                {transfers.some((t) => !isBankConfirmed(t)) ? <> Rows marked Reported or Sources disagree come after the bank-confirmed ones: {REPORTED_EXPLANATION.toLowerCase()}</> : null}
-              </>
-            }
-          />
-          <ol className="mt-8">
-            {transfers.map((t, i) => {
-              const card = cardsBySlug.get(t.cardSlug)
-              if (!card) return null
-              const out = hasRatio(t) ? convert(EXAMPLE_POINTS, t) : 0
-              return (
-                <TransferRow
-                  key={t.id}
-                  transfer={t}
-                  pointsName={card.pointsName}
-                  title={card.name}
-                  href={`/cards/${card.slug}`}
-                  lead={<div className="flex flex-col items-start gap-3"><RankBadge rank={i + 1} /><CardArt card={card} size="sm" className="hidden sm:block" /></div>}
-                  subtitle={
+      <div id="cards" className="mt-14 md:mt-20">
+        {TIERS.map(({ tier, title, intro }) => {
+          const group = rows.filter((r) => tierOf(r[0]) === tier)
+          if (group.length === 0) return null
+          return (
+            <section key={tier} aria-label={title} className="mt-14 first:mt-0 md:mt-16">
+              <Wrap>
+                <SectionHeading
+                  eyebrow={plural(new Set(group.flat().map((t) => t.cardSlug)).size, 'card', 'cards')}
+                  title={title}
+                  intro={
                     <>
-                      {card.bank}
-                      {hasRatio(t) ? (
-                        <><span aria-hidden className="mx-1.5">·</span>{t.confidence === 'reported' ? 'Reported: ' : ''}{formatNumberIN(EXAMPLE_POINTS)} points → {formatNumberIN(out)} {unitWord(t.programKind, out)}</>
-                      ) : null}
+                      {intro}
+                      {tier === 0 && lastChecked ? <> Checked {formatDate(lastChecked)}.</> : null}
                     </>
                   }
                 />
-              )
-            })}
-          </ol>
-        </Wrap>
-      </section>
+                <ul className="mt-6">
+                  {group.map((row) => {
+                    const t = row[0]
+                    const cards = row.map((r) => cardsBySlug.get(r.cardSlug)).filter((c): c is Card => Boolean(c))
+                    const lead = cards[0]
+                    return (
+                      <TransferRow
+                        key={t.rowId}
+                        transfer={t}
+                        pointsName={lead.pointsName}
+                        cardSlugs={cards.map((c) => c.slug)}
+                        title={<CardNames cards={cards} />}
+                        subtitle={<>{lead.bank}{cards.length > 1 ? <> · same terms on all {cards.length} cards</> : null}</>}
+                        lead={<CardArt card={lead} size="sm" className="mt-1 hidden self-start sm:block" />}
+                      />
+                    )
+                  })}
+                </ul>
+              </Wrap>
+            </section>
+          )
+        })}
+      </div>
 
       {guides.length > 0 ? (
-        <section aria-label="Guides for this programme" className="mt-24">
+        <section aria-label="Guides for this programme" className="mt-20 md:mt-24">
           <Wrap>
-            <SectionHeading eyebrow="Guides" title={`Guides that include ${program.name}`} />
+            <SectionHeading eyebrow="Guides" title={`Guides that include ${program.shortName}`} />
             <ul className="mt-4 divide-y divide-g-rule">
               {guides.map((g) => <li key={g.slug}><GuideCard guide={g} variant="row" /></li>)}
             </ul>

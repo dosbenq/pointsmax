@@ -1,4 +1,5 @@
-import { CardsByBank } from '@/components/guide/Browse'
+import { bankEntries } from '@/components/guide/Browse'
+import { CardFinder } from '@/components/guide/CardFinder'
 import { GuideShell } from '@/components/guide/GuideShell'
 import { guideMetadata } from '@/components/guide/meta'
 import { PageIntro } from '@/components/guide/PageIntro'
@@ -11,7 +12,7 @@ export const dynamic = 'force-static'
 export function generateMetadata() {
   return guideMetadata({
     title: 'Cards | PointsMax',
-    description: 'Indian credit cards whose points transfer to airline and hotel programmes, with the rate and source for each.',
+    description: 'Indian credit cards whose points transfer to airline and hotel programmes, grouped by bank, with the rate and source for each transfer.',
     path: '/cards',
     sample: getGuideModel().hasSample,
   })
@@ -25,10 +26,10 @@ export default function CardsIndexPage() {
         image={GUIDE_IMAGES['wing-above-clouds']}
         eyebrow="Cards"
         title="Find your card"
-        intro="Pick the card you hold to see every airline and hotel programme its points can move to, the rate for each, and the bank page that says so."
+        intro="Pick the card you hold to see every airline and hotel programme its points move to, the rate for each, and where that rate comes from."
       />
-      <Wrap className="mt-14 md:mt-20">
-        <CardsByBank model={model} />
+      <Wrap className="mt-12 md:mt-16">
+        <CardFinder banks={bankEntries(model)} />
       </Wrap>
     </GuideShell>
   )

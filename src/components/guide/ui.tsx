@@ -118,3 +118,17 @@ export function LongText({ text, limit = 180, className }: { text: string; limit
     </details>
   )
 }
+
+/** "3 cards", "1 card". */
+export function plural(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`
+}
+
+/** "A", "A and B", "A, B and C", or "A, B, C and 4 more" past `max` names. */
+export function joinNames(names: string[], max = Number.POSITIVE_INFINITY): string {
+  const shown = names.slice(0, max)
+  const rest = names.length - shown.length
+  if (rest > 0) return `${shown.join(', ')} and ${rest} more`
+  if (shown.length <= 1) return shown.join('')
+  return `${shown.slice(0, -1).join(', ')} and ${shown.at(-1)}`
+}

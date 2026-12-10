@@ -1,86 +1,103 @@
 import Link from 'next/link'
-import { bestTransfer, ratioLabel, transfersForCard, transfersForProgram } from '@/lib/guide/model'
+import { bestReportedTransfer, bestTransfer, formatDate, isAhead, noticesForCard, ratioLabel, transfersForCard, transfersForProgram } from '@/lib/guide/model'
 import { programImage } from '@/lib/guide/images'
-import type { GuideModel, Program } from '@/lib/guide/types'
+import type { Card, GuideModel, Program } from '@/lib/guide/types'
 import { CardArt } from './CardArt'
+import type { BankEntry, CardEntry } from './CardFinder'
 import { Photo } from './Photo'
-import { Eyebrow } from './ui'
+import type { ProgramEntry } from './ProgramFinder'
 
-/** Cards grouped by bank, each row linking to the card page. */
-export function CardsByBank({ model }: { model: GuideModel }) {
-  return (
-    <div className="grid gap-x-12 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-      {model.banks.map((bank) => (
-        <section key={bank.slug} aria-label={bank.name}>
-          <Eyebrow className="border-b border-g-ink pb-3">{bank.name}</Eyebrow>
-          <ul>
-            {model.cards.filter((c) => c.bankSlug === bank.slug).map((card) => {
-              const transfers = transfersForCard(model, card.slug)
-              const programmes = new Set(transfers.map((t) => t.programSlug)).size
-              const best = bestTransfer(transfers)
-              return (
-                <li key={card.slug} className="border-b border-g-rule">
-                  <Link href={`/cards/${card.slug}`} className="group flex min-h-[5.25rem] items-center gap-4 py-4">
-                    <CardArt card={card} size="sm" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-display text-[1.1875rem] leading-snug text-g-ink group-hover:text-g-accent-deep">{card.name}</span>
-                      <span className="mt-1 block font-text text-[0.8125rem] text-g-ink-muted">
-                        {programmes} {programmes === 1 ? 'programme' : 'programmes'}
-                        {best ? <> · best rate {ratioLabel(best)}</> : null}
-                      </span>
-                    </span>
-                    <span aria-hidden className="font-text text-g-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-g-accent">→</span>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-      ))}
-    </div>
-  )
-}
-
-function ProgramRow({ model, program }: { model: GuideModel; program: Program }) {
-  const transfers = transfersForProgram(model, program.slug)
-  const cards = new Set(transfers.map((t) => t.cardSlug)).size
+function cardEntry(model: GuideModel, card: Card): CardEntry {
+  const transfers = transfersForCard(model, card.slug)
   const best = bestTransfer(transfers)
+  const reported = best ? null : bestReportedTransfer(transfers)
+  return {
+    slug: card.slug,
+    name: card.name,
+    bank: card.bank,
+    bankSlug: card.bankSlug,
+    featured: card.featured,
+    programmes: new Set(transfers.map((t) => t.programSlug)).size,
+    best: best ? `best confirmed rate ${ratioLabel(best)}` : reported ? `reported only, best ${ratioLabel(reported)}` : null,
+    none: transfers.length === 0 ? card.notes : null,
+    change: (() => {
+      const next = noticesForCard(model, card.slug).find((n) => n.kind === 'transfer')
+      return next ? `rates ${isAhead(next.effective) ? 'change' : 'changed'} ${formatDate(next.effective)}` : null
+    })(),
+  }
+}
+
+/** Banks with their cards, ready for the card finder. */
+export function bankEntries(model: GuideModel): BankEntry[] {
+  return model.banks.map((b) => ({
+    slug: b.slug,
+    name: b.name,
+    summary: b.summary,
+    checked: formatDate(b.checkedOn),
+    cards: model.cards.filter((c) => c.bankSlug === b.slug).map((c) => cardEntry(model, c)),
+  }))
+}
+
+export function programEntry(model: GuideModel, program: Program): ProgramEntry {
+  const transfers = transfersForProgram(model, program.slug)
+  const best = bestTransfer(transfers)
+  const confirmed = transfers.some((t) => t.confidence !== 'reported')
+  return {
+    slug: program.slug,
+    name: program.name,
+    operator: program.operator,
+    alliance: program.alliance,
+    kind: program.kind,
+    aliases: program.aliases,
+    cards: new Set(transfers.map((t) => t.cardSlug)).size,
+    banks: new Set(transfers.map((t) => t.bankSlug)).size,
+    best: best ? `best confirmed rate ${ratioLabel(best)}` : confirmed ? 'no single confirmed rate' : 'reported only',
+    image: programImage(program),
+  }
+}
+
+/** The cards people actually hold, for the home page. */
+export function FeaturedCards({ model, limit = 9 }: { model: GuideModel; limit?: number }) {
+  const cards = model.cards.filter((c) => c.featured).slice(0, limit).map((c) => cardEntry(model, c))
   return (
-    <li className="border-b border-g-rule">
-      <Link href={`/programs/${program.slug}`} className="group grid grid-cols-[5.5rem_1fr_auto] items-center gap-5 py-4">
-        <Photo image={programImage(program)} sizes="88px" className="aspect-[4/3]" />
-        <span className="min-w-0">
-          <span className="block font-display text-[1.25rem] leading-snug text-g-ink group-hover:text-g-accent-deep">{program.name}</span>
-          <span className="mt-1 block font-text text-[0.8125rem] text-g-ink-muted">
-            {cards} {cards === 1 ? 'card' : 'cards'} transfer here{best ? <> · best rate {ratioLabel(best)}</> : null}
-          </span>
-        </span>
-        <span aria-hidden className="font-text text-g-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-g-accent">→</span>
-      </Link>
-    </li>
+    <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+      {cards.map((card) => (
+        <li key={card.slug} className="border-b border-g-rule">
+          <Link href={`/cards/${card.slug}`} className="group flex min-h-[5.25rem] items-center gap-4 py-4">
+            <CardArt card={card} size="sm" />
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-[1.1875rem] leading-snug text-g-ink group-hover:text-g-accent-deep">{card.name}</span>
+              <span className="mt-1 block font-text text-[0.8125rem] text-g-ink-muted">
+                {card.programmes} {card.programmes === 1 ? 'programme' : 'programmes'}{card.best ? <> · {card.best}</> : null}
+                {card.change ? <span className="text-g-accent-deep"> · {card.change}</span> : null}
+              </span>
+            </span>
+            <span aria-hidden className="font-text text-g-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-g-accent">→</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }
 
-/** Airline and hotel programmes side by side. */
-export function ProgramsByKind({ model }: { model: GuideModel }) {
-  const groups = [
-    { kind: 'airline' as const, title: 'Airlines' },
-    { kind: 'hotel' as const, title: 'Hotels' },
-  ]
+/** The programmes the most cards reach, as photo tiles, for the home page. */
+export function TopPrograms({ model, limit = 8 }: { model: GuideModel; limit?: number }) {
+  const entries = model.programs.map((p) => programEntry(model, p))
+    .sort((a, b) => b.cards - a.cards || a.name.localeCompare(b.name))
+    .slice(0, limit)
   return (
-    <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-      {groups.map((g) => {
-        const programs = model.programs.filter((p) => p.kind === g.kind)
-        if (programs.length === 0) return null
-        return (
-          <section key={g.kind} aria-label={g.title}>
-            <Eyebrow className="border-b border-g-ink pb-3">{g.title}</Eyebrow>
-            <ul>
-              {programs.map((p) => <ProgramRow key={p.slug} model={model} program={p} />)}
-            </ul>
-          </section>
-        )
-      })}
-    </div>
+    <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8 lg:grid-cols-4">
+      {entries.map((p) => (
+        <li key={p.slug}>
+          <Link href={`/programs/${p.slug}`} className="group block">
+            <Photo image={p.image} sizes="(min-width: 1024px) 22vw, 45vw" className="aspect-[4/3]" imgClassName="transition-transform duration-700 group-hover:scale-[1.03]" />
+            <span className="mt-3 block font-display text-[1.125rem] leading-snug text-g-ink group-hover:text-g-accent-deep">{p.name}</span>
+            <span className="mt-1 block font-text text-[0.8125rem] text-g-ink-muted">
+              {p.cards} cards · {p.best}
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }

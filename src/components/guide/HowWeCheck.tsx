@@ -1,29 +1,37 @@
 import { GUIDE_IMAGES } from '@/lib/guide/images'
 import { Photo } from './Photo'
-import { Eyebrow, Wrap } from './ui'
+import { Eyebrow, Tag, Wrap } from './ui'
 
+/** The four evidence tiers, worded the way every page labels them. */
 export const HOW_WE_CHECK = [
   {
-    title: 'We read the bank’s own page',
-    body: 'Blogs and forums are leads, not sources. A transfer appears here only once we find it in the bank’s own terms or on its card page.',
+    title: 'Confirmed on the bank’s own site',
+    tag: null,
+    body: 'Where a bank publishes its partner table, terms or form, we read it there, quote the exact words, link the page and date our check. These rows carry no label: they are the plain facts.',
   },
   {
-    title: 'We quote it and link it',
-    body: 'Every transfer carries the sentence we relied on and a link to the page it came from, so you can check it yourself.',
+    title: 'Partly confirmed',
+    tag: 'partial',
+    body: 'The bank’s own site names the partner and a rate, but something is unsettled: the table does not say which way a ratio runs, the terms come from an expired offer, or two bank pages disagree. The row says which.',
   },
   {
-    title: 'We date it',
-    body: 'Banks change partners and ratios with little notice. Each fact shows the day we last read the page.',
+    title: 'Reported by trackers',
+    tag: 'reported',
+    body: 'Some banks show their partner list only after you log in (HDFC’s SmartBuy) or publish nothing we can read (American Express India, ICICI). There we rely on named tracker sites, say who reported the rate and when, and rank these rows after every bank-confirmed one.',
   },
   {
-    title: 'We say what we could not confirm',
-    body: 'If the page confirms the ratio but not the cap, the transfer is marked partly confirmed. If we cannot confirm it at all, it is left out.',
+    title: 'Sources disagree',
+    tag: 'disputed',
+    body: 'When our sources give different terms, or the bank prints a rate we cannot read, we show that the route exists but give no headline rate and no worked example.',
   },
   {
-    title: 'When the bank hides its table, we name who reported it',
-    body: 'Some banks show their partner list only after you log in. There we rely on named tracker sites, mark the row Reported, and say who reported it and when. Where sources disagree, we say so and show no single rate.',
+    title: 'What we leave out',
+    tag: null,
+    body: 'Anything we could not trace to a bank page or a named, dated source. Nothing here is sponsored, there are no affiliate links, and we do not say what miles are worth: only what your points become.',
   },
 ] as const
+
+const TAG_LABEL = { partial: 'Partly confirmed', reported: 'Reported', disputed: 'Sources disagree' } as const
 
 /** The trust section: how a fact gets onto this site. */
 export function HowWeCheck({ lastChecked }: { lastChecked: string | null }) {
@@ -33,10 +41,10 @@ export function HowWeCheck({ lastChecked }: { lastChecked: string | null }) {
         <div className="flex flex-col">
           <Eyebrow>How we check</Eyebrow>
           <h2 id="how-we-check" className="mt-4 scroll-mt-24 font-display text-g-h1 font-normal text-g-ink [font-variation-settings:'opsz'_120]">
-            Facts you can check, <span className="italic text-g-accent">dated.</span>
+            Every rate says <span className="italic text-g-accent">where it came from.</span>
           </h2>
           <p className="mt-5 max-w-md font-text text-g-lead text-g-ink-soft">
-            Nothing here is sponsored and there are no affiliate links. Rankings follow the numbers on the bank&apos;s page.
+            Not every bank publishes its transfer table. So each rate on this site carries one of four labels, and rankings always put the bank&apos;s own word first.
           </p>
           {lastChecked ? (
             <p className="mt-6 font-text text-g-small text-g-ink-muted">Most recent check: {lastChecked}</p>
@@ -45,11 +53,16 @@ export function HowWeCheck({ lastChecked }: { lastChecked: string | null }) {
         </div>
         <ol className="self-center">
           {HOW_WE_CHECK.map((step, i) => (
-            <li key={step.title} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-g-rule-strong py-8 first:border-t-g-ink sm:grid-cols-[4.5rem_1fr]">
+            <li key={step.title} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-g-rule-strong py-7 first:border-t-g-ink sm:grid-cols-[4.5rem_1fr]">
               <span className="font-display text-[2.25rem] leading-none text-g-accent tabular-nums">{String(i + 1).padStart(2, '0')}</span>
               <div>
                 <h3 className="font-display text-g-h3 font-normal text-g-ink">{step.title}</h3>
                 <p className="mt-3 font-text text-g-body text-g-ink-soft">{step.body}</p>
+                {step.tag ? (
+                  <p className="mt-3 flex items-center gap-2 font-text text-[0.8125rem] text-g-ink-muted">
+                    Labelled <Tag tone={step.tag}>{TAG_LABEL[step.tag]}</Tag>
+                  </p>
+                ) : null}
               </div>
             </li>
           ))}

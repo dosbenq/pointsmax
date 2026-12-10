@@ -26,9 +26,9 @@ const REQUIRED_CONTENT = {
   '/': ['What your card points can', 'How we check', 'Browse by card', 'Browse by programme'],
   '/guides': ['One question, one answer'],
   '/cards': ['Find your card', 'HDFC Infinia'],
-  '/cards/hdfc-infinia': ['Worked example', 'Air India Maharaja Club', 'Checked on'],
+  '/cards/hdfc-infinia': ['At a glance', 'Air India Maharaja Club', 'Checked '],
   '/programs': ['Where your points can land', 'Air India Maharaja Club'],
-  '/programs/air-india-maharaja-club': ['Best rate first', 'Checked on'],
+  '/programs/air-india-maharaja-club': ['Confirmed on the bank', 'Best rate first', 'Checked '],
   '/in': ['What can your points book?', 're-checking every transfer rate'],
   '/sitemap.xml': ['/in/terms'],
 }
