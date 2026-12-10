@@ -1,4 +1,4 @@
-import { STORAGE_KEY } from './wallet-count'
+import { STORAGE_KEY } from './wallet-keys'
 
 /**
  * A tiny inline script for <head>: before first paint it marks

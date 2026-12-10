@@ -7,8 +7,9 @@
 
 import { useSyncExternalStore } from 'react'
 
-export const STORAGE_KEY = 'pm.wallet'
-export const WALLET_EVENT = 'pm-wallet-change'
+import { STORAGE_KEY, WALLET_EVENT } from './wallet-keys'
+
+export { STORAGE_KEY, WALLET_EVENT }
 
 function read(): number {
   try {
