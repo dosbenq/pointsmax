@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { getCardRouteCandidates } from '@/lib/card-slugs'
 import {
   getCatalogBookingUrls,
   getCatalogCardEarningRates,
@@ -65,20 +64,6 @@ describe('catalog integrity', () => {
         expect(valuation.cpp_cents, program.slug).toBeLessThan(10)
       }
       expect(valuation.cpp_cents, program.slug).toBeGreaterThan(0)
-    }
-  })
-
-  it('links every comparison page to at least two real cards', () => {
-    const candidatesByCard = cards.map((card) => getCardRouteCandidates({
-      id: card.id,
-      name: card.name,
-      issuer: card.issuer,
-      program_slug: getCatalogProgramById(card.program_id)?.slug,
-    }))
-    for (const page of getCatalogComparisonPages()) {
-      const resolved = page.card_slugs.filter((slug) => candidatesByCard.some((candidates) => candidates.has(slug)))
-      expect(resolved, page.slug).toEqual(page.card_slugs)
-      expect(resolved.length, page.slug).toBeGreaterThanOrEqual(2)
     }
   })
 

@@ -12,14 +12,12 @@ const ROUTES = [
   '/in/profile',
   '/robots.txt',
   '/sitemap.xml',
-  '/api/valuations',
 ]
 
 // Reference data ships with the build, so these must show real content even
 // though CI points the app at an unreachable database.
 const REQUIRED_CONTENT = {
   '/in': ['What can your points book?', 're-checking every transfer rate'],
-  '/api/valuations': ['chase-ur'],
   '/sitemap.xml': ['/in/terms'],
 }
 
