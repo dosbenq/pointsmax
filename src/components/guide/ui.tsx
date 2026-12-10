@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from './cn'
+import './styles/details.css'
 
 export function Wrap({ children, className, narrow = false }: { children: ReactNode; className?: string; narrow?: boolean }) {
   return (
@@ -30,8 +31,9 @@ const TAG_TONES: Record<TagTone, string> = {
 export function Tag({ children, tone = 'plain', className }: { children: ReactNode; tone?: TagTone; className?: string }) {
   return (
     <span
+      data-tone={tone}
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 font-text text-[0.6875rem] font-semibold uppercase leading-none tracking-[0.12em]',
+        'pm-tag inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 font-text text-[0.6875rem] font-semibold uppercase leading-none tracking-[0.12em]',
         TAG_TONES[tone],
         className,
       )}

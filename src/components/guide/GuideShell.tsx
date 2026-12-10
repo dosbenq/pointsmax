@@ -4,6 +4,7 @@ import { PHOTO_LICENCE_URL } from '@/config/guide'
 import { cn } from './cn'
 import { displayFont, textFont } from './fonts'
 import { Wrap } from './ui'
+import './styles/details.css'
 
 export const GUIDE_NAV = [
   { href: '/guides', label: 'Guides' },
@@ -27,7 +28,7 @@ export function Wordmark({ className }: { className?: string }) {
 
 export function SiteHeader({ current }: { current?: string }) {
   return (
-    <header className="border-b border-g-rule bg-g-paper">
+    <header className="pm-sticky-header border-b border-g-rule bg-g-paper">
       <Wrap className="flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
         <Link href="/" className="flex min-h-11 items-center gap-3" aria-label="PointsMax home">
           <Wordmark />
@@ -59,7 +60,7 @@ export function SiteHeader({ current }: { current?: string }) {
               <Link
                 href={item.href}
                 aria-current={current === item.href ? 'page' : undefined}
-                className="inline-flex min-h-11 items-center font-text text-[0.875rem] text-g-ink-soft aria-[current=page]:font-semibold aria-[current=page]:text-g-ink"
+                className="inline-flex min-h-11 items-center font-text text-[0.875rem] text-g-ink-soft aria-[current=page]:font-semibold aria-[current=page]:text-g-ink aria-[current=page]:underline aria-[current=page]:decoration-g-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[8px]"
               >
                 {item.label}
               </Link>
