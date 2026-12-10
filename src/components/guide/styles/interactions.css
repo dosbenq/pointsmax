@@ -1,0 +1,67 @@
+/*
+ * Photographs and guide teasers.
+ *   .pm-photo        a clipped frame; the picture fades in as it arrives and zooms gently on hover
+ *   .pm-teaser       a whole-card link: picture zoom, title underline, arrow nudge, focus ring
+ *   .pm-title-line   an underline that draws in under a (multi-line) title
+ * Nothing here delays reading: text never animates in, and pictures that are
+ * already loaded (or above the fold, marked priority) show at once.
+ */
+
+.pm-photo {
+  --pm-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pm-photo img {
+  transition:
+    transform 900ms var(--pm-ease-out),
+    opacity 600ms ease-out;
+}
+/* Set by Photo.tsx only after hydration and only for pictures still on their way, so no-JS readers always see them. */
+.pm-photo[data-state='loading'] img {
+  opacity: 0;
+  transform: scale(1.012);
+}
+
+/* ---- Teaser cards ---- */
+.pm-teaser {
+  --pm-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  border-radius: 2px;
+}
+.pm-teaser:focus-visible {
+  outline: 2px solid #a13f1d;
+  outline-offset: 6px;
+}
+
+/* Teasers, and any other link row built as a .group (programme lists), zoom their picture. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.pm-teaser, a.group):hover .pm-photo img { transform: scale(1.045); }
+}
+:is(.pm-teaser, a.group):focus-visible .pm-photo img { transform: scale(1.045); }
+
+.pm-title-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 0% 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 450ms var(--pm-ease-out, ease-out);
+}
+:is(.pm-teaser, .group):hover .pm-title-line,
+:is(.pm-teaser, .group):focus-visible .pm-title-line {
+  background-size: 100% 1px;
+}
+
+.pm-nudge {
+  display: inline-block;
+  transition: transform 300ms var(--pm-ease-out, ease-out);
+}
+:is(.pm-teaser, .group):hover .pm-nudge,
+:is(.pm-teaser, .group):focus-visible .pm-nudge {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-photo img { transition: opacity 200ms linear; transform: none !important; }
+  .pm-title-line { transition: none; }
+  .pm-nudge { transform: none !important; }
+}

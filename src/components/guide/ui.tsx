@@ -46,12 +46,12 @@ export function ArrowLink({ href, children, className }: { href: string; childre
     <Link
       href={href}
       className={cn(
-        'group inline-flex min-h-11 items-center gap-2 font-text text-[0.9375rem] font-semibold text-g-ink underline decoration-g-rule-strong decoration-1 underline-offset-[6px] transition-colors hover:text-g-accent hover:decoration-g-accent',
+        'group inline-flex min-h-11 items-center gap-2 font-text text-[0.9375rem] font-semibold text-g-ink underline decoration-g-rule-strong decoration-1 underline-offset-[6px] transition-colors duration-300 hover:text-g-accent hover:decoration-g-accent',
         className,
       )}
     >
       {children}
-      <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+      <span aria-hidden className="transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-x-1 group-focus-visible:translate-x-1">→</span>
     </Link>
   )
 }
