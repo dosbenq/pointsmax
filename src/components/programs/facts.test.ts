@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { formatNumber, ratioText, reachTarget } from '@/lib/guide/calc'
 import { data } from '@/lib/guide/client-data'
-import { capWords, DEFAULT_TARGET, indexEntry, listNames, possessive, programmeFacts, programmeFaq, programmeLine, roomFor, TARGET_PRESETS } from './facts'
+import { capWords, DEFAULT_TARGET, indexEntry, listNames, passJobs, possessive, programmeFacts, programmeFaq, programmeLine, roomFor, TARGET_PRESETS } from './facts'
 
 describe('programmeFacts()', () => {
   it('builds facts for every programme, including thin and reported-only ones', () => {
@@ -74,5 +74,24 @@ describe('words', () => {
 
   it('offers round presets only', () => {
     for (const p of TARGET_PRESETS) expect(p % 5_000).toBe(0)
+  })
+})
+
+describe('passJobs()', () => {
+  it('never falls back to "Option N", and every label is true of its card', () => {
+    for (const p of data.programmes) {
+      const ranked = reachTarget(data, p.slug, DEFAULT_TARGET)
+      const numbered = ranked.filter((n) => n.status === 'ok')
+      const jobs = passJobs(data, ranked, 4)
+      expect(jobs.length).toBe(Math.min(4, numbered.length))
+      jobs.forEach((job, i) => {
+        expect(job).not.toMatch(/^Option/)
+        const n = numbered[i]
+        if (job === 'No stated maximum') expect(roomFor(data, n.card, n.programme).kind).toBe('no-maximum')
+        if (job === 'Fewest points at a confirmed rate') expect(n.tier).toBe('confirmed')
+        if (job.startsWith('Best from ')) expect(numbered.slice(0, i).every((x) => data.card(x.card)?.bank !== data.card(n.card)?.bank)).toBe(true)
+      })
+    }
+    expect(passJobs(data, reachTarget(data, 'air-canada-aeroplan', DEFAULT_TARGET), 4)[0]).toBe('Fewest points')
   })
 })

@@ -1,0 +1,32 @@
+/* WalletButton: "Add to wallet" / "In your wallet", one look on every page and both surfaces. */
+.pm-wbtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3rem; min-width: 12.5rem; padding: 0 1.5rem; border-radius: var(--pm-r-pill);
+  font-size: 0.9375rem; font-weight: 650; white-space: nowrap;
+  color: rgb(var(--pm-bg)); background: rgb(var(--pm-fg));
+  box-shadow: var(--pm-elev-2);
+  transition: transform var(--pm-dur-ui) var(--pm-ease), box-shadow var(--pm-dur-ui) linear, background-color var(--pm-dur-ui) linear, color var(--pm-dur-ui) linear;
+}
+.pm-wbtn[data-in='true'] { color: rgb(var(--pm-fg)); background: transparent; box-shadow: inset 0 0 0 1.5px rgb(var(--pm-fg) / 0.55); }
+.pm-wbtn:active { transform: scale(0.97); }
+.pm-wbtn__icon { font-size: 1.05rem; line-height: 1; }
+.pm-wbtn__text { display: inline-grid; }
+.pm-wbtn__text > span { grid-area: 1 / 1; text-align: center; }
+.pm-wbtn__text > span:not([data-shown]) { visibility: hidden; }
+@media (hover: hover) { .pm-wbtn[data-in='false']:hover { box-shadow: var(--pm-elev-3); transform: translateY(-1px); } }
+
+.pm-wbtn[data-size='sm'] { min-height: 2.75rem; min-width: 10.25rem; padding: 0 1.1rem; font-size: 0.875rem; box-shadow: none; }
+.pm-wbtn[data-size='sm'][data-in='true'] { box-shadow: inset 0 0 0 1.5px rgb(var(--pm-fg) / 0.4); }
+.pm-wbtn[data-size='sm'] .pm-wbtn__icon { font-size: 1rem; }
+
+.pm-wbtn[data-size='tile'] {
+  gap: 0.3rem; min-height: 2.75rem; min-width: 6.25rem; padding: 0 0.8rem;
+  font-size: 0.75rem; color: rgb(var(--pm-fg)); background: rgb(var(--pm-raised));
+  box-shadow: inset 0 0 0 1px rgb(var(--pm-rule-strong));
+}
+.pm-wbtn[data-size='tile'][data-in='true'] { color: rgb(var(--pm-bg)); background: rgb(var(--pm-fg)); box-shadow: none; }
+.pm-wbtn[data-size='tile']:active { transform: scale(0.95); }
+
+.pm-wbtn-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; }
+.pm-wbtn-open { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.875rem; font-weight: 600; text-decoration: underline; text-decoration-color: rgb(var(--pm-fg) / 0.3); text-underline-offset: 4px; color: rgb(var(--pm-fg)); }
+@media (hover: hover) { .pm-wbtn-open:hover { color: rgb(var(--pm-accent)); } }

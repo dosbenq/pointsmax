@@ -33,7 +33,7 @@ export function Postcard({ state, ins, read, caption, wallet, className }: { sta
         <p className="wl-postcard__headline">{read.headline}</p>
         <p className="wl-postcard__gap">{read.gap}</p>
         <dl className="wl-postcard__facts">
-          <div><dt>Programmes</dt><dd><span className="pm-num">{formatNumber(ins.programmes.reached)}</span> of {formatNumber(ins.programmes.total)}</dd></div>
+          <div><dt>Programmes</dt><dd><span className="pm-num">{formatNumber(ins.programmes.reached + ins.programmes.unstated)}</span> of {formatNumber(ins.programmes.total)}</dd></div>
           <div><dt>Cards</dt><dd><span className="pm-num">{formatNumber(ins.cards.length)}</span> from {formatNumber(ins.banks.length)} {ins.banks.length === 1 ? 'bank' : 'banks'}</dd></div>
           {ins.signatureBank ? <div><dt>Signature bank</dt><dd>{bankShortName(ins.signatureBank.name)}</dd></div> : strongest ? <div><dt>Strongest alliance</dt><dd>{strongest.alliance}, {formatNumber(strongest.reached)} of {formatNumber(strongest.total)}</dd></div> : null}
         </dl>
@@ -58,7 +58,7 @@ export function SharedCaption({ state, ins, read, children }: { state: WalletSta
         <p className="wl-postcard__gap">{read.gap}</p>
       </div>
       <dl className="wl-postcard__facts">
-        <div><dt>Programmes</dt><dd><span className="pm-num">{formatNumber(ins.programmes.reached)}</span> of {formatNumber(ins.programmes.total)}</dd></div>
+        <div><dt>Programmes</dt><dd><span className="pm-num">{formatNumber(ins.programmes.reached + ins.programmes.unstated)}</span> of {formatNumber(ins.programmes.total)}</dd></div>
         <div><dt>Cards</dt><dd><span className="pm-num">{formatNumber(ins.cards.length)}</span> from {formatNumber(ins.banks.length)} {ins.banks.length === 1 ? 'bank' : 'banks'}</dd></div>
         <div><dt>Rates checked</dt><dd>{formatDate(RATES_CHECKED)}</dd></div>
       </dl>
@@ -101,8 +101,8 @@ export function ShareControls({ state, id }: { state: WalletState; id?: string }
         </label>
       ) : null}
       <div className="flex flex-wrap gap-3">
-        <button type="button" id={id} className="wl-btn wl-btn--solid" onClick={copy}><IconLink size={18} />Copy link</button>
-        {canShare ? <button type="button" className="wl-btn wl-btn--ghost" onClick={() => navigator.share({ title: 'My card wallet on PointsMax', url: full }).catch(() => undefined)}><IconShare size={18} />Share</button> : null}
+        <button type="button" id={id} className="pm-btn" onClick={copy}><IconLink size={18} />Copy link</button>
+        {canShare ? <button type="button" className="pm-btn pm-btn--ghost" onClick={() => navigator.share({ title: 'My card wallet on PointsMax', url: full }).catch(() => undefined)}><IconShare size={18} />Share</button> : null}
       </div>
       <p className="text-[0.8125rem] text-fg-muted">The link holds the cards, goals and material{anyBalance ? (balances ? ', and balances' : ', not the balances') : ''}. Nothing is stored on a server.</p>
     </div>

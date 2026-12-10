@@ -91,14 +91,46 @@
 .pm-home-answer__none { font-size: 0.9375rem; color: rgb(var(--pm-c-chalk-soft)); }
 
 /* The hand: the deck stands on the horizon. */
-.pm-home-hero__hand { display: grid; justify-items: center; align-content: end; gap: 0.5rem; }
+.pm-home-hero__hand { position: relative; z-index: 2; display: grid; justify-items: center; align-content: end; gap: 0.5rem; }
 .pm-deck.pm-home-deck[data-size] { --cw: clamp(8rem, 4rem + 13vw, 15rem); max-width: 100%; }
 .pm-home-deck .pm-co[data-size] { --w: var(--cw); }
 .pm-home-hand__caption { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 0.75rem; max-width: 100%; text-align: center; }
-.pm-home-hand__caption .pm-hbtn { flex: none; }
+.pm-home-hand__caption .pm-btn { flex: none; }
 .pm-home-hand__name { min-width: 0; flex: 0 1 auto; max-width: 20rem; font-size: 0.9375rem; color: rgb(var(--pm-c-chalk)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pm-home-hand__name .pm-label { margin-right: 0.4rem; color: rgb(var(--pm-c-chalk-muted)); }
 
+/* Phone and tablet: the deck comes straight after the sentence, so the card in hand is on the first screen;
+   the sentence reserves three lines (four on the narrowest phones) instead of four. */
+@media (max-width: 63.99rem) {
+  .pm-home-hero { gap: 0; grid-template-columns: minmax(0, 1fr); }
+  .pm-home-hero > *, .pm-home-hero__hand > * { min-width: 0; }
+  .pm-home-hero__ask { display: contents; }
+  .pm-home-kicker { order: 1; }
+  .pm-home-sentwrap { order: 2; }
+  .pm-home-hero__hand { order: 3; margin-top: 0.75rem; }
+  .pm-home-amounts { order: 4; }
+  .pm-home-answer { order: 5; }
+}
+/* Ornament stays clear of text: the approach lights sit on the open airfield to the right of the deck on wide
+   screens, and are left out where the hero's text runs across the horizon. On a phone the horizon rises to
+   the foot of the deck, so the cards stand on it and the text below sits on the dark airfield. */
+@media (max-width: 63.99rem) {
+  .pm-home-sky.pma-sky { --pma-hz: 56%; }
+  .pm-home-sky .pma-sky__lights { display: none; }
+}
+@media (min-width: 64rem) {
+  /* The horizon runs between the balance note and the answer, so no line of text straddles it. */
+  .pm-home-sky.pma-sky { --pma-hz: 69%; }
+  .pm-home-sky .pma-sky__lights { left: 70%; width: 24%; }
+}
+@media (max-width: 39.99rem) {
+  .pm-home-sentwrap { height: calc(var(--pm-sent) * 1.32 * 3 + 0.5rem); }
+  .pm-home-sentence p { font-size: calc(var(--pm-sent) * var(--fit-s, 1)); }
+  .pm-home-hero__hand .pm-deck.pm-home-deck[data-size] { --cw: 8.5rem; }
+}
+@media (max-width: 23.74rem) {
+  .pm-home-sentwrap { height: calc(var(--pm-sent) * 1.32 * 4 + 0.5rem); }
+}
 @media (min-width: 64rem) {
   .pm-home-hero {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -131,10 +163,10 @@
 .pm-home-results__title {
   margin-top: 0.6rem;
   font-family: var(--pm-font-display);
-  font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
-  font-weight: 350;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-size: var(--pm-t-h2);
+  font-weight: 360;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
 }
 .pm-home-results__title { scroll-margin-top: 6rem; }
 .pm-home-results__also { font-size: 0.5em; color: rgb(var(--pm-fg-muted)); letter-spacing: 0; }
@@ -339,25 +371,6 @@
 .pm-hpass__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 
 /* ------------------------------------------------------------ buttons -- */
-.pm-hbtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1.2rem;
-  border-radius: var(--pm-r-pill);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  transition: transform var(--pm-dur-ui) var(--pm-ease), background-color var(--pm-dur-ui) var(--pm-ease), box-shadow var(--pm-dur-ui) var(--pm-ease);
-}
-.pm-hbtn:active { transform: scale(0.97); }
-.pm-hbtn--solid { background: rgb(var(--pm-fg)); color: rgb(var(--pm-bg)); }
-.pm-hbtn--ghost { color: rgb(var(--pm-fg)); box-shadow: inset 0 0 0 1px rgb(var(--pm-rule-strong)); }
-@media (hover: hover) {
-  .pm-hbtn--solid:hover { background: rgb(var(--pm-fg-soft)); }
-  .pm-hbtn--ghost:hover { box-shadow: inset 0 0 0 1px rgb(var(--pm-fg-soft)); }
-}
 .pm-hlink {
   display: inline-flex;
   align-items: center;

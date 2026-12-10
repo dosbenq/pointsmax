@@ -15,19 +15,32 @@ import { useToday } from './DateAware'
 import './changes.css'
 
 const MAX_MARKS = 6
+/** Programme names shown before "and N more" (the rest open in place). */
+const NAMES_SHOWN = 4
+
+function listWords(names: string[]): string {
+  return names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+}
 
 function Marks({ programmes }: { programmes: string[] }) {
   const shown = programmes.slice(0, MAX_MARKS)
   const more = programmes.length - shown.length
   const names = programmes.map((p) => data.programme(p)?.shortName ?? p)
   return (
-    <p className="pm-cx__marks">
+    <div className="pm-cx__marks">
       <span className="pm-cx__mark-row" aria-hidden>
         {shown.map((p) => <ProgrammeMark key={p} slug={p} size={28} kind={data.programme(p)?.kind} />)}
         {more > 0 ? <span className="pm-cx__more">+{formatNumber(more)}</span> : null}
       </span>
-      <span className="pm-cx__names">{names.join(', ')}</span>
-    </p>
+      {names.length <= NAMES_SHOWN + 1 ? (
+        <span className="pm-cx__names">{listWords(names)}</span>
+      ) : (
+        <details className="pm-cx__names pm-cx__names--more">
+          <summary>{names.slice(0, NAMES_SHOWN).join(', ')} <span className="pm-cx__names-more">and {formatNumber(names.length - NAMES_SHOWN)} more</span></summary>
+          <span className="pm-cx__names-rest">{listWords(names.slice(NAMES_SHOWN))}</span>
+        </details>
+      )}
+    </div>
   )
 }
 
@@ -131,7 +144,7 @@ function GroupBlock({ card, shift, band, points, effective, ahead, used, onUsed 
             label={`Already moved to ${title} partners this year`}
             presets={[]}
             slider={false}
-            size="md"
+            size="sm"
             max={shift.before.amount}
           />
           <p className="pm-cx__before-text">

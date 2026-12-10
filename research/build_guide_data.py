@@ -785,6 +785,71 @@ def card_availability(card):
     return "open", "confirmed"
 
 
+# A card's short name: the name people use in a sentence or a tight space,
+# with the bank kept so it still says whose card it is. Only cards whose full
+# name is long or carries a variant are listed; every other card's short name
+# is its name. Validated below: unique, at most SHORT_NAME_MAX characters, and
+# made only of words from the full name (plus "Amex" for American Express).
+SHORT_NAME_MAX = 24
+CARD_SHORT_NAMES = {
+    "hdfc-infinia": "HDFC Infinia",
+    "hdfc-diners-club-black-metal": "HDFC Diners Black Metal",
+    "hdfc-diners-club-black": "HDFC Diners Black",
+    "hdfc-diners-premium": "HDFC Diners Premium",
+    "hdfc-diners-clubmiles": "HDFC Diners Miles",
+    "hdfc-diners-rewardz": "HDFC Diners Rewardz",
+    "hdfc-diners-privilege": "HDFC Diners Privilege",
+    "hdfc-bizblack": "HDFC BizBlack",
+    "hdfc-shoppers-stop-black": "HDFC Shoppers Stop Black",
+    "hdfc-marriott-bonvoy": "HDFC Marriott Bonvoy",
+    "hdfc-tata-neu-infinity": "HDFC Tata Neu Infinity",
+    "hdfc-tata-neu-plus": "HDFC Tata Neu Plus",
+    "axis-magnus-for-burgundy": "Axis Magnus Burgundy",
+    "axis-burgundy-private": "Axis Burgundy Private",
+    "axis-indianoil-premium": "IndianOil Axis Premium",
+    "axis-other-eligible-cards": "Other Axis cards",
+    "amex-india-platinum-travel": "Amex Platinum Travel",
+    "amex-india-membership-rewards-credit-card": "Amex Membership Rewards",
+    "amex-india-gold-charge": "Amex Gold",
+    "amex-india-platinum-charge": "Amex Platinum",
+    "amex-india-platinum-reserve": "Amex Platinum Reserve",
+    "amex-india-smartearn": "Amex SmartEarn",
+    "amex-india-centurion": "Amex Centurion",
+    "sbi-card-miles-elite": "SBI MILES ELITE",
+    "sbi-card-miles-prime": "SBI MILES PRIME",
+    "sbi-card-miles": "SBI MILES",
+    "sbi-air-india-signature": "Air India SBI Signature",
+    "sbi-air-india-platinum": "Air India SBI Platinum",
+    "sbi-card-aurum": "SBI AURUM",
+    "icici-emeralde-private-metal": "ICICI Emeralde Private",
+    "icici-times-black": "ICICI Times Black",
+}
+
+
+def card_short_name(card):
+    return CARD_SHORT_NAMES.get(card["slug"], card["name"])
+
+
+def check_short_names(cards, errors):
+    seen = {}
+    known = {c["slug"] for c in cards}
+    for slug in CARD_SHORT_NAMES:
+        if slug not in known:
+            errors.append(f"short name for unknown card {slug}")
+    for c in cards:
+        short = c["shortName"]
+        words = set(re.findall(r"[a-z+']+", c["name"].lower())) | {"amex"}
+        if not short or len(short) > SHORT_NAME_MAX:
+            errors.append(f"card {c['slug']}: short name {short!r} is empty or longer than {SHORT_NAME_MAX}")
+            continue
+        bad = [w for w in re.findall(r"[a-z+']+", short.lower()) if w not in words]
+        if bad:
+            errors.append(f"card {c['slug']}: short name {short!r} has words not in the name: {bad}")
+        if short in seen:
+            errors.append(f"card {c['slug']}: short name {short!r} also used by {seen[short]}")
+        seen[short] = c["slug"]
+
+
 def build_client(bank_outputs, programs_out, errors):
     """The slim bundle the browser gets. Order follows site.json as the site's model does."""
     with open(SITE_FILE, encoding="utf-8") as fh:
@@ -806,10 +871,11 @@ def build_client(bank_outputs, programs_out, errors):
                 text = re.sub(r"^reported\s+", "", st["short"]).strip()
                 status = {"text": text[:1].upper() + text[1:],
                           "tier": "reported" if st["confidence"] == "reported" else "unconfirmed"}
-            cards.append({"slug": c["slug"], "name": c["name"], "bank": d["bank_slug"], "pointsName": c["points_name"],
+            cards.append({"slug": c["slug"], "name": c["name"], "shortName": card_short_name(c), "bank": d["bank_slug"], "pointsName": c["points_name"],
                           "art": os.path.exists(os.path.join(art_dir, c["slug"] + ".svg")),
                           "featured": c["slug"] in featured, "status": status,
                           "availability": card_availability(c)[0], "availabilityTier": card_availability(c)[1]})
+    check_short_names(cards, errors)
     cards = _by_order(cards, lambda c: c["slug"], site.get("featured_cards"))
     cards = [c for _, _, c in sorted(((bank_rank.get(c["bank"], 0), i, c) for i, c in enumerate(cards)),
                                      key=lambda t: (t[0], t[1]))]

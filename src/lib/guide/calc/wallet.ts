@@ -174,7 +174,7 @@ export interface ChangeSoon {
 export interface WalletInsights {
   cards: ClientCard[]
   /** Programmes reached with a number (any computable route), by kind, and the totals in the data. */
-  programmes: { reached: number; airlines: number; hotels: number; total: number; totalAirlines: number; totalHotels: number }
+  programmes: { reached: number; airlines: number; hotels: number; /** Reached, but an announced change leaves them without a stated rate on this date (not counted in `reached`; never lost reach). */ unstated: number; total: number; totalAirlines: number; totalHotels: number }
   reach: ProgrammeReach[]
   alliances: AllianceCoverage[]
   /** Banks by number of cards, most first (ties in data order). */
@@ -304,6 +304,7 @@ export function walletInsights(index: DataIndex, holdings: Holding[], options: I
       reached: numeric.length,
       airlines: numeric.filter((r) => r.programme.kind === 'airline').length,
       hotels: numeric.filter((r) => r.programme.kind === 'hotel').length,
+      unstated: reach.filter((r) => !r.best && r.routes.some((x) => x.status === 'unclear')).length,
       total: index.programmes.length,
       totalAirlines,
       totalHotels: index.programmes.length - totalAirlines,

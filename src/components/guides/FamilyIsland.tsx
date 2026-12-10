@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useMemo, useState, type CSSProperties } from 'react'
-import { AddToWallet } from '@/components/guide/AddToWallet'
+import { WalletButton } from '@/components/ui/WalletButton'
 import { CardObject } from '@/components/ui/CardObject'
 import { RankedPick } from '@/components/ui/editorial'
 import { LiveRegion } from '@/components/ui/live-region'
@@ -10,7 +10,7 @@ import { NumberRoll } from '@/components/ui/NumberRoll'
 import { DEFAULT_PRESETS, PointsInput } from '@/components/ui/PointsInput'
 import { StatusMark } from '@/components/ui/StatusMark'
 import { WhenSwitch } from '@/components/ui/WhenSwitch'
-import { changeDates, type When } from '@/lib/guide/calc'
+import { changeDates, reachPhrase, unstatedNote, type When } from '@/lib/guide/calc'
 import { allowanceText, formatDate, formatNumber, ratioText } from '@/lib/guide/calc/format'
 import { bankAccent } from '@/lib/guide/accents'
 import { data, EXAMPLE_POINTS } from '@/lib/guide/client-data'
@@ -18,6 +18,7 @@ import { useToday } from '../changes/DateAware'
 import { familyPicks } from './picks'
 import { useFlip } from './useFlip'
 import './guides.css'
+import { TransitionLink } from '@/components/ui/view-transitions'
 
 /**
  * A bank's family side by side: a compact matrix (rate, allowance, what a
@@ -43,8 +44,8 @@ export function FamilyIsland({ cards, buildDate }: { cards: string[]; buildDate:
       </div>
       <LiveRegion text={`${picks[0]?.card.name ?? ''} makes the most miles a year${when === 'today' ? '' : ` from ${formatDate(when)}`}`} />
 
-      <div className="pm-g-scroll">
-        <table className="pm-g-matrix">
+      <div className="pm-g-scroll pm-g-scroll--cards">
+        <table className="pm-g-matrix pm-g-matrix--cards">
           <caption className="pm-sr">The family side by side, ranked by the miles a year of Group A transfers can make</caption>
           <thead>
             <tr>
@@ -60,14 +61,14 @@ export function FamilyIsland({ cards, buildDate }: { cards: string[]; buildDate:
             {picks.map((p) => (
               <tr key={p.card.slug} data-flip={p.card.slug}>
                 <th scope="row"><Link href={`/cards/${p.card.slug}`} className="hover:underline">{p.card.name}</Link></th>
-                <td className="num">{p.best ? ratioText(p.best.ratio) : 'None'} {p.best ? <StatusMark tier={p.best.tier} compact /> : null}</td>
-                <td>{p.bestAllowance ? allowanceText(p.bestAllowance, p.card.pointsName) : 'None stated'}</td>
-                <td className="num">
+                <td className="num" data-label="Group A rate">{p.best ? ratioText(p.best.ratio) : 'None'} {p.best ? <StatusMark tier={p.best.tier} compact /> : null}</td>
+                <td data-label="Allowance">{p.bestAllowance ? allowanceText(p.bestAllowance, p.card.pointsName) : 'None stated'}</td>
+                <td className="num" data-label="A year makes">
                   {p.fullYear !== null ? `${formatNumber(p.fullYear)} miles` : 'No number'}
                   <span aria-hidden className="pm-g-matrix__bar pm-accent" style={{ '--v': (p.fullYear ?? 0) / max, '--accent': bankAccent(p.card.bank) } as CSSProperties} />
                 </td>
-                <td className="num">{formatNumber(p.fromPoints)} miles</td>
-                <td className="num">{formatNumber(p.programmes)} programmes</td>
+                <td className="num" data-label="Your balance makes">{formatNumber(p.fromPoints)} miles</td>
+                <td className="num" data-label="Reach">{formatNumber(p.programmes)} programmes{p.unstated ? <span className="pm-g-matrix__sub">{unstatedNote(p)}</span> : null}</td>
               </tr>
             ))}
           </tbody>
@@ -82,7 +83,7 @@ export function FamilyIsland({ cards, buildDate }: { cards: string[]; buildDate:
               rank={p.rank}
               job={p.job.label}
               accent={bankAccent(p.card.bank)}
-              title={<Link href={`/cards/${p.card.slug}`} className="hover:underline">{p.card.name}</Link>}
+              title={<TransitionLink href={`/cards/${p.card.slug}`} className="hover:underline">{p.card.name}</TransitionLink>}
               subtitle={`${p.card.pointsName}${p.card.availability === 'closed' ? ' · closed to new applicants' : p.card.availability === 'invitation' ? ' · by invitation' : ''}`}
               hero={
                 <span className="pm-g-hero">
@@ -96,10 +97,10 @@ export function FamilyIsland({ cards, buildDate }: { cards: string[]; buildDate:
                 ['Best rate', p.best ? `${ratioText(p.best.ratio)} to ${data.programme(p.best.programme)?.shortName ?? p.best.programme}${p.group ? ' and the other Group A airlines at that rate' : ''}` : 'None'],
                 ['Allowance', p.bestAllowance ? allowanceText(p.bestAllowance, p.card.pointsName) : 'None stated'],
                 ['Your balance', `${formatNumber(points)} ${p.card.pointsName} make ${formatNumber(p.fromPoints)} miles`],
-                ['Reach', `${formatNumber(p.airlines)} airlines, ${formatNumber(p.hotels)} hotel programmes`],
+                ['Reach', p.unstated ? reachPhrase(p) : `${formatNumber(p.airlines)} airlines, ${formatNumber(p.hotels)} hotel programmes`],
               ]}
-              media={<CardObject card={p.card} size="sm" />}
-              action={<AddToWallet card={p.card.slug} name={p.card.name} />}
+              media={<CardObject card={p.card} size="sm" transitionName />}
+              action={<WalletButton card={p.card.slug} name={p.card.name} openLink />}
             />
           </li>
         ))}

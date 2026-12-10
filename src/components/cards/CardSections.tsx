@@ -4,7 +4,7 @@
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import {
-  allowanceScope, allowanceText, allowancesForCard, capPills, cardFaq, faqJsonLd, formatNumber, maxDays, minimumPills, ratioText, similarCards, timePill,
+  allowanceScope, allowanceText, allowancesForCard, capPills, cardFaq, faqJsonLd, formatNumber, maxDays, minimumPills, ratioText, timePill, bankShortName,
   type Pill, type Route,
 } from '@/lib/guide/calc'
 import { data, EXAMPLE_POINTS } from '@/lib/guide/client-data'
@@ -16,7 +16,8 @@ import { CardObject } from '../ui/CardObject'
 import { ExplainedLinkRow, Pills } from '../ui/editorial'
 import { StatusMark } from '../ui/StatusMark'
 import { TransitionLink } from '../ui/view-transitions'
-import { FIT_TITLE, allianceFit, bankCardsByReach, cardCharacter, moreFaq, numberedRoutes, type FitGroup } from './facts'
+import { FIT_TITLE, allianceFit, bankCardsByReach, cardCharacter, moreFaq, numberedRoutes, similarForPage, type FitGroup } from './facts'
+import { InWalletMark } from '../ui/InWalletMark'
 
 const MAX_WAIT_DAYS = 21
 const MIN_SCALE = 5_000
@@ -33,7 +34,7 @@ export function CardAnatomy({ card }: { card: string }) {
 
   const timed = routes.map((r) => ({ r, d: maxDays(r.time) })).filter((x): x is { r: Route; d: number } => x.d !== null).sort((a, b) => a.d - b.d)
   const median = timed[Math.floor((timed.length - 1) / 2)]
-  const timeRow = {
+  const timeRow = !median ? null : {
     label: 'Transfer time',
     value: median ? 1 - Math.min(MAX_WAIT_DAYS, median.d) / MAX_WAIT_DAYS : null,
     pills: median ? [timePill(median.r.time)].filter((p): p is Pill => Boolean(p)) : [{ text: 'Not stated', tone: 'neutral' as const }],
@@ -43,7 +44,7 @@ export function CardAnatomy({ card }: { card: string }) {
   const withMin = routes.filter((r) => r.min?.points != null).sort((a, b) => (a.min?.points ?? 0) - (b.min?.points ?? 0))
   const lo = withMin[0]
   const hi = withMin[withMin.length - 1]
-  const minRow = {
+  const minRow = !lo ? null : {
     label: 'Minimum',
     value: lo ? 1 - Math.min(MIN_SCALE, lo.min?.points ?? 0) / MIN_SCALE : null,
     pills: lo ? minimumPills(lo.min) : [{ text: 'Not stated', tone: 'neutral' as const }],
@@ -53,7 +54,9 @@ export function CardAnatomy({ card }: { card: string }) {
   const allowances = allowancesForCard(data, card).filter((a) => a.allowance.counts === 'card_points').sort((a, b) => a.allowance.amount - b.allowance.amount)
   const tight = allowances[0]
   const capRoute = tight ? routes.find((r) => tight.programmes.includes(r.programme)) : routes[0]
-  const capRow = {
+  const noMaxAnywhere = routes.every((r) => r.caps !== null && r.caps.length === 0)
+  // Rows with nothing to say are left out (a thin card shows only what it has).
+  const capRow = !tight && !noMaxAnywhere ? null : {
     label: 'Cap',
     value: tight ? Math.min(1, tight.allowance.amount / (EXAMPLE_POINTS * 2)) : routes.every((r) => r.caps !== null && r.caps.length === 0) ? 1 : null,
     pills: capRoute ? capPills(data, capRoute, card).filter((p) => !/^Shared/.test(p.text)) : [],
@@ -114,11 +117,13 @@ export function CardAnatomy({ card }: { card: string }) {
 
 /** Other cards ranked by how much of this card's reach they share, as staged objects. */
 export function SimilarReach({ card }: { card: string }) {
-  const list = similarCards(data, card, 'today', 6)
+  const { shown: list, identicalSiblings } = similarForPage(data, card, 6)
   const c = data.card(card)
-  if (!c || !list.length) return null
+  if (!c || (!list.length && !identicalSiblings.length)) return null
   const name = (p: string) => data.programme(p)?.shortName || data.programme(p)?.name || p
+  const bank = bankShortName(data.bank(c.bank)?.name ?? c.bank)
   return (
+    <>
     <ul className="pmc-similar">
       {list.map((o) => {
         const other = data.card(o.other)
@@ -132,9 +137,10 @@ export function SimilarReach({ card }: { card: string }) {
             <TransitionLink href={`/cards/${other.slug}`} className="pmc-similar__stage pm-co-host">
               <span className="pmc-tag pmc-similar__grade">{o.grade}</span>
               <span className="pmc-similar__object"><CardObject card={other} size="fill" tilt={false} /></span>
+              <InWalletMark card={other.slug} className="pmc-similar__mine" />
             </TransitionLink>
             <div className="pmc-similar__text">
-              <TransitionLink href={`/cards/${other.slug}`} className="pmc-similar__name">{other.name}</TransitionLink>
+              <TransitionLink href={`/cards/${other.slug}`} className="pmc-similar__name">{other.shortName}</TransitionLink>
               <p className="pmc-similar__why">Reaches {formatNumber(o.shared.length)} of this card&apos;s {formatNumber(mine)}. {reason}.</p>
               <Link href={`/compare?cards=${card},${other.slug}`} className="pmc-similar__compare">Compare the two <span aria-hidden>→</span></Link>
             </div>
@@ -142,6 +148,17 @@ export function SimilarReach({ card }: { card: string }) {
         )
       })}
     </ul>
+    {identicalSiblings.length ? (
+      <p className="pmc-similar__same">
+        <span className="pm-label">Identical reach</span>{' '}
+        {identicalSiblings.length === 1 ? 'Another' : formatNumber(identicalSiblings.length)} {bank} {identicalSiblings.length === 1 ? 'card reaches' : 'cards reach'} the same programmes, at no better rate:{' '}
+        {identicalSiblings.map((s, i) => (
+          <span key={s}>{i > 0 ? (i === identicalSiblings.length - 1 ? ' and ' : ', ') : ''}<Link href={`/cards/${s}`} className="pmc-inline-link">{data.card(s)?.shortName ?? s}</Link></span>
+        ))}
+        .
+      </p>
+    ) : null}
+    </>
   )
 }
 
@@ -203,6 +220,7 @@ export function BankAlternatives({ card }: { card: string }) {
           <li key={o.slug} className="pmc-similar__item pm-accent" style={{ '--accent': bankAccent(other.bank) } as CSSProperties}>
             <TransitionLink href={`/cards/${other.slug}`} className="pmc-similar__stage pm-co-host">
               <span className="pmc-similar__object"><CardObject card={other} size="fill" tilt={false} /></span>
+              <InWalletMark card={other.slug} className="pmc-similar__mine" />
             </TransitionLink>
             <div className="pmc-similar__text">
               <TransitionLink href={`/cards/${other.slug}`} className="pmc-similar__name">{other.name}</TransitionLink>

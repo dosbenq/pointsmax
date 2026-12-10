@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useMemo, useState, type ReactNode } from 'react'
-import { AddToWallet } from '@/components/guide/AddToWallet'
+import { WalletButton } from '@/components/ui/WalletButton'
 import { ProgrammeMark } from '@/components/guide/art/emblems/ProgrammeMark'
 import { CardObject } from '@/components/ui/CardObject'
 import { RankedPick, TargetBlock } from '@/components/ui/editorial'
@@ -11,7 +11,7 @@ import { NumberRoll } from '@/components/ui/NumberRoll'
 import { PointsInput } from '@/components/ui/PointsInput'
 import { StatusMark } from '@/components/ui/StatusMark'
 import { WhenSwitch } from '@/components/ui/WhenSwitch'
-import { allowancesFor, changeDates, termsAt, timePill, type When } from '@/lib/guide/calc'
+import { allowancesFor, changeDates, termsAt, type When } from '@/lib/guide/calc'
 import { allowanceText, formatDate, formatNumber, periodCount, ratioText, unitWord } from '@/lib/guide/calc/format'
 import { bankAccent, programmeAccent } from '@/lib/guide/accents'
 import { data } from '@/lib/guide/client-data'
@@ -19,6 +19,8 @@ import { useToday } from '../changes/DateAware'
 import { reachPicks, reachRows, type ReachPick } from './picks'
 import { useFlip } from './useFlip'
 import './guides.css'
+import { arrivalText } from '@/components/ui/terms'
+import { TransitionLink } from '@/components/ui/view-transitions'
 
 const TARGET_PRESETS = [10_000, 25_000, 50_000, 1_00_000, 2_00_000]
 
@@ -38,13 +40,12 @@ function PickView({ pick, programme, when, target }: { pick: ReachPick; programm
   const unit = unitWord(p.kind)
   const others = pick.cards.slice(1).filter((c) => !c.endsWith('other-eligible-cards')).map((c) => data.card(c)?.name ?? c)
   const min = pick.route.min
-  const time = timePill(pick.route.time)
   const specs: [string, ReactNode][] = [
     ['Rate', <span key="r" className="inline-flex items-center gap-2">{pick.need.ratio ? ratioText(pick.need.ratio) : ''} <StatusMark tier={pick.route.tier} /></span>],
     ['Cap', capText(pick, when)],
   ]
   if (min?.points) specs.push(['Minimum', `${formatNumber(min.points)} ${card.pointsName}${min.multipleOf && min.multipleOf > 1 ? `, in steps of ${formatNumber(min.multipleOf)}` : ''}`])
-  if (pick.route.time) specs.push(['Arrives', time ? `${pick.route.time} (${time.text.toLowerCase()})` : pick.route.time])
+  if (pick.route.time) specs.push(['Arrives', arrivalText(pick.route.time)])
   if (pick.route.fee) specs.push(['Fee', pick.route.fee])
   if (others.length) specs.push(['Same terms on', others.join(', ')])
   return (
@@ -53,7 +54,7 @@ function PickView({ pick, programme, when, target }: { pick: ReachPick; programm
       rank={pick.rank}
       job={pick.job.label}
       accent={bankAccent(card.bank)}
-      title={<Link href={`/cards/${card.slug}`} className="hover:underline">{card.name}</Link>}
+      title={<TransitionLink href={`/cards/${card.slug}`} className="hover:underline">{card.name}</TransitionLink>}
       subtitle={`To ${p.name}${card.availability === 'closed' ? ' · closed to new applicants' : ''}`}
       marker={<StatusMark tier={pick.route.tier} compact />}
       hero={
@@ -65,8 +66,8 @@ function PickView({ pick, programme, when, target }: { pick: ReachPick; programm
       }
       verdict={pick.verdict}
       specs={specs}
-      media={<CardObject card={card} size="sm" />}
-      action={<AddToWallet card={card.slug} name={card.name} />}
+      media={<CardObject card={card} size="sm" transitionName />}
+      action={<WalletButton card={card.slug} name={card.name} openLink />}
     />
   )
 }

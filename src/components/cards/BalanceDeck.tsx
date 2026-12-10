@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo } from 'react'
-import { changeDates, formatNumber, transfer, unitWord } from '@/lib/guide/calc'
+import { HEADLINE_LABEL, changeDates, formatDate, formatNumber, headlineRank, reachCount, transfer, unitWord } from '@/lib/guide/calc'
 import { data } from '@/lib/guide/client-data'
 import { LiveRegion } from '../ui/live-region'
 import { NumberRoll } from '../ui/NumberRoll'
@@ -24,12 +24,14 @@ export function BalanceDeck() {
     () => data.routesForCard(card).map((r) => transfer(data, card, r.programme, points, when)).filter((r) => r.status === 'ok'),
     [card, points, when],
   )
+  const unstated = useMemo(() => reachCount(data, card, when).unstated, [card, when])
   if (!c) return null
   const reached = results.filter((r) => r.miles > 0)
-  // Confirmed before reported at the same figure.
-  const top = [...results].filter((r) => r.route?.kind === 'airline').sort((a, b) => b.miles - a.miles || Number(a.tier !== 'confirmed') - Number(b.tier !== 'confirmed'))[0]
+  // The tested headline rule: an alliance airline leads, then any airline; confirmed before reported at the same figure.
+  const head = headlineRank(data, results.filter((r) => r.route?.kind === 'airline'))
+  const top = head?.result
   const topName = top ? data.programme(top.programme)?.name ?? top.programme : null
-  const live = top ? `${formatNumber(points)} ${c.pointsName}: at most ${formatNumber(top.miles)} ${unitWord('airline', top.miles)} in ${topName}, ${formatNumber(reached.length)} programmes reached.` : ''
+  const live = top ? `${formatNumber(points)} ${c.pointsName}: ${formatNumber(top.miles)} ${unitWord('airline', top.miles)} in ${topName}; ${formatNumber(reached.length + unstated)} programmes reached${unstated ? `, ${formatNumber(unstated)} with rates not yet stated` : ''}.` : ''
 
   return (
     <div className="pmc-deck">
@@ -44,7 +46,7 @@ export function BalanceDeck() {
       </div>
       <dl className="pmc-deck__figures">
         <div>
-          <dt className="pm-label">Most to one airline</dt>
+          <dt className="pm-label">{head ? HEADLINE_LABEL[head.role] : 'Most to one airline'}</dt>
           <dd>
             {top ? (
               <>
@@ -57,8 +59,8 @@ export function BalanceDeck() {
         <div>
           <dt className="pm-label">Programmes this balance reaches</dt>
           <dd>
-            <span className="pmc-deck__big"><NumberRoll value={reached.length} minChars={2} srSuffix="programmes" /></span>
-            <span className="pmc-deck__cap">within every cap and minimum</span>
+            <span className="pmc-deck__big"><NumberRoll value={reached.length + unstated} minChars={2} srSuffix="programmes" /></span>
+            <span className="pmc-deck__cap">{unstated ? `${formatNumber(unstated)} with rates not yet stated from ${formatDate(when)}` : 'within every cap and minimum'}</span>
           </dd>
         </div>
       </dl>

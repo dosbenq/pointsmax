@@ -79,7 +79,7 @@ export function ChangingSoon({ changes, cards, hydrated, onSee }: {
                       </ul>
                     </details>
                   ) : null}
-                  <button type="button" className="wl-btn wl-btn--ghost mt-5" onClick={() => onSee(ch.notice.effective)}>See the whole wallet from {formatDateLong(ch.notice.effective)}</button>
+                  <button type="button" className="pm-btn pm-btn--ghost mt-5" onClick={() => onSee(ch.notice.effective)}>See the whole wallet from {formatDateLong(ch.notice.effective)}</button>
                 </div>
               ) : null}
             </div>

@@ -23,7 +23,7 @@ export function ForYourCards({ events, buildDate }: { events: ForYouEvent[]; bui
   const affected = [...new Set(hits.flatMap((e) => e.cards.filter((c) => mine.has(c))))]
   if (hits.length === 0) {
     return (
-      <p className="pm-foryou">
+      <p className="pm-foryou" data-hydrated={hydrated ? '' : undefined}>
         {hydrated && state.cards.length > 0
           ? <>Nothing announced touches the {state.cards.length === 1 ? 'card' : 'cards'} in your wallet.</>
           : <>Hold one of these cards? <Link href="/wallet" className="pm-foryou__plain">Add it to your wallet</Link> and this page leads with what changes for it.</>}

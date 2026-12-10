@@ -69,3 +69,14 @@ describe('popular and recent', () => {
     expect(list.length).toBe(RECENT_MAX)
   })
 })
+
+describe('alliances as entries', () => {
+  it('finds an alliance first when its name is typed, and links to its place on the programme wall', () => {
+    for (const [q, id] of [['star alliance', 'star-alliance'], ['oneworld', 'oneworld'], ['skyteam', 'skyteam'], ['hotels', 'hotels']] as const) {
+      const groups = searchIndex(items, q)
+      expect(groups[0].kind, q).toBe('alliance')
+      expect(groups[0].items[0].id).toBe(id)
+      expect(groups[0].items[0].href).toBe(`/programs#${id}`)
+    }
+  })
+})

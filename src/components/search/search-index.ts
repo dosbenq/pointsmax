@@ -7,7 +7,7 @@ import type { DataIndex } from '@/lib/guide/calc'
 import { formatNumber } from '@/lib/guide/calc/format'
 import { bankShortName } from '@/lib/guide/calc/read'
 
-export type SearchKind = 'card' | 'programme' | 'bank' | 'guide'
+export type SearchKind = 'card' | 'programme' | 'alliance' | 'bank' | 'guide'
 
 /** What the header passes down about each guide (from the server's guide model). */
 export interface GuideEntry {
@@ -37,7 +37,7 @@ export interface SearchItem {
   programmeKind?: 'airline' | 'hotel'
 }
 
-export const KIND_TITLE: Record<SearchKind, string> = { card: 'Cards', programme: 'Programmes', bank: 'Banks', guide: 'Guides' }
+export const KIND_TITLE: Record<SearchKind, string> = { card: 'Cards', programme: 'Programmes', alliance: 'Alliances and hotels', bank: 'Banks', guide: 'Guides' }
 
 const plural = (n: number, one: string, many = `${one}s`) => `${formatNumber(n)} ${n === 1 ? one : many}`
 
@@ -71,6 +71,27 @@ export function buildSearchIndex(index: DataIndex, guides: GuideEntry[]): Search
       weight: cards,
       media: p.slug,
       programmeKind: p.kind,
+    })
+  }
+  // The three alliances and the hotel group, as entries of their own: they open the programme wall at that group.
+  const groups: { id: string; title: string; terms: string; match: (p: (typeof index.programmes)[number]) => boolean }[] = [
+    { id: 'star-alliance', title: 'Star Alliance', terms: 'star alliance airlines', match: (p) => p.alliance === 'Star Alliance' },
+    { id: 'oneworld', title: 'oneworld', terms: 'oneworld one world alliance airlines', match: (p) => p.alliance === 'oneworld' },
+    { id: 'skyteam', title: 'SkyTeam', terms: 'skyteam sky team alliance airlines', match: (p) => p.alliance === 'SkyTeam' },
+    { id: 'hotels', title: 'Hotel programmes', terms: 'hotels hotel points stays', match: (p) => p.kind === 'hotel' },
+  ]
+  for (const g of groups) {
+    const progs = index.programmes.filter((p) => g.match(p))
+    if (!progs.length) continue
+    const cards = new Set(progs.flatMap((p) => index.routesForProgramme(p.slug).flatMap((r) => r.cards))).size
+    items.push({
+      kind: 'alliance', id: g.id, title: g.title, sub: plural(progs.length, 'programme'),
+      fact: cards ? `From ${plural(cards, 'card')}` : 'No cards yet',
+      href: `/programs#${g.id}`,
+      terms: normalise(g.terms),
+      weight: 200 + progs.length,
+      media: progs[0].slug,
+      programmeKind: progs[0].kind,
     })
   }
   for (const b of index.banks) {
@@ -137,7 +158,7 @@ export interface ResultGroup {
 export function searchIndex(items: SearchItem[], query: string, limit = 5): ResultGroup[] {
   let scored = items.map((item) => ({ item, score: scoreItem(item, query) })).filter((s) => s.score > 0)
   if (scored.length === 0) scored = items.map((item) => ({ item, score: subsequence(item, query) })).filter((s) => s.score > 0)
-  const kinds: SearchKind[] = ['card', 'programme', 'bank', 'guide']
+  const kinds: SearchKind[] = ['card', 'programme', 'alliance', 'bank', 'guide']
   const best = new Map<SearchKind, number>()
   const groups = kinds.map((kind): ResultGroup => {
     const list = scored.filter((s) => s.item.kind === kind).sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title))

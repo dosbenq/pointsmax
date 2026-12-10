@@ -1,5 +1,4 @@
-import Link from 'next/link'
-import { AddToWallet } from '@/components/guide/AddToWallet'
+import { WalletButton } from '@/components/ui/WalletButton'
 import { CardObject } from '@/components/ui/CardObject'
 import { RankedPick } from '@/components/ui/editorial'
 import { termsAt } from '@/lib/guide/calc'
@@ -7,6 +6,7 @@ import { allowanceText, formatNumber } from '@/lib/guide/calc/format'
 import { bankAccent } from '@/lib/guide/accents'
 import { data } from '@/lib/guide/client-data'
 import { capProfile, type CapKind, type CapProfile } from './picks'
+import { TransitionLink } from '@/components/ui/view-transitions'
 
 const ORDER: { kind: CapKind; label: string }[] = [
   { kind: 'two-groups', label: 'Two shared allowances' },
@@ -66,7 +66,7 @@ export function CapKindPicks({ cards }: { cards: string[] }) {
               rank={i + 1}
               job={label}
               accent={bankAccent(p.card.bank)}
-              title={<Link href={`/cards/${p.card.slug}`} className="hover:underline">{p.card.name}</Link>}
+              title={<TransitionLink href={`/cards/${p.card.slug}`} className="hover:underline">{p.card.name}</TransitionLink>}
               subtitle={`${formatNumber(p.routes)} partners with a number`}
               hero={
                 <span className="pm-g-hero">
@@ -80,8 +80,8 @@ export function CapKindPicks({ cards }: { cards: string[] }) {
                 ['No maximum stated', `${formatNumber(p.noMax)} of ${formatNumber(p.routes)} partners`],
                 ['No cap stated', `${formatNumber(p.noneStated)} of ${formatNumber(p.routes)} partners`],
               ]}
-              media={<CardObject card={p.card} size="sm" />}
-              action={<AddToWallet card={p.card.slug} name={p.card.name} />}
+              media={<CardObject card={p.card} size="sm" transitionName />}
+              action={<WalletButton card={p.card.slug} name={p.card.name} openLink />}
             />
           </li>
         )

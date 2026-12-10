@@ -21,7 +21,7 @@ export function ProgrammeHero({ index, facts, checked }: { index: DataIndex; fac
   const best = facts.bestConfirmed ?? facts.bestReported
   const bestTier = facts.bestConfirmed ? 'confirmed' : 'reported'
   return (
-    <section className="pp-hero pm-accent" style={{ '--accent': programmeAccent(p) } as CSSProperties} aria-labelledby="pp-title">
+    <section className="pp-hero pm-accent" data-surface="night" data-dusk="" style={{ '--accent': programmeAccent(p) } as CSSProperties} aria-labelledby="pp-title">
       <div className="pp-hero__ground" aria-hidden />
       <Container className="pp-hero__grid">
         <div className="pp-hero__text">

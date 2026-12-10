@@ -42,10 +42,19 @@ describe('buildBoard', () => {
     }
   })
 
-  it('opens on the airline programme where the most arrives', () => {
+  it('opens on the alliance airline where the most arrives, not a regional airline with more units', () => {
     expect(board.best?.programme.kind).toBe('airline')
-    const max = Math.max(...board.groups.flatMap((g) => g.rows).filter((r) => r.programme.kind === 'airline').map((r) => r.result.miles))
+    expect(board.bestRole).toBe('alliance-airline')
+    const allianceRows = board.groups.filter((g) => g.id === 'Star Alliance' || g.id === 'oneworld' || g.id === 'SkyTeam').flatMap((g) => g.rows)
+    const max = Math.max(...allianceRows.map((r) => r.result.miles))
     expect(board.best?.result.miles).toBe(max)
+    expect(board.best?.programme.slug).not.toBe('airasia-rewards')
+  })
+
+  it('counts partners an announced change leaves unstated as still reached', () => {
+    const after = buildBoard(data, 'axis-atlas', 1_00_000, '2027-01-01')
+    expect(after.unstated).toBeGreaterThan(0)
+    expect(after.numbered + after.unstated).toBe(buildBoard(data, 'axis-atlas', 1_00_000).numbered)
   })
 
   it('never numbers an unconfirmed route', () => {

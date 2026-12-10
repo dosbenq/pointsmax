@@ -16,7 +16,7 @@ import { BalanceField, parseBalance } from './Contents'
 import { GROUP_LABEL } from './ReadBand'
 
 function cardName(slug: string) {
-  return data.card(slug)?.name ?? slug
+  return data.card(slug)?.shortName ?? slug
 }
 
 function verdict(g: GoalResult): string {
@@ -32,7 +32,7 @@ function verdict(g: GoalResult): string {
       const first = g.plan[0]
       const card = first ? data.card(first.card) : null
       if (!first || !card) return ''
-      return `${card.name} would send ${formatNumber(first.points)} ${card.pointsName}. ${st.fitsThisPeriod ? 'That fits within this year’s caps.' : span ? `The caps spread that over ${span}.` : ''}`
+      return `${card.shortName} would send ${formatNumber(first.points)} ${card.pointsName}. ${st.fitsThisPeriod ? 'That fits within this year’s caps.' : span ? `The caps spread that over ${span}.` : ''}`
     }
     case 'reached':
       return 'The balances cover it, within this year’s caps.'
@@ -167,7 +167,7 @@ function AddGoal({ onAdd, taken, preferred }: { onAdd: (g: Goal) => void; taken:
           ))}
         </select>
       </span>
-      <button type="submit" className="wl-btn wl-btn--solid" disabled={!target}>Add goal</button>
+      <button type="submit" className="pm-btn" disabled={!target}>Add goal</button>
     </form>
   )
 }

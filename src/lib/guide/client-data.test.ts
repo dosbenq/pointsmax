@@ -17,6 +17,18 @@ describe('client.json against the full data', () => {
     for (const c of model.cards) expect(data.card(c.slug)?.art).toBe(c.art !== null)
   })
 
+  it('gives every card a unique short name no longer than its name', () => {
+    const shorts = clientData.cards.map((c) => c.shortName)
+    expect(new Set(shorts).size).toBe(shorts.length)
+    for (const c of clientData.cards) {
+      expect(c.shortName.length).toBeGreaterThan(2)
+      expect(c.shortName.length).toBeLessThanOrEqual(Math.max(24, c.name.length))
+      expect(c.shortName.length).toBeLessThanOrEqual(c.name.length)
+    }
+    expect(data.card('hdfc-infinia')?.shortName).toBe('HDFC Infinia')
+    expect(data.card('axis-atlas')?.shortName).toBe('Axis Atlas')
+  })
+
   it('carries every shown transfer with its rate, folded tier and caps', () => {
     for (const t of model.transfers) {
       const r = data.route(t.cardSlug, t.programSlug)
@@ -90,6 +102,18 @@ describe('the example wallet', () => {
     expect(ins.programmes.reached).toBeGreaterThan(20)
     expect(ins.changes.some((c) => c.card === 'axis-atlas')).toBe(true)
     for (const s of nextInWallet(ins.gaps)) expect(data.card(s.card)?.availability).not.toBe('closed')
+  })
+
+  it('never starts a generated sentence with "oneworld" or capitalises it, for any wallet of one or two cards', () => {
+    const slugs = clientData.cards.map((c) => c.slug)
+    const wallets = [...slugs.map((a) => [a]), ...slugs.flatMap((a, i) => slugs.slice(i + 1, i + 6).map((b) => [a, b]))]
+    for (const w of wallets) {
+      const ins = walletInsights(data, w.map((card) => ({ card })), { today: clientData.checkedOn })
+      const read = readWallet(data, ins)
+      for (const line of [read.headline, read.gap, ...read.gap.split('; ')]) {
+        expect(line, w.join('+')).not.toMatch(/Oneworld|^oneworld/)
+      }
+    }
   })
 })
 

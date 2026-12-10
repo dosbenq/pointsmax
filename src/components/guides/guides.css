@@ -17,6 +17,8 @@
 .pm-g-scene__card:nth-child(1) { --x: 0; z-index: 10; }
 .pm-g-scene__card:nth-child(2) { --x: -1; }
 .pm-g-scene__card:nth-child(3) { --x: 1; }
+/* Rear cards show their edge and bank, never a name cut off by the card in front. */
+.pm-g-scene__card:not(:first-child) .pm-card__name { opacity: 0; }
 .pm-g-scene__emblems { position: absolute; right: 4%; top: 6%; display: flex; gap: 0; z-index: 12; }
 .pm-g-scene__emblem { margin-left: -10px; filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.3)); transform: translateY(calc(var(--i) * 6px)); }
 .pm-g-scene[data-size='tile'] .pm-g-scene__emblems { right: 6%; top: 10%; }
@@ -78,6 +80,18 @@
 .pm-g-matrix thead th { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(var(--pm-fg-muted)); }
 .pm-g-matrix td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pm-g-matrix tbody th { font-weight: 600; color: rgb(var(--pm-fg)); }
+.pm-g-matrix__sub { display: block; margin-top: 0.2rem; font-size: 0.75rem; color: rgb(var(--pm-fg-muted)); white-space: normal; }
+/* Phones: the matrix becomes one small card per row, label beside value, no sideways scroll. */
+@media (max-width: 639px) {
+  .pm-g-scroll--cards { overflow: visible; }
+  .pm-g-matrix--cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pm-g-matrix--cards, .pm-g-matrix--cards tbody { display: block; }
+  .pm-g-matrix--cards tr { display: block; padding: 0.85rem 1rem 0.4rem; margin-bottom: 0.6rem; border: 1px solid rgb(var(--pm-rule)); border-radius: var(--pm-r-md, 12px); background: rgb(var(--pm-raised, var(--pm-bg))); }
+  .pm-g-matrix--cards tr > th { display: block; padding: 0 0 0.45rem; border: 0; font-family: var(--font-g-display), Georgia, serif; font-size: 1.0625rem; font-weight: 500; }
+  .pm-g-matrix--cards tr > td { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.35rem; padding: 0.45rem 0 0.45rem 8.25rem; border-bottom: 0; border-top: 1px solid rgb(var(--pm-rule)); white-space: normal; position: relative; }
+  .pm-g-matrix--cards tr > td::before { content: attr(data-label); position: absolute; left: 0; top: 0.55rem; width: 7.75rem; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--pm-fg-muted)); }
+  .pm-g-matrix--cards .pm-g-matrix__bar, .pm-g-matrix--cards .pm-g-matrix__sub { flex-basis: 100%; }
+}
 .pm-g-matrix__bar { display: block; height: 6px; margin-top: 0.35rem; border-radius: 3px; background: rgb(var(--pm-accent)); transform-origin: 0 50%; transform: scaleX(var(--v)); transition: transform var(--pm-dur-object) var(--pm-ease); }
 .pm-g-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
@@ -110,7 +124,7 @@
 /* ---- Index tiles ---- */
 .pm-g-group + .pm-g-group { margin-top: 4rem; }
 .pm-g-group__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid rgb(var(--pm-rule-strong)); }
-.pm-g-group__title { font-family: var(--pm-font-display); font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem); color: rgb(var(--pm-fg)); }
+.pm-g-group__title { font-family: var(--pm-font-display); color: rgb(var(--pm-fg)); font-size: var(--pm-t-h2); font-weight: 360; line-height: 1.08; letter-spacing: -0.018em; font-variation-settings: 'opsz' 144; }
 .pm-g-group__line { font-size: 0.9375rem; color: rgb(var(--pm-fg-muted)); }
 .pm-g-tiles { display: grid; gap: 1.25rem; margin-top: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
 .pm-g-tile { display: flex; flex-direction: column; border-radius: var(--pm-r-lg); background: linear-gradient(160deg, var(--accent-band), rgb(var(--pm-raised)) 60%); box-shadow: inset 0 0 0 1px var(--accent-border), var(--pm-elev-1); transition: transform var(--pm-dur-card) var(--pm-ease), box-shadow var(--pm-dur-card) var(--pm-ease); }

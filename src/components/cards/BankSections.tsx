@@ -10,7 +10,7 @@ import { ProgrammeMark } from '../guide/art/emblems/ProgrammeMark'
 import { CardObject } from '../ui/CardObject'
 import { StatusMark } from '../ui/StatusMark'
 import { TransitionLink } from '../ui/view-transitions'
-import { Countdown } from './HeroBits'
+import { DaysChip } from '../ui/ChangeDate'
 import { FIT_GROUPS, FIT_TITLE, bankCardsByReach, bankProgrammes, fitGroupOf, indexEntry, type FitGroup } from './facts'
 
 function groupAccent(g: FitGroup): string {
@@ -134,7 +134,7 @@ export function BankChanges({ bank }: { bank: string }) {
     <ul className="pmc-changes">
       {notices.map((n, i) => (
         <li key={i}>
-          <div><time dateTime={n.effective}>{formatDate(n.effective)}</time><br /><Countdown date={n.effective} /></div>
+          <div><time dateTime={n.effective}>{formatDate(n.effective)}</time><br /><DaysChip effective={n.effective} /></div>
           <div>
             <p>{n.cards.map((c, j) => <span key={c}>{j ? ', ' : ''}<Link href={`/cards/${c}`}>{data.card(c)?.name}</Link></span>)}: {n.text}</p>
           </div>

@@ -13,6 +13,7 @@ import { Container, Surface } from '@/components/ui/Surface'
 import { bankShortName, bankStats, formatDate, formatNumber } from '@/lib/guide/calc'
 import { bankAccent } from '@/lib/guide/accents'
 import { data, RATES_CHECKED } from '@/lib/guide/client-data'
+import { SectionHead } from '@/components/ui/editorial'
 
 export const dynamicParams = false
 
@@ -68,9 +69,7 @@ export default async function BankPage({ params }: Props) {
 
       <Surface tone="paper" pad="tight" aria-labelledby="bank-cards-h">
         <Container>
-          <p className="pm-label">{short} cards</p>
-          <h2 id="bank-cards-h" className="pmc-h2">Ranked by reach</h2>
-          <p className="pmc-lead">Every {short} card we track, the most programmes first. Open one to see what a balance becomes within its caps.</p>
+          <SectionHead id="bank-cards-h" eyebrow={<>{short} cards</>} title="Ranked by reach" lead={<>Every {short} card we track, the most programmes first. Open one to see what a balance becomes within its caps.</>} />
           <div className="mt-8"><BankCards bank={slug} /></div>
         </Container>
       </Surface>
@@ -79,8 +78,7 @@ export default async function BankPage({ params }: Props) {
         <Container>
           <div className="pmc-anatomy">
             <div className="pmc-anatomy__panel">
-              <p className="pm-label">Where {short} points go</p>
-              <h2 id="bank-progs-h" className="pmc-h2">{formatNumber(bankStats(data, slug).programmes)} programmes across its cards</h2>
+              <SectionHead id="bank-progs-h" eyebrow={<>Where {short} points go</>} title={<>{formatNumber(bankStats(data, slug).programmes)} programmes across its cards</>} />
               <BankProgrammeWall bank={slug} />
             </div>
             <div className="pmc-fit">
@@ -95,8 +93,7 @@ export default async function BankPage({ params }: Props) {
       {hasChanges ? (
         <Surface tone="paper" pad="tight" aria-labelledby="bank-changes-h">
           <Container>
-            <p className="pm-label">Announced</p>
-            <h2 id="bank-changes-h" className="pmc-h2">What {short} is changing</h2>
+            <SectionHead id="bank-changes-h" eyebrow="Announced" title={<>What {short} is changing</>} />
             <BankChanges bank={slug} />
           </Container>
         </Surface>

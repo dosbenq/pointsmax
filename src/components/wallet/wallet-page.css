@@ -4,6 +4,9 @@
  */
 
 /* ---------- Before hydration: no flash of someone else's wallet ---------- */
+.wl-h1__shared { display: none; }
+html[data-wallet-view='shared'] .wl-h1__own { display: none; }
+html[data-wallet-view='shared'] .wl-h1__shared { display: inline; }
 html[data-wallet-view='own'] .wl-veil:not([data-hydrated]),
 html[data-wallet-view='shared'] .wl-veil:not([data-hydrated]),
 html[data-wallet-view='own'] .wl-frame:not([data-hydrated]) .wl-card,
@@ -17,41 +20,32 @@ html[data-wallet-view='shared'] .wl-frame:not([data-hydrated]) .pma-wallet::afte
 @keyframes wl-shimmer { to { background-position: -220% 0; } }
 
 /* ---------- Buttons and small controls ---------- */
-.wl-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  min-height: 3rem; padding: 0 1.4rem; border-radius: 999px;
-  font-size: 0.9375rem; font-weight: 600; line-height: 1; white-space: nowrap;
-  transition: transform var(--pm-dur-ui) var(--pm-ease), box-shadow var(--pm-dur-ui) var(--pm-ease), opacity var(--pm-dur-ui) var(--pm-ease);
-}
-.wl-btn--solid { background: rgb(var(--pm-fg)); color: rgb(var(--pm-bg)); box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 6px 16px -8px rgb(20 12 6 / 0.5); }
-.wl-btn--ghost { box-shadow: inset 0 0 0 1px rgb(var(--pm-fg) / 0.28); color: rgb(var(--pm-fg)); }
-.wl-btn--small { min-height: 2.5rem; padding: 0 1rem; font-size: 0.875rem; background: rgb(var(--pm-fg)); color: rgb(var(--pm-bg)); }
-.wl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-@media (hover: hover) {
-  .wl-btn:not(:disabled):hover { transform: translateY(-1px); }
-  .wl-btn--ghost:hover { box-shadow: inset 0 0 0 1.5px rgb(var(--pm-fg) / 0.6); }
-}
-.wl-btn:active:not(:disabled) { transform: translateY(1px); }
 .wl-link { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.875rem; font-weight: 600; color: rgb(var(--pm-fg)); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--pm-fg) / 0.3); }
 .wl-pill { display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: rgb(var(--pm-c-amber) / 0.16); color: rgb(var(--pm-fg)); }
 
 /* ---------- Hero ---------- */
 .wl-hero { padding-top: clamp(2rem, 1rem + 3vw, 4rem); padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
 .wl-intro { max-width: 46rem; }
-.wl-h1 { margin-top: 0.9rem; font-family: var(--font-g-display), Georgia, serif; font-weight: 300; font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem); line-height: 1; letter-spacing: -0.025em; font-variation-settings: 'opsz' 144; color: rgb(var(--pm-fg)); }
+.wl-h1 { margin-top: 0.9rem; font-family: var(--font-g-display), Georgia, serif; color: rgb(var(--pm-fg)); font-size: var(--pm-t-display); font-weight: 300; line-height: 1.02; letter-spacing: -0.025em; font-variation-settings: 'opsz' 144; }
 .wl-lede { margin-top: 1rem; max-width: 38rem; font-size: 1.0625rem; line-height: 1.6; color: rgb(var(--pm-fg-soft)); }
 
 .wl-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; min-height: 3rem; }
-.wl-bar__label { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(var(--pm-fg-soft)); }
+.wl-bar__label { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(var(--pm-fg-soft)); white-space: nowrap; }
+@media (max-width: 420px) { .wl-bar__label { letter-spacing: 0.1em; font-size: 0.6875rem; } }
 .wl-bar__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: rgb(var(--pm-accent)); box-shadow: 0 0 0 4px rgb(var(--pm-accent) / 0.15); }
 .wl-bar__dot[data-mode='own'] { background: rgb(var(--pm-c-sage)); box-shadow: 0 0 0 4px rgb(var(--pm-c-sage) / 0.2); }
 .wl-bar__actions { display: flex; gap: 0.6rem; }
-@media (max-width: 639px) { .wl-hide-phone { display: none; } .wl-bar .wl-btn { padding: 0 1rem; } }
+@media (max-width: 639px) { .wl-hide-phone { display: none; } .wl-bar .pm-btn { padding: 0 1rem; } }
 
 .wl-stage { position: relative; margin-top: 1.25rem; }
 
 /* ---------- The physical wallet ---------- */
 .wl-frame { container: wlframe / inline-size; position: relative; }
+/* A wallet with one or two cards would sit small in the middle of a wide desk: bring it closer instead. */
+@container wlframe (min-width: 560px) {
+  .wl-frame[data-n='1'] .pma-wallet__scene { scale: 1.5; }
+  .wl-frame[data-n='2'] .pma-wallet__scene { scale: 1.22; }
+}
 .wl-frame .pma-wallet { --pma-wallet-radius: clamp(0.75rem, 0.4rem + 1vw, 1.25rem); box-shadow: 0 30px 60px -36px rgb(30 18 8 / 0.55), 0 0 0 1px rgb(30 18 8 / 0.06); }
 .wl-frame .pma-wslot { pointer-events: none; }
 .wl-frame .pma-wslot__card { pointer-events: auto; }
@@ -62,9 +56,9 @@ html[data-wallet-view='shared'] .wl-frame:not([data-hydrated]) .pma-wallet::afte
   transition: transform var(--pm-dur-object) var(--pm-spring, var(--pm-ease)), opacity var(--pm-dur-card) var(--pm-ease);
   -webkit-tap-highlight-color: transparent;
 }
-.wl-card:focus-visible { outline: 2px solid var(--pm-focus, rgb(var(--pm-accent))); outline-offset: 3px; }
+.wl-card:focus-visible { outline: var(--pm-focus-width) solid rgb(var(--pm-focus)); outline-offset: 3px; }
 /* Picked up: the card rises clear of its pocket, above the lip. */
-.wl-card[data-held='true'] { transform: translate3d(0, -42%, 0) scale(1.06); }
+.wl-card[data-held='true'] { transform: translate3d(0, -42%, 0) rotate(-1.4deg) scale(1.06); }
 .wl-frame .pma-wslot:has(.wl-card[data-held='true']),
 .wl-frame .pma-wslot:has(.wl-card[data-drag='true']) { z-index: 80 !important; }
 .wl-frame .pma-wslot:has(.wl-card[data-held='true']) .pma-wslot__shadow { opacity: 0.25; }
@@ -88,7 +82,8 @@ html[data-wallet-view='shared'] .wl-frame:not([data-hydrated]) .pma-wallet::afte
   display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; flex-wrap: wrap;
   margin-top: 1rem; padding: 1rem 1.25rem; border-radius: var(--pm-r-md, 0.75rem);
   background: rgb(var(--pm-raised)); box-shadow: inset 0 0 0 1px rgb(var(--pm-rule)), var(--pm-elev-1);
-  animation: wl-rise var(--pm-dur-card) var(--pm-ease) both;
+  /* Staged: the card leaves its pocket first, then what you can do with it rises in beneath it. */
+  animation: wl-rise var(--pm-dur-card) var(--pm-ease) 120ms both;
 }
 .wl-inhand__actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .wl-tool { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0 0.9rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; color: rgb(var(--pm-fg)); box-shadow: inset 0 0 0 1px rgb(var(--pm-rule-strong)); background: rgb(var(--pm-bg)); }
@@ -102,7 +97,7 @@ html[data-wallet-view='shared'] .wl-frame:not([data-hydrated]) .pma-wallet::afte
   .wl-tool { flex: 1 1 auto; justify-content: center; padding: 0 0.7rem; }
   .wl-tool__wide { display: none; }
 }
-@keyframes wl-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes wl-rise { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
 
 /* First card */
 .wl-firstrun {
@@ -172,6 +167,7 @@ html[data-wallet-view='shared'] .wl-frame:not([data-hydrated]) .pma-wallet::afte
 
 /* ---------- Read ---------- */
 .wl-read__headline { margin-top: 1rem; max-width: 22ch; font-family: var(--font-g-display), Georgia, serif; font-weight: 300; font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.5rem); line-height: 1.02; letter-spacing: -0.025em; font-variation-settings: 'opsz' 144; color: rgb(var(--pm-fg)); }
+.wl-read__subhead { font-family: var(--font-g-display), Georgia, serif; font-weight: 350; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em; color: rgb(var(--pm-fg)); }
 .wl-read__gap { margin-top: 0.9rem; font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3rem); color: rgb(var(--pm-fg-soft)); }
 .wl-swap { display: grid; }
 .wl-swap > span { grid-area: 1 / 1; }
@@ -264,7 +260,7 @@ html[data-wallet-view='shared'] .wl-frame:not([data-hydrated]) .pma-wallet::afte
   .wl-addgoal { padding: 1rem; }
   .wl-addgoal__sel { flex: 1 1 100%; }
   .wl-addgoal__sel select { max-width: none; width: 100%; }
-  .wl-addgoal .wl-btn { width: 100%; }
+  .wl-addgoal .pm-btn { width: 100%; }
 }
 .wl-goals { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
 @media (min-width: 1000px) { .wl-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -338,8 +334,8 @@ html[data-wallet-view='shared'] .wl-frame:not([data-hydrated]) .pma-wallet::afte
 
 /* Phone sticky bar */
 .wl-sticky .pm-sticky-bar__inner { display: flex; gap: 0.6rem; }
-.wl-sticky .wl-btn { flex: 1; }
-.wl-sticky .wl-btn--solid { background: rgb(var(--pm-c-amber)); color: #1e1a16; }
+.wl-sticky .pm-btn { flex: 1; }
+.wl-sticky .pm-btn:not(.pm-btn--ghost) { background: rgb(var(--pm-c-amber)); color: #1e1a16; }
 
 @media (prefers-reduced-motion: reduce) {
   .wl-card, .wl-ticket, .wl-share__fill, .wl-goal__meter span, .wl-goal__meter i { transition: none !important; }

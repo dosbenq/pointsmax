@@ -136,7 +136,15 @@ export function goalFigures(g: GoalResult): { percent: number | null; afterDelta
 }
 
 /** The programme that would receive the most, when balances are entered (for the "what they become" tile). */
+/**
+ * The programme the "What they become" tile leads with, by the same rule as
+ * every headline figure (calc headlineRank): the alliance airline where the
+ * most arrives, then any airline, then a hotel, so a regional airline at a
+ * generous rate does not lead the wallet.
+ */
 export function topProgramme(reach: ProgrammeReach[]): ProgrammeReach | null {
-  const top = rankReach(reach).find((r) => r.best && (r.miles ?? 0) > 0)
-  return top ?? null
+  const moving = rankReach(reach).filter((r) => r.best && (r.miles ?? 0) > 0)
+  const role = (r: ProgrammeReach) => (r.programme.kind === 'hotel' ? 2 : r.programme.alliance === 'Star Alliance' || r.programme.alliance === 'oneworld' || r.programme.alliance === 'SkyTeam' ? 0 : 1)
+  const best = Math.min(...moving.map(role))
+  return moving.find((r) => role(r) === best) ?? null
 }

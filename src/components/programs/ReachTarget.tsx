@@ -7,12 +7,15 @@ import { formatDate, formatNumber, periodCount, unitWord } from '@/lib/guide/cal
 import { data } from '@/lib/guide/client-data'
 import { useHydrated, useWallet } from '@/lib/guide/store/wallet-store'
 import { CardObject } from '../ui/CardObject'
+import { TargetBlock } from '../ui/editorial'
+import { ProgrammeMark } from '../guide/art/emblems/ProgrammeMark'
+import { programmeAccent } from '@/lib/guide/accents'
 import { LiveRegion } from '../ui/live-region'
 import { PointsInput } from '../ui/PointsInput'
 import { StatusMark, UnconfirmedNote } from '../ui/StatusMark'
 import { WhenSwitch } from '../ui/WhenSwitch'
 import { useFlight } from '../ui/FlightPath'
-import { capWords, DEFAULT_TARGET, listNames, TARGET_PRESETS } from './facts'
+import { capWords, DEFAULT_TARGET, listNames, passJobs, TARGET_PRESETS } from './facts'
 import { TargetPass } from './TargetPass'
 import { useFlip } from './use-flip'
 
@@ -21,16 +24,6 @@ export const PASSES = 4
 /** Rows shown before "Show the other N cards". */
 const ROWS = 10
 const MAX_TARGET = 50_00_000
-
-/** The job label for a result: computed from its place in the ranking, never asserted. */
-function jobFor(n: Need, i: number, ranked: Need[]): string {
-  if (n.best) return 'Fewest points'
-  const firstConfirmed = ranked.find((x) => x.status === 'ok' && x.reachable && x.tier === 'confirmed')
-  if (firstConfirmed === n && ranked[0]?.tier === 'reported') return 'Fewest points at a confirmed rate'
-  const firstOnePeriod = ranked.find((x) => x.status === 'ok' && x.fitsInOnePeriod)
-  if (firstOnePeriod === n && ranked[0] && !ranked[0].fitsInOnePeriod) return 'Fewest points in one go'
-  return `Option ${i + 1}`
-}
 
 function readTarget(): number | null {
   const v = Number(new URLSearchParams(window.location.search).get('target'))
@@ -70,6 +63,7 @@ export function ReachTarget({ programme }: { programme: string }) {
   const numbered = ranking.filter((n) => n.status === 'ok')
   const unnumbered = ranking.filter((n) => n.status !== 'ok')
   const top = numbered.find((n) => n.reachable)
+  const jobs = useMemo(() => passJobs(data, ranking, PASSES, when), [ranking, when])
 
   const walletCards = hydrated ? state.cards.map((c) => c.card) : []
   const mine = walletCards.length ? reachTarget(data, programme, target, when, { cards: walletCards }) : []
@@ -87,13 +81,21 @@ export function ReachTarget({ programme }: { programme: string }) {
   const reachable = numbered.filter((n) => n.reachable)
   const slow = reachable.filter((n) => n.periods > 1).length
   const summary = top
-    ? `Fewest points: ${formatNumber(top.pointsNeeded)} ${data.card(top.card)?.pointsName} from ${data.card(top.card)?.name}. ${formatNumber(reachable.length)} ${reachable.length === 1 ? 'card gets' : 'cards get'} there${slow ? `; ${formatNumber(slow)} of them need more than one ${top.period ?? 'year'} because of caps` : ''}.`
+    ? `Fewest points: ${formatNumber(top.pointsNeeded)} ${data.card(top.card)?.pointsName} from ${data.card(top.card)?.shortName}. ${formatNumber(reachable.length)} ${reachable.length === 1 ? 'card gets' : 'cards get'} there${slow ? `; ${formatNumber(slow)} of them need more than one ${top.period ?? 'year'} because of caps` : ''}.`
     : `No card we can put a number on reaches ${p.shortName}${when !== 'today' ? ` from ${formatDate(when)}` : ''}.`
 
   const myNumbered = mine.filter((n) => n.status === 'ok' && n.reachable)
   const myBest = myNumbered[0]
   return (
     <div className="pt-instrument">
+      <TargetBlock
+        label="The target"
+        aside="What every route below is reaching"
+        title={`Reach a target in ${p.shortName}`}
+        titleId="pt-title"
+        media={<ProgrammeMark slug={p.slug} kind={p.kind} size={40} />}
+        accent={programmeAccent(p)}
+      >
       <div className="pt-ask">
         <div className="pt-ask__sentence">
           <p className="pt-ask__lead" aria-hidden>I need</p>
@@ -118,6 +120,7 @@ export function ReachTarget({ programme }: { programme: string }) {
       </div>
 
       <p className="pt-summary">{summary}</p>
+      </TargetBlock>
       <LiveRegion text={summary} />
 
       {/* The reader's own wallet leads. Room is kept before paint for readers with a wallet (no shift). */}
@@ -128,7 +131,7 @@ export function ReachTarget({ programme }: { programme: string }) {
             {myBest ? (
               <>
                 <h3 id="pt-mine-title" className="pt-mine__title">
-                  {data.card(myBest.card)?.name} gets there with <span className="pm-num">{formatNumber(myBest.pointsNeeded)}</span> {data.card(myBest.card)?.pointsName}
+                  {data.card(myBest.card)?.shortName} gets there with <span className="pm-num">{formatNumber(myBest.pointsNeeded)}</span> {data.card(myBest.card)?.pointsName}
                   {myBest.periods > 1 && myBest.period ? <>, over {periodCount(myBest.periods, myBest.period)}</> : null}.
                   {myBest.tier === 'reported' ? <> <StatusMark tier="reported" /></> : null}
                 </h3>
@@ -145,7 +148,7 @@ export function ReachTarget({ programme }: { programme: string }) {
                       {plan.plan.map((c) => (
                         <li key={c.card}>
                           <CardObject card={data.card(c.card)!} size="xs" tilt={false} shadow={false} />
-                          <span><strong>{data.card(c.card)?.name}</strong> sends {formatNumber(c.points)} {data.card(c.card)?.pointsName}</span>
+                          <span><strong>{data.card(c.card)?.shortName}</strong> sends {formatNumber(c.points)} {data.card(c.card)?.pointsName}</span>
                           <span className="pm-num pt-mine__miles">{formatNumber(c.miles)} {unitWord(p.kind, c.miles)}</span>
                         </li>
                       ))}
@@ -153,7 +156,7 @@ export function ReachTarget({ programme }: { programme: string }) {
                   </div>
                 ) : (
                   <p className="pt-mine__line">
-                    {myNumbered.length > 1 ? <>Also from your wallet: {listNames(myNumbered.slice(1).map((n) => `${data.card(n.card)?.name} (${formatNumber(n.pointsNeeded)})`), 3)}. </> : null}
+                    {myNumbered.length > 1 ? <>Also from your wallet: {listNames(myNumbered.slice(1).map((n) => `${data.card(n.card)?.shortName} (${formatNumber(n.pointsNeeded)})`), 3)}. </> : null}
                     <Link href="/wallet" className="pp-link">Add balances in your wallet</Link> to see how your cards combine within their caps.
                   </p>
                 )}
@@ -171,7 +174,7 @@ export function ReachTarget({ programme }: { programme: string }) {
             {numbered.slice(0, ROWS).map((n, i) =>
               i < PASSES ? (
                 <li key={n.card} data-flip={n.card} className="pt-results__pass">
-                  <TargetPass need={n} rank={i + 1} job={jobFor(n, i, numbered)} run={flight.run} when={when} tone={n.best ? 'ember' : 'paper'} />
+                  <TargetPass need={n} rank={i + 1} job={jobs[i]} run={flight.run} when={when} tone={n.best ? 'ember' : 'paper'} />
                 </li>
               ) : (
                 <CompactRow key={n.card} need={n} rank={i + 1} when={when} />
@@ -192,7 +195,7 @@ export function ReachTarget({ programme }: { programme: string }) {
       {unnumbered.length ? (
         <div className="pt-unnumbered">
           <p className="pm-label">{unnumbered.some((n) => n.status === 'unclear') ? 'No number on this date' : 'Routes we could not confirm'}</p>
-          <p className="pt-unnumbered__names">{listNames(unnumbered.map((n) => data.card(n.card)?.name ?? n.card), 8)}</p>
+          <p className="pt-unnumbered__names">{listNames(unnumbered.map((n) => data.card(n.card)?.shortName ?? n.card), 8)}</p>
           {unnumbered.some((n) => n.status === 'unconfirmed') ? <UnconfirmedNote /> : null}
           {unnumbered.some((n) => n.status === 'unclear') ? <p className="pt-unnumbered__note">The announced change covers these routes but does not clearly name this programme, so we show no number after it.</p> : null}
         </div>
@@ -211,7 +214,7 @@ function CompactRow({ need, rank, when }: { need: Need; rank: number; when: When
       <span className="pt-row__rank pm-num">{rank}</span>
       <CardObject card={card} size="xs" tilt={false} shadow={false} />
       <span className="pt-row__name">
-        <Link href={`/cards/${card.slug}`}>{card.name}</Link>
+        <Link href={`/cards/${card.slug}`}>{card.shortName}</Link>
         <span className="pt-row__terms">{cap.short}</span>
       </span>
       <span className="pt-row__pts">

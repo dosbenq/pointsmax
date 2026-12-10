@@ -3,7 +3,7 @@
 // table (wins, only-routes, allowances), so the words cannot disagree with
 // the figures. Pure: the data index is passed in.
 
-import { formatNumber, numberWord, overlap, ratioText, transfer, walletReach, type ClientProgramme, type DataIndex, type Ratio, type Tier, type When } from '@/lib/guide/calc'
+import { formatNumber, numberWord, overlap, ratioText, transfer, type ClientProgramme, type DataIndex, type Ratio, type Tier, type When } from '@/lib/guide/calc'
 import { accentGroup, type AccentGroup } from '@/lib/guide/accents'
 import { GROUP_ORDER, listNames, roomFor, type Room } from '../programs/facts'
 
@@ -46,7 +46,9 @@ export interface Row {
  */
 export function decide(cells: Cell[]): { winner: Side | null; only: Side | null; held: boolean } {
   const live = cells.filter((c) => c.status === 'ok' && c.ratio)
-  if (live.length === 1 && cells.length > 1) return { winner: null, only: live[0].side, held: false }
+  // "Only" means no other side reaches it at all; a side left without a stated rate by a change still reaches it.
+  const reaching = cells.filter((c) => c.status === 'ok' || c.status === 'unclear')
+  if (live.length === 1 && reaching.length === 1 && cells.length > 1) return { winner: null, only: live[0].side, held: false }
   if (live.length < 2) return { winner: null, only: null, held: false }
   const max = Math.max(...live.map((c) => c.miles))
   if (max <= 0) return { winner: null, only: null, held: false }
@@ -67,8 +69,10 @@ export function decide(cells: Cell[]): { winner: Side | null; only: Side | null;
 export interface SideFacts {
   side: Side
   card: string
-  /** Programmes reached with a number, and of those at a confirmed rate. */
+  /** Programmes reached (with a number, or left without a stated rate by an announced change), and of those at a confirmed rate. */
   reached: string[]
+  /** Of `reached`, programmes an announced change leaves without a stated rate on this date. */
+  unstated: string[]
   confirmed: number
   wins: number
   /** Programmes only this side reaches (with a number). */
@@ -91,7 +95,7 @@ export interface Comparison {
   /** Venn regions: key is the sides that reach it ("a", "ab", "abc"), value the programmes. */
   regions: Record<string, string[]>
   /** The cards together, as a wallet with the balance on each: programmes reached and miles within caps. */
-  together: { reached: number; airlines: number; hotels: number; byGroup: { group: AccentGroup; reached: number; total: number }[] }
+  together: { reached: number; airlines: number; hotels: number; unstated: number; byGroup: { group: AccentGroup; reached: number; total: number }[] }
   summary: string[]
 }
 
@@ -130,12 +134,14 @@ export function compareCards(index: DataIndex, cards: string[], balance: number,
   }
   const groups = GROUP_ORDER.map((g) => ({ group: g, rows: rows.filter((r) => r.group === g).sort((a, b) => order(a) - order(b) || a.programme.name.localeCompare(b.programme.name)) })).filter((g) => g.rows.length)
 
-  const numbered = (side: Side) => rows.filter((r) => r.cells.find((c) => c.side === side)?.status === 'ok').map((r) => r.programme.slug)
-  const shared = rows.filter((r) => r.cells.every((c) => c.status === 'ok')).map((r) => r.programme.slug)
-  const union = rows.filter((r) => r.cells.some((c) => c.status === 'ok')).map((r) => r.programme.slug)
+  // A route an announced change leaves without a stated rate is still reach: it only has no number on this date.
+  const reaches = (c: Cell) => c.status === 'ok' || c.status === 'unclear'
+  const numbered = (side: Side) => rows.filter((r) => { const c = r.cells.find((x) => x.side === side); return c ? reaches(c) : false }).map((r) => r.programme.slug)
+  const shared = rows.filter((r) => r.cells.every(reaches)).map((r) => r.programme.slug)
+  const union = rows.filter((r) => r.cells.some(reaches)).map((r) => r.programme.slug)
   const regions: Record<string, string[]> = {}
   for (const r of rows) {
-    const key = r.cells.filter((c) => c.status === 'ok').map((c) => c.side).join('')
+    const key = r.cells.filter(reaches).map((c) => c.side).join('')
     if (!key) continue
     ;(regions[key] ??= []).push(r.programme.slug)
   }
@@ -153,6 +159,7 @@ export function compareCards(index: DataIndex, cards: string[], balance: number,
       side,
       card,
       reached,
+      unstated: rows.filter((r) => r.cells.find((c) => c.side === side)?.status === 'unclear').map((r) => r.programme.slug),
       confirmed: rows.filter((r) => r.cells.find((c) => c.side === side)?.tier === 'confirmed' && r.cells.find((c) => c.side === side)?.status === 'ok').length,
       wins: rows.filter((r) => r.winner === side).length,
       only: rows.filter((r) => r.only === side).map((r) => r.programme.slug),
@@ -160,12 +167,13 @@ export function compareCards(index: DataIndex, cards: string[], balance: number,
     }
   })
 
-  const reach = walletReach(index, list.map((c) => ({ card: c, balance })), when).filter((r) => r.best)
+  const reach = rows.filter((r) => union.includes(r.programme.slug)).map((r) => r.programme)
   const together = {
     reached: reach.length,
-    airlines: reach.filter((r) => r.programme.kind === 'airline').length,
-    hotels: reach.filter((r) => r.programme.kind === 'hotel').length,
-    byGroup: GROUP_ORDER.map((g) => ({ group: g, reached: reach.filter((r) => accentGroup(r.programme) === g).length, total: index.programmes.filter((p) => accentGroup(p) === g).length })),
+    airlines: reach.filter((p) => p.kind === 'airline').length,
+    hotels: reach.filter((p) => p.kind === 'hotel').length,
+    unstated: rows.filter((r) => union.includes(r.programme.slug) && !r.cells.some((c) => c.status === 'ok')).length,
+    byGroup: GROUP_ORDER.map((g) => ({ group: g, reached: reach.filter((p) => accentGroup(p) === g).length, total: index.programmes.filter((p) => accentGroup(p) === g).length })),
   }
 
   const c: Comparison = { cards: list, balance, when, rows, groups, sides: sideFacts, shared, union, regions, together, summary: [] }
@@ -176,12 +184,12 @@ export function compareCards(index: DataIndex, cards: string[], balance: number,
 /** The generated summary: every count comes from the comparison's rows. */
 export function compareSummary(index: DataIndex, c: Comparison): string[] {
   if (c.sides.length < 2) return []
-  const name = (card: string) => index.card(card)?.name ?? card
+  const name = (card: string) => index.card(card)?.shortName ?? card
   const prog = (slug: string) => index.programme(slug)?.shortName ?? slug
   const out: string[] = []
   const s = c.sides
 
-  const reachBits = s.map((x) => `${name(x.card)} reaches ${formatNumber(x.reached.length)}`)
+  const reachBits = s.map((x) => `${name(x.card)} reaches ${formatNumber(x.reached.length)}${x.unstated.length ? ` (${formatNumber(x.unstated.length)} with rates not yet stated)` : ''}`)
   const all = s.length === 2 ? 'both' : `all ${numberWord(s.length)}`
   const sharedText = c.shared.length === 0 ? 'none in common' : `${formatNumber(c.shared.length)} ${c.shared.length === 1 ? 'is' : 'are'} reached by ${all}`
   out.push(`${listNames(reachBits, 3)} programmes; ${sharedText}.`)

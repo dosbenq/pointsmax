@@ -158,7 +158,8 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
         <Container>
           <div className="wl-intro">
             <p className="pm-label">Wallet</p>
-            <h1 className="wl-h1">{mode === 'shared' ? 'A wallet, shared with you' : 'Your wallet'}</h1>
+            {/* Both titles are rendered; the prepaint script's html[data-wallet-view] picks one before paint, so a shared link never shifts the page. */}
+            <h1 className="wl-h1"><span className="wl-h1__own">Your wallet</span><span className="wl-h1__shared">A wallet, shared with you</span></h1>
             <p className="wl-lede">Put the cards you hold in one wallet and see what their points become together, within every cap. Kept in this browser; shared by link, no account.</p>
           </div>
 
@@ -168,11 +169,11 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
             </p>
             <div className="wl-bar__actions wl-veil" data-hydrated={hydrated ? '' : undefined}>
               {mode === 'own' || mode === 'empty' ? (
-                <button type="button" id={ADD_ID} className="wl-btn wl-btn--solid" onClick={() => setPicking(true)}><IconAdd size={18} />Add a card</button>
+                <button type="button" id={ADD_ID} className="pm-btn" onClick={() => setPicking(true)}><IconAdd size={18} />Add a card</button>
               ) : (
-                <button type="button" id={ADD_ID} className="wl-btn wl-btn--solid" onClick={() => setPicking(true)}>{mode === 'shared' ? 'Make your own' : 'Start your own wallet'}</button>
+                <button type="button" id={ADD_ID} className="pm-btn" onClick={() => setPicking(true)}>{mode === 'shared' ? 'Make your own' : <>Start your own<span className="wl-hide-phone">&nbsp;wallet</span></>}</button>
               )}
-              {mode === 'own' && n > 0 ? <a href="#share" className="wl-btn wl-btn--ghost wl-hide-phone"><IconShare size={18} />Share</a> : null}
+              {mode === 'own' && n > 0 ? <a href="#share" className="pm-btn pm-btn--ghost wl-hide-phone"><IconShare size={18} />Share</a> : null}
             </div>
           </div>
 
@@ -183,8 +184,8 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
                 <h2 className="font-display text-g-h2 text-fg">This wallet link could not be read</h2>
                 <p className="mt-3 max-w-[34rem] text-g-body text-fg-soft">It may have been cut short when it was copied. Ask for the link again, or start your own wallet.</p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <button type="button" className="wl-btn wl-btn--solid" onClick={() => setPicking(true)}>Start your own wallet</button>
-                  <button type="button" className="wl-btn wl-btn--ghost" onClick={v.showExample}>See an example</button>
+                  <button type="button" className="pm-btn" onClick={() => setPicking(true)}>Start your own wallet</button>
+                  <button type="button" className="pm-btn pm-btn--ghost" onClick={v.showExample}>See an example</button>
                 </div>
               </div>
             </div>
@@ -213,8 +214,8 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
                       <p className="font-display text-[1.5rem] leading-tight text-fg">An empty wallet, ready for its first card</p>
                       <p className="mt-2 text-[0.9375rem] text-fg-soft">Every pocket is free. Add a card you hold to see where its points can go.</p>
                       <div className="mt-4 flex flex-wrap gap-3">
-                        <button type="button" className="wl-btn wl-btn--solid" onClick={() => setPicking(true)}><IconAdd size={18} />Add a card</button>
-                        <button type="button" className="wl-btn wl-btn--ghost" onClick={v.showExample}>See an example</button>
+                        <button type="button" className="pm-btn" onClick={() => setPicking(true)}><IconAdd size={18} />Add a card</button>
+                        <button type="button" className="pm-btn pm-btn--ghost" onClick={v.showExample}>See an example</button>
                       </div>
                     </div>
                   </div>
@@ -223,8 +224,8 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
               <div className="wl-shared-slot">
                 {mode === 'shared' ? (
                   <SharedCaption state={state} ins={ins} read={v.read}>
-                    <button type="button" className="wl-btn wl-btn--solid" onClick={() => setPicking(true)}>Make your own</button>
-                    <button type="button" className="wl-btn wl-btn--ghost" onClick={v.adoptShared}>Copy these cards into my wallet</button>
+                    <button type="button" className="pm-btn" onClick={() => setPicking(true)}>Make your own</button>
+                    <button type="button" className="pm-btn pm-btn--ghost" onClick={v.adoptShared}>Copy these cards into my wallet</button>
                   </SharedCaption>
                 ) : null}
               </div>
@@ -237,8 +238,8 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
                   <p className="wl-firstrun__line">{cards[0].name} reaches <span className="pm-num">{formatNumber(ins.programmes.reached)}</span> of {formatNumber(ins.programmes.total)} programmes on its own.</p>
                   <p className="mt-2 text-[0.9375rem] text-fg-soft">Add the other cards you hold to see what they reach together, and a balance to see the miles that arrive.</p>
                   <div className="mt-5 flex flex-wrap gap-3">
-                    <button type="button" className="wl-btn wl-btn--solid" onClick={() => setPicking(true)}><IconAdd size={18} />Add another card</button>
-                    <button type="button" className="wl-btn wl-btn--ghost" onClick={focusBalances}>Enter its balance</button>
+                    <button type="button" className="pm-btn" onClick={() => setPicking(true)}><IconAdd size={18} />Add another card</button>
+                    <button type="button" className="pm-btn pm-btn--ghost" onClick={focusBalances}>Enter its balance</button>
                   </div>
                 </div>
               ) : null}
@@ -255,11 +256,11 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
                       {EXAMPLES.map((e) => (
                         <button key={e.id} type="button" role="radio" aria-checked={v.example.id === e.id} className="wl-example" onClick={() => v.setExample(e.id)}>
                           <span className="wl-example__name">{e.name}</span>
-                          <span className="wl-example__cards">{e.cards.map((c) => data.card(c)?.name).join(', ')}</span>
+                          <span className="wl-example__cards">{e.cards.map((c) => data.card(c)?.shortName).join(', ')}</span>
                         </button>
                       ))}
                     </div>
-                    <button type="button" className="wl-btn wl-btn--ghost mt-4" onClick={v.adoptExample}>Start from these cards</button>
+                    <button type="button" className="pm-btn pm-btn--ghost mt-4" onClick={v.adoptExample}>Start from these cards</button>
                   </div>
                 ) : null}
               </div>
@@ -319,7 +320,7 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
           {ins.changes.length ? (
             <Surface tone="paper" id="changing-soon" aria-labelledby="changes-h">
               <Container>
-                <p className="pm-label text-accent">Announced by the banks</p>
+                <p className="pm-eyebrow">Announced by the banks</p>
                 <h2 id="changes-h" className="mt-3 font-display text-g-h1 font-light text-fg">Changing soon</h2>
                 <p className="mt-4 max-w-[40rem] text-g-body text-fg-soft">Cards in {mode === 'own' ? 'your' : 'this'} wallet with a change on the way, and what it does to {mode === 'own' ? 'your' : 'these'} points.</p>
                 <ChangingSoon
@@ -337,7 +338,7 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
 
           <Surface tone="paper-deep" id="goals" aria-labelledby="goals-h">
             <Container>
-              <p className="pm-label text-accent">Goals</p>
+              <p className="pm-eyebrow">Goals</p>
               <h2 id="goals-h" className="mt-3 font-display text-g-h1 font-light text-fg">Miles you are aiming for</h2>
               <p className="mt-4 max-w-[42rem] text-g-body text-fg-soft">Each goal draws on the same balances and caps, in order: what the first one uses is not there for the second. Which card sends what, whether this year’s caps allow it, and what an announced change does to it.</p>
               <Goals
@@ -364,7 +365,7 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
           {v.suggestions.length ? (
             <Surface tone="paper" aria-labelledby="next-h">
               <Container>
-                <p className="pm-label text-accent">What would add the most reach</p>
+                <p className="pm-eyebrow">What would add the most reach</p>
                 <h2 id="next-h" className="mt-3 font-display text-g-h1 font-light text-fg">Next in the wallet</h2>
                 <p className="mt-4 max-w-[42rem] text-g-body text-fg-soft">Three cards that would widen what {mode === 'own' ? 'your' : 'this'} wallet reaches, each for a different reason. About reach only, not advice to apply: we do not weigh fees, eligibility or benefits. Cards reported closed to new applicants are never suggested.</p>
                 <NextInWallet suggestions={v.suggestions} onAdd={addSuggestion} reach={reach} />
@@ -376,7 +377,7 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
             <Container>
               <div className="wl-share-band">
                 <div>
-                  <p className="pm-label text-accent">{mode === 'own' ? 'Share' : 'Your own'}</p>
+                  <p className="pm-eyebrow">{mode === 'own' ? 'Share' : 'Your own'}</p>
                   <h2 id="share-h" className="mt-3 font-display text-g-h1 font-light text-fg">{mode === 'own' ? 'Show someone this wallet' : mode === 'shared' ? 'Make one of your own' : 'Make this yours'}</h2>
                   <p className="mt-4 max-w-[34rem] text-g-body text-fg-soft">
                     {mode === 'own'
@@ -388,8 +389,8 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
                       <ShareControls state={state} />
                     ) : (
                       <div className="flex flex-wrap gap-3">
-                        <button type="button" className="wl-btn wl-btn--solid" onClick={() => { setPicking(true) }}>{mode === 'shared' ? 'Make your own' : 'Start your own wallet'}</button>
-                        {mode === 'example' ? <button type="button" className="wl-btn wl-btn--ghost" onClick={v.adoptExample}>Start from these cards</button> : <button type="button" className="wl-btn wl-btn--ghost" onClick={v.adoptShared}>Copy these cards into my wallet</button>}
+                        <button type="button" className="pm-btn" onClick={() => { setPicking(true) }}>{mode === 'shared' ? 'Make your own' : 'Start your own wallet'}</button>
+                        {mode === 'example' ? <button type="button" className="pm-btn pm-btn--ghost" onClick={v.adoptExample}>Start from these cards</button> : <button type="button" className="pm-btn pm-btn--ghost" onClick={v.adoptShared}>Copy these cards into my wallet</button>}
                       </div>
                     )}
                   </div>
@@ -416,8 +417,8 @@ export function WalletApp({ buildDate }: { buildDate: string }) {
 
       {(mode === 'own' || mode === 'empty') && !heldCard ? (
         <StickyActionBar twinId={ADD_ID} className="wl-sticky">
-          <button type="button" className="wl-btn wl-btn--solid" onClick={() => setPicking(true)}><IconAdd size={18} />Add a card</button>
-          {n > 0 ? <a href="#share" className="wl-btn wl-btn--ghost"><IconShare size={18} />Share</a> : null}
+          <button type="button" className="pm-btn" onClick={() => setPicking(true)}><IconAdd size={18} />Add a card</button>
+          {n > 0 ? <a href="#share" className="pm-btn pm-btn--ghost"><IconShare size={18} />Share</a> : null}
         </StickyActionBar>
       ) : null}
     </>

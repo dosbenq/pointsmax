@@ -6,8 +6,8 @@
 
 import {
   ALLIANCES, allianceOf, allowancesFor, allowancesForCard, allowanceScope, allowanceText, bankShortName, bankStats, capUnit, changeDates,
-  describeRatio, formatDate, formatNumber, maxDays, numberWord, perPoint, ratioText, termsAt, unitWord,
-  type CardAllowance, type DataIndex, type Faq, type Ratio, type Route, type Tier, type TransferResult, type When,
+  describeRatio, formatDate, formatNumber, maxDays, numberWord, perPoint, ratioText, similarCards, termsAt, unitWord,
+  type CardAllowance, type DataIndex, type Overlap, type Faq, type Ratio, type Route, type Tier, type TransferResult, type When,
 } from '@/lib/guide/calc'
 import { compareRoutes } from '@/lib/guide/views'
 
@@ -478,4 +478,29 @@ export function rateHeadline(ratio: Ratio, kind: 'airline' | 'hotel'): string {
 export function changeLine(index: DataIndex, card: string): { effective: string; text: string; kind: string; date: string } | null {
   const n = [...index.notices(card)].sort((a, b) => a.effective.localeCompare(b.effective))[0]
   return n ? { effective: n.effective, text: n.text, kind: n.kind, date: formatDate(n.effective) } : null
+}
+
+/**
+ * "Reaches the same programmes", as the card page shows it: cards from other
+ * banks first (the best of each bank before a bank's second card), then
+ * same-bank cards that differ (a better rate or more programmes), up to
+ * `limit` in all. Same-bank cards with identical reach and rates are named
+ * once in a line instead of filling the shelf. Catch-all entries are left out.
+ */
+export function similarForPage(index: DataIndex, card: string, limit = 6): { shown: Overlap[]; identicalSiblings: string[] } {
+  const c = index.card(card)
+  if (!c) return { shown: [], identicalSiblings: [] }
+  const all = similarCards(index, card, 'today', index.cards.length).filter((o) => !o.other.endsWith('-other-eligible-cards'))
+  const bankOf = (o: Overlap) => index.card(o.other)?.bank ?? ''
+  const same = all.filter((o) => bankOf(o) === c.bank)
+  const identicalSiblings = same.filter((o) => o.share === 1 && !o.better.length && !o.adds.length).map((o) => o.other)
+  const siblings = same.filter((o) => !identicalSiblings.includes(o.other))
+  const byBank = new Map<string, Overlap[]>()
+  for (const o of all.filter((x) => bankOf(x) !== c.bank)) byBank.set(bankOf(o), [...(byBank.get(bankOf(o)) ?? []), o])
+  const others: Overlap[] = []
+  for (let round = 0; others.length < limit && [...byBank.values()].some((l) => l.length > round); round++) {
+    for (const list of byBank.values()) if (list[round] && others.length < limit) others.push(list[round])
+  }
+  const sib = siblings.slice(0, Math.max(2, limit - others.length))
+  return { shown: [...others.slice(0, limit - Math.min(sib.length, 2)), ...sib.slice(0, 2)].slice(0, limit), identicalSiblings }
 }

@@ -5,9 +5,10 @@
 // reader's own wallet.
 //
 // Chosen so the examples between them show everything the page can say:
-// the first ("Three banks") has room to grow, so all three kinds of
-// suggestion appear (an alliance, a programme, a cap); the second holds a
-// card with announced changes (changing soon, today / after); the third is
+// the first (HDFC, Axis and Kotak) is a rich wallet, three banks and most
+// programmes, with announced changes coming, and suggestions that reach a
+// programme and lift a cap; the second (a starter pair) has room to grow, so
+// all three kinds of suggestion appear, an alliance among them; the third is
 // the foundation's broad wallet that reaches every programme.
 
 import type { Goal } from '@/lib/guide/calc'
@@ -27,17 +28,17 @@ export interface ExampleWallet {
 export const EXAMPLES: ExampleWallet[] = [
   {
     id: 'three-banks',
-    name: 'Three banks, room to grow',
-    cards: ['kotak-air', 'hdfc-diners-club-black-metal', 'icici-emeralde-private-metal'],
+    name: 'HDFC, Axis and Kotak, a change coming',
+    cards: ['hdfc-infinia', 'axis-magnus', 'kotak-air-plus'],
     material: 'tan-leather',
-    goals: [{ programme: 'qatar-privilege-club', target: EXAMPLE_POINTS }],
+    goals: [{ programme: 'singapore-krisflyer', target: EXAMPLE_POINTS }],
   },
   {
-    id: 'axis-and-hdfc',
-    name: 'Axis and HDFC, with a change coming',
-    cards: ['axis-magnus-for-burgundy', 'hdfc-infinia'],
+    id: 'starter-pair',
+    name: 'A starter pair, room to grow',
+    cards: ['amex-india-platinum-travel', 'hdfc-diners-premium'],
     material: 'walnut-tray',
-    goals: [{ programme: 'singapore-krisflyer', target: EXAMPLE_POINTS }],
+    goals: [{ programme: 'qatar-privilege-club', target: EXAMPLE_POINTS }],
   },
   {
     id: 'four-banks',

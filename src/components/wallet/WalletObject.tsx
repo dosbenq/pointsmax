@@ -320,8 +320,9 @@ export function WalletObject({ cards: all, material, held, onHold, flipped, onFl
                 flipped={flipped.includes(card.slug)}
                 back={back(card)}
                 shadow={isHeld || isDragged}
-                tab={card.name}
+                tab={card.shortName}
                 priority={i < 4}
+                transitionName
               />
             </button>
           )

@@ -54,6 +54,12 @@
   --pm-font-text: var(--font-g-text), system-ui, sans-serif;
   /* Numbers are heroes: lining, tabular figures in the display face. */
   --pm-num: lining-nums tabular-nums;
+  /* One heading scale for every page (the same values as Tailwind's text-g-display / g-h2):
+     the page title, the section title, the card or sub-section title, and the lead under them. */
+  --pm-t-display: clamp(2.75rem, 1.5rem + 4.6vw, 5.25rem);
+  --pm-t-h2: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem);
+  --pm-t-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --pm-t-lead: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
 
   /* ---- Space and rhythm ---- */
   --pm-gutter: clamp(1.25rem, 0.8rem + 2vw, 3rem);

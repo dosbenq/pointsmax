@@ -4,7 +4,8 @@ import type { CSSProperties } from 'react'
 import { BalanceDeck } from '@/components/cards/BalanceDeck'
 import { CardPageState } from '@/components/cards/CardPageState'
 import { BankAlternatives, CardAnatomy, CardFaq, CardOnward, SimilarReach } from '@/components/cards/CardSections'
-import { CardStickyBar, Countdown, HeroCard, HeroWalletButton } from '@/components/cards/HeroBits'
+import { CardStickyBar, HeroCard, HeroWalletButton } from '@/components/cards/HeroBits'
+import { ChangeWhen } from '@/components/ui/ChangeDate'
 import { RouteList } from '@/components/cards/RouteList'
 import { changeLine, heroFigure, numberedRoutes, rateHeadline, unconfirmedRoutes } from '@/components/cards/facts'
 import '@/components/cards/cards.css'
@@ -17,6 +18,7 @@ import { bankAccent } from '@/lib/guide/accents'
 import { data, EXAMPLE_POINTS, RATES_CHECKED } from '@/lib/guide/client-data'
 import { getGuideModel } from '@/lib/guide/load'
 import { guidesForCard } from '@/lib/guide/model'
+import { SectionHead } from '@/components/ui/editorial'
 
 export const dynamicParams = false
 
@@ -107,15 +109,15 @@ export default async function CardPage({ params }: Props) {
               ) : null}
               {notice ? (
                 <div className="pmc-notice" role="note">
-                  <p className="pmc-notice__when"><span className="pm-label">Announced change</span> <time dateTime={notice.effective}>{notice.date}</time> <Countdown date={notice.effective} /></p>
+                  <ChangeWhen effective={notice.effective} className="pmc-notice__when" />
                   <p className="pmc-notice__text">{notice.text}</p>
                   {notice.kind === 'transfer' ? <a href="#where" className="pmc-inline-link">See the numbers from {notice.date}</a> : null}
                 </div>
               ) : null}
               <div className="pmc-hero__actions">
                 <HeroWalletButton card={slug} />
-                {!none ? <a href="#where" className="pmc-ghost">Where the points go <span aria-hidden>↓</span></a> : null}
-                {!none ? <Link href={`/compare?cards=${slug}`} className="pmc-ghost">Compare</Link> : null}
+                {!none ? <a href="#where" className="pm-btn pm-btn--ghost">Where the points go <span aria-hidden>↓</span></a> : null}
+                {!none ? <Link href={`/compare?cards=${slug}`} className="pm-btn pm-btn--ghost">Compare</Link> : null}
               </div>
               <p className="pmc-hero__checked">Rates checked <time dateTime={RATES_CHECKED}>{formatDate(RATES_CHECKED)}</time> · <Link href="/how-we-check">How we check</Link></p>
             </div>
@@ -127,9 +129,7 @@ export default async function CardPage({ params }: Props) {
           <>
             <Surface tone="night" pad="none" id="where" className="pmc-deckband pm-accent scroll-mt-4" style={{ '--accent': accent } as CSSProperties} aria-labelledby="where-h">
               <Container>
-                <p className="pm-label">The instrument</p>
-                <h2 id="where-h" className="pmc-h2">Where the points go</h2>
-                <p className="pmc-lead">Type a balance and every figure below follows it, limited by the caps, minimums and steps {short} sets.</p>
+                <SectionHead id="where-h" eyebrow="The instrument" title="Where the points go" lead={<>Type a balance and every figure below follows it, limited by the caps, minimums and steps {short} sets.</>} />
                 <BalanceDeck />
               </Container>
             </Surface>
@@ -146,9 +146,7 @@ export default async function CardPage({ params }: Props) {
             ) : null}
             <Surface tone="paper" pad="tight" id="similar" aria-labelledby="similar-h" className="scroll-mt-4">
               <Container>
-                <p className="pm-label">Same DNA</p>
-                <h2 id="similar-h" className="pmc-h2">Reaches the same programmes</h2>
-                <p className="pmc-lead">Other cards ranked by how many of this card&apos;s programmes they also reach. If you hold one, you may not need the other.</p>
+                <SectionHead id="similar-h" eyebrow="Same DNA" title="Reaches the same programmes" lead={<>Other cards ranked by how many of this card&apos;s programmes they also reach. If you hold one, you may not need the other.</>} />
                 <div className="mt-8"><SimilarReach card={slug} /></div>
               </Container>
             </Surface>
@@ -156,9 +154,7 @@ export default async function CardPage({ params }: Props) {
         ) : (
           <Surface tone="paper" pad="tight" aria-labelledby="instead-h">
             <Container>
-              <p className="pm-label">{short}</p>
-              <h2 id="instead-h" className="pmc-h2">{short} cards that do transfer</h2>
-              <p className="pmc-lead">{card.pointsName} from {card.name} do not move to airline or hotel programmes we track. These {short} cards do, most programmes first.</p>
+              <SectionHead id="instead-h" eyebrow={<>{short}</>} title={<>{short} cards that do transfer</>} lead={<>{card.pointsName} from {card.name} do not move to airline or hotel programmes we track. These {short} cards do, most programmes first.</>} />
               <div className="mt-8"><BankAlternatives card={slug} /></div>
             </Container>
           </Surface>

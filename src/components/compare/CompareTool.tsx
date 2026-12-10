@@ -21,6 +21,8 @@ import { compareCards, MAX_SIDES, SIDES, type Cell, type Side, type StartingPair
 import { Venn } from './Venn'
 import '../programs/programs.css'
 import './compare.css'
+import { SectionHead } from '@/components/ui/editorial'
+import { TransitionLink } from '@/components/ui/view-transitions'
 
 const BALANCE_PRESETS = [25_000, 50_000, 1_00_000, 2_00_000, 5_00_000]
 
@@ -100,9 +102,9 @@ export function CompareTool({ example, pairs, defaultPoints }: { example: string
               <li key={card.slug} className="cx-slot" style={sideStyle(side)} id={`side-${side}`}>
                 <span className="cx-slot__tag">Card {side.toUpperCase()}</span>
                 <button type="button" className="cx-slot__card pm-co-host" onClick={() => setPicking(i)} aria-label={`Change card ${side.toUpperCase()}: ${card.name}`}>
-                  <CardObject card={card} size="fill" tilt={false} />
+                  <CardObject card={card} size="fill" tilt={false} transitionName />
                 </button>
-                <p className="cx-slot__name"><Link href={`/cards/${card.slug}`}>{card.name}</Link></p>
+                <p className="cx-slot__name"><TransitionLink href={`/cards/${card.slug}`}>{card.name}</TransitionLink></p>
                 <p className="cx-slot__meta">{data.bank(card.bank)?.name} · {card.pointsName}</p>
                 <div className="cx-slot__actions">
                   <button type="button" onClick={() => setPicking(i)}>Change</button>
@@ -174,7 +176,7 @@ export function CompareTool({ example, pairs, defaultPoints }: { example: string
       <section data-surface="paper" className="cx-read" aria-labelledby="cx-read-title">
         <div className="cx-wrap cx-read__grid">
           <div>
-            <p className="pm-label">The short answer</p>
+            <p className="pm-eyebrow">The short answer</p>
             <h2 id="cx-read-title" className="pm-sr">The short answer</h2>
             <ul className="cx-summary">
               {c.summary.map((s) => <li key={s}>{s}</li>)}
@@ -195,7 +197,7 @@ export function CompareTool({ example, pairs, defaultPoints }: { example: string
             <div>
               <p className="pm-label">What {sides.length === 2 ? 'the pair covers' : 'the three cover'} together</p>
               <p className="cx-together__big"><span className="pm-num">{formatNumber(c.together.reached)}</span> <span>of {formatNumber(data.programmes.length)} programmes</span></p>
-              <p className="cx-together__sub">{formatNumber(c.together.airlines)} airlines and {formatNumber(c.together.hotels)} hotels, with a rate we can put a number on.</p>
+              <p className="cx-together__sub">{formatNumber(c.together.airlines)} airlines and {formatNumber(c.together.hotels)} hotels{c.together.unstated ? `; ${formatNumber(c.together.unstated)} with rates not yet stated from ${formatDate(c.when)}` : ', each with a rate we can put a number on'}.</p>
             </div>
             <ul className="cx-together__groups">
               {c.together.byGroup.map((g) => (
@@ -207,7 +209,7 @@ export function CompareTool({ example, pairs, defaultPoints }: { example: string
               ))}
             </ul>
             <div className="cx-together__act">
-              <button type="button" className="pp-wbtn" onClick={addBoth} aria-pressed={inWallet}>
+              <button type="button" className="pm-btn pm-btn--sm" onClick={addBoth} aria-pressed={inWallet}>
                 <span aria-hidden>{inWallet ? '✓' : '+'}</span> {inWallet ? 'All in your wallet' : sides.length === 2 ? 'Add both to wallet' : 'Add all three to wallet'}
               </button>
               <Link href="/wallet" className="pp-link">Open wallet</Link>
@@ -218,9 +220,7 @@ export function CompareTool({ example, pairs, defaultPoints }: { example: string
 
       <section data-surface="paper" className="cx-table-band" aria-labelledby="cx-table-title">
         <div className="cx-wrap">
-          <p className="pm-label">Programme by programme</p>
-          <h2 id="cx-table-title" className="cx-h2">What {formatNumber(balance)} points become on each card</h2>
-          <p className="cx-intro">Within every cap. A pill marks the card that lands more, only where they differ; a reported rate never takes it from a confirmed one at the same rate.</p>
+          <SectionHead id="cx-table-title" eyebrow="Programme by programme" title={<>What {formatNumber(balance)} points become on each card</>} lead="Within every cap. A pill marks the card that lands more, only where they differ; a reported rate never takes it from a confirmed one at the same rate." />
           {c.groups.map((g) => (
             <div key={g.group} className="cx-group" id={`cx-${groupId(g.group)}`}>
               <h3 className="cx-group__title">{groupTitle(g.group)} <span>{formatNumber(g.rows.length)}</span></h3>

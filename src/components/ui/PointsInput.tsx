@@ -24,7 +24,7 @@ export interface PointsInputProps {
   stepper?: boolean
   /** "Example balance": says the default is an example, until the reader changes it. */
   hint?: string
-  size?: 'hero' | 'md'
+  size?: 'hero' | 'md' | 'sm'
   className?: string
 }
 

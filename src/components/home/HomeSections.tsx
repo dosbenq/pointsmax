@@ -5,6 +5,10 @@ import { formatDate, formatDateLong, formatNumber, unitWord } from '@/lib/guide/
 import { bankShortName } from '@/lib/guide/calc/read'
 import { ALLIANCE_ACCENTS, bankAccent } from '@/lib/guide/accents'
 import { data, EXAMPLE_POINTS, RATES_CHECKED } from '@/lib/guide/client-data'
+import { SectionHead } from '@/components/ui/editorial'
+import { TransitionLink } from '@/components/ui/view-transitions'
+import { vtStyle } from '@/components/ui/vt-names'
+import { InWalletMark } from '@/components/ui/InWalletMark'
 import { CardObject } from '@/components/ui/CardObject'
 import { StatusMark } from '@/components/ui/StatusMark'
 import { Emblem } from './Emblem'
@@ -12,18 +16,6 @@ import { Countdown } from './Countdown'
 import { cardWall, nextChange, programmeWall, routeCounts } from './home-model'
 import { shortCardName } from './instrument-model'
 import './sections.css'
-
-function SectionHead({ id, eyebrow, title, action }: { id: string; eyebrow: string; title: string; action?: { href: string; label: string } }) {
-  return (
-    <div className="pm-hs__head">
-      <div>
-        <p className="pm-label text-accent">{eyebrow}</p>
-        <h2 id={id} className="pm-hs__title">{title}</h2>
-      </div>
-      {action ? <Link href={action.href} className="pm-hlink">{action.label} <span aria-hidden>→</span></Link> : null}
-    </div>
-  )
-}
 
 /** What is changing: the next announced date, a countdown, who is affected and what one route loses. Renders nothing when nothing is announced. */
 export function ChangingSoon() {
@@ -77,11 +69,11 @@ export function EntryWalls() {
               <ul>
                 {g.cards.map(({ card, programmes }) => (
                   <li key={card.slug}>
-                    <Link href={`/cards/${card.slug}`} className="pm-hwall-card pm-co-host">
-                      <span className="pm-hwall-card__stage"><CardObject card={card} size="fill" tilt={false} /></span>
+                    <TransitionLink href={`/cards/${card.slug}`} className="pm-hwall-card pm-co-host">
+                      <span className="pm-hwall-card__stage"><CardObject card={card} size="fill" tilt={false} transitionName /><InWalletMark card={card.slug} /></span>
                       <span className="pm-hwall-card__name">{shortCardName(card.name, g.name)}</span>
                       <span className="pm-hwall-card__note">{programmes ? `${formatNumber(programmes)} ${programmes === 1 ? 'programme' : 'programmes'}` : 'No transfers'}</span>
-                    </Link>
+                    </TransitionLink>
                   </li>
                 ))}
               </ul>
@@ -99,11 +91,11 @@ export function EntryWalls() {
               <ul>
                 {g.items.map(({ programme, cards: n }) => (
                   <li key={programme.slug}>
-                    <Link href={`/programs/${programme.slug}`} className="pm-hwall-prog">
-                      <Emblem slug={programme.slug} size={40} />
+                    <TransitionLink href={`/programs/${programme.slug}`} className="pm-hwall-prog">
+                      <Emblem slug={programme.slug} size={40} style={vtStyle('programme', programme.slug)} />
                       <span className="pm-hwall-prog__name">{programme.shortName}</span>
                       <span className="pm-hwall-prog__note">{n ? `${formatNumber(n)} ${n === 1 ? 'card' : 'cards'}` : 'No cards yet'}</span>
-                    </Link>
+                    </TransitionLink>
                   </li>
                 ))}
               </ul>
@@ -157,7 +149,7 @@ export function HowWeCheckStrip() {
   return (
     <section className="pm-hs pm-hcheck" aria-labelledby="home-check">
       <div>
-        <p className="pm-label text-accent">How we check</p>
+        <p className="pm-eyebrow">How we check</p>
         <h2 id="home-check" className="pm-hcheck__title">Rates checked <time dateTime={RATES_CHECKED}>{formatDate(RATES_CHECKED)}</time></h2>
         <p className="pm-hcheck__lead">
           {formatNumber(data.cards.length)} cards from {formatNumber(data.banks.length)} banks, {formatNumber(data.programmes.length)} programmes and {formatNumber(c.total)} card-to-programme routes. Every figure on this site is worked out from the bank&apos;s terms, caps included.

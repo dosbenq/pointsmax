@@ -72,7 +72,7 @@ function ShareBars({ rows }: { rows: { label: string; reached: number; total: nu
 }
 
 export function ReadBand({ mode, ins, read, hasBalances, hydrated, cardReach }: { mode: WalletMode; ins: WalletInsights; read: WalletRead; hasBalances: boolean; hydrated: boolean; cardReach: Map<string, number> }) {
-  const name = (s: string) => data.card(s)?.name ?? s
+  const name = (s: string) => data.card(s)?.shortName ?? s
   const prog = (s: string) => data.programme(s)
   const n = ins.cards.length
   const groups = REACH_GROUPS.map((g) => {
@@ -90,10 +90,17 @@ export function ReadBand({ mode, ins, read, hasBalances, hydrated, cardReach }: 
 
   return (
     <div className="wl-read">
-      <p className="pm-label text-accent">{owner} wallet, read</p>
-      <SwapText as="h2" text={read.headline} className="wl-read__headline" />
-      <SwapText text={read.gap} className="wl-read__gap" />
-      <LiveRegion text={`${read.headline} ${read.gap}`} />
+      {mode === 'shared' ? (
+        // The shared wallet's caption already carries the sentence; here it is the numbers behind it.
+        <h2 className="wl-read__subhead">Their wallet, in numbers</h2>
+      ) : (
+        <>
+          <p className="pm-label text-accent">{owner} wallet, read</p>
+          <SwapText as="h2" text={read.headline} className="wl-read__headline" />
+          <SwapText text={read.gap} className="wl-read__gap" />
+          <LiveRegion text={`${read.headline} ${read.gap}`} />
+        </>
+      )}
 
       {n > 0 ? (
         <>
@@ -113,8 +120,10 @@ export function ReadBand({ mode, ins, read, hasBalances, hydrated, cardReach }: 
             <StatTile
               label="Programmes in reach"
               icon={<IconRoute size={14} />}
-              value={<><span className="pm-num">{formatNumber(ins.programmes.reached)}</span><span className="wl-tile-of"> of {formatNumber(ins.programmes.total)}</span></>}
-              sub={`${formatNumber(ins.programmes.airlines)} airlines, ${formatNumber(ins.programmes.hotels)} hotels. ${formatNumber(ins.coverage.confirmed)} of ${formatNumber(ins.coverage.routes)} routes confirmed by the bank.`}
+              value={<><span className="pm-num">{formatNumber(ins.programmes.reached + ins.programmes.unstated)}</span><span className="wl-tile-of"> of {formatNumber(ins.programmes.total)}</span></>}
+              sub={ins.programmes.unstated
+                ? `${formatNumber(ins.programmes.unstated)} with rates not yet stated after the announced change. ${formatNumber(ins.programmes.airlines)} airlines and ${formatNumber(ins.programmes.hotels)} hotels with a number.`
+                : `${formatNumber(ins.programmes.airlines)} airlines, ${formatNumber(ins.programmes.hotels)} hotels. ${formatNumber(ins.coverage.confirmed)} of ${formatNumber(ins.coverage.routes)} routes confirmed by the bank.`}
               media={<ReachDots ins={ins} />}
             />
             {ins.signatureBank ? (
@@ -124,7 +133,7 @@ export function ReadBand({ mode, ins, read, hasBalances, hydrated, cardReach }: 
               <StatTile
                 label="The workhorse"
                 icon={<IconPoints size={14} />}
-                value={name(ins.workhorse.card)}
+                value={data.card(ins.workhorse.card)?.shortName ?? name(ins.workhorse.card)}
                 sub={`Reaches ${formatNumber(ins.workhorse.programmes)} programmes, the most in this wallet`}
                 media={data.card(ins.workhorse.card) ? <CardObject card={data.card(ins.workhorse.card)!} size="xs" tilt={false} /> : null}
                 href={`/cards/${ins.workhorse.card}`}
@@ -135,7 +144,7 @@ export function ReadBand({ mode, ins, read, hasBalances, hydrated, cardReach }: 
                 label="Strongest route"
                 icon={<IconTarget size={14} />}
                 value={<span className="pm-num">{ratioText(ins.strongestRoute.ratio)}</span>}
-                sub={`${name(ins.strongestRoute.card)} to ${strong.name}: ${formatNumber(ins.strongestRoute.ratio[1])} ${unitWord(strong.kind, ins.strongestRoute.ratio[1])} for ${formatNumber(ins.strongestRoute.ratio[0])} ${data.card(ins.strongestRoute.card)?.pointsName ?? 'points'}`}
+                sub={`${data.card(ins.strongestRoute.card)?.shortName ?? name(ins.strongestRoute.card)} to ${strong.shortName}: ${formatNumber(ins.strongestRoute.ratio[1])} ${unitWord(strong.kind, ins.strongestRoute.ratio[1])} for ${formatNumber(ins.strongestRoute.ratio[0])} ${data.card(ins.strongestRoute.card)?.pointsName ?? 'points'}`}
                 media={<ProgrammeMark slug={strong.slug} kind={strong.kind} size={44} />}
                 href={`/programs/${strong.slug}`}
               />
@@ -145,7 +154,7 @@ export function ReadBand({ mode, ins, read, hasBalances, hydrated, cardReach }: 
                 label="Tightest cap"
                 icon={<IconCap size={14} />}
                 value={<span className="pm-num">{formatNumber(tight.allowance.amount)}</span>}
-                sub={`${tight.allowance.counts === 'programme_units' ? tight.allowance.unit : tight.allowance.unit === 'points' ? tightCard.pointsName : tight.allowance.unit} ${tight.allowance.period === 'month' ? 'a month' : 'a year'} on ${tightCard.name}, across ${formatNumber(tight.programmes.length)} ${tight.programmes.length === 1 ? 'programme' : 'programmes'}. ${formatNumber(ins.coverage.cardsWithCap)} of ${formatNumber(n)} cards publish a cap.`}
+                sub={`${tight.allowance.counts === 'programme_units' ? tight.allowance.unit : tight.allowance.unit === 'points' ? tightCard.pointsName : tight.allowance.unit} ${tight.allowance.period === 'month' ? 'a month' : 'a year'} on ${tightCard.name}, across ${formatNumber(tight.programmes.length)} ${tight.programmes.length === 1 ? 'programme' : 'programmes'}. ${formatNumber(ins.coverage.cardsWithCap)} of ${formatNumber(n)} cards publish a cap.`.replace(` on ${tightCard.name},`, ` on ${tightCard.shortName},`)}
               />
             ) : null}
             {change ? (
@@ -170,7 +179,7 @@ export function ReadBand({ mode, ins, read, hasBalances, hydrated, cardReach }: 
                 label="What they become"
                 icon={<IconRoute size={14} />}
                 value={<><span className="pm-num">{formatNumber(top.miles)}</span><span className="wl-tile-of"> {unitWord(top.programme.kind, top.miles)}</span></>}
-                sub={<>In {top.programme.name}, the most any one programme gets, within every cap. <StatusMark tier={top.tier} compact /></>}
+                sub={<>In {top.programme.shortName}, {top.programme.kind === 'hotel' ? 'the most any hotel programme gets' : ['Star Alliance', 'oneworld', 'SkyTeam'].includes(top.programme.alliance ?? '') ? 'the most any alliance airline gets' : 'the most any airline gets'}, within every cap. <StatusMark tier={top.tier} compact /></>}
                 media={<ProgrammeMark slug={top.programme.slug} kind={top.programme.kind} size={44} />}
                 href="#become"
               />
@@ -201,7 +210,7 @@ export function ReadBand({ mode, ins, read, hasBalances, hydrated, cardReach }: 
                 <BarList
                   title="Programmes per card"
                   max={ins.programmes.total}
-                  data={ins.cards.map((c) => ({ label: c.name, value: cardReach.get(c.slug) ?? 0, href: `/cards/${c.slug}`, tone: 'accent' as ChartTone }))}
+                  data={ins.cards.map((c) => ({ label: c.shortName, value: cardReach.get(c.slug) ?? 0, href: `/cards/${c.slug}`, tone: 'accent' as ChartTone }))}
                   format={(v) => `${formatNumber(v)} of ${formatNumber(ins.programmes.total)}`}
                 />
               </div>

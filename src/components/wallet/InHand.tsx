@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { TransitionLink } from '@/components/ui/view-transitions'
 import type { ClientCard } from '@/lib/guide/calc'
 import { bankShortName } from '@/lib/guide/calc'
 import { formatNumber } from '@/lib/guide/calc/format'
@@ -43,7 +43,7 @@ export function InHand({ card, index, count, reach, flipped, onFlip, onMove, onR
             <button type="button" className="wl-tool" onClick={() => onMove(index + 1)} disabled={index === count - 1} aria-label="Move one pocket later"><IconArrowRight size={18} /><span>Later</span></button>
           </>
         ) : null}
-        <Link href={`/cards/${card.slug}`} className="wl-tool"><IconArrowUpRight size={18} /><span>Card page</span></Link>
+        <TransitionLink href={`/cards/${card.slug}`} className="wl-tool"><IconArrowUpRight size={18} /><span>Card page</span></TransitionLink>
         {onRemove ? <button type="button" className="wl-tool wl-tool--danger" onClick={onRemove}><IconRemove size={18} /><span>Remove</span></button> : null}
         <button type="button" className="wl-tool wl-tool--quiet wl-tool--putdown" onClick={onPutDown} aria-label="Put the card down"><IconClose size={18} /><span>Put down</span></button>
       </div>

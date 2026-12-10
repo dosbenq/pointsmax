@@ -4,13 +4,15 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { formatNumber } from '@/lib/guide/calc/format'
 import { data } from '@/lib/guide/client-data'
-import { bankAccent } from '@/lib/guide/accents'
+import { ALLIANCE_ACCENTS, bankAccent } from '@/lib/guide/accents'
+import { IconAirline, IconHotel } from '@/components/guide/art/icons/Icon'
 import { CardObject } from '@/components/ui/CardObject'
 import { Emblem } from '@/components/home/Emblem'
 import {
   buildSearchIndex, itemKey, popular, pushRecent, RECENT_KEY, searchIndex, type GuideEntry, type ResultGroup, type SearchItem,
 } from './search-index'
 import './search.css'
+import { transitionTo, vtName } from '@/components/ui/view-transitions'
 
 export interface SearchPaletteProps {
   open: boolean
@@ -41,6 +43,13 @@ function Media({ item }: { item: SearchItem }) {
     return c ? <span className="pm-sr-media pm-sr-media--card"><CardObject card={c} size="fill" tilt={false} shadow={false} /></span> : null
   }
   if (item.kind === 'programme') return <span className="pm-sr-media"><Emblem slug={item.media} size={32} eager /></span>
+  if (item.kind === 'alliance') {
+    return (
+      <span className="pm-sr-media pm-sr-media--bank" style={{ '--acc': ALLIANCE_ACCENTS[item.id === 'hotels' ? 'Hotels' : item.id === 'oneworld' ? 'oneworld' : item.id === 'skyteam' ? 'SkyTeam' : 'Star Alliance'] } as React.CSSProperties}>
+        {item.id === 'hotels' ? <IconHotel size={18} /> : <IconAirline size={18} />}
+      </span>
+    )
+  }
   if (item.kind === 'bank') {
     return (
       <span className="pm-sr-media pm-sr-media--bank" style={{ '--acc': bankAccent(item.id) } as React.CSSProperties}>
@@ -103,11 +112,21 @@ export function SearchPalette({ open, onClose, guides }: SearchPaletteProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- ids are stable for this instance
   }, [active])
 
-  const go = (item: SearchItem) => {
+  const go = (item: SearchItem, row?: HTMLElement | null) => {
     const next = pushRecent(readRecent(), itemKey(item))
     writeRecent(next)
-    onClose()
-    router.push(item.href)
+    // The chosen card or emblem travels to its page (the same name the page's hero carries).
+    const media = row?.querySelector<HTMLElement>('.pm-sr-media')
+    if (media && (item.kind === 'card' || item.kind === 'programme')) {
+      const name = vtName(item.kind, item.media)
+      // A name must be unique: if the page already shows this card or emblem by that name, that one travels instead.
+      const taken = [...document.querySelectorAll<HTMLElement>('[style*="view-transition-name"]')].some((el) => el.style.viewTransitionName === name)
+      if (!taken) media.style.viewTransitionName = name
+    }
+    transitionTo(() => {
+      onClose()
+      router.push(item.href)
+    })
   }
 
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -116,7 +135,7 @@ export function SearchPalette({ open, onClose, guides }: SearchPaletteProps) {
     else if (e.key === 'Home' && e.ctrlKey) setActive(0)
     else if (e.key === 'End' && e.ctrlKey) setActive(Math.max(0, flat.length - 1))
     else if (e.key === 'Enter') {
-      if (current) go(current)
+      if (current) go(current, document.getElementById(optionId(active)))
     } else return
     e.preventDefault()
   }
@@ -181,7 +200,7 @@ export function SearchPalette({ open, onClose, guides }: SearchPaletteProps) {
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
                     e.preventDefault()
-                    go(item)
+                    go(item, e.currentTarget)
                   }}
                 >
                   <Media item={item} />

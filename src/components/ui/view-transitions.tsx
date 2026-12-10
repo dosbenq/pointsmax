@@ -18,7 +18,8 @@ import { useEffect, type ComponentProps, type MouseEvent } from 'react'
 
 export { vtName, vtStyle, type TransitionKind } from './vt-names'
 
-type ViewTransitionDocument = Document & { startViewTransition?: (cb: () => Promise<void> | void) => { finished: Promise<void> } }
+type ViewTransition = { finished: Promise<void>; ready: Promise<void>; updateCallbackDone: Promise<void> }
+type ViewTransitionDocument = Document & { startViewTransition?: (cb: () => Promise<void> | void) => ViewTransition }
 
 let settle: (() => void) | null = null
 
@@ -38,12 +39,14 @@ export function transitionTo(navigate: () => void): void {
     navigate()
     return
   }
-  ;(document as ViewTransitionDocument).startViewTransition?.(() => new Promise<void>((resolve) => {
+  const t = (document as ViewTransitionDocument).startViewTransition?.(() => new Promise<void>((resolve) => {
     settle = resolve
     navigate()
     // Never hold the page: give up waiting after a moment.
     window.setTimeout(resolve, 900)
   }))
+  // A transition skipped by a newer one (a second click mid-flight) is not an error: the navigation still happens.
+  if (t) for (const p of [t.finished, t.ready, t.updateCallbackDone]) p?.catch(() => {})
 }
 
 /** Mount once (in the root layout): tells a pending transition that the new route has rendered. */

@@ -147,12 +147,8 @@ export function announcedChanges(index: DataIndex): ChangeEvent[] {
   return events.sort((a, b) => a.effective.localeCompare(b.effective) || KIND_ORDER[a.kind] - KIND_ORDER[b.kind] || (order.get(a.cards[0]) ?? 0) - (order.get(b.cards[0]) ?? 0))
 }
 
-export type ChangeStatus = 'ahead' | 'today' | 'past'
-
-/** Where a change stands on `today` (the build date on the server, the reader's date after hydration). */
-export function changeStatus(effective: string, today: string): ChangeStatus {
-  return effective > today ? 'ahead' : effective === today ? 'today' : 'past'
-}
+export { changeStatus, type ChangeStatus } from '@/lib/guide/calc/format'
+import { changeStatus, type ChangeStatus } from '@/lib/guide/calc/format'
 
 /** "changes on" before the date, "changed on" from it. */
 export function changeVerb(effective: string, today: string, subject: 'singular' | 'plural' = 'plural'): string {

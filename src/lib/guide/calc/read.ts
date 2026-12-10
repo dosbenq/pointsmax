@@ -26,7 +26,13 @@ export function withArticle(word: string): string {
   return `${vowelSound ? 'an' : 'a'} ${word}`
 }
 
-function capitalise(s: string): string {
+/**
+ * Capitalises a sentence. The oneworld alliance styles its name in lower case,
+ * so it never starts a sentence: "oneworld is covered" becomes "The oneworld
+ * alliance is covered" (the templates below avoid it where they can).
+ */
+export function capitalise(s: string): string {
+  if (/^oneworld\b/.test(s)) return `The oneworld alliance${s.slice('oneworld'.length)}`
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
@@ -52,8 +58,9 @@ export function traits(ins: WalletInsights): { trait: Trait; reached: number; to
 /** "Star Alliance heavy", or the top two traits: "Star Alliance and hotels". */
 function lean(ins: WalletInsights): string {
   const [first, second] = traits(ins).filter((t) => t.reached > 0)
-  if (!second || first.reached >= HEAVY_RATIO * second.reached) return `${first.trait} heavy`
-  return `${first.trait} and ${second.trait}`
+  if (!second || first.reached >= HEAVY_RATIO * second.reached) return first.trait === 'oneworld' ? 'heavy on oneworld' : `${first.trait} heavy`
+  // oneworld never leads a sentence: name the other trait first.
+  return first.trait === 'oneworld' ? `${second.trait} and oneworld` : `${first.trait} and ${second.trait}`
 }
 
 /** ", with an Axis habit" (one bank holds two or more cards and leads), ", from a single Axis card", or ", from all over the map". */
@@ -77,6 +84,7 @@ function gapLine(ins: WalletInsights): string {
   if (!thin) return 'Airlines and hotels are both in reach.'
   if (share(thin) >= COVERED_SHARE) return 'Every alliance and hotels are covered.'
   const covered = cats.filter((t) => t !== thin && share(t) >= COVERED_SHARE).sort((a, b) => share(b) - share(a)).slice(0, 2).map((t) => t.trait)
+  if (covered.length === 2 && covered[0] === 'oneworld') covered.reverse()
   const weakness = thin.reached === 0 ? `${thin.trait} ${verb([thin.trait])} out of reach` : `${thin.trait} ${verb([thin.trait])} the thinnest`
   if (covered.length === 0) return `${capitalise(weakness)}.`
   return `${capitalise(covered.join(' and '))} ${verb(covered)} covered; ${weakness}.`
@@ -122,9 +130,11 @@ export function suggestionReason(index: DataIndex, s: Suggestion): string {
   if (g.kind === 'programme') {
     const rate = filler?.ratio ? ` at ${ratioText(filler.ratio)}` : ''
     return g.reason === 'unreached'
-      ? `Your wallet cannot reach ${name(g.programme)}; this card does${rate}.`
-      : `Your best rate to ${name(g.programme)} is ${g.current ? ratioText(g.current) : 'low'}; this card gets${rate}.`
+      ? `Your wallet cannot reach ${name(g.programme)}; this card reaches it${rate}.`
+      : `Your best rate to ${name(g.programme)} is ${g.current ? ratioText(g.current) : 'low'}; this card transfers${rate || ' at a better rate'}.`
   }
   const n = filler?.programmes.length ?? 0
-  return `No stated maximum to ${n === 1 ? name(filler?.programmes[0] ?? '') : `${formatNumber(n)} of the programmes`} your tightest cap limits.`
+  return n === 1
+    ? `No stated maximum on transfers to ${name(filler?.programmes[0] ?? '')}, which your tightest cap limits.`
+    : `No stated maximum on ${formatNumber(n)} of the programmes your tightest cap limits.`
 }

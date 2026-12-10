@@ -28,7 +28,7 @@ export function WalletInvite() {
   return (
     <div className="pm-hw">
       <div className="pm-hw__text pm-example-only" {...own}>
-        <p className="pm-label text-accent">{isExample ? 'An example wallet' : 'Your wallet'}</p>
+        <p className="pm-eyebrow">{isExample ? 'An example wallet' : 'Your wallet'}</p>
         <h2 className="pm-hw__title">
           {isExample ? 'Keep every card in one wallet, and see what they reach together.' : 'Your wallet, read.'}
         </h2>
@@ -53,7 +53,7 @@ export function WalletInvite() {
           ) : null}
         </dl>
         <div className="pm-hw__cta">
-          <Link href="/wallet" className="pm-hbtn pm-hbtn--solid">{isExample ? 'Build your wallet' : 'Open your wallet'} <span aria-hidden>→</span></Link>
+          <Link href="/wallet" className="pm-btn">{isExample ? 'Build your wallet' : 'Open your wallet'} <span aria-hidden>→</span></Link>
           <p className="pm-hw__fine">{isExample ? 'No account. Your cards stay in this browser, and you can share the wallet as a link.' : `${formatNumber(state.cards.length)} ${state.cards.length === 1 ? 'card' : 'cards'}, kept in this browser.`}</p>
         </div>
       </div>

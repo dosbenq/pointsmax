@@ -4,7 +4,7 @@
 // figures beside them. Pure: the data index is passed in.
 
 import {
-  allowancesFor, changeDates, formatNumber, numberWord, periodCount, periodWord, programmeStats, ratioText, reachTarget, termsAt, transfer, unitWord,
+  allowancesFor, bankShortName, changeDates, maxDays, formatNumber, numberWord, periodCount, periodWord, programmeStats, ratioText, reachTarget, termsAt, transfer, unitWord,
   type Allowance, type DataIndex, type Need, type ProgrammeStats, type Ratio, type Route, type Tier, type When,
 } from '@/lib/guide/calc'
 import { accentGroup, type AccentGroup } from '@/lib/guide/accents'
@@ -408,4 +408,39 @@ export function minimumWords(index: DataIndex, card: string, route: Route | null
   if (min.programmeUnits !== null) bits.push(`at least ${formatNumber(min.programmeUnits)} ${unitWord(kind, min.programmeUnits)} a transfer`)
   if (bits.length === 0) return 'No minimum published'
   return `${bits.join(', ')}${min.uncertain ? ' (reports differ; we use the higher figure)' : ''}`
+}
+
+/**
+ * The job label over each boarding pass, computed from the ranking and never
+ * asserted. Each label names something true of that card and of no card
+ * ranked above it: the fewest points; the fewest at a confirmed rate (when a
+ * reported rate leads); the fewest in one go (when the cards above need more
+ * than one period); no stated maximum; the quickest to arrive; the best from a
+ * bank not yet shown. Anything else is its place: "Second fewest points".
+ */
+const ORDINAL: Record<number, string> = { 2: 'Second', 3: 'Third', 4: 'Fourth', 5: 'Fifth' }
+
+export function passJobs(index: DataIndex, ranked: Need[], count: number, when: When = 'today'): string[] {
+  const used = new Set<string>()
+  const banks = new Set<string>()
+  const list = ranked.filter((n) => n.status === 'ok')
+  const days = (n: Need) => maxDays(n.route?.time ?? null) ?? Infinity
+  const noMax = (n: Need) => roomFor(index, n.card, n.programme, when).kind === 'no-maximum'
+  return list.slice(0, count).map((n, i) => {
+    const above = list.slice(0, i)
+    const bank = index.card(n.card)?.bank ?? ''
+    const fresh = bank !== '' && !banks.has(bank)
+    banks.add(bank)
+    const pick = (id: string, label: string) => { used.add(id); return label }
+    if (n.best && !used.has('best')) return pick('best', 'Fewest points')
+    if (!above.length) return 'Fewest points'
+    if (!used.has('confirmed') && n.tier === 'confirmed' && above.every((x) => x.tier !== 'confirmed')) return pick('confirmed', 'Fewest points at a confirmed rate')
+    if (!used.has('one-go') && n.reachable && n.fitsInOnePeriod && above.every((x) => !x.fitsInOnePeriod)) return pick('one-go', 'Fewest points in one go')
+    if (!used.has('no-max') && n.reachable && noMax(n) && !above.some(noMax)) return pick('no-max', 'No stated maximum')
+    if (!used.has('fast') && days(n) < Infinity && above.every((x) => days(x) > days(n))) return pick('fast', 'Quickest to arrive')
+    if (fresh) return `Best from ${bankShortName(index.bank(bank)?.name ?? bank)}`
+    if (n.pointsNeeded === list[0].pointsNeeded) return 'Also the fewest points'
+    const place = new Set(above.map((x) => x.pointsNeeded).filter((v) => v < n.pointsNeeded)).size + 1
+    return `${ORDINAL[place] ?? 'Next'} fewest points`
+  })
 }

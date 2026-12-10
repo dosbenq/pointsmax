@@ -4,7 +4,6 @@ import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import type { Need, When } from '@/lib/guide/calc'
 import { formatNumber, ratioText, unitWord } from '@/lib/guide/calc/format'
-import { timePill } from '@/lib/guide/calc/labels'
 import { data } from '@/lib/guide/client-data'
 import { bankAccent } from '@/lib/guide/accents'
 import { BoardingPass } from '../ui/BoardingPass'
@@ -14,7 +13,9 @@ import { NumberRoll } from '../ui/NumberRoll'
 import { StatusMark } from '../ui/StatusMark'
 import { ProgrammeMark } from '../guide/art/emblems/ProgrammeMark'
 import { capWords, minimumWords } from './facts'
-import { WalletToggle } from './WalletToggle'
+import { WalletButton } from '../ui/WalletButton'
+import { ArrivalText } from '../ui/terms'
+import { PassFold } from '../ui/PassFold'
 
 /**
  * One answer to "I need N miles": a card as a boarding pass. The main part
@@ -27,7 +28,6 @@ export function TargetPass({ need, rank, job, run, when, tone = 'paper' }: { nee
   const programme = data.programme(need.programme)
   if (!card || !programme || need.status !== 'ok' || !need.ratio) return null
   const cap = capWords(data, need, when)
-  const time = timePill(need.route?.time ?? null)
   const bank = data.bank(card.bank)?.name ?? card.bank
   const unit = unitWord(programme.kind, need.milesArriving)
   return (
@@ -64,8 +64,16 @@ export function TargetPass({ need, rank, job, run, when, tone = 'paper' }: { nee
           label={<span className="pp-pass__ratio pm-num">{ratioText(need.ratio)}</span>}
         />
       </div>
+      <div className="pp-pass__mini" aria-hidden>
+        <CardObject card={card} size="xs" tilt={false} shadow={false} />
+        <span className="pp-pass__mini-path" />
+        <span className="pp-pass__ratio pm-num">{ratioText(need.ratio)}</span>
+        <span className="pp-pass__mini-path" />
+        <ProgrammeMark slug={programme.slug} kind={programme.kind} size={30} />
+      </div>
       <h3 className="pp-pass__title"><Link href={`/cards/${card.slug}`}>{card.name}</Link></h3>
       <p className="pp-pass__sub">{bank} · {card.pointsName} to {programme.shortName}</p>
+      <PassFold>
       <dl className="pp-pass__terms">
         <div>
           <dt>Cap</dt>
@@ -77,11 +85,12 @@ export function TargetPass({ need, rank, job, run, when, tone = 'paper' }: { nee
         </div>
         <div>
           <dt>Arrives</dt>
-          <dd>{time ? <><strong>{time.text}</strong>{need.route?.time ? <span className="pp-pass__exact"> ({need.route.time})</span> : null}</> : 'No transfer time published'}</dd>
+          <dd><ArrivalText time={need.route?.time} /></dd>
         </div>
       </dl>
+      </PassFold>
       <div className="pp-pass__actions">
-        <WalletToggle card={card.slug} name={card.name} />
+        <WalletButton card={card.slug} name={card.name} size="sm" />
         <Link href={`/cards/${card.slug}`} className="pp-link">Card page <span aria-hidden>→</span></Link>
       </div>
     </BoardingPass>

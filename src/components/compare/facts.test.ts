@@ -70,3 +70,19 @@ describe('startingPairs()', () => {
     for (const s of seen) expect(data.card(s)?.availability).not.toBe('closed')
   })
 })
+
+describe('reach after an announced change', () => {
+  it('keeps partners the notice leaves unstated in the reach count, and says so', () => {
+    const today = compareCards(data, ['axis-atlas', 'hdfc-infinia'], 1_00_000)
+    const after = compareCards(data, ['axis-atlas', 'hdfc-infinia'], 1_00_000, '2027-01-01')
+    const atlas = (c: typeof today) => c.sides.find((s) => s.card === 'axis-atlas')!
+    expect(atlas(after).reached.length).toBe(atlas(today).reached.length)
+    expect(atlas(after).unstated.length).toBeGreaterThan(0)
+    expect(after.together.reached).toBe(today.together.reached)
+    expect(after.summary[0]).toContain('with rates not yet stated')
+    for (const r of after.rows) {
+      const cell = r.cells.find((c) => c.card === 'axis-atlas')
+      if (cell?.status === 'unclear') expect(r.only).not.toBe('b')
+    }
+  })
+})

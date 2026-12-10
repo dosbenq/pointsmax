@@ -1,14 +1,13 @@
 'use client'
 
 import { useState } from 'react'
-import { daysBetween, daysText, formatNumber } from '@/lib/guide/calc/format'
+import { formatNumber } from '@/lib/guide/calc/format'
 import { stepFor } from '../ui/PointsInput'
 import { data } from '@/lib/guide/client-data'
-import { useHydrated } from '@/lib/hooks/use-hydrated'
 import { CardObject } from '../ui/CardObject'
 import { StickyActionBar } from '../ui/StickyActionBar'
 import { useCardPage } from './CardPageState'
-import { WalletButton } from './WalletButton'
+import { WalletButton } from '../ui/WalletButton'
 
 /** The hero card: tilts under the pointer, turns over to show the balance it holds on its back. */
 export function HeroCard({ card }: { card: string }) {
@@ -35,18 +34,10 @@ export function HeroCard({ card }: { card: string }) {
         )}
       />
       <button type="button" className="pmc-flip" aria-pressed={flipped} onClick={() => setFlipped((f) => !f)}>
-        <span aria-hidden>↻</span> {flipped ? 'Show the front' : 'Turn it over'}
+        <span aria-hidden>↻</span> {flipped ? 'Front' : 'Turn over'}
       </button>
     </div>
   )
-}
-
-/** "in 22 days": filled after hydration from the reader's clock; the line is reserved before. */
-export function Countdown({ date }: { date: string }) {
-  const hydrated = useHydrated()
-  if (!hydrated) return <span className="pmc-countdown" aria-hidden>&nbsp;</span>
-  const days = daysBetween(new Date().toISOString().slice(0, 10), date)
-  return <span className="pmc-countdown">{days > 0 ? daysText(days) : 'in effect'}</span>
 }
 
 /** "Add to wallet" for the hero; saves the reader's own balance with the card when they typed one. */

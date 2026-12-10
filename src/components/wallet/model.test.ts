@@ -85,7 +85,10 @@ describe('goalState()', () => {
 describe('topProgramme() and cardReachCounts()', () => {
   it('finds the programme that would get the most', () => {
     const reach = walletReach(ix, [{ card: 'atlas', balance: 100_000 }])
-    expect(topProgramme(reach)?.miles).toBe(Math.max(...reach.map((r) => r.miles ?? 0)))
+    const top = topProgramme(reach)!
+    const alliance = (r: (typeof reach)[number]) => r.programme.kind === 'airline' && ['Star Alliance', 'oneworld', 'SkyTeam'].includes(r.programme.alliance ?? '')
+    const pool = reach.some((r) => alliance(r) && (r.miles ?? 0) > 0) ? reach.filter(alliance) : reach
+    expect(top.miles).toBe(Math.max(...pool.map((r) => r.miles ?? 0)))
     expect(topProgramme(walletReach(ix, [{ card: 'atlas' }]))).toBeNull()
   })
 
@@ -106,9 +109,13 @@ describe('example wallets', () => {
     expect(exampleById('nope')).toBe(DEFAULT_EXAMPLE)
   })
 
-  it('the default example shows all three kinds of suggestion', () => {
+  it('the default example is rich, and the examples between them show all three kinds of suggestion', () => {
     const ins = walletInsights(data, exampleState(DEFAULT_EXAMPLE).cards, { today })
-    expect(new Set(nextInWallet(ins.gaps).map((s) => s.kind))).toEqual(new Set(['alliance', 'programme', 'cap']))
+    expect(ins.programmes.reached).toBeGreaterThanOrEqual(25)
+    expect(new Set(ins.cards.map((c) => c.bank)).size).toBe(ins.cards.length)
+    expect(new Set(nextInWallet(ins.gaps).map((s) => s.kind)).size).toBeGreaterThanOrEqual(2)
+    const kinds = new Set(EXAMPLES.flatMap((e) => nextInWallet(walletInsights(data, exampleState(e).cards, { today }).gaps).map((s) => s.kind)))
+    expect(kinds).toEqual(new Set(['alliance', 'programme', 'cap']))
   })
 
   it('the default example reaches its goal programme, and the second has a change coming', () => {
@@ -116,7 +123,7 @@ describe('example wallets', () => {
       const [goal] = planGoals(data, exampleState(e).cards, e.goals)
       expect(goal.status).toBe('ok')
     }
-    expect(walletInsights(data, exampleState(EXAMPLES[1]).cards, { today }).changes.length).toBeGreaterThan(0)
+    expect(walletInsights(data, exampleState(DEFAULT_EXAMPLE).cards, { today }).changes.length).toBeGreaterThan(0)
   })
 
   it('adopting an example keeps the cards, not the example balances or goals', () => {

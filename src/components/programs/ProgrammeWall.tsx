@@ -113,7 +113,7 @@ export function ProgrammeWall({ entries, groupLines }: { entries: IndexEntry[]; 
         {controls(true)}
         <div className="pw-sheet__foot">
           <button type="button" className="pp-link" onClick={() => setF({ ...NONE, query: f.query })}>Clear filters</button>
-          <button type="button" className="pp-wbtn" onClick={() => setSheet(false)}>Show {formatNumber(shown.length)}</button>
+          <button type="button" className="pm-btn pm-btn--sm" onClick={() => setSheet(false)}>Show {formatNumber(shown.length)}</button>
         </div>
       </Sheet>
 

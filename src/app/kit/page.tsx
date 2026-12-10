@@ -5,14 +5,18 @@ import { BoardingPass, PassField } from '@/components/ui/BoardingPass'
 import { CardObject } from '@/components/ui/CardObject'
 import { BarList, Chip, Donut, StatTile } from '@/components/ui/charts'
 import { LineupStrip, WinPill } from '@/components/ui/compare'
-import { AnatomyPanel, ExplainedLinkRow, RankedPick, Stage, StatRow, TargetBlock, Wall } from '@/components/ui/editorial'
+import { AnatomyPanel, ExplainedLinkRow, RankedPick, SectionHead, Stage, StatRow, TargetBlock, Wall } from '@/components/ui/editorial'
 import { NumberRoll } from '@/components/ui/NumberRoll'
 import { Reveal } from '@/components/ui/Reveal'
 import { StatusLegend, StatusMark, UnconfirmedNote } from '@/components/ui/StatusMark'
 import { Container, Surface } from '@/components/ui/Surface'
 import { ALLIANCE_ACCENTS, BANK_ACCENTS, accentGroup, bankAccent, programmeAccent } from '@/lib/guide/accents'
 import { capPills, cardFaq, minimumPills, reachTarget, similarCards, timePill, transfer, walletInsights } from '@/lib/guide/calc'
-import { minimumText } from '@/components/guide/RouteRow'
+import { minimumWords } from '@/components/programs/facts'
+import { ArrivalText, arrivalText } from '@/components/ui/terms'
+import { PassFold } from '@/components/ui/PassFold'
+import { WalletButton } from '@/components/ui/WalletButton'
+import { ChangeWhen, DaysChip } from '@/components/ui/ChangeDate'
 import { formatNumber, ratioText } from '@/lib/guide/calc/format'
 import { data, EXAMPLE_POINTS, EXAMPLE_WALLET } from '@/lib/guide/client-data'
 import { WalletHolding } from '../wallet/WalletHolding'
@@ -30,7 +34,7 @@ export const metadata: Metadata = {
 const SECTIONS = [
   ['tokens', 'Tokens'], ['accents', 'Accents'], ['card-object', 'CardObject'], ['stage', 'Stage'], ['instrument', 'Instrument'], ['deck', 'CardDeck'],
   ['stack', 'CardStack'], ['picker', 'CardPicker and toast'], ['sentence', 'Sentence form'], ['pass', 'BoardingPass'], ['meter', 'CapMeter'],
-  ['status', 'StatusMark'], ['charts', 'Charts and tiles'], ['editorial', 'Picks, anatomy, target, links, wall'], ['compare', 'Compare'], ['wallet', 'Wallet'], ['art', 'Art library'],
+  ['status', 'StatusMark'], ['patterns', 'Shared patterns'], ['charts', 'Charts and tiles'], ['editorial', 'Picks, anatomy, target, links, wall'], ['compare', 'Compare'], ['wallet', 'Wallet'], ['art', 'Art library'],
 ] as const
 
 function Part({ id, title, note, children }: { id: string; title: string; note: ReactNode; children: ReactNode }) {
@@ -89,8 +93,8 @@ export default function KitPage() {
     <GuideShell sample={false} current="/kit" surface="night">
       <Surface tone="night" pad="tight">
         <Container>
-          <p className="pm-label text-accent">Internal · not indexed</p>
-          <h1 className="mt-4 font-display text-g-h1 font-light">The v2 kit</h1>
+          <p className="pm-eyebrow">Internal · not indexed</p>
+          <h1 className="pm-display mt-4">The v2 kit</h1>
           <p className="mt-4 max-w-[44rem] text-g-lead text-fg-soft">Every shared primitive, in its states, on Paper and Night, with real cards and real rates. Copy from here; the contract is <code>docs/V2_FOUNDATION.md</code>.</p>
           <nav aria-label="Kit sections" className="mt-8 flex flex-wrap gap-2">
             {SECTIONS.map(([id, label]) => <Chip key={id} as="link" href={`#${id}`}>{label}</Chip>)}
@@ -189,7 +193,7 @@ export default function KitPage() {
               <p className="font-display text-g-h3">Up to {formatNumber(aeroplan.pointsUsed)} EDGE Miles a year</p>
               <p className="mt-2 text-[0.875rem] text-fg-soft">At {aeroRoute?.ratio ? ratioText(aeroRoute.ratio) : ''}, within the Group A cap.</p>
             </BoardingPass>
-            <div className="mt-4"><BoardingPass tone="ember" header={<span className="pm-label">Best</span>} stub={<PassField label="Ratio"><span className="pm-num text-num-md">1 : 2</span></PassField>}><p className="font-display text-g-h3">Ember tone</p></BoardingPass></div>
+            <div className="mt-4"><BoardingPass tone="ember" header={<span className="pm-label">Best</span>} stub={<PassField label="Ratio"><span className="pm-num text-num-md">{aeroRoute?.ratio ? ratioText(aeroRoute.ratio) : ''}</span></PassField>}><p className="font-display text-g-h3">Ember tone</p></BoardingPass></div>
             <div className="mt-4"><BoardingPass muted><UnconfirmedNote /></BoardingPass></div>
           </Both>
           <Phone>
@@ -212,6 +216,34 @@ export default function KitPage() {
         </Both>
       </Part>
 
+      <Part id="patterns" title="Shared patterns" note={<>The one way each thing is done across the site. <code>SectionHead</code> (eyebrow, title on the shared scale <code>--pm-t-display|h2|h3</code>, lead, a link that says where it goes); buttons <code>pm-btn</code>, <code>pm-btn--ghost</code>, <code>pm-btn--sm</code>; <code>WalletButton</code> (md, sm, tile; the same toast with Undo, the header badge ticks, marked when held); <code>DaysChip</code> and <code>ChangeWhen</code> for an announced change; <code>ArrivalText</code> says a transfer time once; <code>PassFold</code> folds a pass&apos;s terms on a phone; <code>InWalletMark</code> marks a held card on a wall.</>}>
+        <Both>
+          <SectionHead eyebrow="Start from your card" title="Pick your card" lead="One header for every section: the eyebrow takes the surface accent." action={{ href: '/cards', label: `All ${formatNumber(data.cards.length)} cards` }} />
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <button type="button" className="pm-btn">Start your own wallet</button>
+            <button type="button" className="pm-btn pm-btn--ghost">See an example</button>
+            <button type="button" className="pm-btn pm-btn--sm">Small</button>
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <WalletButton card={atlas.slug} name={atlas.name} />
+            <WalletButton card={infinia.slug} name={infinia.name} size="sm" />
+            <WalletButton card={elite.slug} name={elite.name} size="tile" />
+          </div>
+          <div className="mt-6 grid gap-3">
+            <ChangeWhen effective="2027-01-01" />
+            <p className="text-[0.875rem] text-fg-soft">Chip alone: <DaysChip effective="2027-01-01" /> · arrival: <ArrivalText time={aeroRoute?.time} /></p>
+          </div>
+        </Both>
+        <div className="mt-6">
+          <Phone>
+            <BoardingPass header={<span className="pm-label">Dense phone pass</span>} stub={<PassField label="Points needed"><span className="pm-num text-num-md">{formatNumber(target.pointsNeeded)}</span></PassField>}>
+              <p className="font-display text-g-h3">{card(target.card).shortName}</p>
+              <PassFold><p className="mt-2 text-[0.875rem] text-fg-soft">Cap, minimum and timing fold away under 30rem; above it they are always shown.</p></PassFold>
+            </BoardingPass>
+          </Phone>
+        </div>
+      </Part>
+
       <Part id="charts" title="Charts and tiles" note="Hand-built SVG donut (2px gaps, a title per segment, the legend in text), bars relative to the top item, tiles that are left out when they have nothing to say (the row closes up), chips with counts. Wrapped in Reveal: they draw in on first view only.">
         <Both>
           <Reveal>
@@ -232,12 +264,12 @@ export default function KitPage() {
 
       <Part id="editorial" title="RankedPick, AnatomyPanel, TargetBlock, ExplainedLinkRow, Wall" note="For card, programme and guide pages. Pills come from calc/labels (tested thresholds), the anatomy sentence and FAQ from the engine.">
         <div className="grid gap-8">
-          <TargetBlock target={<>{formatNumber(target.target)} <span className="text-[1rem]">Maharaja Club points</span></>} note={`Every pick below is ranked by the points it takes. Fewest: ${formatNumber(target.pointsNeeded)} from ${card(target.card).name}.`} accent={programmeAccent({ kind: 'airline', alliance: 'Star Alliance' })} />
+          <TargetBlock title="Reach a target in Maharaja Club" titleId="kit-target" aside="What every pick below is chasing" media={<ProgrammeMark slug="air-india-maharaja-club" size={40} />} target={<>{formatNumber(target.target)} <span className="text-[1rem]">Maharaja Club points</span></>} note={`Every pick below is ranked by the points it takes. Fewest: ${formatNumber(target.pointsNeeded)} from ${card(target.card).shortName}.`} accent={programmeAccent({ kind: 'airline', alliance: 'Star Alliance' })} />
           {eliteRoute && eliteRoute.ratio ? (
             <RankedPick rank={1} job="The no-cap route" accent={bankAccent(elite.bank)} title={elite.name} subtitle="To Air India Maharaja Club" marker={<StatusMark tier={eliteRoute.tier} />}
               hero={<><NumberRoll value={eliteMiles} /> <span className="font-text text-[0.9375rem] text-fg-soft">points from {formatNumber(EXAMPLE_POINTS)}</span></>}
               verdict="No stated maximum, so a large balance moves in one go."
-              specs={[['Rate', ratioText(eliteRoute.ratio)], ['Minimum', eliteRoute.min ? minimumText(eliteRoute.min, elite.pointsName) : 'Not stated'], ['Arrives', eliteRoute.time ?? 'Not stated']]}
+              specs={[['Rate', ratioText(eliteRoute.ratio)], ['Minimum', minimumWords(data, elite.slug, eliteRoute)], ['Arrives', arrivalText(eliteRoute.time)]]}
               media={<CardObject card={elite} size="sm" />} />
           ) : null}
           {aeroRoute ? (

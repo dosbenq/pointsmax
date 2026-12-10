@@ -39,7 +39,7 @@ export function AddCards({ open, onClose, selected, reach, onToggle, firstRun }:
       />
       <div className="wl-sheet-done">
         <p className="text-[0.875rem] text-fg-soft" aria-live="polite">{n === 0 ? 'No cards yet' : `${formatNumber(n)} ${n === 1 ? 'card' : 'cards'} in your wallet`}</p>
-        <button type="button" className="wl-btn wl-btn--solid" onClick={onClose}>Done</button>
+        <button type="button" className="pm-btn" onClick={onClose}>Done</button>
       </div>
     </Sheet>
   )

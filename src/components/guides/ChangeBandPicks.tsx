@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { AddToWallet } from '@/components/guide/AddToWallet'
+import { WalletButton } from '@/components/ui/WalletButton'
 import { ProgrammeMark } from '@/components/guide/art/emblems/ProgrammeMark'
 import { RankedPick } from '@/components/ui/editorial'
 import { StatusMark } from '@/components/ui/StatusMark'
@@ -52,7 +52,7 @@ export function ChangeBandPicks({ card, effective }: { card: string; effective: 
                   {band.programmes.slice(0, 6).map((p) => <ProgrammeMark key={p} slug={p} size={34} kind={data.programme(p)?.kind} />)}
                 </span>
               }
-              action={i === 0 ? <AddToWallet card={c.slug} name={c.name} /> : undefined}
+              action={i === 0 ? <WalletButton card={c.slug} name={c.name} openLink /> : undefined}
             />
           </li>
         )

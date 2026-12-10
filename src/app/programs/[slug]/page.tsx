@@ -4,7 +4,6 @@ import { ProgrammeMark } from '@/components/guide/art/emblems/ProgrammeMark'
 import { ProgrammeHero } from '@/components/programs/ProgrammeHero'
 import { ReachTarget } from '@/components/programs/ReachTarget'
 import { RoutesIn } from '@/components/programs/RoutesIn'
-import { TargetHeader } from '@/components/programs/TargetHeader'
 import { groupTitle, indexEntry, programmeFacts, programmeFaq, possessive } from '@/components/programs/facts'
 import { SiteShell } from '@/components/shell/SiteShell'
 import { CardObject } from '@/components/ui/CardObject'
@@ -16,6 +15,7 @@ import { formatNumber, numberWord, unitWord } from '@/lib/guide/calc/format'
 import { data, RATES_CHECKED } from '@/lib/guide/client-data'
 import { getGuideModel } from '@/lib/guide/load'
 import { guidesForProgram } from '@/lib/guide/model'
+import { SectionHead } from '@/components/ui/editorial'
 
 export const dynamicParams = false
 
@@ -50,23 +50,18 @@ export default async function ProgrammePage({ params }: Props) {
   const unit = unitWord(p.kind)
 
   return (
-    <SiteShell current="/programs" surface="paper">
+    <SiteShell current="/programs" surface="night">
       <ProgrammeHero index={data} facts={facts} checked={RATES_CHECKED} />
 
       <Surface tone="night" pad="tight" id="target" aria-labelledby="pt-title" className="pt-band">
         <Container>
-          <TargetHeader programme={p} title={`Reach a target in ${p.shortName}`} />
           <ReachTarget programme={slug} />
         </Container>
       </Surface>
 
       <Surface tone="paper" aria-labelledby="pr-title" id="routes">
         <Container>
-          <header className="pp-section-head">
-            <p className="pm-label">All routes in</p>
-            <h2 id="pr-title" className="pp-section-head__title">Every card that reaches {p.shortName}</h2>
-            <p className="pp-section-head__intro">Grouped by bank, best rate first. Rates without a mark are published by the bank.</p>
-          </header>
+          <SectionHead id="pr-title" eyebrow="All routes in" title={<>Every card that reaches {p.shortName}</>} lead="Grouped by bank, best rate first. Rates without a mark are published by the bank." />
           <RoutesIn index={data} facts={facts} />
           <StatusLegend className="mt-8" />
         </Container>
@@ -114,8 +109,7 @@ export default async function ProgrammePage({ params }: Props) {
       {faq.length ? (
         <Surface tone="paper" aria-labelledby="pp-faq">
           <Container narrow>
-            <p className="pm-label">Questions</p>
-            <h2 id="pp-faq" className="pp-section-head__title">{possessive(p.shortName)} transfers, answered</h2>
+            <SectionHead id="pp-faq" eyebrow="Questions" title={<>{possessive(p.shortName)} transfers, answered</>} />
             <div className="pp-faq">
               {faq.map((q, i) => (
                 <details key={q.question} open={i < 2}>

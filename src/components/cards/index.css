@@ -3,7 +3,7 @@
 .pmc-ihero { overflow: hidden; padding-block: clamp(2rem, 1.5rem + 3vw, 4.5rem) clamp(2.5rem, 2rem + 3vw, 4.5rem); }
 .pmc-ihero__grid { display: grid; gap: 2rem; align-items: center; }
 @media (min-width: 900px) { .pmc-ihero__grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
-.pmc-ihero__title { margin-top: 0.75rem; font-family: var(--pm-font-display); font-weight: 300; font-size: clamp(2.75rem, 1.8rem + 4.5vw, 5.25rem); line-height: 0.98; letter-spacing: -0.03em; font-variation-settings: 'opsz' 144; text-wrap: balance; }
+.pmc-ihero__title { margin-top: 0.75rem; font-family: var(--pm-font-display); text-wrap: balance; font-size: var(--pm-t-display); font-weight: 300; line-height: 1.02; letter-spacing: -0.025em; font-variation-settings: 'opsz' 144; }
 .pmc-ihero__banks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
 .pmc-ihero__deck { display: flex; justify-content: center; padding-top: 1rem; }
 @media (max-width: 899px) { .pmc-ihero__deck { display: none; } }
@@ -47,12 +47,12 @@
 .pmc-facet__select select { min-height: 2.75rem; padding: 0 2.25rem 0 0.9rem; border-radius: var(--pm-r-pill); font-size: 0.875rem; color: rgb(var(--pm-fg)); background: rgb(var(--pm-raised)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236B6256' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 0.9rem center; box-shadow: inset 0 0 0 1px rgb(var(--pm-rule-strong)); appearance: none; -webkit-appearance: none; border: 0; }
 .pm-sheet .pmc-facet--row { display: grid; }
 .pmc-sheet__foot { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.25rem -1.25rem -1.25rem; padding: 0.9rem 1.25rem max(0.9rem, env(safe-area-inset-bottom)); background: rgb(var(--pm-bg)); border-top: 1px solid rgb(var(--pm-rule)); }
-.pmc-sheet__foot .pmc-wbtn { min-width: 11rem; }
+.pmc-sheet__foot .pm-wbtn { min-width: 11rem; }
 
 /* Bank groups and the grid */
 .pmc-wallgroups { display: grid; gap: clamp(3rem, 2rem + 3vw, 4.5rem); margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
 .pmc-bankgroup__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; padding-bottom: 0.8rem; border-bottom: 2px solid var(--accent-solid); }
-.pmc-bankgroup__title { font-family: var(--pm-font-display); font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); font-weight: 400; line-height: 1.1; }
+.pmc-bankgroup__title { font-family: var(--pm-font-display); font-size: var(--pm-t-h3); font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; }
 .pmc-bankgroup__n { font-size: 0.875rem; color: rgb(var(--pm-fg-muted)); }
 .pmc-bankgroup__link { margin-left: auto; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.75rem; font-size: 0.8125rem; font-weight: 600; color: var(--accent-text); }
 @media (max-width: 520px) { .pmc-bankgroup__link { margin-left: 0; width: 100%; min-height: 2rem; } }
@@ -96,7 +96,7 @@
   .pmc-tile__words { display: none; }
   .pmc-tile__ratio { display: inline; }
   .pmc-tile__actions { flex-wrap: wrap; gap: 0.25rem; }
-  .pmc-tile .pmc-wbtn-tile { min-width: 0; padding: 0 0.7rem; }
+  .pmc-tile .pm-wbtn[data-size='tile'] { min-width: 0; padding: 0 0.7rem; }
 }
 
 .pmc-empty { margin-top: 3rem; padding: 2.5rem 1.5rem; border-radius: var(--pm-r-lg); text-align: center; background: rgb(var(--pm-raised)); box-shadow: inset 0 0 0 1px rgb(var(--pm-rule)); }
@@ -112,7 +112,7 @@
 .pmc-tray__cards { display: flex; }
 .pmc-tray__cards li + li { margin-left: -0.9rem; }
 .pmc-tray__text { flex: 1; min-width: 0; font-size: 0.8125rem; font-weight: 600; }
-.pmc-tray .pmc-wbtn { min-width: 0; min-height: 2.75rem; padding: 0 1.1rem; }
+.pmc-tray .pm-wbtn { min-width: 0; min-height: 2.75rem; padding: 0 1.1rem; }
 
 /* ---------------- Bank pages ---------------- */
 .pmc-bhero { overflow: hidden; padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(3rem, 2rem + 4vw, 5rem); }

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useId, useMemo, useState, type CSSProperties } from 'react'
 import {
-  allocate, describeRatio, formatDate, formatNumber, minimumPills, ratioText, termsAt, timePill, transfer, unitWord,
+  allocate, describeRatio, formatDate, formatNumber, minimumPills, ratioText, termsAt, transfer, unitWord,
   type Route, type TransferResult, type When,
 } from '@/lib/guide/calc'
 import { data } from '@/lib/guide/client-data'
@@ -17,6 +17,7 @@ import { StatusMark, UnconfirmedNote } from '../ui/StatusMark'
 import '../ui/charts.css'
 import { useCardPage } from './CardPageState'
 import { limitText, routeAllowanceLines, routeSections, sectionAllowance, unconfirmedRoutes, type RouteSection } from './facts'
+import { ArrivalText } from '../ui/terms'
 
 const MAX_SPLIT = 3
 
@@ -40,8 +41,13 @@ function minimumText(route: Route, pointsName: string): string | null {
 }
 
 /** One route: a compact physical row that opens into its boarding pass. */
-function RouteRow({ route, result, when, pointsName, cardName, split, sharedChange }: {
+function RouteRow({ route, result, when, pointsName, cardName, split, sharedChange, open, onToggle, col }: {
   sharedChange?: boolean
+  /** One pass open per list; an open row spans both columns so its pass never leaves a blank column beside it. */
+  open: boolean
+  onToggle: () => void
+  /** The column the row sits in when closed (0 left, 1 right): its title line stays there when it opens. */
+  col: 0 | 1
   route: Route
   result: TransferResult
   when: When
@@ -49,7 +55,6 @@ function RouteRow({ route, result, when, pointsName, cardName, split, sharedChan
   cardName: string
   split?: { on: boolean; checked: boolean; disabled: boolean; toggle: () => void }
 }) {
-  const [open, setOpen] = useState(false)
   const id = useId()
   const p = data.programme(route.programme)
   const terms = termsAt(data, route, when)
@@ -59,11 +64,10 @@ function RouteRow({ route, result, when, pointsName, cardName, split, sharedChan
   const after = route.change && when === 'today' ? transfer(data, result.card, route.programme, result.asked, route.change.effective) : null
   const unit = unitWord(route.kind, result.miles)
   const accent = p ? programmeAccent(p) : undefined
-  const time = timePill(route.time)
   const mins = minimumPills(route.min)
   const minText = minimumText(route, pointsName)
   return (
-    <li className="pmc-row pm-accent" data-open={open ? 'true' : 'false'} style={accent ? ({ '--accent': accent } as CSSProperties) : undefined}>
+    <li className="pmc-row pm-accent" data-open={open ? 'true' : 'false'} data-col={col} style={accent ? ({ '--accent': accent } as CSSProperties) : undefined}>
       <div className="pmc-row__line">
         {split?.on ? (
           <label className="pmc-row__pick">
@@ -71,7 +75,7 @@ function RouteRow({ route, result, when, pointsName, cardName, split, sharedChan
             <span className="pm-sr">Include {p?.name} in the split</span>
           </label>
         ) : null}
-        <button type="button" className="pmc-row__btn" aria-expanded={open} aria-controls={`${id}-pass`} onClick={() => setOpen((o) => !o)}>
+        <button type="button" className="pmc-row__btn" aria-expanded={open} aria-controls={`${id}-pass`} onClick={onToggle}>
           <span className="pmc-row__mark"><ProgrammeMark slug={route.programme} size={30} kind={route.kind} /></span>
           <span className="pmc-row__name">
             <span className="pmc-row__title">{p?.name ?? route.programme}</span>
@@ -127,8 +131,7 @@ function RouteRow({ route, result, when, pointsName, cardName, split, sharedChan
                 <span className="pmc-pass__exact">{minText ?? 'None stated'}</span>
               </PassField>
               <PassField label="Transfer time">
-                {time ? <Pills pills={[time]} /> : null}
-                <span className="pmc-pass__exact">{route.time ?? 'Not stated'}</span>
+                <ArrivalText time={route.time} />
               </PassField>
               {route.fee ? <PassField label="Fee">{route.fee}</PassField> : null}
             </div>
@@ -151,6 +154,7 @@ function SectionView({ section, card, cardName, pointsName, points, when }: {
 }) {
   const allowance = sectionAllowance(data, card, section, when)
   const canSplit = section.kind === 'allowance' && section.routes.length >= 2 && Boolean(allowance)
+  const [openRow, setOpenRow] = useState<string | null>(null)
   const [splitOn, setSplitOn] = useState(false)
   const [picked, setPicked] = useState<string[]>([])
   const [rawAmounts, setAmounts] = useState<Record<string, number>>({})
@@ -279,9 +283,12 @@ function SectionView({ section, card, cardName, pointsName, points, when }: {
       ) : null}
 
       <ul className="pmc-rows">
-        {section.routes.map((r) => (
+        {section.routes.map((r, i) => (
           <RouteRow
             key={r.id}
+            open={openRow === r.id}
+            onToggle={() => setOpenRow((o) => (o === r.id ? null : r.id))}
+            col={(i % 2) as 0 | 1}
             route={r}
             result={results.get(r.programme) as TransferResult}
             when={when}

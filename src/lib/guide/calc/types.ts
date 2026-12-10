@@ -81,6 +81,8 @@ export interface ClientBank {
 export interface ClientCard {
   slug: string
   name: string
+  /** The name for sentences and tight spaces ("HDFC Infinia"), from the data build. */
+  shortName: string
   bank: string
   pointsName: string
   /** True when public/card-art/<slug>.svg exists. */

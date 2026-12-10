@@ -37,7 +37,7 @@ function ReachRow({ r, hasBalances, when, rank }: { r: ProgrammeReach; hasBalanc
         <div className="min-w-0">
           <p className="wl-row__name"><Link href={`/programs/${p.slug}`}>{p.name}</Link></p>
           <p className="wl-row__via">
-            {best && bestCard ? <>Best via {bestCard.name} at <span className="pm-num">{ratioText(best.ratio!)}</span></> : 'No confirmed or reported rate'}
+            {best && bestCard ? <>Best via {bestCard.shortName} at <span className="pm-num">{ratioText(best.ratio!)}</span></> : 'No confirmed or reported rate'}
             {' '}<StatusMark tier={r.tier} compact />
             {best?.changed && when !== 'today' ? <span className="wl-pill">New rate from {formatDate(when)}</span> : null}
           </p>
@@ -78,7 +78,7 @@ function ReachRow({ r, hasBalances, when, rank }: { r: ProgrammeReach; hasBalanc
                       <CardObject card={card} size="xs" tilt={false} shadow={false} />
                       <div className="min-w-0">
                         <p>
-                          <strong className="font-semibold">{card.name}</strong> sends <span className="pm-num">{formatNumber(c.points)}</span> {card.pointsName}
+                          <strong className="font-semibold">{card.shortName}</strong> sends <span className="pm-num">{formatNumber(c.points)}</span> {card.pointsName}
                           {' '}→ <span className="pm-num">{formatNumber(c.miles)}</span> {unitWord(p.kind, c.miles)}
                           {c.result.ratio ? <span className="text-fg-muted"> at {ratioText(c.result.ratio)}</span> : null}
                         </p>
@@ -94,14 +94,14 @@ function ReachRow({ r, hasBalances, when, rank }: { r: ProgrammeReach; hasBalanc
                   return card ? (
                     <li key={x.card} className="wl-explain__line">
                       <CardObject card={card} size="xs" tilt={false} shadow={false} />
-                      <p><strong className="font-semibold">{card.name}</strong> at <span className="pm-num">{ratioText(x.ratio!)}</span> <StatusMark tier={x.tier} compact /></p>
+                      <p><strong className="font-semibold">{card.shortName}</strong> at <span className="pm-num">{ratioText(x.ratio!)}</span> <StatusMark tier={x.tier} compact /></p>
                     </li>
                   ) : null
                 })}
             {quiet.map((x) => (
               <li key={`q-${x.card}`} className="wl-explain__line">
                 <span className="wl-explain__blank" aria-hidden />
-                <p className="text-fg-soft"><strong className="font-semibold text-fg">{data.card(x.card)?.name}</strong>: <StatusMark tier="unconfirmed" compact /> {x.status === 'unclear' ? 'The announced change does not say whether this partner stays; no number after it.' : 'We could not confirm this route, so it gives no number.'}</p>
+                <p className="text-fg-soft"><strong className="font-semibold text-fg">{data.card(x.card)?.shortName}</strong>: <StatusMark tier="unconfirmed" compact /> {x.status === 'unclear' ? 'The announced change does not say whether this partner stays; no number after it.' : 'We could not confirm this route, so it gives no number.'}</p>
               </li>
             ))}
           </ul>
@@ -140,7 +140,7 @@ export function PointsBecome({ reach, hasBalances, dates, when, onWhen, balanceN
     <div>
       <div className="wl-become__head">
         <div className="max-w-[40rem]">
-          <p className="pm-label text-accent">Within every cap</p>
+          <p className="pm-eyebrow">Within every cap</p>
           <h2 id="become-h" className="mt-3 font-display text-g-h1 font-light text-fg">What {hasBalances ? 'the points' : 'the cards'} become</h2>
           <p className="mt-4 text-g-body text-fg-soft">
             {hasBalances
@@ -148,7 +148,7 @@ export function PointsBecome({ reach, hasBalances, dates, when, onWhen, balanceN
               : 'Every programme these cards reach, best rate first. Add a balance to any card to see the miles that arrive, within every cap.'}
             {balanceNote ? <span className="mt-2 block text-[0.875rem] text-fg-muted">{balanceNote}</span> : null}
           </p>
-          {!hasBalances && onEnterBalances ? <button type="button" className="wl-btn wl-btn--ghost mt-5" onClick={onEnterBalances}>Enter balances</button> : null}
+          {!hasBalances && onEnterBalances ? <button type="button" className="pm-btn pm-btn--ghost mt-5" onClick={onEnterBalances}>Enter balances</button> : null}
         </div>
         {dates.length ? (
           <div className="wl-become__when">
@@ -179,7 +179,7 @@ export function PointsBecome({ reach, hasBalances, dates, when, onWhen, balanceN
       )}
 
       {filter === 'best' && ranked.length > BEST_COUNT ? (
-        <button type="button" className="wl-btn wl-btn--ghost mt-6" aria-expanded={all} onClick={() => setAll((a) => !a)}>
+        <button type="button" className="pm-btn pm-btn--ghost mt-6" aria-expanded={all} onClick={() => setAll((a) => !a)}>
           {all ? `Show the best ${formatNumber(BEST_COUNT)}` : `Show all ${formatNumber(ranked.length)} in reach`}
         </button>
       ) : null}

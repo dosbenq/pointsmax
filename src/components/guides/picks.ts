@@ -5,11 +5,11 @@
 // the browser when the reader changes the target or the date.
 
 import {
-  allowancesFor, allowancesForCard, bankShortName, pointsNeeded, reachTarget, termsAt, transfer, maxDays,
+  allowancesFor, allowancesForCard, bankShortName, reachCount, reachPhrase, pointsNeeded, reachTarget, termsAt, transfer, maxDays,
   type Allowance, type ClientCard, type DataIndex, type Need, type Ratio, type Route, type Tier, type When,
 } from '@/lib/guide/calc'
 import { fractionWords } from './changes'
-import { allowanceText, formatDate, formatNumber, perPoint, periodCount, ratioText, unitWord } from '@/lib/guide/calc/format'
+import { allowanceText, formatDate, perPoint, periodCount, ratioText, unitWord } from '@/lib/guide/calc/format'
 
 /** Cards that stand for "every other card of the bank": listed in tables, never picked. */
 export function isCatchAll(slug: string): boolean {
@@ -167,8 +167,11 @@ export function reachVerdict(index: DataIndex, need: Need, route: Route, card: s
 
 export interface FamilyRow {
   card: ClientCard
-  /** Programmes with a number on this date. */
+  /** Programmes the card reaches (an announced change that leaves a partner unstated does not remove it). */
   programmes: number
+  /** Of those, programmes an announced change leaves without a stated rate on this date. */
+  unstated: number
+  /** Airline and hotel programmes with a number on this date. */
   airlines: number
   hotels: number
   /** 'A' when the card's partners come in groups and the comparison is on Group A airlines. */
@@ -208,9 +211,11 @@ export function familyRows(index: DataIndex, cards: string[], when: When, points
       .sort((a, b) => (a.group ?? 'Z').localeCompare(b.group ?? 'Z'))
     const onTop = top ? allowancesFor(top, slug, termsAt(index, top, when).caps).find((a) => a.counts === 'card_points') ?? null : null
     const change = index.routesForCard(slug).map((r) => r.change?.effective).filter((d): d is string => Boolean(d)).sort()[0] ?? null
+    const reach = reachCount(index, slug, when)
     return [{
       card,
-      programmes: new Set(routes.map((r) => r.programme)).size,
+      programmes: reach.programmes,
+      unstated: reach.unstated,
       airlines: airAll.length,
       group: grouped ? 'A' : null,
       hotels: routes.filter((r) => r.kind === 'hotel').length,
@@ -250,8 +255,17 @@ function familyJob(r: FamilyRow, i: number, ctx: { when: When; asOf: string; use
   if (!ctx.used.has('best-rate') && r.best && perPoint(r.best.ratio) === bestRate && rates.filter((x) => x === bestRate).length === 1) return { id: 'best-rate', label: 'Best rate to airlines' }
   if (ctx.when === 'today' && r.change && r.change > ctx.asOf) return { id: 'changes', label: `Rates change ${formatDate(r.change)}` }
   if (!ctx.used.has('widest-reach') && r.programmes === ctx.maxReach) return { id: 'widest-reach', label: 'Widest reach' }
-  return { id: 'rate', label: r.best ? `${ratioText(r.best.ratio)} to ${r.group ? `Group ${r.group}` : 'airlines'}` : 'No airline rate' }
+  const amounts = ctx.rows.map((x) => x.bestAllowance?.amount ?? -1)
+  const most = Math.max(...amounts)
+  if (!ctx.used.has('biggest-allowance') && r.bestAllowance && r.bestAllowance.amount === most && amounts.filter((x) => x === most).length === 1) return { id: 'biggest-allowance', label: 'Biggest allowance' }
+  // Otherwise its place, which the verdict beside it explains (the rate is in the verdict, so the label does not repeat it).
+  if (!r.best) return { id: 'rate', label: 'No airline rate' }
+  const place = new Set(ctx.rows.map((x) => x.fullYear ?? -1).filter((v) => v > (r.fullYear ?? -1))).size + 1
+  if (place === 1) return { id: 'rate', label: 'Also the most miles a year' }
+  return { id: 'rate', label: `${PLACE[place] ?? 'Next'} most miles a year` }
 }
+
+const PLACE: Record<number, string> = { 2: 'Second', 3: 'Third', 4: 'Fourth', 5: 'Fifth', 6: 'Sixth', 7: 'Seventh', 8: 'Eighth' }
 
 function familyVerdict(index: DataIndex, r: FamilyRow, ctx: { when: When; asOf: string; job: JobId }): string {
   const a = r.bestAllowance
@@ -267,7 +281,7 @@ function familyVerdict(index: DataIndex, r: FamilyRow, ctx: { when: When; asOf: 
   }
   if (ctx.job === 'most-miles') return `${rate} to its ${airlines} and ${capLine}: the most airline miles a year of any card here.`
   if (ctx.job === 'best-rate') return `${rate}, the best airline rate in the family, within ${capLine}.`
-  if (ctx.job === 'widest-reach') return `Reaches ${formatNumber(r.programmes)} programmes, the most in the family, at ${rate} to its ${airlines}.`
+  if (ctx.job === 'widest-reach') return `Reaches ${reachPhrase(r)}, the most in the family, at ${rate} to its ${airlines}.`
   return `${rate} to its ${airlines}, within ${capLine}.`
 }
 

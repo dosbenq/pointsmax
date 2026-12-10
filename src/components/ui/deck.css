@@ -33,6 +33,8 @@
   .pm-deck:hover .pm-deck__card { transform: rotate(calc(var(--off) * var(--spread) * 1.25)) translate3d(calc(var(--off) * var(--cw) * 0.16), calc(var(--abs) * var(--cw) * 0.02), 0); }
   .pm-deck:hover .pm-deck__card:hover:not([data-selected='true']) { transform: rotate(calc(var(--off) * var(--spread) * 1.25)) translate3d(calc(var(--off) * var(--cw) * 0.16), calc(var(--cw) * -0.12), 0); }
   .pm-deck:hover .pm-deck__card[data-selected='true'] { transform: rotate(calc(var(--off) * var(--spread) * 0.5)) translate3d(calc(var(--off) * var(--cw) * 0.16), calc(var(--cw) * -0.3), 0); }
+  /* The card under the pointer comes to the front, so a card at the edge of the fan is as easy to hit as the middle one. */
+  .pm-deck:hover .pm-deck__card:hover { z-index: calc(var(--n) + 2) !important; }
 }
 .pm-deck__card:focus-visible { outline-offset: 6px; }
 

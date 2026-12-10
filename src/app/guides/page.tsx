@@ -39,7 +39,7 @@ function Tile({ guide, buildDate }: { guide: Guide; buildDate: string }) {
       <div className="pm-g-tile__body">
         <p className="pm-g-tile__eyebrow">
           {guide.category}
-          {guide.change ? <StatusChip effective={guide.change.effective} buildDate={buildDate} className="pm-chip-status" /> : null}
+          {guide.change ? <StatusChip effective={guide.change.effective} buildDate={buildDate} /> : null}
         </p>
         <h3 className="pm-g-tile__title">{guide.title}</h3>
         <p className="pm-g-tile__dek">{guide.dek}</p>
@@ -76,7 +76,7 @@ export default function GuidesIndexPage() {
             <Link href={`/guides/${lead.slug}`} className="pm-g-tile pm-g-feature pm-accent" style={accentStyle(accentOf(lead))} data-surface="paper">
               <div className="pm-g-tile__stage rounded-[var(--pm-r-md)]"><GuideScene guide={lead} size="hero" /></div>
               <div className="pm-g-tile__body">
-                <p className="pm-g-tile__eyebrow">Changing soon <StatusChip effective={lead.change!.effective} buildDate={buildDate} className="pm-chip-status" /></p>
+                <p className="pm-g-tile__eyebrow">Changing soon <StatusChip effective={lead.change!.effective} buildDate={buildDate} /></p>
                 <h2 className="pm-g-tile__title !text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)]">{lead.title}</h2>
                 <p className="pm-g-tile__dek !text-[1rem]">{lead.dek}</p>
                 <p className="pm-g-tile__go">Read the guide <span aria-hidden>→</span></p>

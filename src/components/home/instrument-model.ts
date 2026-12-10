@@ -4,7 +4,7 @@
 // limit them. Pure: every number comes from calc/transfer.
 
 import {
-  allowancesForCard, changeDates, transfer, type Allowance, type ClientProgramme, type DataIndex, type TransferResult, type When,
+  allowancesForCard, changeDates, headlineRank, transfer, type Allowance, type HeadlineRole, type ClientProgramme, type DataIndex, type TransferResult, type When,
 } from '@/lib/guide/calc'
 import { allowanceScope, allowanceText, capUnit, formatNumber } from '@/lib/guide/calc/format'
 import { bankShortName } from '@/lib/guide/calc/read'
@@ -63,11 +63,15 @@ export interface Board {
   when: When
   groups: BoardGroup[]
   shared: SharedAllowance[]
-  /** The row to open first: the most miles in one airline programme (hotels only when no airline route moves anything). */
+  /** The row to open first and lead the hero with, by the engine's headline rule (an alliance airline first; see headlineRank). */
   best: BoardRow | null
+  /** What the best row is the most of. */
+  bestRole: HeadlineRole | null
   /** Destinations with a number, and all destinations. */
   numbered: number
   total: number
+  /** Destinations an announced change leaves without a stated rate on this date (still reached; never shown as lost). */
+  unstated: number
 }
 
 const TIER_RANK = { confirmed: 0, reported: 1, unconfirmed: 2 } as const
@@ -94,12 +98,6 @@ function rowOrder(a: BoardRow, b: BoardRow): number {
     || name(a.programme).localeCompare(name(b.programme))
 }
 
-/** Best of a list: most units; at equal units confirmed beats reported (never the other way round). */
-function bestOf(rows: BoardRow[]): BoardRow | null {
-  const moving = rows.filter((r) => r.numbered && r.result.miles > 0)
-  return [...moving].sort((a, b) => b.result.miles - a.result.miles || TIER_RANK[a.result.tier ?? 'unconfirmed'] - TIER_RANK[b.result.tier ?? 'unconfirmed'] || name(a.programme).localeCompare(name(b.programme)))[0] ?? null
-}
-
 /**
  * Every destination of a card for `points` on `when`. Each row is the
  * transfer on its own (as if it were the only one this period), so a shared
@@ -122,9 +120,9 @@ export function buildBoard(index: DataIndex, card: string, points: number, when:
     }]
   })
   const groups = GROUP_ORDER.map((id) => ({ id, title: GROUP_TITLE[id], rows: rows.filter((r) => accentGroup(r.programme) === id).sort(rowOrder) })).filter((g) => g.rows.length > 0)
-  const airlines = rows.filter((r) => r.programme.kind === 'airline')
-  const best = bestOf(airlines) ?? bestOf(rows)
-  return { card, points, when, groups, shared, best, numbered: rows.filter((r) => r.numbered).length, total: rows.length }
+  const head = headlineRank(index, rows.map((r) => r.result))
+  const best = head ? rows.find((r) => r.result === head.result) ?? null : null
+  return { card, points, when, groups, shared, best, bestRole: head?.role ?? null, numbered: rows.filter((r) => r.numbered).length, total: rows.length, unstated: rows.filter((r) => r.result.status === 'unclear').length }
 }
 
 /** What cut the transfer down, in plain words, with the exact terms. Null when every point moved. */
@@ -213,7 +211,7 @@ export function instrumentQuery(input: InstrumentInput, example: InstrumentInput
 export function shortCardName(name: string, bankName: string): string {
   const short = bankShortName(bankName)
   const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const banks = [bankName, short, 'American Express'].filter(Boolean).map(esc).join('|')
+  const banks = [bankName, short, short.split(' ')[0], 'American Express', 'Amex'].filter((b) => b && b.length >= 3).map(esc).join('|')
   const rest = name
     .split(' / ')[0]
     .replace(new RegExp(`^(${banks})\\s+`, 'i'), '')
@@ -221,7 +219,8 @@ export function shortCardName(name: string, bankName: string): string {
     .replace(/\s+Credit Card$/i, '')
     .replace(/\s+Edition$/i, '')
     .trim()
-  return rest.length >= 3 ? rest : name
+  // Too short or a bare capitalised word ("Gold", "Air+", "MILES") reads better with the bank.
+  return rest.length >= 5 && !/^[A-Z+]+$/.test(rest) ? rest : name
 }
 
 
@@ -233,7 +232,10 @@ export const SENTENCE_FIT_CHARS = 76
  * height: the height a sentence needs grows with its length times the square
  * of the type size, so a longer sentence is set smaller by the square root.
  */
-export function sentenceFit(text: string): number {
+export function sentenceFit(text: string, fits: number = SENTENCE_FIT_CHARS): number {
   const n = text.length
-  return n <= SENTENCE_FIT_CHARS ? 1 : Math.round(Math.sqrt(SENTENCE_FIT_CHARS / n) * 1000) / 1000
+  return n <= fits ? 1 : Math.round(Math.sqrt(fits / n) * 1000) / 1000
 }
+
+/** On a phone the sentence reserves three lines: this length fills them (the example, 72 characters, takes three at 390px). */
+export const SENTENCE_FIT_CHARS_PHONE = 74

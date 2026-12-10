@@ -54,9 +54,9 @@ export default function ChangesPage() {
   return (
     <GuideShell sample={false} current="/changes" surface="night">
       <Surface tone="night" pad="tight" className="overflow-hidden">
-        <Container className="grid gap-12 pb-6 pt-6 md:grid-cols-[1.3fr_1fr] md:gap-16 md:pt-10">
-          <div>
-            <p className="pm-label text-accent">Changes</p>
+        <Container className="grid grid-cols-[minmax(0,1fr)] gap-12 pb-6 pt-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-16 md:pt-10">
+          <div className="min-w-0">
+            <p className="pm-eyebrow">Changes</p>
             <h1 className="mt-5 max-w-[40rem] font-display text-g-h1 font-light text-fg [font-variation-settings:'opsz'_144]">What is changing, and what it does to your points.</h1>
             <p className="mt-6 max-w-[36rem] text-g-lead text-fg-soft">
               {view.events.length
@@ -64,7 +64,7 @@ export default function ChangesPage() {
                 : <>No bank we track has announced a change. Rates checked {formatDate(RATES_CHECKED)}.</>}
             </p>
             {transfers.length ? (
-              <div className="mt-8 max-w-[38rem]">
+              <div className="mt-8 min-w-0 max-w-[38rem]">
                 <ForYourCards buildDate={buildDate} events={view.events.map((e) => ({ id: e.id, effective: e.effective, cards: e.cards, label: KIND_LABEL[e.kind] }))} />
               </div>
             ) : null}
@@ -86,7 +86,7 @@ export default function ChangesPage() {
                     <div>
                       <p className="flex flex-wrap items-center gap-3">
                         <span className="pm-timeline__date">{formatDate(d.date)}</span>
-                        <StatusChip effective={d.date} buildDate={buildDate} className="pm-chip-status" />
+                        <StatusChip effective={d.date} buildDate={buildDate} />
                       </p>
                       <ul className="pm-timeline__items">
                         {d.events.map((e) => <li key={e.id}><a href={`#${e.id}`}>{eventLabel(data, e)}</a></li>)}
@@ -115,7 +115,7 @@ export default function ChangesPage() {
                 <div>
                   <p className="flex flex-wrap items-center gap-3">
                     <span className="pm-label">{KIND_LABEL[e.kind]}</span>
-                    <StatusChip effective={e.effective} buildDate={buildDate} className="pm-chip-status" />
+                    <StatusChip effective={e.effective} buildDate={buildDate} />
                   </p>
                   <h2 id={`${e.id}-h`} className="mt-3 max-w-[40rem] font-display text-g-h2 text-fg"><Headline e={e} buildDate={buildDate} /></h2>
                   {e.text ? <p className="mt-3 max-w-[40rem] text-g-body text-fg-soft">{e.text}</p> : null}
@@ -145,7 +145,7 @@ export default function ChangesPage() {
                   <li key={e.id} id={e.id} className="pm-notice scroll-mt-24">
                     <Link href={`/cards/${card.slug}`} className="pm-co-host block" aria-label={card.name}><CardObject card={card} size="sm" tilt={false} /></Link>
                     <div>
-                      <p className="pm-notice__meta"><span className="pm-notice__kind">{KIND_LABEL[e.kind]}</span><StatusChip effective={e.effective} buildDate={buildDate} className="pm-chip-status" /></p>
+                      <p className="pm-notice__meta"><span className="pm-notice__kind">{KIND_LABEL[e.kind]}</span><StatusChip effective={e.effective} buildDate={buildDate} /></p>
                       <h3 className="pm-notice__title"><Headline e={e} buildDate={buildDate} /></h3>
                       <p className="pm-notice__text">{e.text}</p>
                     </div>

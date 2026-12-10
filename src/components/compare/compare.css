@@ -1,7 +1,7 @@
 /* Compare: each side keeps one colour (--side, from --pm-side-a|b|c) down the whole page. */
 .cx-wrap { width: 100%; max-width: var(--pm-max); margin: 0 auto; padding: 0 var(--pm-gutter); }
 .cx-hero { padding-top: clamp(2rem, 1.2rem + 3vw, 4rem); }
-.cx-hero__title { margin-top: 1rem; font-family: var(--pm-font-display); font-weight: 300; font-size: clamp(2.75rem, 1.5rem + 4.6vw, 5.25rem); line-height: 1.02; letter-spacing: -0.02em; color: rgb(var(--pm-fg)); font-variation-settings: 'opsz' 144; }
+.cx-hero__title { margin-top: 1rem; font-family: var(--pm-font-display); color: rgb(var(--pm-fg)); font-size: var(--pm-t-display); font-weight: 300; line-height: 1.02; letter-spacing: -0.025em; font-variation-settings: 'opsz' 144; }
 .cx-hero__intro { margin-top: 1rem; max-width: 40rem; font-size: 1.125rem; line-height: 1.6; color: rgb(var(--pm-fg-soft)); }
 
 html[data-compare-pending] .cx { visibility: hidden; }
@@ -100,7 +100,7 @@ html[data-compare-pending] .cx { visibility: hidden; }
 
 /* ---- The table ---- */
 .cx-table-band { padding: clamp(2.5rem, 1.5rem + 3vw, 4rem) 0 clamp(3rem, 2rem + 3vw, 5rem); }
-.cx-h2 { margin-top: 0.6rem; font-family: var(--pm-font-display); font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem); line-height: 1.1; color: rgb(var(--pm-fg)); }
+.cx-h2 { margin-top: 0.6rem; font-family: var(--pm-font-display); color: rgb(var(--pm-fg)); font-size: var(--pm-t-h2); font-weight: 360; line-height: 1.08; letter-spacing: -0.018em; font-variation-settings: 'opsz' 144; }
 .cx-intro { margin-top: 0.6rem; max-width: 46rem; font-size: 0.9375rem; line-height: 1.6; color: rgb(var(--pm-fg-soft)); }
 .cx-group { margin-top: 2.25rem; scroll-margin-top: 9rem; }
 .cx-group__title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(var(--pm-fg-soft)); }

@@ -140,13 +140,68 @@ export function AnatomyPanel({ title, sentence, rows, className }: {
 }
 
 /** The distinct surface that states what every pick below is chasing: "80,000 KrisFlyer miles". */
-export function TargetBlock({ label = 'The target', target, note, children, accent, className }: { label?: string; target: ReactNode; note?: ReactNode; children?: ReactNode; accent?: string; className?: string }) {
+/**
+ * The one section header: a tracked eyebrow in the surface's accent, the
+ * section title on the shared scale, an optional lead, and an optional
+ * "see all" link that says where it goes. Every page's sections use it.
+ */
+export function SectionHead({ id, eyebrow, title, lead, action, as: Tag = 'h2', className }: {
+  id?: string
+  eyebrow?: ReactNode
+  title: ReactNode
+  lead?: ReactNode
+  action?: { href: string; label: ReactNode }
+  as?: 'h1' | 'h2'
+  className?: string
+}) {
   return (
-    <section className={cn('pm-target pm-accent', className)} style={accent ? ({ '--accent': accent } as CSSProperties) : undefined} aria-label={label}>
-      <p className="pm-label">{label}</p>
-      <div className="pm-target__value">{target}</div>
-      {note ? <p className="pm-target__note">{note}</p> : null}
-      {children}
+    <div className={cn('pm-sechead', className)}>
+      <div className="pm-sechead__text">
+        {eyebrow ? <p className="pm-eyebrow">{eyebrow}</p> : null}
+        <Tag id={id} className={Tag === 'h1' ? 'pm-display pm-sechead__title' : 'pm-h2 pm-sechead__title'}>{title}</Tag>
+        {lead ? <p className="pm-lead pm-sechead__lead">{lead}</p> : null}
+      </div>
+      {action ? <Link href={action.href} className="pm-sechead__action">{action.label} <span aria-hidden>→</span></Link> : null}
+    </div>
+  )
+}
+
+/**
+ * The Target block: one distinct surface that states what every result
+ * below is chasing ("I need 50,000 Aeroplan miles"). A ticket-like strip with
+ * the label (and an optional aside), then the emblem and title, the target
+ * figure, a note, and the controls. Tinted by the programme's accent on both
+ * surfaces. Used by programme pages and the "reach a programme" guides.
+ */
+export function TargetBlock({ label = 'The target', aside, title, titleId, media, target, note, children, accent, className }: {
+  label?: string
+  aside?: ReactNode
+  title?: ReactNode
+  titleId?: string
+  media?: ReactNode
+  target?: ReactNode
+  note?: ReactNode
+  children?: ReactNode
+  accent?: string
+  className?: string
+}) {
+  return (
+    <section className={cn('pm-target pm-accent', className)} style={accent ? ({ '--accent': accent } as CSSProperties) : undefined} aria-label={title ? undefined : label} aria-labelledby={title && titleId ? titleId : undefined}>
+      <div className="pm-target__strip">
+        <span className="pm-label pm-target__label">{label}</span>
+        {aside ? <span className="pm-target__aside">{aside}</span> : null}
+      </div>
+      <div className="pm-target__body">
+        {title ? (
+          <div className="pm-target__head">
+            {media ? <span className="pm-target__media">{media}</span> : null}
+            <h2 id={titleId} className="pm-target__title">{title}</h2>
+          </div>
+        ) : null}
+        {target ? <div className="pm-target__value">{target}</div> : null}
+        {note ? <p className="pm-target__note">{note}</p> : null}
+        {children}
+      </div>
     </section>
   )
 }

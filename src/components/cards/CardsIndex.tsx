@@ -11,7 +11,7 @@ import { StatusMark } from '../ui/StatusMark'
 import { TransitionLink } from '../ui/view-transitions'
 import '../ui/charts.css'
 import { EMPTY_FILTER, FIT_GROUPS, FIT_TITLE, filterFromQuery, filterToQuery, isEmptyFilter, passes, type CardFilter, type FitGroup, type IndexEntry, type SourceClass } from './facts'
-import { WalletButton } from './WalletButton'
+import { WalletButton } from '../ui/WalletButton'
 
 export interface IndexBank { slug: string; name: string; short: string; accent: string }
 export interface IndexProgramme { slug: string; name: string; group: FitGroup }
@@ -146,7 +146,7 @@ function Tile({ entry, card, accent, named, comparing, onCompare, compareFull }:
           <span>Compare</span>
           <span className="pm-sr"> {entry.name}</span>
         </label>
-        <WalletButton card={entry.slug} name={entry.name} variant="tile" />
+        <WalletButton card={entry.slug} name={entry.name} size="tile" />
       </div>
     </li>
   )
@@ -226,7 +226,7 @@ export function CardsIndex({ entries, cards, banks, programmes }: {
         <Facets filter={filter} set={setFilter} entries={entries} banks={banks} programmes={programmes} names={names} />
         <div className="pmc-sheet__foot">
           <button type="button" className="pmc-clear" onClick={() => setFilter({ ...EMPTY_FILTER, q: filter.q })} disabled={!active}>Clear filters</button>
-          <button type="button" className="pmc-wbtn" onClick={() => setSheet(false)}>Show {formatNumber(shown.length)} {shown.length === 1 ? 'card' : 'cards'}</button>
+          <button type="button" className="pm-btn" onClick={() => setSheet(false)}>Show {formatNumber(shown.length)} {shown.length === 1 ? 'card' : 'cards'}</button>
         </div>
       </Sheet>
 
@@ -260,7 +260,7 @@ export function CardsIndex({ entries, cards, banks, programmes }: {
               <button type="button" className="pmc-inline-link" onClick={() => setFilter(rescue.f)}>{rescue.label}</button> to see {formatNumber(rescue.n)} {rescue.n === 1 ? 'card' : 'cards'}.
             </p>
           ) : null}
-          <button type="button" className="pmc-ghost mt-4" onClick={() => setFilter(EMPTY_FILTER)}>Clear everything</button>
+          <button type="button" className="pm-btn pm-btn--ghost mt-4" onClick={() => setFilter(EMPTY_FILTER)}>Clear everything</button>
         </div>
       )}
 
@@ -271,7 +271,7 @@ export function CardsIndex({ entries, cards, banks, programmes }: {
           </ul>
           <p className="pmc-tray__text">{compare.length < 2 ? 'Pick one more card to compare' : `${formatNumber(compare.length)} cards picked`}</p>
           <button type="button" className="pmc-clear" onClick={() => setCompare([])}>Clear</button>
-          {compare.length >= 2 ? <Link href={`/compare?cards=${compare.join(',')}`} className="pmc-wbtn pmc-tray__go">Compare <span aria-hidden>→</span></Link> : null}
+          {compare.length >= 2 ? <Link href={`/compare?cards=${compare.join(',')}`} className="pm-btn pmc-tray__go">Compare <span aria-hidden>→</span></Link> : null}
         </div>
       </div>
     </div>

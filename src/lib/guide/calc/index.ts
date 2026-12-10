@@ -23,3 +23,4 @@ export {
   type BankStats, type Faq, type Overlap, type ProgrammeStats,
 } from './relations'
 export { PROSE_TOKEN, ProseError, fillProse, hasLooseDigits } from './prose'
+export { HEADLINE_LABEL, headlineRank, reachCount, reachPhrase, unstatedNote, type HeadlineRole, type ReachCount } from './reach'

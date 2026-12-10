@@ -122,3 +122,26 @@
     background-repeat: repeat-y;
   }
 }
+
+/* ---- Folded terms (PassFold) and the dense phone pass ---- */
+.pm-pass-fold__btn {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding: 0.35rem 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgb(var(--pm-fg-soft));
+}
+.pm-pass-fold__btn svg { transition: transform var(--pm-dur-ui) var(--pm-ease); }
+.pm-pass-fold[data-open='true'] .pm-pass-fold__btn svg { transform: rotate(180deg); }
+@container (max-width: 29.99rem) {
+  .pm-pass-fold__btn { display: inline-flex; }
+  .pm-pass-fold[data-open='false'] .pm-pass-fold__body { display: none; }
+  /* The stub becomes one strip: the number on the left, its notes beside it, no barcode. */
+  .pm-pass__stub { padding: 0.85rem 1.1rem 0.95rem; }
+  .pm-pass__stub > svg, .pm-pass__stub > .pma-barcode { display: none; }
+  .pm-pass__main { padding: 1rem 1.1rem 1.05rem; }
+  .pm-pass__header { margin-bottom: 0.7rem; padding-bottom: 0.6rem; }
+}

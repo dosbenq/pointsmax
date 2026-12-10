@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { transfer } from '@/lib/guide/calc'
 import { data } from '@/lib/guide/client-data'
 import {
-  EMPTY_FILTER, allianceFit, bankCardsByReach, bankHowItWorks, bankProgrammes, cardCharacter, filterFromQuery, filterToQuery, heroFigure, indexEntries,
+  EMPTY_FILTER, allianceFit, similarForPage, bankCardsByReach, bankHowItWorks, bankProgrammes, cardCharacter, filterFromQuery, filterToQuery, heroFigure, indexEntries,
   indexEntry, limitText, moreFaq, passes, routeSections, sectionAllowance, unconfirmedRoutes,
 } from './facts'
 
@@ -131,5 +131,21 @@ describe('index entries and filters', () => {
     const f = { ...EMPTY_FILTER, q: 'atlas', banks: ['axis', 'hdfc'], programme: 'singapore-krisflyer', groups: ['Star Alliance' as const], change: true, source: 'published' as const }
     expect(filterFromQuery(filterToQuery(f), { banks: data.banks.map((b) => b.slug), programmes: data.programmes.map((p) => p.slug) })).toEqual(f)
     expect(filterToQuery(EMPTY_FILTER)).toBe('')
+  })
+})
+
+describe('similarForPage()', () => {
+  it('leads with other banks and names identical siblings once', () => {
+    for (const card of ['axis-atlas', 'hdfc-infinia', 'sbi-card-miles-elite']) {
+      const bank = data.card(card)!.bank
+      const { shown, identicalSiblings } = similarForPage(data, card)
+      expect(shown.length).toBeLessThanOrEqual(6)
+      expect(data.card(shown[0].other)!.bank).not.toBe(bank)
+      for (const s of identicalSiblings) {
+        expect(data.card(s)!.bank).toBe(bank)
+        expect(shown.some((o) => o.other === s)).toBe(false)
+      }
+      expect(shown.some((o) => o.other.endsWith('other-eligible-cards'))).toBe(false)
+    }
   })
 })

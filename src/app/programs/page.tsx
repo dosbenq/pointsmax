@@ -42,10 +42,10 @@ export default function ProgrammesIndexPage() {
   const groupLines = Object.fromEntries(GROUP_ORDER.map((g) => [g, groupLine(g)]))
   const airlines = entries.filter((e) => e.kind === 'airline').length
   return (
-    <SiteShell current="/programs" surface="paper">
-      <Surface tone="paper" pad="none" className="pw-hero" aria-labelledby="pw-title">
+    <SiteShell current="/programs" surface="night">
+      <Surface tone="night" pad="none" className="pw-hero" aria-labelledby="pw-title">
         <Container>
-          <p className="pm-label">Programmes</p>
+          <p className="pm-eyebrow">Programmes</p>
           <h1 id="pw-title" className="pw-hero__title">Pick where you want to go</h1>
           <p className="pw-hero__intro">
             The {formatNumber(airlines)} airline and {formatNumber(entries.length - airlines)} hotel programmes Indian card points move to. Open one and tell it how many miles you need: it ranks every card that gets there, within its caps.

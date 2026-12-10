@@ -11,7 +11,8 @@
   border-radius: 2px;
   transition: border-color var(--pm-dur-2) linear;
 }
-.pm-points__field:focus-within { border-color: rgb(var(--pm-accent)); outline: none; }
+.pm-points__field:focus-within { border-color: rgb(var(--pm-accent)); }
+.pm-points__field:has(:focus-visible) { outline: var(--pm-focus-width) solid rgb(var(--pm-focus)); outline-offset: 6px; }
 .pm-points__input {
   min-width: 0;
   width: calc(var(--chars) * 0.6em + 0.1em);
@@ -32,6 +33,9 @@
 .pm-points[data-size='hero'] .pm-points__input { font-size: min(5.25rem, 13.5cqw); line-height: 1; }
 .pm-points__field { flex-wrap: wrap; row-gap: 0.15rem; }
 .pm-points[data-size='md'] .pm-points__input { font-size: 2.25rem; line-height: 1; }
+.pm-points[data-size='sm'] .pm-points__input { font-size: 1.375rem; line-height: 1.1; font-weight: 400; }
+.pm-points[data-size='sm'] .pm-points__unit { font-size: 0.8125rem; }
+.pm-points[data-size='sm'] .pm-points__stepper button { width: 2.5rem; height: 2.5rem; font-size: 1.05rem; }
 .pm-points__unit { font-size: 0.9375rem; color: rgb(var(--pm-fg-muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .pm-points__hint { font-size: 0.75rem; color: rgb(var(--pm-fg-muted)); }
 

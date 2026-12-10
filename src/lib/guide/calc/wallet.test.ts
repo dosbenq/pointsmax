@@ -53,7 +53,7 @@ describe('walletInsights()', () => {
   const ins = walletInsights(ix, wallet, { today })
 
   it('counts programmes in reach by kind', () => {
-    expect(ins.programmes).toEqual({ reached: 4, airlines: 3, hotels: 1, total: 7, totalAirlines: 5, totalHotels: 2 })
+    expect(ins.programmes).toEqual({ reached: 4, airlines: 3, hotels: 1, unstated: 0, total: 7, totalAirlines: 5, totalHotels: 2 })
   })
 
   it('covers alliances', () => {
@@ -165,12 +165,12 @@ describe('readWallet()', () => {
 
   it('uses the top two traits when neither leads by the heavy ratio, hotels included', () => {
     expect(HEAVY_RATIO).toBe(2)
-    expect(read(['plat']).headline).toBe('Oneworld and hotels, from a single Amex card.')
+    expect(read(['plat']).headline).toBe('Hotels and oneworld, from a single Amex card.')
   })
 
   it('words the gap by coverage threshold', () => {
     expect(COVERED_SHARE).toBe(0.5)
-    expect(read(['elite']).gap).toBe('Oneworld is covered; SkyTeam is out of reach.')
+    expect(read(['elite']).gap).toBe('The oneworld alliance is covered; SkyTeam is out of reach.')
     expect(read(['infinia']).gap).toBe('Star Alliance and hotels are covered; oneworld is out of reach.')
   })
 

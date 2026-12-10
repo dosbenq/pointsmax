@@ -50,7 +50,7 @@ export function GuideHero({ guide, buildDate }: { guide: Guide; buildDate: strin
           </nav>
           <p className="mt-4 flex flex-wrap items-center gap-3">
             <span className="pm-label text-accent">{guide.eyebrow}</span>
-            {guide.change ? <StatusChip effective={guide.change.effective} buildDate={buildDate} className="pm-chip-status" /> : null}
+            {guide.change ? <StatusChip effective={guide.change.effective} buildDate={buildDate} /> : null}
           </p>
           <h1 className="mt-4 max-w-[44rem] font-display text-g-h1 font-light text-fg [font-variation-settings:'opsz'_144]">{guide.title}</h1>
           <p className="mt-5 max-w-[38rem] text-g-lead text-fg-soft">{guide.dek}</p>

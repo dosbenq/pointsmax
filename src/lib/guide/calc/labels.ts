@@ -45,6 +45,22 @@ export function timePill(text: string | null): Pill | null {
   return { text: `Can take up to ${formatNumber(d)} days`, tone: 'caution' }
 }
 
+/**
+ * The bank's exact transfer time, to show beside the pill, or null when it
+ * would only repeat the pill ("Can take up to 21 days" beside "Up to 21
+ * days"). Kept when it adds something, such as "working days".
+ */
+export function exactTimeNote(text: string | null): string | null {
+  if (!text) return null
+  const pill = timePill(text)
+  if (!pill) return text
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
+  const words = norm(text).split(' ').filter((w) => !['up', 'to', 'can', 'take', 'takes', 'within', 'arrives', 'in', 'a', 'of'].includes(w))
+  const pillWords = new Set(norm(pill.text).split(' ').map((w) => (w === 'day' ? 'days' : w)))
+  const adds = words.filter((w) => !pillWords.has(w === 'day' ? 'days' : w))
+  return adds.length ? text : null
+}
+
 /** Minimums at or under which a transfer's minimum reads as small or modest (card points). */
 export const MIN_SMALL = 1_000
 export const MIN_MODEST = 2_500

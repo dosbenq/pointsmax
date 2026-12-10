@@ -117,6 +117,12 @@ export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000)
 }
 
+/** Whether an ISO date is still ahead of `today`, is today, or has passed. */
+export type ChangeStatus = 'ahead' | 'today' | 'past'
+export function changeStatus(effective: string, today: string): ChangeStatus {
+  return effective > today ? 'ahead' : effective === today ? 'today' : 'past'
+}
+
 /** "in 22 days", "tomorrow", "today", "22 days ago". */
 export function daysText(days: number): string {
   if (days === 0) return 'today'
