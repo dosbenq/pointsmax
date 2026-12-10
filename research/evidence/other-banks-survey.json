@@ -1,0 +1,108 @@
+[
+  {
+    "bank": "HSBC India",
+    "transfers_reported": true,
+    "cards_reported": [
+      "TravelOne"
+    ],
+    "official_host_needed": "www.hsbc.co.in",
+    "official_url_lead": "https://www.hsbc.co.in/credit-cards/",
+    "notes": "Search listings say TravelOne transfers to ~20 airline/hotel programmes, mostly 1:1 (BA, Qatar Privilege Club named). Aggregator-only; unverified."
+  },
+  {
+    "bank": "IndusInd Bank",
+    "transfers_reported": true,
+    "cards_reported": [
+      "Avios Visa Infinite (earns Avios directly)",
+      "EDGE Miles cards"
+    ],
+    "official_host_needed": "www.indusind.com",
+    "official_url_lead": "https://www.airindia.com/in/en/maharaja-club/partner-offers/indusind-bank-credit-cards.html",
+    "notes": "Search results show an Air India Maharaja Club partner page for IndusInd (min 100 Maharaja Points) and aggregator claims of EDGE Miles transfers at ~1:2. Also needs www.airindia.com. Unverified."
+  },
+  {
+    "bank": "IDFC FIRST Bank",
+    "transfers_reported": true,
+    "cards_reported": [
+      "unspecified"
+    ],
+    "official_host_needed": "www.idfcfirstbank.com",
+    "official_url_lead": "https://www.idfcfirstbank.com/credit-card",
+    "notes": "Search says points can be converted to air miles or travel vouchers; no partner ratios found. Unverified."
+  },
+  {
+    "bank": "RBL Bank",
+    "transfers_reported": true,
+    "cards_reported": [
+      "Lumiere (invite-only)",
+      "Nova"
+    ],
+    "official_host_needed": "www.rblbank.com",
+    "official_url_lead": "https://www.rblbank.com/",
+    "notes": "Aggregator claims 1:1 or 2:1 partner-mile conversion on invite-only cards; conflicting. Unverified."
+  },
+  {
+    "bank": "Federal Bank / Scapia",
+    "transfers_reported": false,
+    "cards_reported": [
+      "Scapia"
+    ],
+    "official_host_needed": "www.scapia.cc",
+    "official_url_lead": "https://www.scapia.cc/",
+    "notes": "Search shows coins/vouchers redemption; no airline transfer partners found. Federal host: www.federalbank.co.in. Unverified."
+  },
+  {
+    "bank": "AU Small Finance Bank",
+    "transfers_reported": "unclear",
+    "cards_reported": [],
+    "official_host_needed": "www.aubank.in",
+    "official_url_lead": "https://www.aubank.in/personal-banking/credit-cards",
+    "notes": "Nothing found in search results."
+  },
+  {
+    "bank": "Yes Bank",
+    "transfers_reported": "unclear",
+    "cards_reported": [],
+    "official_host_needed": "www.yesbank.in",
+    "official_url_lead": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards",
+    "notes": "Nothing found in search results."
+  },
+  {
+    "bank": "Standard Chartered India",
+    "transfers_reported": "unclear",
+    "cards_reported": [],
+    "official_host_needed": "www.sc.com",
+    "official_url_lead": "https://www.sc.com/in/credit-cards/",
+    "notes": "Not covered by search results; no evidence either way."
+  },
+  {
+    "bank": "Axis Bank (not on your list)",
+    "transfers_reported": "unclear",
+    "cards_reported": [
+      "Atlas",
+      "Magnus"
+    ],
+    "official_host_needed": "www.axisbank.com",
+    "official_url_lead": "https://www.axisbank.com/",
+    "notes": "Not searched deeply; blog consensus (from prior knowledge, unverified) is that Axis transfers to airline/hotel partners. campaign.axis.bank.in was seen blocked during page loads."
+  },
+  {
+    "bank": "HDFC Bank (not on your list)",
+    "transfers_reported": "unclear",
+    "cards_reported": [
+      "Infinia",
+      "Diners Club Black"
+    ],
+    "official_host_needed": "www.hdfcbank.com",
+    "official_url_lead": "https://www.hdfcbank.com/",
+    "notes": "Not searched; commonly reported via SmartBuy/airmiles, unverified."
+  },
+  {
+    "bank": "SBI Card (not on your list)",
+    "transfers_reported": "unclear",
+    "cards_reported": [],
+    "official_host_needed": "www.sbicard.com",
+    "official_url_lead": "https://www.sbicard.com/",
+    "notes": "Not searched; pics.sbicard.com appeared in blocked requests."
+  }
+]

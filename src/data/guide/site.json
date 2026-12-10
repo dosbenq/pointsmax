@@ -1,0 +1,39 @@
+{
+  "_comment": "Site-side ordering hints only. Facts live in banks/*.json and programs.json, written by research/build_guide_data.py.",
+  "bank_order": [
+    "hdfc",
+    "axis",
+    "amex-india",
+    "sbi-card",
+    "kotak",
+    "icici"
+  ],
+  "featured_cards": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black",
+    "hdfc-regalia-gold",
+    "axis-atlas",
+    "axis-magnus",
+    "axis-reserve",
+    "amex-india-platinum-travel",
+    "amex-india-membership-rewards-credit-card",
+    "amex-india-gold-charge",
+    "amex-india-platinum-charge",
+    "sbi-card-miles-elite",
+    "sbi-card-miles-prime",
+    "sbi-card-miles",
+    "kotak-air-plus",
+    "kotak-solitaire",
+    "icici-emeralde-private-metal"
+  ],
+  "guide_order": [
+    "axis-atlas-rate-change",
+    "cards-that-transfer-to-air-india-maharaja-club",
+    "hdfc-infinia-transfer-partners",
+    "amex-india-membership-rewards-partners",
+    "cards-that-transfer-to-krisflyer",
+    "avios-british-airways-qatar-finnair",
+    "hotel-transfers-marriott-accor-hilton-ihg",
+    "sbi-card-miles-and-kotak-air-cards"
+  ]
+}

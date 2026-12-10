@@ -1,0 +1,66 @@
+{
+  "checked_on": "2026-12-10",
+  "official_notice_found": true,
+  "changes": [
+    {
+      "effective": "2027-01-01",
+      "card_slugs": ["axis-atlas"],
+      "scope": "Group A partners",
+      "old_ratio": "1:2 for most Group A partners (EDGE Miles : partner miles; some Group A partners such as Marriott Bonvoy already differ, per Travel EDGE T&C snapshot)",
+      "new_ratio": "2:1 (2 EDGE Miles = 1 Partner Mile/Point; direction EDGE Miles : partner miles)",
+      "other": "Annual transfer limits not changed by this notice (Atlas currently 30,000 Group A / 1,20,000 Group B / 1,50,000 total per snapshot). Separate: annual fee INR 5,000 -> INR 10,000 + taxes effective 2027-07-01 (renewal on/after that date). Notice says bank may change partners, ratios, group limits and classification without prior intimation.",
+      "confidence": "official",
+      "source_name": "Axis Bank - Important updates to your ATLAS Credit Card (notice PDF linked from Atlas card page banner 'T&C ... updated with effect from 1st January'27')",
+      "source_url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-axis-atlas-credit-card.pdf",
+      "source_date": null,
+      "source_quote": "Effective 01-01-2027: The conversion ratios for the Miles Transfer Program applicable on your credit card will be revised as follows. For Group A: 2 EDGE Miles = 1 Partner Mile/ Point. For Group B: 1 EDGE Mile = 1 Partner Mile/ Point"
+    },
+    {
+      "effective": "2027-01-01",
+      "card_slugs": ["axis-atlas"],
+      "scope": "Group B partners",
+      "old_ratio": "1:2 for most Group B partners (EDGE Miles : partner miles)",
+      "new_ratio": "1:1 (1 EDGE Mile = 1 Partner Mile/Point)",
+      "other": "Same notice as above; no limit change announced.",
+      "confidence": "official",
+      "source_name": "Axis Bank - Important updates to your ATLAS Credit Card",
+      "source_url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-axis-atlas-credit-card.pdf",
+      "source_date": null,
+      "source_quote": "For Group B: 1 EDGE Mile = 1 Partner Mile/ Point"
+    },
+    {
+      "effective": "2027-01-01",
+      "card_slugs": ["axis-magnus-for-burgundy"],
+      "scope": "Group A partners",
+      "old_ratio": "5:4 (EDGE REWARD Points : partner miles; per tracker, and per Travel EDGE snapshot Magnus for Burgundy 'up to 4 partner miles for every 5 points')",
+      "new_ratio": "5:2 (5 EDGE REWARD Points = 2 Partner Miles/Points)",
+      "other": "Annual transfer limit Group A 1.5 lakh EDGE REWARD Points per calendar year (was 2 lakh per tracker; Group B 6 lakh, was 8 lakh; total 10 lakh -> 7.5 lakh per tracker; the notice itself states only the new limits). Also: from 2027-01-01 accelerated rewards 24 pts/INR 200 above INR 1.5L/month, capped 40,000 pts/month; 5X Travel EDGE capped at INR 1L/month (was 2L per tracker). From 2027-04-01 Magnus for Burgundy points cannot be clubbed with points from other Axis cards/products for redemption or miles transfer. From 2027-07-01 annual fee INR 40,000 + taxes, waived at TRV INR 75 lakh for 9 of 12 months.",
+      "confidence": "official",
+      "source_name": "Axis Bank - Important updates to your MAGNUS for BURGUNDY Credit Card (notice PDF linked from Magnus card page)",
+      "source_url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-magnus-burgundy-credit-card.pdf",
+      "source_date": null,
+      "source_quote": "Group A | 1.5 Lakh EDGE REWARD Points | 5 EDGE REWARD Points= 2 Partner Miles/ Points"
+    },
+    {
+      "effective": "2027-01-01",
+      "card_slugs": ["axis-magnus-for-burgundy"],
+      "scope": "Group B partners",
+      "old_ratio": "5:4 (EDGE REWARD Points : partner miles)",
+      "new_ratio": "5:3 (5 EDGE REWARD Points = 3 Partner Miles/Points)",
+      "other": "Group B annual limit 6 lakh EDGE REWARD Points per calendar year. Other changes as in the Group A row.",
+      "confidence": "official",
+      "source_name": "Axis Bank - Important updates to your MAGNUS for BURGUNDY Credit Card",
+      "source_url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-magnus-burgundy-credit-card.pdf",
+      "source_date": null,
+      "source_quote": "B | 6 Lakh EDGE REWARD Points | 5 EDGE REWARD Points= 3 Partner Miles/ Points"
+    }
+  ],
+  "tracker_claims": [
+    {"site": "PointsMath", "url": "https://pointsmath.com/axis-bank-transfer-partners/", "date": "2026-12-07", "claim": "From 1 Jan 2027 Atlas goes to 2:1 Group A and 1:1 Group B; Magnus for Burgundy to 5:2 Group A and 5:3 Group B.", "quote": "Atlas Edge Miles transfers changes to 2:1 for Group A from 1:2 and 1:1 for Group B"},
+    {"site": "Live From A Lounge", "url": "https://livefromalounge.com/axis-bank-atlas-devalued-miles-transfer-ratios-slashed-and-annual-fee-doubles-to-%e2%82%b910000-from-july-2027/", "date": "2026-12-02", "claim": "Atlas ratios revised from 1 Jan 2027 (Group A 2:1, Group B 1:1); annual fee INR 10,000 from 1 Jul 2027; limits unchanged.", "quote": "Group A: 2 EDGE Miles will convert into 1 partner mile or point. Group B: 1 EDGE Mile will convert into 1 partner mile or point."},
+    {"site": "Live From A Lounge", "url": "https://livefromalounge.com/axis-bank-announces-massive-magnus-for-burgundy-devaluation-lower-rewards-reduced-miles-transfers-and-inr-40000-annual-fee-in-2027/", "date": "2026-12-01 (updated 2026-12-02)", "claim": "Magnus for Burgundy from 5:4 to 5:2 (A, 1.5 lakh cap) and 5:3 (B, 6 lakh cap); pooling ban 1 Apr 2027; fee INR 40,000 from 1 Jul 2027.", "quote": "Group A partners will have an annual transfer limit of 1.5 lakh EDGE REWARD Points, with 5 EDGE REWARD Points converting into 2 partner miles or points."}
+  ],
+  "does_current_snapshot_already_reflect_it": "no. The snapshot (axis.json, read from the Travel EDGE terms page on 2026-12-10) records only the current ratios (Atlas 1:2 for most partners, Magnus for Burgundy up to 5:4 etc.) and has no 2027 mention. The Travel EDGE terms page text and HTML contain no '2027' anywhere (re-checked today), and the miles-transfer page has none either. The upcoming change is announced only on the card pages (banner linking to notice PDFs) and those PDFs. The current ratios remain valid through 2026-12-31; the new ones should be stored as dated future changes effective 2027-01-01 (and 2027-04-01 pooling, 2027-07-01 fees). Regular Magnus notice (same date) changes rewards, fee and pooling but NOT transfer ratios or limits.",
+  "blocked": [],
+  "summary": "Axis has officially announced, on its own site, ratio changes effective 1 Jan 2027. The Atlas and Magnus (incl. Magnus for Burgundy) card pages carry a banner linking to 'Important updates' PDFs on axis.bank.in, which I read directly. Atlas moves to 2 EDGE Miles = 1 partner mile for Group A and 1:1 for Group B (from mostly 1:2); Magnus for Burgundy moves to 5:2 for Group A (1.5 lakh annual limit) and 5:3 for Group B (6 lakh limit). Regular Magnus has no transfer-ratio change (only rewards, a 1 Apr 2027 pooling restriction and a 1 Jul 2027 fee change), and the Reserve, Olympus, Horizon and Burgundy Private pages show no such notice. The notices carry no printed issue date; the Travel EDGE terms page still shows the old ratios without any mention. Notice PDFs were found via web search of axis.bank.in and linked from the live card pages; no campaign.* hosts were needed. Note the Magnus for Burgundy notice defines Group A/B only by name; the group membership list was not in the notice (tracker Group A/B list matches the Travel EDGE table)."
+}

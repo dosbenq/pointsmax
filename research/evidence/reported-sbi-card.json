@@ -1,0 +1,508 @@
+{
+ "bank": "SBI Card",
+ "checked_on": "2026-12-10",
+ "tier": "reported (third-party trackers), not official",
+ "summary": "Direction of SBI MILES non-1:1 ratios: trackers read them as bank Travel Credits first. Magnify says so in words for the 2:1 group ('you lose half your credits in the transfer'); for Shangri-La 6:1 the direction follows from PointsMath's own value arithmetic. Ratios match round one's official table.",
+ "cards": [
+  {
+   "slug": "sbi-card-miles",
+   "name": "SBI Card MILES",
+   "points_name": "Travel Credits",
+   "card_page_url": null,
+   "notes": "Round one slug reused; see sbi-card.json for the official page."
+  },
+  {
+   "slug": "sbi-card-miles-prime",
+   "name": "SBI Card MILES PRIME",
+   "points_name": "Travel Credits",
+   "card_page_url": null,
+   "notes": "Round one slug reused; see sbi-card.json for the official page."
+  },
+  {
+   "slug": "sbi-card-miles-elite",
+   "name": "SBI Card MILES ELITE",
+   "points_name": "Travel Credits",
+   "card_page_url": null,
+   "notes": "Round one slug reused; see sbi-card.json for the official page."
+  },
+  {
+   "slug": "sbi-card-aurum",
+   "name": "SBI Card AURUM",
+   "points_name": "Reward Points",
+   "card_page_url": null,
+   "notes": "New slug, not in round one."
+  }
+ ],
+ "transfers": [
+  {
+   "card_slugs": [
+    "sbi-card-miles",
+    "sbi-card-miles-prime",
+    "sbi-card-miles-elite"
+   ],
+   "program": "Air Arabia AA Rewards",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": "1,000 Travel Credits (Magnify)",
+   "cap": null,
+   "fee": null,
+   "transfer_time": "up to 21 days (CardInsider, repeating SBI T&C; matches round one official)",
+   "conditions": "DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. This settles round one's open question for the 2:1 rows. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; LFAL (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. Round one official T&C: transfers processed within up to 21 days (CardInsider repeats this).",
+   "confidence": "reported",
+   "source_name": "Magnify",
+   "source_url": "https://magnify.club/guides/sbi-miles-credit-card-review/",
+   "source_date": "2026-04-01",
+   "source_quote": "AirRewards\t2:1\t1,000 ... The 2:1 partners are less compelling since you lose half your credits in the transfer, but Emirates Skywards can still deliver good value for premium cabin redemptions on Emirates routes from India.",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/sbi-points-miles-transfer-partner/",
+     "date": "2025-11-29",
+     "quote": "Air Arabia\tAA Rewards\tNone\t2:1\tNA"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/sbi-card/sbi-card-miles-elite/",
+     "date": "2026-10-09",
+     "quote": "Air Arabia\t2:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+  },
+  {
+   "card_slugs": [
+    "sbi-card-miles",
+    "sbi-card-miles-prime",
+    "sbi-card-miles-elite"
+   ],
+   "program": "Emirates Skywards",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": "1,000 Travel Credits (Magnify)",
+   "cap": null,
+   "fee": null,
+   "transfer_time": "up to 21 days (CardInsider, repeating SBI T&C; matches round one official)",
+   "conditions": "DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. This settles round one's open question for the 2:1 rows. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; LFAL (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. Round one official T&C: transfers processed within up to 21 days (CardInsider repeats this).",
+   "confidence": "reported",
+   "source_name": "Magnify",
+   "source_url": "https://magnify.club/guides/sbi-miles-credit-card-review/",
+   "source_date": "2026-04-01",
+   "source_quote": "Emirates Skywards\t2:1\t1,000 ... The 2:1 partners are less compelling since you lose half your credits in the transfer, but Emirates Skywards can still deliver good value for premium cabin redemptions on Emirates routes from India.",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/sbi-points-miles-transfer-partner/",
+     "date": "2025-11-29",
+     "quote": "Emirates\tSkyWards\tNone\t2:1\tNA"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/sbi-card/sbi-card-miles-elite/",
+     "date": "2026-10-09",
+     "quote": "Emirates\t2:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+  },
+  {
+   "card_slugs": [
+    "sbi-card-miles",
+    "sbi-card-miles-prime",
+    "sbi-card-miles-elite"
+   ],
+   "program": "Ethiopian Airlines ShebaMiles",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": "1,000 Travel Credits (Magnify)",
+   "cap": null,
+   "fee": null,
+   "transfer_time": "up to 21 days (CardInsider, repeating SBI T&C; matches round one official)",
+   "conditions": "DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. This settles round one's open question for the 2:1 rows. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; LFAL (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. Round one official T&C: transfers processed within up to 21 days (CardInsider repeats this).",
+   "confidence": "reported",
+   "source_name": "Magnify",
+   "source_url": "https://magnify.club/guides/sbi-miles-credit-card-review/",
+   "source_date": "2026-04-01",
+   "source_quote": "ShebaMiles (Ethiopian Airlines)\t2:1\t1,000 ... The 2:1 partners are less compelling since you lose half your credits in the transfer, but Emirates Skywards can still deliver good value for premium cabin redemptions on Emirates routes from India.",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/sbi-points-miles-transfer-partner/",
+     "date": "2025-11-29",
+     "quote": "Ethiopian Airlines\tSheba Miles\tStar Alliance\t2:1\tNA"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/sbi-card/sbi-card-miles-elite/",
+     "date": "2026-10-09",
+     "quote": "Ethiopian Airlines\t2:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+  },
+  {
+   "card_slugs": [
+    "sbi-card-miles",
+    "sbi-card-miles-prime",
+    "sbi-card-miles-elite"
+   ],
+   "program": "Japan Airlines JAL Mileage Bank",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": "1,000 Travel Credits (Magnify)",
+   "cap": null,
+   "fee": null,
+   "transfer_time": "up to 21 days (CardInsider, repeating SBI T&C; matches round one official)",
+   "conditions": "DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. This settles round one's open question for the 2:1 rows. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; LFAL (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. Round one official T&C: transfers processed within up to 21 days (CardInsider repeats this).",
+   "confidence": "reported",
+   "source_name": "Magnify",
+   "source_url": "https://magnify.club/guides/sbi-miles-credit-card-review/",
+   "source_date": "2026-04-01",
+   "source_quote": "JAL Mileage Bank\t2:1\t1,000 ... The 2:1 partners are less compelling since you lose half your credits in the transfer, but Emirates Skywards can still deliver good value for premium cabin redemptions on Emirates routes from India.",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/sbi-points-miles-transfer-partner/",
+     "date": "2025-11-29",
+     "quote": "Japan Airlines\tJAL Mileage Bank\tOneWorld\t2:1\tNA"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/sbi-card/sbi-card-miles-elite/",
+     "date": "2026-10-09",
+     "quote": "Japan Airlines\t2:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+  },
+  {
+   "card_slugs": [
+    "sbi-card-miles",
+    "sbi-card-miles-prime",
+    "sbi-card-miles-elite"
+   ],
+   "program": "Saudia AlFursan",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": "1,000 Travel Credits (Magnify)",
+   "cap": null,
+   "fee": null,
+   "transfer_time": "up to 21 days (CardInsider, repeating SBI T&C; matches round one official)",
+   "conditions": "DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. This settles round one's open question for the 2:1 rows. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; LFAL (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. Round one official T&C: transfers processed within up to 21 days (CardInsider repeats this).",
+   "confidence": "reported",
+   "source_name": "Magnify",
+   "source_url": "https://magnify.club/guides/sbi-miles-credit-card-review/",
+   "source_date": "2026-04-01",
+   "source_quote": "Alfursan (Saudia)\t2:1\t1,000 ... The 2:1 partners are less compelling since you lose half your credits in the transfer, but Emirates Skywards can still deliver good value for premium cabin redemptions on Emirates routes from India.",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/sbi-points-miles-transfer-partner/",
+     "date": "2025-11-29",
+     "quote": "Saudia\tAlFursan\tSkyTeam\t2:1\tNA"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/sbi-card/sbi-card-miles-elite/",
+     "date": "2026-10-09",
+     "quote": "Saudia (Saudi Arabian Airlines)\t2:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+  },
+  {
+   "card_slugs": [
+    "sbi-card-miles",
+    "sbi-card-miles-prime",
+    "sbi-card-miles-elite"
+   ],
+   "program": "Turkish Airlines Miles&Smiles",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": "1,000 Travel Credits (Magnify)",
+   "cap": null,
+   "fee": null,
+   "transfer_time": "up to 21 days (CardInsider, repeating SBI T&C; matches round one official)",
+   "conditions": "DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. This settles round one's open question for the 2:1 rows. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; LFAL (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. Round one official T&C: transfers processed within up to 21 days (CardInsider repeats this).",
+   "confidence": "reported",
+   "source_name": "Magnify",
+   "source_url": "https://magnify.club/guides/sbi-miles-credit-card-review/",
+   "source_date": "2026-04-01",
+   "source_quote": "Miles&Smiles (Turkish Airlines)\t2:1\t1,000 ... The 2:1 partners are less compelling since you lose half your credits in the transfer, but Emirates Skywards can still deliver good value for premium cabin redemptions on Emirates routes from India.",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/sbi-points-miles-transfer-partner/",
+     "date": "2025-11-29",
+     "quote": "Turkish Airlines\tMiles&Smiles\tStar Alliance\t2:1\tNA"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/sbi-card/sbi-card-miles-elite/",
+     "date": "2026-10-09",
+     "quote": "Turkish Airlines\t2:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+  },
+  {
+   "card_slugs": [
+    "sbi-card-miles",
+    "sbi-card-miles-prime",
+    "sbi-card-miles-elite"
+   ],
+   "program": "United Airlines MileagePlus",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": "1,000 Travel Credits (Magnify)",
+   "cap": null,
+   "fee": null,
+   "transfer_time": "up to 21 days (CardInsider, repeating SBI T&C; matches round one official)",
+   "conditions": "DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. This settles round one's open question for the 2:1 rows. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; LFAL (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. Round one official T&C: transfers processed within up to 21 days (CardInsider repeats this).",
+   "confidence": "reported",
+   "source_name": "Magnify",
+   "source_url": "https://magnify.club/guides/sbi-miles-credit-card-review/",
+   "source_date": "2026-04-01",
+   "source_quote": "MileagePlus (United Airlines)\t2:1\t1,000 ... The 2:1 partners are less compelling since you lose half your credits in the transfer, but Emirates Skywards can still deliver good value for premium cabin redemptions on Emirates routes from India.",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/sbi-points-miles-transfer-partner/",
+     "date": "2025-11-29",
+     "quote": "United Airlines\tUnited MileagePlus\tStar Alliance\t2:1\tNA"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/sbi-card/sbi-card-miles-elite/",
+     "date": "2026-10-09",
+     "quote": "United Airlines\t2:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+  },
+  {
+   "card_slugs": [
+    "sbi-card-miles",
+    "sbi-card-miles-prime",
+    "sbi-card-miles-elite"
+   ],
+   "program": "Accor ALL",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": "1,000 Travel Credits (Magnify)",
+   "cap": null,
+   "fee": null,
+   "transfer_time": "up to 21 days (CardInsider, repeating SBI T&C; matches round one official)",
+   "conditions": "DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. This settles round one's open question for the 2:1 rows. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; LFAL (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. Round one official T&C: transfers processed within up to 21 days (CardInsider repeats this).",
+   "confidence": "reported",
+   "source_name": "Magnify",
+   "source_url": "https://magnify.club/guides/sbi-miles-credit-card-review/",
+   "source_date": "2026-04-01",
+   "source_quote": "Accor Live Limitless\t2:1\t1,000 ... The 2:1 partners are less compelling since you lose half your credits in the transfer, but Emirates Skywards can still deliver good value for premium cabin redemptions on Emirates routes from India.",
+   "corroborating_sources": [
+    {
+     "name": "Magnify",
+     "url": "https://magnify.club/guides/hsbc-accor-transfer-bonus-august-2026/",
+     "date": "2026-08-07",
+     "quote": "1:1. 100 HSBC Reward Points become 100 ALL Accor Reward Points, before any bonus. That makes HSBC the only Indian bank still transferring to Accor at 1:1. HDFC, SBI and Kotak all transfer at 2:1"
+    },
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/sbi-points-miles-transfer-partner/",
+     "date": "2025-11-29",
+     "quote": "Accor\tAccor – ALL\t2:1\tNA"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/sbi-card/sbi-card-miles-elite/",
+     "date": "2026-10-09",
+     "quote": "Accor\t2:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+  },
+  {
+   "card_slugs": [
+    "sbi-card-miles",
+    "sbi-card-miles-prime",
+    "sbi-card-miles-elite"
+   ],
+   "program": "ITC Hotels Club ITC",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": "1,000 Travel Credits (Magnify)",
+   "cap": null,
+   "fee": null,
+   "transfer_time": "up to 21 days (CardInsider, repeating SBI T&C; matches round one official)",
+   "conditions": "DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. This settles round one's open question for the 2:1 rows. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; LFAL (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. Round one official T&C: transfers processed within up to 21 days (CardInsider repeats this).",
+   "confidence": "reported",
+   "source_name": "Magnify",
+   "source_url": "https://magnify.club/guides/sbi-miles-credit-card-review/",
+   "source_date": "2026-04-01",
+   "source_quote": "ITC Club (ITC Hotels)\t2:1\t1,000 ... The 2:1 partners are less compelling since you lose half your credits in the transfer, but Emirates Skywards can still deliver good value for premium cabin redemptions on Emirates routes from India.",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/sbi-points-miles-transfer-partner/",
+     "date": "2025-11-29",
+     "quote": "ITC Hotels\tClub ITC\t2:1\t5:1"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/sbi-card/sbi-card-miles-elite/",
+     "date": "2026-10-09",
+     "quote": "ITC Hotels\t2:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+  },
+  {
+   "card_slugs": [
+    "sbi-card-miles",
+    "sbi-card-miles-prime",
+    "sbi-card-miles-elite"
+   ],
+   "program": "Jumeirah One",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": "1,000 Travel Credits (Magnify)",
+   "cap": null,
+   "fee": null,
+   "transfer_time": "up to 21 days (CardInsider, repeating SBI T&C; matches round one official)",
+   "conditions": "DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. This settles round one's open question for the 2:1 rows. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; LFAL (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. Round one official T&C: transfers processed within up to 21 days (CardInsider repeats this).",
+   "confidence": "reported",
+   "source_name": "Magnify",
+   "source_url": "https://magnify.club/guides/sbi-miles-credit-card-review/",
+   "source_date": "2026-04-01",
+   "source_quote": "Jumeirah One\t2:1\t1,000 ... The 2:1 partners are less compelling since you lose half your credits in the transfer, but Emirates Skywards can still deliver good value for premium cabin redemptions on Emirates routes from India.",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/sbi-points-miles-transfer-partner/",
+     "date": "2025-11-29",
+     "quote": "Jumeirah Hotels & Resorts\tJumeirah One\t2:1\tNA"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/sbi-card/sbi-card-miles-elite/",
+     "date": "2026-10-09",
+     "quote": "Jumeirah Hotels & Resorts\t2:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+  },
+  {
+   "card_slugs": [
+    "sbi-card-miles",
+    "sbi-card-miles-prime",
+    "sbi-card-miles-elite"
+   ],
+   "program": "Shangri-La Circle",
+   "program_kind": "hotel",
+   "ratio_points": 6,
+   "ratio_miles": 1,
+   "min_transfer": "1,200 Travel Credits (Magnify)",
+   "cap": null,
+   "fee": null,
+   "transfer_time": "up to 21 days (round one official)",
+   "conditions": "DIRECTION by arithmetic, not words: at 15 Shangri-La points = 1 USD, a Shangri-La point is worth about 0.067 USD; PointsMath's 'Rs 0.95 per SBI Mile' only works if 6 Travel Credits give 1 Shangri-La point (reverse reading would make each Travel Credit worth ~Rs 34). Magnify's minimum is 1,200 Travel Credits (a multiple of 6, consistent with 6 credits per point).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/sbi-points-miles-transfer-partner/",
+   "source_date": "2025-11-29",
+   "source_quote": "Shangri-La Group\tShangri-La Circle\t6:1\tNA ... Shangri-La Circle points also have a fixed value of 15 points to 1 USD. That means 1 SBI Mile would be worth ₹ 0.95 if redeemed at Shangri-La.",
+   "corroborating_sources": [
+    {
+     "name": "Magnify",
+     "url": "https://magnify.club/guides/sbi-miles-credit-card-review/",
+     "date": "2026-04-01",
+     "quote": "Golden Circle (Shangri-La)\t6:1\t1,200"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath dated 29 Nov 2025: just under 12 months old today."
+  },
+  {
+   "card_slugs": [
+    "sbi-card-aurum"
+   ],
+   "program": "Air India Maharaja Club",
+   "program_kind": "airline",
+   "ratio_points": 5,
+   "ratio_miles": 1,
+   "min_transfer": "500 Aurum points (Magnify)",
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Direction stated in words by LFAL ('5 Reward Points = 1 AI Point') and Magnify ('0.2 Maharaja Club points per Aurum point'). Aurum was not in round one's SBI file; slug is new. Magnify minimum 500.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/maharaja-club-points-transfer-bonus-2025/",
+   "source_date": "2025-03-06",
+   "source_quote": "SBI Cards AURUM (5 Reward Points = 1 AI Point)",
+   "corroborating_sources": [
+    {
+     "name": "Magnify",
+     "url": "https://magnify.club/guides/transfer-points-air-india-maharaja-club/",
+     "date": "2026-01-27",
+     "quote": "Aurum\t5:1\t0.2 Maharaja Club points per Aurum point\t500"
+    },
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/sbi-points-miles-transfer-partner/",
+     "date": "2025-11-29",
+     "quote": "Air India\tMaharaja Club\tStar Alliance\t1:1\t5:1  [columns: SBI Miles | SBI Aurum]"
+    }
+   ],
+   "stale": false,
+   "source_notes": "Extra item, outside round one's card list."
+  }
+ ],
+ "could_not_verify": [
+  {
+   "claim": "Partner lists differ between trackers and the official T&C",
+   "why": "Magnify (1 Apr 2026) lists Etihad Guest 1:1, Flying Blue 1:1 and Iberia Avios 2:1 and omits Vietnam Lotusmiles and Radisson; PointsMath (29 Nov 2025) lists Etihad 1:1, Flying Blue 1:1 and Qatar 2:1. None of these appear in round one's official table. Not recorded as rows: the official table is the better source for which partners exist.",
+   "where_i_looked": [
+    "https://magnify.club/guides/sbi-miles-credit-card-review/",
+    "https://pointsmath.com/sbi-points-miles-transfer-partner/"
+   ]
+  },
+  {
+   "claim": "Orchid Rewards '1B:1' in the official T&C",
+   "why": "Magnify and PointsMath both list Orchid Rewards 1:1, which suggests the 'B' is a PDF artefact, but neither explains it.",
+   "where_i_looked": [
+    "https://magnify.club/guides/sbi-miles-credit-card-review/",
+    "https://pointsmath.com/sbi-points-miles-transfer-partner/"
+   ]
+  },
+  {
+   "claim": "Minimum transfer for SBI MILES",
+   "why": "Magnify says 1,000 per partner; CardInsider and LFAL say 2,000. Not settled.",
+   "where_i_looked": [
+    "https://magnify.club/guides/sbi-miles-credit-card-review/",
+    "https://cardinsider.com/sbi-card/sbi-card-miles-elite/",
+    "https://livefromalounge.com/cathay-asia-miles-transfer-bonus-india-december-2025/"
+   ]
+  }
+ ],
+ "blocked_hosts": []
+}

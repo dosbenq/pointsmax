@@ -1,0 +1,557 @@
+{
+  "bank": "HDFC Bank",
+  "checked_on": "2026-12-10",
+  "cards": [
+    {
+      "slug": "hdfc-infinia",
+      "name": "Infinia Credit Card / Infinia Metal Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+      "notes": "Page title 'Infinia Metal Credit Card', 'By Invite Only'. The redemption table says 'Airmiles conversion | Upto 1 Airmile' per Reward Point. The Infinia Reward Points T&C PDF has a 1,50,000 RP/month cap on flights, hotels and airmiles. The per-partner list sits on the SmartBuy miles-transfer page (offers.reward360.in/infinia/miles_transfer), which this container cannot reach."
+    },
+    {
+      "slug": "hdfc-diners-club-black",
+      "name": "Diners Club Black Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+      "notes": "Redemption table: 'Airmiles conversion | Up to 1.0 Airmile'. No miles-transfer cap was found on any official page read; the MITC caps only flights/hotels at 75,000 RP/month."
+    },
+    {
+      "slug": "hdfc-diners-club-black-metal",
+      "name": "Diners Club Black Metal Edition Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+      "notes": "Redemption table: 'Airmiles conversion | Up to 1.0 airmile'. The redemption form's airmiles table does not list it by name; the form's note says Diners Black/Diners Black Metal get more partners on SmartBuy."
+    },
+    {
+      "slug": "hdfc-regalia-gold",
+      "name": "Regalia Gold Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+      "notes": "'Airmiles conversion up to 0.5 airmiles' per RP. SmartBuy miles transfer capped at 50,000 RP/month (card reward T&C PDF). Not listed in the redemption form's airmiles table."
+    },
+    {
+      "slug": "hdfc-regalia",
+      "name": "Regalia Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card",
+      "notes": "'Airmiles conversion | up to 0.5 airmiles'."
+    },
+    {
+      "slug": "hdfc-doctors-regalia",
+      "name": "Doctor's Regalia Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+      "notes": "The card page read today showed no airmiles text; it appears only in the redemption form table."
+    },
+    {
+      "slug": "hdfc-diners-premium",
+      "name": "Diners Club Premium Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-premium-credit-card",
+      "notes": "Page: 'Convert reward points to miles on Jet Airways, Air India and Singapore Airlines (1 reward point = 0.50 air mile)'. Jet Airways no longer operates, so this text is stale."
+    },
+    {
+      "slug": "hdfc-diners-clubmiles",
+      "name": "Diners Club Miles Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-miles-credit-card",
+      "notes": "'Airmiles conversion | 1.0 airmile'. The page says HDFC is 'currently not accepting new applications'."
+    },
+    {
+      "slug": "hdfc-diners-rewardz",
+      "name": "Diners Club Rewardz Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-rewardz-credit-card",
+      "notes": "'*AirMile Partners: Jet Airways (JPMiles) or Singapore Airlines (KrisFlyer Miles).' JPMiles (InterMiles) is no longer a live programme for HDFC cards."
+    },
+    {
+      "slug": "hdfc-regalia-first",
+      "name": "Regalia First Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+      "notes": "'Airmiles conversion | Up to 0.3 Airmiles'."
+    },
+    {
+      "slug": "hdfc-millennia",
+      "name": "Millennia Credit Card",
+      "points_name": "CashPoints / Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+      "notes": "Page: '3. Airmiles = ₹0.30' (the rupee sign is printed as on the page). Form: Millennia/Easy EMI 333RP = 100 AirMiles."
+    },
+    {
+      "slug": "hdfc-superia",
+      "name": "Superia Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/superia-credit-card",
+      "notes": "Card page and redemption form disagree (0.7 vs 667RP = 100 AirMiles); see the transfer row."
+    },
+    {
+      "slug": "hdfc-all-miles",
+      "name": "All Miles Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/all-miles-credit-card",
+      "notes": "Not accepting new applications. No airmiles ratio on the card page; it appears only in the redemption form table."
+    },
+    {
+      "slug": "hdfc-regalia-activ",
+      "name": "Regalia Activ Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+      "notes": "'Airmiles conversion through netbanking at a value of 1RP = ₹0.5 airmile'. Not in the redemption form table."
+    },
+    {
+      "slug": "hdfc-shoppers-stop-black",
+      "name": "Shoppers Stop Black HDFC Bank Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+      "notes": "Value table: 'Airmiles | Up to 0.5'. Not in the redemption form airmiles table."
+    },
+    {
+      "slug": "hdfc-moneyback",
+      "name": "MoneyBack Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card",
+      "notes": "Card page not read; the airmiles ratio comes only from the redemption form (Moneyback/Solitaire row)."
+    },
+    {
+      "slug": "hdfc-solitaire",
+      "name": "Solitaire Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/solitaire-credit-card",
+      "notes": "No airmiles text on the card page; the ratio comes only from the redemption form."
+    },
+    {
+      "slug": "hdfc-titanium-edge",
+      "name": "Titanium Edge Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/titanium-edge-credit-card",
+      "notes": "Card page not read; the ratio comes only from the redemption form."
+    },
+    {
+      "slug": "hdfc-platinum-edge",
+      "name": "Platinum Edge Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/platinum-edge-credit-card",
+      "notes": "Card page not read; the ratio comes only from the redemption form."
+    },
+    {
+      "slug": "hdfc-diners-privilege",
+      "name": "Diners Club Privilege Credit Card",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+      "notes": "The redemption table on the card page lists only SmartBuy flights/hotels ₹0.5, Exclusive Catalogue and Cashback, with no airmiles line. The redemption form's airmiles table does not list it either. No transfer row."
+    },
+    {
+      "slug": "hdfc-marriott-bonvoy",
+      "name": "Marriott Bonvoy HDFC Bank Credit Card",
+      "points_name": "Marriott Bonvoy Points",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+      "notes": "The card earns Marriott Bonvoy Points directly; they are moved to the member's Bonvoy account automatically each billing cycle. There is no bank-points conversion."
+    },
+    {
+      "slug": "hdfc-tata-neu-infinity",
+      "name": "Tata Neu Infinity HDFC Bank Credit Card",
+      "points_name": "NeuCoins",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+      "notes": "Earns NeuCoins. No HDFC page read today offers converting NeuCoins to airline miles or hotel points. The MITC refers NeuCoin usage terms to tataneu.com, which was not checked. No transfer row."
+    },
+    {
+      "slug": "hdfc-tata-neu-plus",
+      "name": "Tata Neu Plus HDFC Bank Credit Card",
+      "points_name": "NeuCoins",
+      "card_page_url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+      "notes": "Same as Tata Neu Infinity. No transfer row."
+    }
+  ],
+  "transfers": [
+    {
+      "card_slugs": [
+        "hdfc-infinia"
+      ],
+      "program": "Turkish Airlines Miles&Smiles",
+      "program_kind": "airline",
+      "ratio_points": 2,
+      "ratio_miles": 1,
+      "min_transfer": null,
+      "cap": "1,50,000 Reward Points per calendar month, shared with SmartBuy flight and hotel redemptions (Infinia T&C 12c: 'Redemption of Reward Points for flights & hotel bookings and against airmiles transfer on Smartbuy portal will be capped at 1,50,000 Reward Points per calendar month.')",
+      "fee": "None for this card: the form says 'Redemption fee is not Applicable for Infinia, Infinia (Metal Edition), Diners Black, Diners Black (Metal Edition), Biz Black, Biz Black (Metal Edition), PhonePe HDFC Bank Ultimo Credit Card, and PhonePe HDFC Bank Uno Credit Card holders'",
+      "transfer_time": null,
+      "conditions": "Applies to Infinia and Infinia Metal; the PDF is linked from the Infinia page, and item 17 names 'Infinia/Infinia Metal'. Minimum transfer and transfer time are not stated. The same text appears in an older Infinia PDF (infinia2.pdf) on the same host.",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/rewards-points-program-terms-and-conditions.pdf",
+      "source_quote": "13. Effective 15th Jan’24, 2 Reward Points will be converted to 1 Loyalty Point for Turkish Miles, Accor and Avianca Life Miles",
+      "confidence": "official"
+    },
+    {
+      "card_slugs": [
+        "hdfc-infinia"
+      ],
+      "program": "Accor ALL - Accor Live Limitless",
+      "program_kind": "hotel",
+      "ratio_points": 2,
+      "ratio_miles": 1,
+      "min_transfer": null,
+      "cap": "1,50,000 Reward Points per calendar month, shared with SmartBuy flight and hotel redemptions (Infinia T&C 12c: 'Redemption of Reward Points for flights & hotel bookings and against airmiles transfer on Smartbuy portal will be capped at 1,50,000 Reward Points per calendar month.')",
+      "fee": "None for this card: the form says 'Redemption fee is not Applicable for Infinia, Infinia (Metal Edition), Diners Black, Diners Black (Metal Edition), Biz Black, Biz Black (Metal Edition), PhonePe HDFC Bank Ultimo Credit Card, and PhonePe HDFC Bank Uno Credit Card holders'",
+      "transfer_time": null,
+      "conditions": "Applies to Infinia and Infinia Metal. Minimum transfer and transfer time are not stated. Accor's own HDFC partnership terms page (all.accor.com) was not reachable.",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/rewards-points-program-terms-and-conditions.pdf",
+      "source_quote": "13. Effective 15th Jan’24, 2 Reward Points will be converted to 1 Loyalty Point for Turkish Miles, Accor and Avianca Life Miles",
+      "confidence": "official"
+    },
+    {
+      "card_slugs": [
+        "hdfc-infinia"
+      ],
+      "program": "Avianca LifeMiles",
+      "program_kind": "airline",
+      "ratio_points": 2,
+      "ratio_miles": 1,
+      "min_transfer": null,
+      "cap": "1,50,000 Reward Points per calendar month, shared with SmartBuy flight and hotel redemptions (Infinia T&C 12c: 'Redemption of Reward Points for flights & hotel bookings and against airmiles transfer on Smartbuy portal will be capped at 1,50,000 Reward Points per calendar month.')",
+      "fee": "None for this card: the form says 'Redemption fee is not Applicable for Infinia, Infinia (Metal Edition), Diners Black, Diners Black (Metal Edition), Biz Black, Biz Black (Metal Edition), PhonePe HDFC Bank Ultimo Credit Card, and PhonePe HDFC Bank Uno Credit Card holders'",
+      "transfer_time": null,
+      "conditions": "Applies to Infinia and Infinia Metal. Minimum transfer and transfer time are not stated.",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/rewards-points-program-terms-and-conditions.pdf",
+      "source_quote": "13. Effective 15th Jan’24, 2 Reward Points will be converted to 1 Loyalty Point for Turkish Miles, Accor and Avianca Life Miles",
+      "confidence": "official"
+    },
+    {
+      "card_slugs": [
+        "hdfc-infinia"
+      ],
+      "program": "SmartBuy miles-transfer partners (other than the three above; HDFC names none of them on any page reachable today)",
+      "program_kind": "airline",
+      "ratio_points": 1,
+      "ratio_miles": 1,
+      "min_transfer": null,
+      "cap": "1,50,000 Reward Points per calendar month, shared with SmartBuy flight and hotel redemptions (Infinia T&C 12c: 'Redemption of Reward Points for flights & hotel bookings and against airmiles transfer on Smartbuy portal will be capped at 1,50,000 Reward Points per calendar month.')",
+      "fee": "None for this card: the form says 'Redemption fee is not Applicable for Infinia, Infinia (Metal Edition), Diners Black, Diners Black (Metal Edition), Biz Black, Biz Black (Metal Edition), PhonePe HDFC Bank Ultimo Credit Card, and PhonePe HDFC Bank Uno Credit Card holders'",
+      "transfer_time": null,
+      "conditions": "The card page gives only a ceiling ('Upto 1 Airmile' per Reward Point). The actual partners and per-partner ratios are on offers.reward360.in/infinia/miles_transfer, which is blocked here. This is not a verified 1:1 for any named programme. Turkish/Accor/LifeMiles are confirmed at 2:1 (rows above).",
+      "source_url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+      "source_quote": "Airmiles conversion\tUpto 1 Airmile",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "hdfc-infinia",
+        "hdfc-diners-club-black",
+        "hdfc-diners-clubmiles"
+      ],
+      "program": "Singapore Airlines KrisFlyer",
+      "program_kind": "airline",
+      "ratio_points": 100,
+      "ratio_miles": 100,
+      "min_transfer": null,
+      "cap": null,
+      "fee": "None for Infinia and Diners Black (None for this card: the form says 'Redemption fee is not Applicable for Infinia, Infinia (Metal Edition), Diners Black, Diners Black (Metal Edition), Biz Black, Biz Black (Metal Edition), PhonePe HDFC Bank Ultimo Credit Card, and PhonePe HDFC Bank Uno Credit Card holders'); Diners Clubmiles: Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)')",
+      "transfer_time": "Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
+      "conditions": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. Infinia Metal and Diners Black Metal are not named in this table. The form adds: '* Please note for Regalia Gold, Diners Black/Diners Black Metal, and Infinia/Infinia Metal customers, more miles transfer partners are available on smartbuy.' The Diners Club Miles page also says 'Airmiles conversion | 1.0 airmile'. Not tidied: the form states 100RP = 100 AirMiles.",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/claim-rewards/rewards-redemption-form.pdf",
+      "source_quote": "Corporate Platinum/Business Corporate Platinum/ Corporate Premium/Business Corporate Premium/ Infinia/ Diners Clubmiles/ Diners Black   100RP = 100 AirMiles",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "hdfc-diners-club-black",
+        "hdfc-diners-club-black-metal"
+      ],
+      "program": "SmartBuy miles-transfer partners (HDFC names none of them on any page reachable today)",
+      "program_kind": "airline",
+      "ratio_points": 1,
+      "ratio_miles": 1.0,
+      "min_transfer": null,
+      "cap": null,
+      "fee": "None for this card: the form says 'Redemption fee is not Applicable for Infinia, Infinia (Metal Edition), Diners Black, Diners Black (Metal Edition), Biz Black, Biz Black (Metal Edition), PhonePe HDFC Bank Ultimo Credit Card, and PhonePe HDFC Bank Uno Credit Card holders'",
+      "transfer_time": null,
+      "conditions": "Ceiling only ('Up to 1.0 Airmile'); partners and per-partner ratios are not visible. The Metal page reads 'Up to 1.0 airmile'. No miles-transfer cap found for Diners Black. The MITC (Version 4.21, October 2026) caps only flights & hotels: '1,50,000 reward points for Infinia, 75,000 reward points for Diners Black Metal Edition, Diners Black, Biz Black and 50,000 reward points for all other cards.'",
+      "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+      "source_quote": "Airmiles conversion\nUp to 1.0 Airmile",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "hdfc-regalia-gold"
+      ],
+      "program": "SmartBuy miles-transfer partners (HDFC names none of them on any page reachable today)",
+      "program_kind": "airline",
+      "ratio_points": 1,
+      "ratio_miles": 0.5,
+      "min_transfer": null,
+      "cap": "50,000 Reward Points per month (Regalia Gold reward T&C PDF https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/pdfs/regalia-gold-credit-card-reward-points-t-and-cs.pdf: 'On HDFC Bank Smartbuy portal, redemption against miles transfer is capped at 50,000 reward points per month.')",
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "'Up to 0.5' is a ceiling. Per-partner ratios (e.g. the blog claim of 3:1 to Air India) are not on any reachable official page. The same PDF also says 'Airmiles conversion through Netbanking at a value of 1RP = upto 0.5 airmiles'. The card page says 'Airmiles conversion up to 0.5 airmiles'.",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/reward-points-redemption-through-smartbuy.pdf",
+      "source_quote": "Airmiles transfer: Path: SmartBuy (reward360.in) > Miles Transfer You can select from various partner airline companies to convert your reward points to airmiles. You can choose the number of rewards points you want to convert at a value of 1 RP = upto 0.5 airmiles.",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "hdfc-regalia",
+        "hdfc-doctors-regalia",
+        "hdfc-diners-premium"
+      ],
+      "program": "Singapore Airlines KrisFlyer",
+      "program_kind": "airline",
+      "ratio_points": 200,
+      "ratio_miles": 100,
+      "min_transfer": null,
+      "cap": null,
+      "fee": "Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)')",
+      "transfer_time": "Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
+      "conditions": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. The Regalia page agrees as a ceiling ('Airmiles conversion | up to 0.5 airmiles'). The Diners Premium page agrees ('0.50 AirMile') and names Singapore Airlines.",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/claim-rewards/rewards-redemption-form.pdf",
+      "source_quote": "Regalia/Business Regalia/Business Corporate Regalia/Doctor's Regalia/ Diners Premium   200RP = 100 AirMiles",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "hdfc-diners-premium"
+      ],
+      "program": "Air India Maharaja Club",
+      "program_kind": "airline",
+      "ratio_points": 1,
+      "ratio_miles": 0.5,
+      "min_transfer": null,
+      "cap": null,
+      "fee": "Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)')",
+      "transfer_time": null,
+      "conditions": "The official HDFC card page names Air India, but the text is clearly stale (it also lists Jet Airways, which no longer operates), and Air India's own HDFC page could not be loaded (HTTP 502). Minimum, cap and timing are not stated.",
+      "source_url": "https://www.hdfc.bank.in/credit-cards/diners-club-premium-credit-card",
+      "source_quote": "Convert reward points to miles on Jet Airways, Air India and Singapore Airlines (1 reward point = 0.50 air mile)",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "hdfc-diners-rewardz",
+        "hdfc-regalia-first",
+        "hdfc-millennia"
+      ],
+      "program": "Singapore Airlines KrisFlyer",
+      "program_kind": "airline",
+      "ratio_points": 333,
+      "ratio_miles": 100,
+      "min_transfer": null,
+      "cap": null,
+      "fee": "Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)')",
+      "transfer_time": "Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
+      "conditions": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. The card pages say 0.30 instead: Diners Rewardz '(1 Reward Point = 0.30 AirMile)' and '*AirMile Partners: Jet Airways (JPMiles) or Singapore Airlines (KrisFlyer Miles).' Regalia First 'Up to 0.3 Airmiles'. Millennia '3. Airmiles = ₹0.30'. Both are recorded here; 333:100 is not rounded to 0.3.",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/claim-rewards/rewards-redemption-form.pdf",
+      "source_quote": "Corporate Signature/Corporate World/Corporate Redemptions/ Business Corporate Signature/ Business Corporate World/ Diners Rewardz/ Regalia First/ Business Regalia First/Millennia/Easy EMI   333RP = 100 AirMiles",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "hdfc-superia",
+        "hdfc-all-miles"
+      ],
+      "program": "Singapore Airlines KrisFlyer",
+      "program_kind": "airline",
+      "ratio_points": 667,
+      "ratio_miles": 100,
+      "min_transfer": null,
+      "cap": null,
+      "fee": "Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)')",
+      "transfer_time": "Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
+      "conditions": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. CONFLICT: the Superia card page (https://www.hdfc.bank.in/credit-cards/superia-credit-card) says '1 Reward Point = 0.7 AirMiles' and 'Redeem Reward Points for AirMiles with 20+ international airlines via KrisFlyer by Singapore Airlines.' 0.7 per point and 667RP = 100 (about 0.15 per point) cannot both be right. Ask HDFC before publishing.",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/claim-rewards/rewards-redemption-form.pdf",
+      "source_quote": "Signature/World/Superia/Doctor’s Superia/All miles   667RP = 100 AirMiles",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "hdfc-moneyback",
+        "hdfc-solitaire"
+      ],
+      "program": "Singapore Airlines KrisFlyer",
+      "program_kind": "airline",
+      "ratio_points": 400,
+      "ratio_miles": 100,
+      "min_transfer": null,
+      "cap": null,
+      "fee": "Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)')",
+      "transfer_time": "Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
+      "conditions": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. Visually re-checked on 2026-12-10 by rendering page 2 of the PDF to an image. The table row reads 'Moneyback/Solitaire/Business Moneyback/Business Corporate Moneyback | 400RP = 100 AirMiles', and 'Times Platinum | 500RP = 100 AirMiles' is a separate row, so 400:100 is correct for Moneyback/Solitaire.",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/claim-rewards/rewards-redemption-form.pdf",
+      "source_quote": "Moneyback/Solitaire/Business Moneyback/Business Corporate Moneyback   400RP = 100 AirMiles",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "hdfc-titanium-edge",
+        "hdfc-platinum-edge"
+      ],
+      "program": "Singapore Airlines KrisFlyer",
+      "program_kind": "airline",
+      "ratio_points": 1000,
+      "ratio_miles": 100,
+      "min_transfer": null,
+      "cap": null,
+      "fee": "Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)')",
+      "transfer_time": "Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
+      "conditions": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list.",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/claim-rewards/rewards-redemption-form.pdf",
+      "source_quote": "Silver/Gold/Platinum/Titanium/Times Titanium/Teacher's Platinum/Doctor's Platinum/ Corporate Gold/Corporate Silver/ Titanium Edge/ Platinum Edge   1000RP = 100 AirMiles",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "hdfc-regalia-activ"
+      ],
+      "program": "NetBanking airmiles partners (not named)",
+      "program_kind": "airline",
+      "ratio_points": 1,
+      "ratio_miles": 0.5,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "No partner is named, and the card is not in the redemption form table. The page wording '₹0.5 airmile' is quoted as printed.",
+      "source_url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+      "source_quote": "Airmiles conversion through netbanking at a value of 1RP = ₹0.5 airmile",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "hdfc-shoppers-stop-black"
+      ],
+      "program": "Airmiles partners (not named)",
+      "program_kind": "airline",
+      "ratio_points": 1,
+      "ratio_miles": 0.5,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "Ceiling only. No partner is named, and the card is not in the redemption form table.",
+      "source_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+      "source_quote": "Airmiles Up to 0.5",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "hdfc-marriott-bonvoy"
+      ],
+      "program": "Marriott Bonvoy",
+      "program_kind": "hotel",
+      "ratio_points": 1,
+      "ratio_miles": 1,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": "up to 12 weeks after the billing cycle",
+      "conditions": "This is not a conversion. The card earns Marriott Bonvoy Points natively, so 1:1 is literal, and the transfer is automatic to the primary cardholder. The same T&C says: 'Points posted as the result of a transfer or earned from the use of credit cards may not be redeemable for certain Award Redemptions.'",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/marriott-bonvoy-credit/terms-and-condition.pdf",
+      "source_quote": "Marriott Bonvoy Points earned during a Credit Card billing cycle will be automatically transferred to the Primary Cardmember’s Marriott Bonvoy Member Account after the end of each Credit Card billing cycle; please allow up to 12 weeks following the Credit Card billing cycle for Points to be added to the Primary Cardmember’s Marriott Bonvoy Member Account.",
+      "confidence": "official"
+    }
+  ],
+  "could_not_verify": [
+    {
+      "claim": "Infinia and Diners Club Black transfer 2:1 to Air India Maharaja Club",
+      "why": "Air India's official HDFC partner page returned HTTP 502 'upstream request failed' twice (two URL forms, desktop UA in Playwright). No HDFC page reachable today names Air India for Infinia/DCB; HDFC states only 'Upto 1 Airmile' / 'Up to 1.0 Airmile' as a ceiling, and the partner list sits on offers.reward360.in (blocked). Neither confirmed nor refuted. The only official 2:1 HDFC states for Infinia is for Turkish Miles, Accor and Avianca LifeMiles.",
+      "where_i_looked": [
+        "https://www.airindia.com/in/en/maharaja-club/partner-offers/hdfc-bank-credit-cards.html",
+        "https://www.airindia.com/content/air-india/in/en/maharaja-club/partner-offers/hdfc-bank-credit-cards.html",
+        "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+        "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/rewards-points-program-terms-and-conditions.pdf"
+      ]
+    },
+    {
+      "claim": "Regalia Gold transfers 3:1 to Air India",
+      "why": "Not on any reachable official page. HDFC gives only 'up to 0.5 airmiles' per RP for Regalia Gold, a 2:1 ceiling that a 3:1 Air India ratio would fit under, but the per-partner ratio is on offers.reward360.in (blocked) and on Air India's page (502).",
+      "where_i_looked": [
+        "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/reward-points-redemption-through-smartbuy.pdf",
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/pdfs/regalia-gold-credit-card-reward-points-t-and-cs.pdf",
+        "https://www.airindia.com/in/en/maharaja-club/partner-offers/hdfc-bank-credit-cards.html"
+      ]
+    },
+    {
+      "claim": "SmartBuy miles-transfer partner tables (follow-up, 2026-12-10, after offers.reward360.in was allowed)",
+      "why": "The pages load (HTTP 200) but are login-gated. Each shows only 'Points Transfer Program / Enter your Credit Card Details / Enter the Last 4 Digits / Mobile Number Registered with HDFC Bank / Date of Birth / CONFIRM'. The DOM text of the Infinia page holds no partner data. The public card home pages (/infinia, /diners, /v1/regaliagold) say only 'Turn Points into Airmiles! ... Instantly convert points to air miles from world's best and leading airlines.' Per instructions I did not try to get past the customer login. /v1/regaliagold/miles_transfer rendered an empty page. No partner, ratio, minimum, fee or timing could be read, so no row was upgraded.",
+      "where_i_looked": [
+        "https://offers.reward360.in/infinia/miles_transfer",
+        "https://offers.reward360.in/diners/miles_transfer",
+        "https://offers.reward360.in/regaliagold/miles_transfer",
+        "https://offers.reward360.in/v1/regaliagold/miles_transfer",
+        "https://offers.reward360.in/infinia",
+        "https://offers.reward360.in/diners",
+        "https://offers.reward360.in/v1/regaliagold"
+      ]
+    },
+    {
+      "claim": "Full SmartBuy partner list and per-partner ratios for Infinia / Diners Black / Regalia Gold (KrisFlyer, Avios, Flying Blue, Vietjet, IHG, Club ITC, Air India etc.)",
+      "why": "SmartBuy's Infinia page links 'Turn Points into Airmiles' to https://offers.reward360.in/infinia/miles_transfer, which is not an allowed host; the request was refused. The Regalia Gold PDF also gives the path 'SmartBuy (reward360.in) > Miles Transfer'. Beyond Turkish/Accor/LifeMiles (Infinia) and the KrisFlyer form path, no partner programme was confirmed.",
+      "where_i_looked": [
+        "https://offers.smartbuy.hdfc.bank.in/v2/infinia/home",
+        "https://offers.reward360.in/infinia/miles_transfer (blocked)"
+      ]
+    },
+    {
+      "claim": "Diners Club Black / Black Metal monthly cap on airmiles transfers",
+      "why": "Card pages and the Diners Black / Metal T&C PDFs read today state no miles-transfer cap. The MITC caps only flights & hotels at 75,000 RP/month for Diners Black. Blogs that apply a cap to miles are unconfirmed.",
+      "where_i_looked": [
+        "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+        "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-credit-card/pdfs/T%20and%20C%20Diners%20Club%20Black.pdf",
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-metal-edition-credit-card/diners-club-metal-tandc.pdf",
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf"
+      ]
+    },
+    {
+      "claim": "Minimum transfer amounts and transfer fees on SmartBuy miles transfers",
+      "why": "Not stated on any reachable official page. The only timing (5-7 working days) and fee (Rs 99 + tax, waived for Infinia/Diners Black/Biz Black) come from the paper/NetBanking redemption form.",
+      "where_i_looked": [
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/claim-rewards/rewards-redemption-form.pdf",
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/rewards-points-program-terms-and-conditions.pdf",
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/reward-points-redemption-through-smartbuy.pdf"
+      ]
+    },
+    {
+      "claim": "Superia airmiles ratio",
+      "why": "The official card page (1 RP = 0.7 AirMiles) conflicts with the official redemption form (667RP = 100 AirMiles).",
+      "where_i_looked": [
+        "https://www.hdfc.bank.in/credit-cards/superia-credit-card",
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/claim-rewards/rewards-redemption-form.pdf"
+      ]
+    },
+    {
+      "claim": "Blog lead (confirmed, not a gap): 1,50,000 RP/month cap on SmartBuy flights, hotels and airmiles for Infinia",
+      "why": "CONFIRMED on official pages. Infinia T&C PDF item 12c: 'Redemption of Reward Points for flights & hotel bookings and against airmiles transfer on Smartbuy portal will be capped at 1,50,000 Reward Points per calendar month.' The card page says: 'Reward point redemption will be capped at 1.5 lakh reward points per month for Flights, Hotel Bookings and airmiles.'",
+      "where_i_looked": [
+        "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/rewards-points-program-terms-and-conditions.pdf",
+        "https://www.hdfc.bank.in/credit-cards/infinia-credit-card"
+      ]
+    }
+  ],
+  "blocked_hosts": [
+    {
+      "host": "offers.reward360.in",
+      "needed_for": "UPDATE 2026-12-10: now reachable through the network policy, but the miles-transfer pages for Infinia, Diners and Regalia Gold sit behind a customer login (last 4 card digits + registered mobile + date of birth). The partner tables could not be read without a real cardholder login."
+    },
+    {
+      "host": "www.airindia.com",
+      "needed_for": "Air India Maharaja Club's HDFC partner page (ratios for Infinia/DCB/Regalia Gold). The host is allowed but returned HTTP 502 'upstream request failed' on both tries."
+    },
+    {
+      "host": "hdfcbank.com",
+      "needed_for": "Old-domain contentstream PDFs (e.g. c6cef2e9-...); the proxy refused CONNECT (403). www.hdfcbank.com contentstream URLs returned Cloudflare 524/403."
+    },
+    {
+      "host": "all.accor.com",
+      "needed_for": "Accor's own 'general terms and conditions governing the HDFC partnership' page, to confirm the 2:1 from the programme side (not attempted; not an allowed host)."
+    },
+    {
+      "host": "www.turkishairlines.com",
+      "needed_for": "Miles&Smiles HDFC Bank partner page (not attempted; not an allowed host)."
+    },
+    {
+      "host": "www.cathaypacific.com",
+      "needed_for": "Cathay HDFC Bank miles-conversion partner page, which search results show exists (not attempted; not an allowed host)."
+    }
+  ]
+}

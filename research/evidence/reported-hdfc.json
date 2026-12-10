@@ -1,0 +1,1974 @@
+{
+ "bank": "HDFC Bank",
+ "checked_on": "2026-12-10",
+ "tier": "reported (third-party trackers), not official",
+ "summary": "Air India Maharaja Club IS reported as an HDFC SmartBuy partner since Feb 2025: Infinia/Infinia Metal and Diners Club Black/Black Metal 2:1, Regalia Gold 3:1, BizPower 3:1. Every site read agrees on these ratios. The full 22-partner table comes from one site (PointsMath, 15 Aug 2026); most rows have an older second source that agrees.",
+ "cards": [
+  {
+   "slug": "hdfc-infinia",
+   "name": "Infinia Credit Card / Infinia Metal Credit Card",
+   "points_name": "Reward Points",
+   "card_page_url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+   "notes": "Trackers treat Infinia and Infinia Metal the same."
+  },
+  {
+   "slug": "hdfc-diners-club-black",
+   "name": "Diners Club Black Credit Card",
+   "points_name": "Reward Points",
+   "card_page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+   "notes": "PointsMath's table says only 'DCB'."
+  },
+  {
+   "slug": "hdfc-diners-club-black-metal",
+   "name": "Diners Club Black Metal Edition Credit Card",
+   "points_name": "Reward Points",
+   "card_page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+   "notes": "Named explicitly only in the Air India and Marriott articles; for other partners trackers say 'Diners Black'/'DCB' without saying Metal. Likely the same, but not stated, so not added to those rows."
+  },
+  {
+   "slug": "hdfc-regalia-gold",
+   "name": "Regalia Gold Credit Card",
+   "points_name": "Reward Points",
+   "card_page_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+   "notes": ""
+  },
+  {
+   "slug": "hdfc-diners-privilege",
+   "name": "Diners Club Privilege Credit Card",
+   "points_name": "Reward Points",
+   "card_page_url": null,
+   "notes": "Round one slug reused; card page URL not in round one's file for this card."
+  },
+  {
+   "slug": "hdfc-bizpower",
+   "name": "BizPower Credit Card",
+   "points_name": "Reward Points",
+   "card_page_url": null,
+   "notes": "New slug (not in round one)."
+  },
+  {
+   "slug": "hdfc-bizblack",
+   "name": "BizBlack / BizBlack Metal Credit Card",
+   "points_name": "Reward Points",
+   "card_page_url": null,
+   "notes": "New slug (not in round one)."
+  }
+ ],
+ "transfers": [
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black",
+    "hdfc-diners-club-black-metal"
+   ],
+   "program": "Air India Maharaja Club",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": "Reported: a few hours in PointsMath's own tests (Feb 2025, Aug 2026); 48-96 hours stated window; Magnify says ~4 days",
+   "conditions": "Ratio agreed by every site read (6 independent-ish articles, 2025-2026). Minimum transfer DISAGREES: CardInsider (1 Mar 2025) says 'A minimum of 100 Reward Points are required for transfers, and it can only be done in multiples of 100s'; Magnify (27 Jan 2026, newer) gives a minimum of 200 for Infinia Metal/DCB. Transfer time: PointsMath (28 Feb 2025) said 'credited ... within 48-96 hours' then updated 'The points transfer took around 2 hours'; PointsMath (15 Aug 2026) says 'it took a few hours'; Magnify says HDFC transfers to Air India take about 4 days. Air India partnership added Feb 2025. Official (round one, Infinia T&C 12c): Infinia SmartBuy redemptions for flights, hotels and airmiles capped at 1,50,000 RP per calendar month. No official miles cap found for Diners Club Black.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Air India\tMaharaja Club\tStar Alliance\t100:50\t100:33 ... The transfer ratio is 2:1 for Infinia and Diners black, but it doesn’t look good.",
+   "corroborating_sources": [
+    {
+     "name": "Magnify",
+     "url": "https://magnify.club/guides/transfer-points-air-india-maharaja-club/",
+     "date": "2026-01-27",
+     "quote": "Infinia Metal, Diners Club Black\t2:1\t0.5 Maharaja Club points per reward point\t200"
+    },
+    {
+     "name": "CardExpert",
+     "url": "https://www.cardexpert.in/air-india-maharaja-club-points-fest-may-2026/",
+     "date": "2026-05-02",
+     "quote": "HDFC Bank\t2:1 – not so great transfer ratio"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/travel/all-about-air-india-maharaja-club/",
+     "date": "2026-04-20",
+     "quote": "HDFC Bank Infinia\t5 Reward Points/₹150 Spent\t2:1"
+    },
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/hdfc-adds-air-india-as-transfer-partne/",
+     "date": "2025-02-28",
+     "quote": "HDFC Bank Infinia/ Infinia Metal: 2:1\nHDFC Bank Diners Black/ Diners Black Metal: 2:1"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/transfer-hdfc-bank-credit-card-reward-points-maharaja-points/",
+     "date": "2025-03-01",
+     "quote": "HDFC Bank Infinia/Infinia Metal\t2:1\nHDFC Bank Diners Black/Diners Black Metal\t2:1"
+    },
+    {
+     "name": "Live From A Lounge",
+     "url": "https://livefromalounge.com/maharaja-club-points-transfer-bonus-2025/",
+     "date": "2025-03-06",
+     "quote": "HDFC Bank Infinia/Infinia Metal Card (2 RP = 1 AI Point)\nHDFC Diners Black/Diners Black Metal Credit Card (2 RP = 1 AI Point)"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants. Magnify is a gift-card app that sells its own Air India transfer route (Mag Miles) and its articles promote that; its 27 Jan 2026 article mentions September 2026 events, so it was edited after the date shown. Magnify's 2 May 2026 Points Fest article contradicts itself by using 'HDFC Rewards (1:1)' in a worked example."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Air India Maharaja Club",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath writes 100:33 in its table; every other source writes 3:1. Minimum disagrees: CardInsider (Mar 2025) 100 RP in multiples of 100; Magnify (Jan 2026) 300. Official (round one, Regalia Gold reward T&C PDF): SmartBuy miles transfer capped at 50,000 RP per month.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Air India\tMaharaja Club\tStar Alliance\t100:50\t100:33  [columns: For Infinia & DCB | For Regalia Gold]",
+   "corroborating_sources": [
+    {
+     "name": "Magnify",
+     "url": "https://magnify.club/guides/transfer-points-air-india-maharaja-club/",
+     "date": "2026-01-27",
+     "quote": "Regalia Gold\t3:1\t0.33 Maharaja Club points per reward point\t300"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/transfer-hdfc-bank-credit-card-reward-points-maharaja-points/",
+     "date": "2025-03-01",
+     "quote": "HDFC Bank Regalia Gold\t3:1"
+    },
+    {
+     "name": "Live From A Lounge",
+     "url": "https://livefromalounge.com/maharaja-club-points-transfer-bonus-2025/",
+     "date": "2025-03-06",
+     "quote": "HDFC Bank Regalia Gold Card (3 RP = 1 AI Point)"
+    },
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/hdfc-adds-air-india-as-transfer-partne/",
+     "date": "2025-02-28",
+     "quote": "HDFC Bank Regalia Gold: 3:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Air Canada Aeroplan",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Air Canada\tAeroplan\tStar Alliance\t100:50\t100:33",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "Air Canada Aeroplan\t1 HDFC Bank Reward Point = 0.5 Aeroplan Miles"
+    },
+    {
+     "name": "Live From A Lounge",
+     "url": "https://livefromalounge.com/hdfc-bank-transfer-partners-devaluation/",
+     "date": "2023-12-22",
+     "quote": "Air Canada Aeroplan: 1 HDFC Bank Reward Point = 0.5 Aeroplan Miles"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Air Canada Aeroplan",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Air Canada\tAeroplan\tStar Alliance\t100:50\t100:33",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "AirAsia Rewards",
+   "program_kind": "airline",
+   "ratio_points": 1,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Air Asia\tAirAsia rewards\tNone\t100:100\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "AirAsia Rewards\t1 HDFC Bank Reward Point = 1 AirAsia Point"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "AirAsia Rewards",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Air Asia\tAirAsia rewards\tNone\t100:100\t100:50",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Avianca LifeMiles",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": "within 24 hours (Magnify, Jan 2026)",
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Round one has an OFFICIAL Infinia row for this partner at 2:1 (HDFC page); this reported row agrees.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Avianca\tLifemiles\tStar Alliance\t100:50\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "Avianca LifeMiles\t1 HDFC Bank Reward Point = 0.5 LifeMile"
+    },
+    {
+     "name": "Magnify",
+     "url": "https://magnify.club/guides/lifemiles-expiry-guide/",
+     "date": "2026-01-19",
+     "quote": "The ratio is 2:1, meaning 100 HDFC points become 50 LifeMiles. Only Infinia, Diners Club Black, and Regalia Gold can do this transfer, and it goes through within 24 hours."
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Avianca LifeMiles",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": "within 24 hours (Magnify, Jan 2026)",
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Avianca\tLifemiles\tStar Alliance\t100:50\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "Magnify",
+     "url": "https://magnify.club/guides/lifemiles-expiry-guide/",
+     "date": "2026-01-19",
+     "quote": "The ratio is 2:1, meaning 100 HDFC points become 50 LifeMiles. Only Infinia, Diners Club Black, and Regalia Gold can do this transfer, and it goes through within 24 hours."
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "British Airways Executive Club (Avios)",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "British Airways\tExecutive Club\tOneWorld\t100:50\t100:33",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "British Airways Avios\t1 HDFC Bank Reward Point = 0.5 Avios"
+    },
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/how-to-get-more-avios-from-hdfc-reward-points/",
+     "date": "2024-12-01",
+     "quote": "British Airways: 2:1 (3:1 for Regalia Gold)"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "British Airways Executive Club (Avios)",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "British Airways\tExecutive Club\tOneWorld\t100:50\t100:33",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/how-to-get-more-avios-from-hdfc-reward-points/",
+     "date": "2024-12-01",
+     "quote": "British Airways: 2:1 (3:1 for Regalia Gold)"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Cathay Pacific Asia Miles",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Cathay Pacific\tAsia Miles\tOneWorld\t100:50\t100:33",
+   "corroborating_sources": [
+    {
+     "name": "Live From A Lounge",
+     "url": "https://livefromalounge.com/cathay-asia-miles-transfer-bonus-india-december-2025/",
+     "date": "2025-12-12",
+     "quote": "2 HDFC Bank Infinia/Diners Club Black Reward Points = 1 Asia Miles"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Cathay Pacific Asia Miles",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Cathay Pacific\tAsia Miles\tOneWorld\t100:50\t100:33",
+   "corroborating_sources": [
+    {
+     "name": "Live From A Lounge",
+     "url": "https://livefromalounge.com/cathay-asia-miles-transfer-bonus-india-december-2025/",
+     "date": "2025-12-12",
+     "quote": "3 HDFC Bank Regalia Gold Reward Points = 1 Asia Miles"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Etihad Guest",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Etihad Airways\tEtihad Guest\tNone\t100:50\t100:33",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "Etihad Guest\t1 HDFC Bank Reward Point = 0.5 Etihad Guest Points"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Etihad Guest",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Etihad Airways\tEtihad Guest\tNone\t100:50\t100:33",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Finnair Plus (Avios)",
+   "program_kind": "airline",
+   "ratio_points": 1,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Finnair\tFinnair Plus\tOneWorld\t100:100\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "Finnair Plus\t1 HDFC Bank Reward Point = 1 Finnair Plus Point"
+    },
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/how-to-get-more-avios-from-hdfc-reward-points/",
+     "date": "2024-12-01",
+     "quote": "Finnair: 1:1 (2:1 for Regalia Gold)"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Finnair Plus (Avios)",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Finnair\tFinnair Plus\tOneWorld\t100:100\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/how-to-get-more-avios-from-hdfc-reward-points/",
+     "date": "2024-12-01",
+     "quote": "Finnair: 1:1 (2:1 for Regalia Gold)"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Air France-KLM Flying Blue",
+   "program_kind": "airline",
+   "ratio_points": 1,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Air France/KLM\tFlying Blue\tSkyTeam\t100:100\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "Magnify",
+     "url": "https://magnify.club/guides/flying-blue-promo-rewards-april-2026/",
+     "date": "2026-04-06",
+     "quote": "HDFC INFINIA and Diners Club Black (1:1)"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Air France-KLM Flying Blue",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Air France/KLM\tFlying Blue\tSkyTeam\t100:100\t100:50",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Qatar Airways Privilege Club (Avios)",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Qatar Airways\tPrivilege Club\tOneWorld\t100:50\t100:33",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/how-to-get-more-avios-from-hdfc-reward-points/",
+     "date": "2024-12-01",
+     "quote": "Qatar Airways: 2:1 (3:1 for Regalia Gold)"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Qatar Airways Privilege Club (Avios)",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Qatar Airways\tPrivilege Club\tOneWorld\t100:50\t100:33",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/travel/best-credit-cards-qatar-airways-privilege-club/",
+     "date": "2026-11-04",
+     "quote": "HDFC Bank Regalia Gold3:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Vietnam Airlines Lotusmiles",
+   "program_kind": "airline",
+   "ratio_points": 1,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Vietnam Airlines\tLotusSmiles\tSkyTeam\t100:100\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "Live From A Lounge",
+     "url": "https://livefromalounge.com/hdfc-bank-transfer-partners-devaluation/",
+     "date": "2023-12-22",
+     "quote": "Vietnam Airlines LotusMiles: 1 HDFC Bank Reward Point = 1 LotusMiles"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Vietnam Airlines Lotusmiles",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Vietnam Airlines\tLotusSmiles\tSkyTeam\t100:100\t100:50",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Thai Airways Royal Orchid Plus",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Thai Airways\tRoyal Orchid Plus\tStar Alliance\t100:50\t100:33",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Thai Airways Royal Orchid Plus",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Thai Airways\tRoyal Orchid Plus\tStar Alliance\t100:50\t100:33",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Turkish Airlines Miles&Smiles",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Round one has an OFFICIAL Infinia row for this partner at 2:1; this reported row agrees. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Turkish Airlines\tMiles & Smiles\tStar Alliance\t100:50\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "Turkish Airlines Miles & Smiles\t1 HDFC Bank Reward Point = 0.5 Turkish Airlines Miles & Smiles"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-bank-points-transfer-ratio-for-infinia-diners-club-black-credit-card/",
+     "date": "2024-01-15",
+     "quote": "Turkish Airlines – Miles & Smiles\t2:1\t1:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Turkish Airlines Miles&Smiles",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Turkish Airlines\tMiles & Smiles\tStar Alliance\t100:50\t100:50",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "United MileagePlus",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "United Airlines\tUnited MileagePlus\tStar Alliance\t100:50\t100:33",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "United MileagePlus Miles\t1 HDFC Bank Reward Point = 0.5 MileagePlus Mile"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "United MileagePlus",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "United Airlines\tUnited MileagePlus\tStar Alliance\t100:50\t100:33",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "SpiceJet SpiceClub",
+   "program_kind": "airline",
+   "ratio_points": 1,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": "within 24 hours (CardInsider, Aug 2024)",
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Spicejet\tSpiceClub\tNone\t100:100\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "(1 Point Equals 1 SC Point)\n(Transfer Points Within 24 Hours)"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "SpiceJet SpiceClub",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": "within 24 hours (CardInsider, Aug 2024)",
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Spicejet\tSpiceClub\tNone\t100:100\t100:50",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Singapore Airlines KrisFlyer",
+   "program_kind": "airline",
+   "ratio_points": 1,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": "2-3 days (PointsMath, Aug 2026: transfers are immediate in most cases except Air India and Singapore Airlines)",
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is recorded here as 3:1. Round one has an official_partial row (redemption form, NetBanking route) at 100 RP = 100 miles for Infinia/DCB; this reported row agrees. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio).",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Singapore Airlines*\tKrisFlyer\tStar Alliance\t100:100\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/hdfc-adds-marriott-bonvoy-as-transfer-partner/",
+     "date": "2025-09-30",
+     "quote": "You can transfer HDFC Points Infinia, Diners Black, and Diners Biz Black points in a 1:1 ratio to Singapore Airlines."
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Singapore Airlines KrisFlyer",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": "2-3 days (PointsMath, Aug 2026: transfers are immediate in most cases except Air India and Singapore Airlines)",
+   "conditions": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Regalia Gold] column. PointsMath's 100:33 is recorded here as 3:1. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Singapore Airlines*\tKrisFlyer\tStar Alliance\t100:100\t100:50",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "ALL - Accor Live Limitless",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Infinia & DCB] column. Round one has an OFFICIAL Infinia row for this partner at 2:1; this reported row agrees.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "ALL-Accor Live Limitless\t100:50\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "Magnify",
+     "url": "https://magnify.club/guides/hsbc-accor-transfer-bonus-august-2026/",
+     "date": "2026-08-07",
+     "quote": "HDFC Rewards (Infinia, Diners Club Black, Regalia Gold)\t2:1"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "Accor ALL\t1 HDFC Bank Reward Point = 0.5 ALL Point"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "ALL - Accor Live Limitless",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Biz Black & Regalia Gold] column.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "ALL-Accor Live Limitless\t100:50\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "Magnify",
+     "url": "https://magnify.club/guides/hsbc-accor-transfer-bonus-august-2026/",
+     "date": "2026-08-07",
+     "quote": "HDFC Rewards (Infinia, Diners Club Black, Regalia Gold)\t2:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Club ITC",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": "48-96 working hours (CardInsider, Aug 2024)",
+   "conditions": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Infinia & DCB] column. CardInsider (Aug 2024): transfers within 48-96 working hours.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Club ITC\t100:50\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "Club ITC ... (1 Point Equals 0.5 Green Points)\n(Transfer Points Within 48 – 96 Working Hours)"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Club ITC",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": "48-96 working hours (CardInsider, Aug 2024)",
+   "conditions": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Biz Black & Regalia Gold] column. CardInsider (Aug 2024): transfers within 48-96 working hours. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Club ITC\t100:50\t100:50",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black",
+    "hdfc-diners-club-black-metal"
+   ],
+   "program": "Marriott Bonvoy",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": "within 24 hours; instant in PointsMath test (Sep 2025)",
+   "conditions": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Infinia & DCB] column. Added Sept/Oct 2025. PointsMath (30 Sep 2025): credited within 24 hours, instant in its test. Both 2025 articles name the Metal variants.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Marriott Bonvoy\t100:50\t100:33",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/hdfc-adds-marriott-bonvoy-as-transfer-partner/",
+     "date": "2025-09-30",
+     "quote": "HDFC Bank Infinia/ Infinia Metal: 2:1\nHDFC Bank Diners Black/ Diners Black Metal: 2:1"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-credit-cardholders-can-now-transfer-points-marriott-bonvoy/",
+     "date": "2025-10-01",
+     "quote": "HDFC Bank Infinia/Infinia Metal\t2:1\nHDFC Bank Diners Black/Diners Black Metal\t2:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Marriott Bonvoy",
+   "program_kind": "hotel",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": "within 24 hours; instant in PointsMath test (Sep 2025)",
+   "conditions": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Biz Black & Regalia Gold] column. Added Sept/Oct 2025. PointsMath (30 Sep 2025): credited within 24 hours, instant in its test. Both 2025 articles name the Metal variants.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Marriott Bonvoy\t100:50\t100:33",
+   "corroborating_sources": [
+    {
+     "name": "PointsMath",
+     "url": "https://pointsmath.com/hdfc-adds-marriott-bonvoy-as-transfer-partner/",
+     "date": "2025-09-30",
+     "quote": "HDFC Bank Regalia Gold: 3:1"
+    },
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-credit-cardholders-can-now-transfer-points-marriott-bonvoy/",
+     "date": "2025-10-01",
+     "quote": "HDFC Bank Regalia Gold\t3:1"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "IHG One Rewards",
+   "program_kind": "hotel",
+   "ratio_points": 1,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Infinia & DCB] column.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "IHG One Rewards\t100:100\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "IHG One\t1 HDFC Bank Reward Point = 1 IHG One Point"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "IHG One Rewards",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Biz Black & Regalia Gold] column. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "IHG One Rewards\t100:100\t100:50",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Radisson Rewards",
+   "program_kind": "hotel",
+   "ratio_points": 1,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Infinia & DCB] column. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Radisson Rewards\t100:100\t100:50",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Radisson Rewards",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Biz Black & Regalia Gold] column. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Radisson Rewards\t100:100\t100:50",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-infinia",
+    "hdfc-diners-club-black"
+   ],
+   "program": "Wyndham Rewards",
+   "program_kind": "hotel",
+   "ratio_points": 1,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official, round one). DCB: none found.",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Infinia & DCB] column.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Wyndham Rewards\t100:100\t100:50",
+   "corroborating_sources": [
+    {
+     "name": "CardInsider",
+     "url": "https://cardinsider.com/blog/hdfc-adds-new-points-transfer-partners-club-itc-spicejet/",
+     "date": "2024-08-23",
+     "quote": "Wyndham Rewards\t1 HDFC Bank Reward Point = 1 Wyndham Rewards Point"
+    }
+   ],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-regalia-gold"
+   ],
+   "program": "Wyndham Rewards",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": "50,000 RP/month on SmartBuy miles transfers (official, round one)",
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Biz Black & Regalia Gold] column. Only one source (PointsMath) found for this ratio.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Wyndham Rewards\t100:100\t100:50",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "KrisFlyer",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... KrisFlyer",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Flying Blue",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... Flying Blue",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Avianca LifeMiles",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... Avianca LifeMiles",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Turkish Miles&Smiles",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... Turkish Miles&Smiles",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "United MileagePlus",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... United MileagePlus",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "ALL Accor",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... ALL Accor",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "IHG One Rewards",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... IHG One Rewards",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Club ITC",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... Club ITC",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "AirAsia Rewards",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... AirAsia Rewards",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Finnair Plus",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... Finnair Plus",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Radisson Rewards",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... Radisson Rewards",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Wyndham Rewards",
+   "program_kind": "hotel",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... Wyndham Rewards",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Lotusmiles",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... Lotusmiles",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "SpiceClub",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 2:1 Transfer Ratio ... SpiceClub",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Qatar Avios",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 3:1 Transfer Ratio ... Qatar Avios",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "British Airways Avios",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 3:1 Transfer Ratio ... British Airways Avios",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Air India Maharaja Club",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 3:1 Transfer Ratio ... Air India Maharaja Club",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Marriott Bonvoy",
+   "program_kind": "hotel",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 3:1 Transfer Ratio ... Marriott Bonvoy",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Aeroplan",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 3:1 Transfer Ratio ... Aeroplan",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Cathay Asia Miles",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 3:1 Transfer Ratio ... Cathay Asia Miles",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Etihad Guest",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 3:1 Transfer Ratio ... Etihad Guest",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizpower"
+   ],
+   "program": "Thai Royal Orchid Plus",
+   "program_kind": "airline",
+   "ratio_points": 3,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found.",
+   "confidence": "reported",
+   "source_name": "Live From A Lounge",
+   "source_url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/",
+   "source_date": "2026-07-26",
+   "source_quote": "Here is the complete list, along with the transfer ratios. ... 3:1 Transfer Ratio ... Thai Royal Orchid Plus",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice."
+  },
+  {
+   "card_slugs": [
+    "hdfc-diners-privilege"
+   ],
+   "program": "Singapore Airlines KrisFlyer",
+   "program_kind": "airline",
+   "ratio_points": 2,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "Applies only to Diners Privilege cards issued before 15 June 2023, per PointsMath. PointsMath's wording ('Only two partners [Singapore]') is garbled; it names only KrisFlyer. Round one found no official Diners Privilege airmiles row.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "Only two partners [Singapore] are available:\nDiners ClubMiles\nDiners Privilege [Card Issued Before 15th June 2023]\nRegalia ... Diners Privilege\n[Old Card]\t100 RP=50 Krisflyer Miles",
+   "corroborating_sources": [],
+   "stale": false,
+   "source_notes": "PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants. Single source for this row."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizblack"
+   ],
+   "program": "Singapore Airlines KrisFlyer",
+   "program_kind": "airline",
+   "ratio_points": 1,
+   "ratio_miles": 1,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "The LFAL 'wallet' post (23 Mar 2026) confirms a KrisFlyer transfer exists for Biz Black but gives no ratio. Round one's official redemption form says the Rs 99 fee is waived for Biz Black.",
+   "confidence": "reported",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-adds-marriott-bonvoy-as-transfer-partner/",
+   "source_date": "2025-09-30",
+   "source_quote": "You can transfer HDFC Points Infinia, Diners Black, and Diners Biz Black points in a 1:1 ratio to Singapore Airlines.",
+   "corroborating_sources": [
+    {
+     "name": "Live From A Lounge",
+     "url": "https://livefromalounge.com/credit-cards-india-2026-q1/",
+     "date": "2026-03-23",
+     "quote": "HDFC Bank Biz Black: ... Getting 5X points for taxes (which can be used on SmartBuy or transferred to SQ) is also a great incentive to keep the card."
+    }
+   ],
+   "stale": true,
+   "source_notes": "Only source with a ratio is over 12 months old (Sep 2025)."
+  },
+  {
+   "card_slugs": [
+    "hdfc-bizblack"
+   ],
+   "program": "SmartBuy miles-transfer partners (all 22, per PointsMath)",
+   "program_kind": "airline",
+   "ratio_points": null,
+   "ratio_miles": null,
+   "min_transfer": null,
+   "cap": null,
+   "fee": null,
+   "transfer_time": null,
+   "conditions": "CLAIM A (PointsMath, 15 Aug 2026, newer): all 22 SmartBuy partners enabled for BizBlack in 2026, 'mostly' 2:1; its hotel table header is '[For Biz Black & Regalia Gold]' (Accor 100:50, Club ITC 100:50, Marriott 100:33, IHG 100:50, Radisson 100:50, Wyndham 100:50). No per-airline BizBlack ratios given. CLAIM B (CardExpert, 16 Apr 2024, older): not enabled on SmartBuy; NetBanking only (limited). Live From A Lounge's 26 Jul 2026 article covers BizPower, not BizBlack. The newer claim is PointsMath's, but it is a single unsourced sentence.",
+   "confidence": "disputed",
+   "source_name": "PointsMath",
+   "source_url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+   "source_date": "2026-08-15",
+   "source_quote": "All 22 transfer partners have been enabled in 2026 for the HDFC BizBlack Card; however, mostly with a 2:1 transfer ratio.",
+   "corroborating_sources": [
+    {
+     "name": "CardExpert",
+     "url": "https://www.cardexpert.in/hdfc-bizblack-credit-card-review/",
+     "date": "2024-04-16",
+     "quote": "The card is not enabled for Airmiles transfer on Smartbuy but allows airmiles transfers on netbanking (limited)."
+    }
+   ],
+   "stale": false,
+   "source_notes": "Not usable for per-partner ratios. Ratio null on purpose."
+  }
+ ],
+ "could_not_verify": [
+  {
+   "claim": "Air India's own HDFC partner page (official ratios)",
+   "why": "Retried 2026-12-10 with a desktop user agent: HTTP 502 again (23-byte body).",
+   "where_i_looked": [
+    "https://www.airindia.com/in/en/maharaja-club/partner-offers/hdfc-bank-credit-cards.html",
+    "https://www.airindia.com/in/en/maharaja-club/partner-offers.html"
+   ]
+  },
+  {
+   "claim": "Per-partner minimums, fees and transfer times on SmartBuy",
+   "why": "No tracker gives a full per-partner minimum/fee table. Only Air India minimums were found and they disagree (100 vs 200 for Infinia/DCB; 100 vs 300 for Regalia Gold). No tracker read mentions a SmartBuy transfer fee.",
+   "where_i_looked": [
+    "https://pointsmath.com/hdfc-bank-points-transfer-partners/",
+    "https://magnify.club/guides/transfer-points-air-india-maharaja-club/",
+    "https://cardinsider.com/blog/transfer-hdfc-bank-credit-card-reward-points-maharaja-points/"
+   ]
+  },
+  {
+   "claim": "Diners Club Black monthly miles cap (a search summary claimed 75,000 RP)",
+   "why": "The claim came from cardadvisor.in, whose pages returned a Cloudflare challenge (HTTP 403) to a desktop browser; I could not read it. Not recorded.",
+   "where_i_looked": [
+    "https://cardadvisor.in/articles/hdfc-reward-points-transfer-guide",
+    "https://cardadvisor.in/programs/air-india-maharaja-club"
+   ]
+  },
+  {
+   "claim": "Diners Black Metal ratios for partners other than Air India and Marriott",
+   "why": "Trackers say 'Diners Black'/'DCB' only.",
+   "where_i_looked": [
+    "https://pointsmath.com/hdfc-bank-points-transfer-partners/"
+   ]
+  },
+  {
+   "claim": "Thai Royal Orchid Plus and Radisson Rewards ratios",
+   "why": "Only PointsMath gives them; no second site found.",
+   "where_i_looked": [
+    "https://pointsmath.com/hdfc-bank-points-transfer-partners/"
+   ]
+  },
+  {
+   "claim": "Technofino forum threads on HDFC BizBlack partners and the Air India guide",
+   "why": "technofino.in returned a Cloudflare challenge (HTTP 403) with a desktop user agent.",
+   "where_i_looked": [
+    "https://technofino.in/community/threads/hdfc-biz-black-transfer-partners.27298/",
+    "https://technofino.in/community/threads/air-india-maharaja-club-the-ultimate-guide-for-indians.36086/"
+   ]
+  }
+ ],
+ "blocked_hosts": [
+  {
+   "host": "www.airindia.com",
+   "needed_for": "First-party Air India partner page (allowed host, but HTTP 502 on retry)."
+  },
+  {
+   "host": "cardadvisor.in",
+   "needed_for": "Allowed host, but Cloudflare bot challenge (HTTP 403); needs challenges.cloudflare.com, which is blocked."
+  },
+  {
+   "host": "technofino.in",
+   "needed_for": "Allowed host, but Cloudflare bot challenge (HTTP 403)."
+  },
+  {
+   "host": "blog.magnify.club",
+   "needed_for": "Magnify's 'How to transfer HDFC Bank rewards' post (policy 403; only magnify.club is allowed)."
+  }
+ ]
+}

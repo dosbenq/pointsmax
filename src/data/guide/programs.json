@@ -1,0 +1,495 @@
+[
+  {
+    "slug": "air-arabia-airrewards",
+    "name": "Air Arabia AirRewards",
+    "short_name": "AirRewards",
+    "operator": "Air Arabia",
+    "kind": "airline",
+    "alliance": null,
+    "aliases": [
+      "AA Rewards",
+      "Air Arabia AA Rewards",
+      "Air Arabia AirRewards",
+      "AirRewards"
+    ]
+  },
+  {
+    "slug": "air-canada-aeroplan",
+    "name": "Air Canada Aeroplan",
+    "short_name": "Aeroplan",
+    "operator": "Air Canada",
+    "kind": "airline",
+    "alliance": "Star Alliance",
+    "aliases": [
+      "Aeroplan",
+      "Air Canada",
+      "Air Canada Aeroplan"
+    ]
+  },
+  {
+    "slug": "flying-blue",
+    "name": "Air France-KLM Flying Blue",
+    "short_name": "Flying Blue",
+    "operator": "Air France-KLM",
+    "kind": "airline",
+    "alliance": "SkyTeam",
+    "aliases": [
+      "Air France",
+      "Air France - KLM Flying Blue",
+      "Air France Flying Blue",
+      "Air France-KLM Flying Blue",
+      "Air France/KLM Flying Blue",
+      "Flying Blue"
+    ]
+  },
+  {
+    "slug": "air-india-maharaja-club",
+    "name": "Air India Maharaja Club",
+    "short_name": "Maharaja Club",
+    "operator": "Air India",
+    "kind": "airline",
+    "alliance": "Star Alliance",
+    "aliases": [
+      "Air India",
+      "Air India Flying Returns",
+      "Air India Maharaja Club",
+      "Flying Returns",
+      "Maharaja Club"
+    ]
+  },
+  {
+    "slug": "airasia-rewards",
+    "name": "AirAsia Rewards",
+    "short_name": "AirAsia Rewards",
+    "operator": "AirAsia",
+    "kind": "airline",
+    "alliance": null,
+    "aliases": [
+      "Air Asia AirAsia Rewards",
+      "AirAsia Rewards",
+      "AirAsia rewards",
+      "airasia rewards"
+    ]
+  },
+  {
+    "slug": "avianca-lifemiles",
+    "name": "Avianca LifeMiles",
+    "short_name": "LifeMiles",
+    "operator": "Avianca",
+    "kind": "airline",
+    "alliance": "Star Alliance",
+    "aliases": [
+      "Avianca Life Miles",
+      "Avianca LifeMiles",
+      "Lifemiles"
+    ]
+  },
+  {
+    "slug": "cathay-asia-miles",
+    "name": "Cathay (Asia Miles)",
+    "short_name": "Asia Miles",
+    "operator": "Cathay Pacific",
+    "kind": "airline",
+    "alliance": "oneworld",
+    "aliases": [
+      "Asia Miles",
+      "Cathay",
+      "Cathay (Asia Miles)",
+      "Cathay (Cathay Pacific)",
+      "Cathay Asia Miles",
+      "Cathay Pacific",
+      "Cathay Pacific Asia Miles",
+      "Cathay Pacific Cathay"
+    ]
+  },
+  {
+    "slug": "emirates-skywards",
+    "name": "Emirates Skywards",
+    "short_name": "Skywards",
+    "operator": "Emirates",
+    "kind": "airline",
+    "alliance": null,
+    "aliases": [
+      "Emirates Emirates Skywards",
+      "Emirates Skywards",
+      "SkyWards"
+    ]
+  },
+  {
+    "slug": "ethiopian-shebamiles",
+    "name": "Ethiopian Airlines ShebaMiles",
+    "short_name": "ShebaMiles",
+    "operator": "Ethiopian Airlines",
+    "kind": "airline",
+    "alliance": "Star Alliance",
+    "aliases": [
+      "Ethiopian Airlines ShebaMiles",
+      "Sheba Miles",
+      "ShebaMiles (Ethiopian Airlines)"
+    ]
+  },
+  {
+    "slug": "etihad-guest",
+    "name": "Etihad Guest",
+    "short_name": "Etihad Guest",
+    "operator": "Etihad Airways",
+    "kind": "airline",
+    "alliance": null,
+    "aliases": [
+      "Etihad Airways",
+      "Etihad Guest"
+    ]
+  },
+  {
+    "slug": "finnair-plus",
+    "name": "Finnair Plus",
+    "short_name": "Finnair Plus (Avios)",
+    "operator": "Finnair",
+    "kind": "airline",
+    "alliance": "oneworld",
+    "aliases": [
+      "Finnair Plus",
+      "Finnair Plus (Avios)"
+    ]
+  },
+  {
+    "slug": "indigo-bluchip",
+    "name": "IndiGo BluChip",
+    "short_name": "BluChip",
+    "operator": "IndiGo",
+    "kind": "airline",
+    "alliance": null,
+    "aliases": [
+      "IndiGo BluChip"
+    ]
+  },
+  {
+    "slug": "jal-mileage-bank",
+    "name": "JAL Mileage Bank",
+    "short_name": "JAL Mileage Bank",
+    "operator": "Japan Airlines",
+    "kind": "airline",
+    "alliance": "oneworld",
+    "aliases": [
+      "JAL Mileage Bank",
+      "Japan Airlines",
+      "Japan Airlines JAL Mileage Bank"
+    ]
+  },
+  {
+    "slug": "miles-and-more",
+    "name": "Miles & More",
+    "short_name": "Miles & More",
+    "operator": "Lufthansa Group",
+    "kind": "airline",
+    "alliance": "Star Alliance",
+    "aliases": [
+      "Lufthansa Group Miles & More",
+      "Miles & More"
+    ]
+  },
+  {
+    "slug": "qantas-frequent-flyer",
+    "name": "Qantas Frequent Flyer",
+    "short_name": "Qantas Frequent Flyer",
+    "operator": "Qantas",
+    "kind": "airline",
+    "alliance": "oneworld",
+    "aliases": [
+      "Qantas Airways",
+      "Qantas Airways Qantas Frequent Flyer",
+      "Qantas Frequent Flyer"
+    ]
+  },
+  {
+    "slug": "qatar-privilege-club",
+    "name": "Qatar Airways Privilege Club",
+    "short_name": "Privilege Club (Avios)",
+    "operator": "Qatar Airways",
+    "kind": "airline",
+    "alliance": "oneworld",
+    "aliases": [
+      "Qatar Airlines",
+      "Qatar Airlines Privilege Club",
+      "Qatar Airways",
+      "Qatar Airways Privilege Club",
+      "Qatar Airways Privilege Club (Avios)",
+      "Qatar Avios",
+      "Qatar Privilege Club"
+    ]
+  },
+  {
+    "slug": "saudia-alfursan",
+    "name": "Saudia AlFursan",
+    "short_name": "AlFursan",
+    "operator": "Saudia",
+    "kind": "airline",
+    "alliance": "SkyTeam",
+    "aliases": [
+      "Alfursan (Saudia)",
+      "Arabian AlFursan",
+      "Saudia (Saudi Arabian Airlines) AlFursan",
+      "Saudia AlFursan"
+    ]
+  },
+  {
+    "slug": "singapore-krisflyer",
+    "name": "Singapore Airlines KrisFlyer",
+    "short_name": "KrisFlyer",
+    "operator": "Singapore Airlines",
+    "kind": "airline",
+    "alliance": "Star Alliance",
+    "aliases": [
+      "Kris Flyer",
+      "KrisFlyer",
+      "Singapore Airlines KrisFlyer",
+      "Singapore KrisFlyer"
+    ]
+  },
+  {
+    "slug": "spicejet-spiceclub",
+    "name": "SpiceJet SpiceClub",
+    "short_name": "SpiceClub",
+    "operator": "SpiceJet",
+    "kind": "airline",
+    "alliance": null,
+    "aliases": [
+      "Spice Jet SpiceClub",
+      "SpiceClub",
+      "Spicejet",
+      "SpiceJet SpiceClub"
+    ]
+  },
+  {
+    "slug": "thai-royal-orchid-plus",
+    "name": "Thai Airways Royal Orchid Plus",
+    "short_name": "Royal Orchid Plus",
+    "operator": "Thai Airways",
+    "kind": "airline",
+    "alliance": "Star Alliance",
+    "aliases": [
+      "Thai Airways Royal Orchid Plus",
+      "Thai Royal Orchid Plus"
+    ]
+  },
+  {
+    "slug": "british-airways-club",
+    "name": "The British Airways Club",
+    "short_name": "BA Club (Avios)",
+    "operator": "British Airways",
+    "kind": "airline",
+    "alliance": "oneworld",
+    "aliases": [
+      "British Airways",
+      "British Airways Airways Club",
+      "British Airways Avios",
+      "British Airways Executive Club",
+      "British Airways Executive Club (Avios)",
+      "British Airways The British Airways Club",
+      "Executive Club",
+      "The British Airways Club"
+    ]
+  },
+  {
+    "slug": "turkish-miles-smiles",
+    "name": "Turkish Airlines Miles&Smiles",
+    "short_name": "Miles&Smiles",
+    "operator": "Turkish Airlines",
+    "kind": "airline",
+    "alliance": "Star Alliance",
+    "aliases": [
+      "Miles & Smiles",
+      "Turkish Airlines Miles&Smiles",
+      "Turkish Miles",
+      "Turkish Miles&Smiles"
+    ]
+  },
+  {
+    "slug": "united-mileageplus",
+    "name": "United MileagePlus",
+    "short_name": "MileagePlus",
+    "operator": "United Airlines",
+    "kind": "airline",
+    "alliance": "Star Alliance",
+    "aliases": [
+      "United Airlines",
+      "United Airlines Mileage Plus",
+      "United Airlines MileagePlus",
+      "United MileagePlus"
+    ]
+  },
+  {
+    "slug": "vietnam-lotusmiles",
+    "name": "Vietnam Airlines Lotusmiles",
+    "short_name": "Lotusmiles",
+    "operator": "Vietnam Airlines",
+    "kind": "airline",
+    "alliance": "SkyTeam",
+    "aliases": [
+      "LotusMiles",
+      "Lotusmiles",
+      "LotusSmiles",
+      "Vietnam Airlines Lotusmiles"
+    ]
+  },
+  {
+    "slug": "virgin-atlantic-flying-club",
+    "name": "Virgin Atlantic Flying Club",
+    "short_name": "Flying Club",
+    "operator": "Virgin Atlantic",
+    "kind": "airline",
+    "alliance": "SkyTeam",
+    "aliases": [
+      "Virgin Atlantic Flying Club"
+    ]
+  },
+  {
+    "slug": "all-accor",
+    "name": "ALL Accor",
+    "short_name": "ALL",
+    "operator": "Accor",
+    "kind": "hotel",
+    "alliance": null,
+    "aliases": [
+      "Accor",
+      "Accor - ALL",
+      "Accor Accor - ALL",
+      "Accor ALL",
+      "Accor ALL - Accor Live Limitless",
+      "Accor ALL- Accor Live Limitless",
+      "Accor Live Limitless",
+      "Accor Live Limitless (ALL)",
+      "Accor Live Limitless Loyalty",
+      "ALL - Accor Live Limitless",
+      "All - The limitless hotel loyalty programme",
+      "ALL Accor",
+      "ALL-Accor Live Limitless"
+    ]
+  },
+  {
+    "slug": "club-itc",
+    "name": "Club ITC",
+    "short_name": "Club ITC",
+    "operator": "ITC Hotels",
+    "kind": "hotel",
+    "alliance": null,
+    "aliases": [
+      "Club ITC",
+      "ITC Club (ITC Hotels)",
+      "ITC Hotels Club ITC"
+    ]
+  },
+  {
+    "slug": "hilton-honors",
+    "name": "Hilton Honors",
+    "short_name": "Hilton Honors",
+    "operator": "Hilton",
+    "kind": "hotel",
+    "alliance": null,
+    "aliases": [
+      "Hilton Honors"
+    ]
+  },
+  {
+    "slug": "ihg-one-rewards",
+    "name": "IHG One Rewards",
+    "short_name": "IHG One",
+    "operator": "IHG Hotels & Resorts",
+    "kind": "hotel",
+    "alliance": null,
+    "aliases": [
+      "IHG Hotels & Resorts IHG One Rewards",
+      "IHG One",
+      "IHG One Rewards"
+    ]
+  },
+  {
+    "slug": "jumeirah-one",
+    "name": "Jumeirah One",
+    "short_name": "Jumeirah One",
+    "operator": "Jumeirah",
+    "kind": "hotel",
+    "alliance": null,
+    "aliases": [
+      "Jumeirah Hotels & Resorts Jumeirah One",
+      "Jumeirah One"
+    ]
+  },
+  {
+    "slug": "marriott-bonvoy",
+    "name": "Marriott Bonvoy",
+    "short_name": "Bonvoy",
+    "operator": "Marriott International",
+    "kind": "hotel",
+    "alliance": null,
+    "aliases": [
+      "Marriot",
+      "Marriot Marriot Bonvoy",
+      "Marriott",
+      "Marriott Bonvoy",
+      "Marriott Bonvoy®"
+    ]
+  },
+  {
+    "slug": "orchid-rewards",
+    "name": "Orchid Rewards",
+    "short_name": "Orchid Rewards",
+    "operator": "The Orchid Hotels",
+    "kind": "hotel",
+    "alliance": null,
+    "aliases": [
+      "Orchid Hotels",
+      "Orchid Hotels Orchid Rewards",
+      "Orchid Rewards",
+      "Orchid Rewards (The Orchid Hotels)"
+    ]
+  },
+  {
+    "slug": "radisson-rewards",
+    "name": "Radisson Rewards",
+    "short_name": "Radisson Rewards",
+    "operator": "Radisson Hotel Group",
+    "kind": "hotel",
+    "alliance": null,
+    "aliases": [
+      "Radisson Hotel Group Radisson Rewards",
+      "Radisson Rewards"
+    ]
+  },
+  {
+    "slug": "shangri-la-circle",
+    "name": "Shangri-La Circle",
+    "short_name": "Shangri-La Circle",
+    "operator": "Shangri-La Group",
+    "kind": "hotel",
+    "alliance": null,
+    "aliases": [
+      "Golden Circle (Shangri-La)",
+      "Shangri-La Circle",
+      "Shangri-La Group Shangri-La Circle"
+    ]
+  },
+  {
+    "slug": "postcard-sunshine-club",
+    "name": "The Postcard Sunshine Club",
+    "short_name": "Sunshine Club",
+    "operator": "The Postcard Hotel",
+    "kind": "hotel",
+    "alliance": null,
+    "aliases": [
+      "The Postcard Sunshine Club"
+    ]
+  },
+  {
+    "slug": "wyndham-rewards",
+    "name": "Wyndham Rewards",
+    "short_name": "Wyndham Rewards",
+    "operator": "Wyndham Hotels & Resorts",
+    "kind": "hotel",
+    "alliance": null,
+    "aliases": [
+      "Wyndham Hotels & Resorts Wyndham Rewards",
+      "Wyndham Rewards"
+    ]
+  }
+]

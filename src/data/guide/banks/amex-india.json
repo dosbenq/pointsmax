@@ -1,0 +1,529 @@
+{
+  "bank": "American Express India",
+  "bank_slug": "amex-india",
+  "checked_on": "2026-12-10",
+  "summary": "Amex India Membership Rewards points move to partners from the Amex website or app once you register your frequent-flyer or hotel number; Amex's own partner pages could not be read, so most ratios here come from trackers or from expired Amex offer terms. Since 15 Nov 2026 points are kept per card and cannot be combined, and trackers say ratios read before November may now differ by card; Air India Maharaja Club, added on about 8 Dec 2026, already has per-card ratios. Trackers report that Etihad Guest stopped being a partner on 1 Jul 2026 and that Emirates Skywards has been suspended since 28 May 2025.",
+  "cards": [
+    {
+      "slug": "amex-india-platinum-charge",
+      "name": "American Express Platinum Card",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+      "notes": ""
+    },
+    {
+      "slug": "amex-india-platinum-reserve",
+      "name": "American Express Platinum Reserve",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/",
+      "notes": ""
+    },
+    {
+      "slug": "amex-india-gold-charge",
+      "name": "American Express Gold Card",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+      "notes": ""
+    },
+    {
+      "slug": "amex-india-membership-rewards-credit-card",
+      "name": "American Express Membership Rewards Credit Card",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+      "notes": ""
+    },
+    {
+      "slug": "amex-india-platinum-travel",
+      "name": "American Express Platinum Travel",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+      "notes": ""
+    },
+    {
+      "slug": "amex-india-smartearn",
+      "name": "American Express SmartEarn",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+      "notes": ""
+    },
+    {
+      "slug": "amex-india-centurion",
+      "name": "American Express Centurion",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+      "notes": "Invitation only."
+    }
+  ],
+  "transfers": [
+    {
+      "card_slugs": [
+        "amex-india-platinum-charge",
+        "amex-india-centurion"
+      ],
+      "program": "Air India Maharaja Club",
+      "program_slug": "air-india-maharaja-club",
+      "program_kind": "airline",
+      "program_name_in_source": "Air India Maharaja Club",
+      "ratio_points": 5,
+      "ratio_miles": 2,
+      "min_transfer": "900 points, in multiples of 900",
+      "cap": "900,000 points per transaction or calendar year",
+      "fee": null,
+      "transfer_time": "Usually instant; up to 48 hours, at most 7 days",
+      "conditions": "Added about 8 Dec 2026 with per-card ratios; Air India's own page could not be read.",
+      "confidence": "reported",
+      "source_name": "Live From A Lounge",
+      "source_url": "https://livefromalounge.com/american-express-adds-air-india-maharaja-club-as-a-membership-rewards-transfer-partner/",
+      "source_date": "2026-12-08",
+      "source_quote": "Centurion Card, Platinum Charge Card, Platinum Corporate Card: 5 MR: 2 MC\nPlatinum Reserve Credit Card, Platinum Travel Credit Card, Gold Charge Card, Membership Rewards Credit Card, SmartEarn Credit Card, Green Corporate Card, Gold Corporate Card: 3 MR: 1 MC\nMinimum Transfers: Multiples of 900 Membership Rewards",
+      "corroborating_sources": [
+        {
+          "name": "CardInsider",
+          "url": "https://cardinsider.com/blog/air-india-american-express-points-transfer/",
+          "date": "2026-12-08",
+          "quote": "Centurion Card\t5\t2\nPlatinum Card\t5\t2 ... Minimum transfer: 900 Membership Rewards points per transaction.\nMaximum transfer: 900,000 Membership Rewards points per transaction or calendar year."
+        }
+      ],
+      "stale": false,
+      "details": "Added on or about 8 Dec 2026 (two days before this check). Per-card ratios follow Amex India's new card-level Membership Rewards pools. Also applies to Platinum Corporate (5:2) and Green/Gold Corporate (3:1), which have no slug here. Live From A Lounge: 'You can initiate the transfer through the American Express website or mobile app ... provide their nine-digit Maharaja Club membership number.' Live From A Lounge says the minimum is 900 MR per transaction and transfers come in multiples of 900; CardInsider gives the same minimum and maximum. Air India's own page could not be read (HTTP 502), so no first-party confirmation. Minimum (research note): 900 MR per transaction, in multiples of 900. Cap (research note): 900,000 MR per transaction or calendar year. Transfer time (research note): usually instant; up to 48 hours; exceptionally up to 7 days (Live From A Lounge, attributing this to Air India) About the source: Two independent sites agree, both published 8 Dec 2026. CardInsider names the card 'Platinum Card'; Live From A Lounge 'Platinum Charge Card'. Brand new: check again before publishing."
+    },
+    {
+      "card_slugs": [
+        "amex-india-platinum-reserve",
+        "amex-india-gold-charge",
+        "amex-india-membership-rewards-credit-card",
+        "amex-india-platinum-travel",
+        "amex-india-smartearn"
+      ],
+      "program": "Air India Maharaja Club",
+      "program_slug": "air-india-maharaja-club",
+      "program_kind": "airline",
+      "program_name_in_source": "Air India Maharaja Club",
+      "ratio_points": 3,
+      "ratio_miles": 1,
+      "min_transfer": "900 points, in multiples of 900",
+      "cap": "900,000 points per transaction or calendar year",
+      "fee": null,
+      "transfer_time": "Usually instant; up to 48 hours, at most 7 days",
+      "conditions": "Added about 8 Dec 2026 with per-card ratios; Air India's own page could not be read.",
+      "confidence": "reported",
+      "source_name": "Live From A Lounge",
+      "source_url": "https://livefromalounge.com/american-express-adds-air-india-maharaja-club-as-a-membership-rewards-transfer-partner/",
+      "source_date": "2026-12-08",
+      "source_quote": "Centurion Card, Platinum Charge Card, Platinum Corporate Card: 5 MR: 2 MC\nPlatinum Reserve Credit Card, Platinum Travel Credit Card, Gold Charge Card, Membership Rewards Credit Card, SmartEarn Credit Card, Green Corporate Card, Gold Corporate Card: 3 MR: 1 MC\nMinimum Transfers: Multiples of 900 Membership Rewards",
+      "corroborating_sources": [
+        {
+          "name": "CardInsider",
+          "url": "https://cardinsider.com/blog/air-india-american-express-points-transfer/",
+          "date": "2026-12-08",
+          "quote": "Platinum Reserve Credit Card\t3\t1\nPlatinum Travel Credit Card\t3\t1\nGold Card\t3\t1\nMembership Rewards Credit Card\t3\t1\nSmart Earn Credit Card\t3\t1"
+        }
+      ],
+      "stale": false,
+      "details": "Added on or about 8 Dec 2026 (two days before this check). Per-card ratios follow Amex India's new card-level Membership Rewards pools. Also applies to Platinum Corporate (5:2) and Green/Gold Corporate (3:1), which have no slug here. Live From A Lounge: 'You can initiate the transfer through the American Express website or mobile app ... provide their nine-digit Maharaja Club membership number.' Live From A Lounge says the minimum is 900 MR per transaction and transfers come in multiples of 900; CardInsider gives the same minimum and maximum. Air India's own page could not be read (HTTP 502), so no first-party confirmation. Minimum (research note): 900 MR per transaction, in multiples of 900. Cap (research note): 900,000 MR per transaction or calendar year. Transfer time (research note): usually instant; up to 48 hours; exceptionally up to 7 days (Live From A Lounge, attributing this to Air India) About the source: Two independent sites agree, both published 8 Dec 2026."
+    },
+    {
+      "card_slugs": [
+        "amex-india-platinum-charge",
+        "amex-india-platinum-reserve",
+        "amex-india-gold-charge",
+        "amex-india-membership-rewards-credit-card",
+        "amex-india-platinum-travel",
+        "amex-india-smartearn",
+        "amex-india-centurion"
+      ],
+      "program": "Cathay (Asia Miles)",
+      "program_slug": "cathay-asia-miles",
+      "program_kind": "airline",
+      "program_name_in_source": "Cathay Pacific Asia Miles",
+      "ratio_points": 2,
+      "ratio_miles": 1,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "Reported before Amex began keeping points per card on 15 Nov 2026, so the ratio may now differ by card.",
+      "confidence": "reported",
+      "source_name": "Magnify",
+      "source_url": "https://magnify.club/guides/amex-india-transfer-partners/",
+      "source_date": "2026-08-18",
+      "source_quote": "Asia Miles\t800\t400\t2 : 1",
+      "corroborating_sources": [
+        {
+          "name": "Live From A Lounge",
+          "url": "https://livefromalounge.com/cathay-asia-miles-transfer-bonus-india-december-2025/",
+          "date": "2025-12-12",
+          "quote": "Amex MR transfers are 2 MR = 1 Asia Miles"
+        },
+        {
+          "name": "Magnify",
+          "url": "https://magnify.club/guides/amex-platinum-travel-devaluation-september-2026/",
+          "date": "2026-08-14",
+          "quote": "Cathay Asia Miles\t2:1"
+        },
+        {
+          "name": "PointsMath",
+          "url": "https://pointsmath.com/american-express-airline-partners-across-the-globe/",
+          "date": "2025-01-18",
+          "quote": "India-issued Amex cards have seven Airline Partners, which is one of the lowest worldwide. There is a standard 2:1 transfer ratio across partners."
+        },
+        {
+          "name": "Live From A Lounge",
+          "url": "https://livefromalounge.com/american-express-vistara-membership-rewards/",
+          "date": "2023-12-06",
+          "quote": "Cathay Pacific Asia Miles (2 MR: 1 CX point)"
+        }
+      ],
+      "stale": false,
+      "details": "Magnify's table shows 800 MR in -> 400 out; the 800 is probably the minimum/step but Magnify does not say so. Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. About the source: Magnify says it read 'the live Amex India transfer page on 18 August 2026'. Magnify sells its own points currency (Mag Miles) and promotes it in its articles, but this list is specific, dated and matches the other sites where they overlap. It does not say which card's transfer page it viewed."
+    },
+    {
+      "card_slugs": [
+        "amex-india-platinum-charge",
+        "amex-india-platinum-reserve",
+        "amex-india-gold-charge",
+        "amex-india-membership-rewards-credit-card",
+        "amex-india-platinum-travel",
+        "amex-india-smartearn",
+        "amex-india-centurion"
+      ],
+      "program": "Qatar Airways Privilege Club",
+      "program_slug": "qatar-privilege-club",
+      "program_kind": "airline",
+      "program_name_in_source": "Qatar Airways Privilege Club (Avios)",
+      "ratio_points": 2,
+      "ratio_miles": 1,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "Reported before Amex began keeping points per card on 15 Nov 2026, so the ratio may now differ by card.",
+      "confidence": "reported",
+      "source_name": "Magnify",
+      "source_url": "https://magnify.club/guides/amex-india-transfer-partners/",
+      "source_date": "2026-08-18",
+      "source_quote": "Qatar Privilege Club\t500\t250\t2 : 1",
+      "corroborating_sources": [
+        {
+          "name": "PointsMath",
+          "url": "https://pointsmath.com/american-express-airline-partners-across-the-globe/",
+          "date": "2025-01-18",
+          "quote": "India-issued Amex cards have seven Airline Partners, which is one of the lowest worldwide. There is a standard 2:1 transfer ratio across partners."
+        },
+        {
+          "name": "Live From A Lounge",
+          "url": "https://livefromalounge.com/american-express-vistara-membership-rewards/",
+          "date": "2023-12-06",
+          "quote": "Qatar Airways Privilege Club (2 MR: 1 QR point)"
+        }
+      ],
+      "stale": false,
+      "details": "Magnify's table shows 500 MR in -> 250 out; the 500 is probably the minimum/step but Magnify does not say so. No second independent source less than 12 months old: the other independent sources (PointsMath Jan 2025, Live From A Lounge Dec 2023) are older but agree. Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. About the source: Magnify says it read 'the live Amex India transfer page on 18 August 2026'. Magnify sells its own points currency (Mag Miles) and promotes it in its articles, but this list is specific, dated and matches the other sites where they overlap. It does not say which card's transfer page it viewed."
+    },
+    {
+      "card_slugs": [
+        "amex-india-platinum-charge",
+        "amex-india-platinum-reserve",
+        "amex-india-gold-charge",
+        "amex-india-membership-rewards-credit-card",
+        "amex-india-platinum-travel",
+        "amex-india-smartearn",
+        "amex-india-centurion"
+      ],
+      "program": "Singapore Airlines KrisFlyer",
+      "program_slug": "singapore-krisflyer",
+      "program_kind": "airline",
+      "program_name_in_source": "Singapore Airlines KrisFlyer",
+      "ratio_points": 2,
+      "ratio_miles": 1,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "Reported before Amex began keeping points per card on 15 Nov 2026, so the ratio may now differ by card.",
+      "confidence": "reported",
+      "source_name": "Magnify",
+      "source_url": "https://magnify.club/guides/amex-india-transfer-partners/",
+      "source_date": "2026-08-18",
+      "source_quote": "Singapore KrisFlyer\t800\t400\t2 : 1",
+      "corroborating_sources": [
+        {
+          "name": "Magnify",
+          "url": "https://magnify.club/guides/amex-platinum-travel-devaluation-september-2026/",
+          "date": "2026-08-14",
+          "quote": "Singapore Airlines KrisFlyer\t2:1"
+        },
+        {
+          "name": "PointsMath",
+          "url": "https://pointsmath.com/american-express-airline-partners-across-the-globe/",
+          "date": "2025-01-18",
+          "quote": "India-issued Amex cards have seven Airline Partners, which is one of the lowest worldwide. There is a standard 2:1 transfer ratio across partners."
+        },
+        {
+          "name": "Live From A Lounge",
+          "url": "https://livefromalounge.com/american-express-vistara-membership-rewards/",
+          "date": "2023-12-06",
+          "quote": "Singapore Airlines KrisFlyer (2 MR: 1 KF point)"
+        }
+      ],
+      "stale": false,
+      "details": "Magnify's table shows 800 MR in -> 400 out; the 800 is probably the minimum/step but Magnify does not say so. No second independent source less than 12 months old: the other independent sources (PointsMath Jan 2025, Live From A Lounge Dec 2023) are older but agree. Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. About the source: Magnify says it read 'the live Amex India transfer page on 18 August 2026'. Magnify sells its own points currency (Mag Miles) and promotes it in its articles, but this list is specific, dated and matches the other sites where they overlap. It does not say which card's transfer page it viewed."
+    },
+    {
+      "card_slugs": [
+        "amex-india-platinum-charge",
+        "amex-india-platinum-reserve",
+        "amex-india-gold-charge",
+        "amex-india-membership-rewards-credit-card",
+        "amex-india-platinum-travel",
+        "amex-india-smartearn",
+        "amex-india-centurion"
+      ],
+      "program": "The British Airways Club",
+      "program_slug": "british-airways-club",
+      "program_kind": "airline",
+      "program_name_in_source": "British Airways Executive Club (Avios)",
+      "ratio_points": 2,
+      "ratio_miles": 1,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "Reported before Amex began keeping points per card on 15 Nov 2026, so the ratio may now differ by card.",
+      "confidence": "reported",
+      "source_name": "Magnify",
+      "source_url": "https://magnify.club/guides/amex-india-transfer-partners/",
+      "source_date": "2026-08-18",
+      "source_quote": "British Airways Executive Club\t1,200\t600\t2 : 1",
+      "corroborating_sources": [
+        {
+          "name": "Magnify",
+          "url": "https://magnify.club/guides/amex-platinum-travel-devaluation-september-2026/",
+          "date": "2026-08-14",
+          "quote": "British Airways Avios\t2:1"
+        },
+        {
+          "name": "PointsMath",
+          "url": "https://pointsmath.com/american-express-airline-partners-across-the-globe/",
+          "date": "2025-01-18",
+          "quote": "India-issued Amex cards have seven Airline Partners, which is one of the lowest worldwide. There is a standard 2:1 transfer ratio across partners."
+        },
+        {
+          "name": "Live From A Lounge",
+          "url": "https://livefromalounge.com/american-express-vistara-membership-rewards/",
+          "date": "2023-12-06",
+          "quote": "British Airways Executive Club (2 MR: 1 BA point)"
+        }
+      ],
+      "stale": false,
+      "details": "Magnify's table shows 1,200 MR in -> 600 out; the 1,200 is probably the minimum/step but Magnify does not say so. No second independent source less than 12 months old: the other independent sources (PointsMath Jan 2025, Live From A Lounge Dec 2023) are older but agree. Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. About the source: Magnify says it read 'the live Amex India transfer page on 18 August 2026'. Magnify sells its own points currency (Mag Miles) and promotes it in its articles, but this list is specific, dated and matches the other sites where they overlap. It does not say which card's transfer page it viewed."
+    },
+    {
+      "card_slugs": [
+        "amex-india-platinum-charge",
+        "amex-india-platinum-reserve",
+        "amex-india-gold-charge",
+        "amex-india-membership-rewards-credit-card",
+        "amex-india-platinum-travel",
+        "amex-india-smartearn",
+        "amex-india-centurion"
+      ],
+      "program": "Virgin Atlantic Flying Club",
+      "program_slug": "virgin-atlantic-flying-club",
+      "program_kind": "airline",
+      "program_name_in_source": "Virgin Atlantic Flying Club",
+      "ratio_points": 5,
+      "ratio_miles": 4,
+      "min_transfer": "800 points, in multiples of 400",
+      "cap": null,
+      "fee": null,
+      "transfer_time": "Normally immediate; up to 48 hours, at most 7 days",
+      "conditions": "Improved on 18 Aug 2026; trackers disagree whether that is permanent. Reported before Amex began keeping points per card on 15 Nov 2026, so the ratio may now differ by card.",
+      "confidence": "reported",
+      "source_name": "Live From A Lounge",
+      "source_url": "https://livefromalounge.com/american-express-membership-rewards-gets-a-rare-rerating-in-india-with-better-transfers-to-virgin-atlantic-and-hilton-honors/",
+      "source_date": "2026-08-18",
+      "source_quote": "American Express has changed the transfer ratio to Virgin Atlantic from the earlier 2:1 to 5:4. ... 1,000 Membership Rewards points will now convert into 800 Virgin Atlantic Flying Club points, compared to just 500 points previously.",
+      "corroborating_sources": [
+        {
+          "name": "CardExpert",
+          "url": "https://www.cardexpert.in/amex-mr-points-improved-transfers-virgin-atlantic-hilton/",
+          "date": "2026-08-20",
+          "quote": "Virgin Atlantic\nFlying Club\t2:1\t1:0.8\t800 Virgin Points (was 500)\t+60%"
+        },
+        {
+          "name": "CardInsider",
+          "url": "https://cardinsider.com/blog/american-express-improves-transfer-ratios-virgin-atlantic-hilton-honors/",
+          "date": "2026-08-18",
+          "quote": "1,00,000 Membership Rewards Points = 80,000 Virgin Points ... The transfer must be made in multiples of 400 points, with a minimum transfer of 800 Membership Rewards points per transaction."
+        },
+        {
+          "name": "Magnify",
+          "url": "https://magnify.club/guides/amex-india-transfer-partners/",
+          "date": "2026-08-18",
+          "quote": "Virgin Atlantic Flying Club\t800\t640\t1 : 0.8"
+        }
+      ],
+      "stale": false,
+      "details": "Changed 18 Aug 2026 from 2:1. Same permanence dispute as the Hilton row (CardExpert: permanent; CardInsider: communicated to cardholders; Magnify: unannounced, may be an unlabelled bonus). Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. Minimum (research note): 800 MR per transaction, multiples of 400 (CardInsider) Transfer time (research note): normally immediately; up to 48 hours; exceptionally up to 7 days (CardInsider) About the source: Four sites agree on the ratio."
+    },
+    {
+      "card_slugs": [
+        "amex-india-platinum-charge",
+        "amex-india-platinum-reserve",
+        "amex-india-gold-charge",
+        "amex-india-membership-rewards-credit-card",
+        "amex-india-platinum-travel",
+        "amex-india-smartearn",
+        "amex-india-centurion"
+      ],
+      "program": "Hilton Honors",
+      "program_slug": "hilton-honors",
+      "program_kind": "hotel",
+      "program_name_in_source": "Hilton Honors",
+      "ratio_points": 2,
+      "ratio_miles": 3,
+      "min_transfer": "1,000 points",
+      "cap": null,
+      "fee": null,
+      "transfer_time": "Normally immediate; up to 7 days",
+      "conditions": "Improved on 18 Aug 2026; trackers disagree whether that is permanent. Reported before Amex began keeping points per card on 15 Nov 2026, so the ratio may now differ by card.",
+      "confidence": "reported",
+      "source_name": "Live From A Lounge",
+      "source_url": "https://livefromalounge.com/american-express-membership-rewards-gets-a-rare-rerating-in-india-with-better-transfers-to-virgin-atlantic-and-hilton-honors/",
+      "source_date": "2026-08-18",
+      "source_quote": "At the same time, the transfer ratio to Hilton Honors has moved from 1:0.9 to 1:1.5. ... For Hilton Honors, 1,000 Membership Rewards points will now yield 1,500 Hilton Honors points, up from 900 points earlier.",
+      "corroborating_sources": [
+        {
+          "name": "CardExpert",
+          "url": "https://www.cardexpert.in/amex-mr-points-improved-transfers-virgin-atlantic-hilton/",
+          "date": "2026-08-20",
+          "quote": "Hilton Honors\t1:0.9\t1:1.5\t1,500 Hilton Points (was 900)\t+66.7%"
+        },
+        {
+          "name": "CardInsider",
+          "url": "https://cardinsider.com/blog/american-express-improves-transfer-ratios-virgin-atlantic-hilton-honors/",
+          "date": "2026-08-18",
+          "quote": "Hilton Honors\t1:1.5 ... Cardholders can transfer a minimum of 1,000 Membership Rewards points in a single transaction. The transfer is normally completed immediately but can take up to seven days."
+        },
+        {
+          "name": "Magnify",
+          "url": "https://magnify.club/guides/amex-india-transfer-partners/",
+          "date": "2026-08-18",
+          "quote": "Hilton Honors\t1,000\t1,500\t1 : 1.5"
+        }
+      ],
+      "stale": false,
+      "details": "Changed 18 Aug 2026 from 1 MR = 0.9 Hilton points. The sites DISAGREE on whether it is permanent: CardExpert says 'meaningful, permanent improvements'; CardInsider says the change came in 'a recent communication sent to eligible Amex cardholders'; Magnify says 'Amex has not announced either one' and that the exact 66.7%/60% uplifts look like an unlabelled transfer bonus. No article found after Aug 2026 confirming it is still live in Dec 2026. Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. Minimum (research note): 1,000 MR per transaction (CardInsider) Transfer time (research note): normally immediate; up to 7 days (CardInsider) About the source: Four sites agree on the ratio. Permanence disputed (see conditions)."
+    },
+    {
+      "card_slugs": [
+        "amex-india-platinum-charge",
+        "amex-india-centurion"
+      ],
+      "program": "Marriott Bonvoy",
+      "program_slug": "marriott-bonvoy",
+      "program_kind": "hotel",
+      "program_name_in_source": "Marriott Bonvoy",
+      "ratio_points": 1,
+      "ratio_miles": 1,
+      "min_transfer": "100 points, in multiples of 100",
+      "cap": "900,000 points per transaction",
+      "fee": null,
+      "transfer_time": "Immediate, but can take up to 7 days",
+      "conditions": "Taken from an expired Amex offer (17 Feb-16 Apr 2025); trackers reported 1:1 in Aug 2026. Ratios set before 15 Nov 2026 may now differ by card.",
+      "confidence": "official_partial",
+      "source_name": "American Express India",
+      "source_url": "https://www.americanexpress.com/content/dam/amex/en-in/benefits/rewards/membership-rewards/MarriotOffer-terms.pdf",
+      "source_date": null,
+      "source_quote": "Membership Rewards points transfers must be made in multiples of 100 points. The Membership Rewards Points transfer ratio is 100 MR Points = 100 Marriott Bonvoy Points",
+      "corroborating_sources": [
+        {
+          "name": "American Express India (2023 offer terms)",
+          "url": "https://www.americanexpress.com/content/dam/amex/en-in/benefits/marriottrewardpointsTnCs.pdf",
+          "date": null,
+          "quote": "Membership Rewards point transfers must be made in multiples of 100 points. The MR Points transfer ratio is 100 MR Points = 100 Marriott Bonvoy Points."
+        },
+        {
+          "name": "Magnify",
+          "url": "https://magnify.club/guides/amex-india-transfer-partners/",
+          "date": "2026-08-18",
+          "quote": "Marriott Bonvoy\t100\t100\t1 : 1"
+        },
+        {
+          "name": "CardExpert",
+          "url": "https://www.cardexpert.in/amex-mr-points-improved-transfers-virgin-atlantic-hilton/",
+          "date": "2026-08-20",
+          "quote": "Marriott transfers at a flat 1:1"
+        },
+        {
+          "name": "Magnify",
+          "url": "https://magnify.club/guides/amex-platinum-travel-devaluation-september-2026/",
+          "date": "2026-08-14",
+          "quote": "Marriott Bonvoy\t1:1"
+        },
+        {
+          "name": "Live From A Lounge",
+          "url": "https://livefromalounge.com/american-express-vistara-membership-rewards/",
+          "date": "2023-12-06",
+          "quote": "Marriott Bonvoy (1 MR: 1 MB point)"
+        }
+      ],
+      "stale": true,
+      "details": "From an EXPIRED promotional offer (period 17 Feb 2025 to 16 April 2025) with 10% bonus; ratio/min/multiples stated as the program's normal terms ('governed by the transfer ratios, minimum thresholds and transfer charges specified by American Express'). Multiples of 100. Own Bonvoy account only, names must match, irreversible. Current-day applicability not confirmed on a live partner page; fee not stated. Minimum (research note): 100 MR points per transaction. Cap (research note): 900,000 points per redemption transaction. Transfer time (research note): base transfer may be immediate but could take up to 7 days (per 2025 offer T&C) Merged official_partial evidence (American Express India), same ratio: From an EXPIRED promotional offer (16 Nov to 15 Dec 2023, 30% bonus) that listed these cards as eligible. Over two years old; the 2025 PDF lists only Centurion and Platinum and states 7 days. Treat as evidence the partnership existed, not as current terms. Multiples of 100; irreversible. Minimum (research note): 100 points per redemption transaction. Cap (research note): 900,000 points per redemption transaction or in a calendar year. Transfer time (research note): normally immediate, allow up to 48 hours (per 2023 offer T&C) Merged reported evidence (Magnify), same ratio: Agrees with Amex's offer-terms PDFs (100 MR = 100 Bonvoy in Amex offer T&C PDFs, multiples of 100). Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. Minimum (research note): 100 MR (Magnify table shows 100 in, 100 out; official PDFs say multiples of 100) About the source: Magnify says it read 'the live Amex India transfer page on 18 August 2026'. Magnify sells its own points currency (Mag Miles) and promotes it in its articles, but this list is specific, dated and matches the other sites where they overlap. It does not say which card's transfer page it viewed."
+    },
+    {
+      "card_slugs": [
+        "amex-india-platinum-reserve",
+        "amex-india-gold-charge",
+        "amex-india-membership-rewards-credit-card",
+        "amex-india-platinum-travel",
+        "amex-india-smartearn"
+      ],
+      "program": "Marriott Bonvoy",
+      "program_slug": "marriott-bonvoy",
+      "program_kind": "hotel",
+      "program_name_in_source": "Marriott Bonvoy",
+      "ratio_points": 1,
+      "ratio_miles": 1,
+      "min_transfer": "100 points, in multiples of 100",
+      "cap": "900,000 points per transaction or calendar year",
+      "fee": null,
+      "transfer_time": "Normally immediate; allow up to 48 hours",
+      "conditions": "Taken from an expired Amex offer (16 Nov-15 Dec 2023); trackers reported 1:1 in Aug 2026. Ratios set before 15 Nov 2026 may now differ by card.",
+      "confidence": "official_partial",
+      "source_name": "American Express India",
+      "source_url": "https://www.americanexpress.com/content/dam/amex/en-in/benefits/marriottrewardpointsTnCs.pdf",
+      "source_date": null,
+      "source_quote": "Membership Rewards point transfers must be made in multiples of 100 points. The MR Points transfer ratio is 100 MR Points = 100 Marriott Bonvoy Points.",
+      "corroborating_sources": [
+        {
+          "name": "Magnify",
+          "url": "https://magnify.club/guides/amex-india-transfer-partners/",
+          "date": "2026-08-18",
+          "quote": "Marriott Bonvoy\t100\t100\t1 : 1"
+        },
+        {
+          "name": "CardExpert",
+          "url": "https://www.cardexpert.in/amex-mr-points-improved-transfers-virgin-atlantic-hilton/",
+          "date": "2026-08-20",
+          "quote": "Marriott transfers at a flat 1:1"
+        },
+        {
+          "name": "Magnify",
+          "url": "https://magnify.club/guides/amex-platinum-travel-devaluation-september-2026/",
+          "date": "2026-08-14",
+          "quote": "Marriott Bonvoy\t1:1"
+        },
+        {
+          "name": "Live From A Lounge",
+          "url": "https://livefromalounge.com/american-express-vistara-membership-rewards/",
+          "date": "2023-12-06",
+          "quote": "Marriott Bonvoy (1 MR: 1 MB point)"
+        }
+      ],
+      "stale": true,
+      "details": "From an EXPIRED promotional offer (16 Nov to 15 Dec 2023, 30% bonus) that listed these cards as eligible. Over two years old; the 2025 PDF lists only Centurion and Platinum and states 7 days. Treat as evidence the partnership existed, not as current terms. Multiples of 100; irreversible. Minimum (research note): 100 points per redemption transaction. Cap (research note): 900,000 points per redemption transaction or in a calendar year. Transfer time (research note): normally immediate, allow up to 48 hours (per 2023 offer T&C) Merged reported evidence (Magnify), same ratio: Agrees with Amex's offer-terms PDFs (100 MR = 100 Bonvoy in Amex offer T&C PDFs, multiples of 100). Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. Minimum (research note): 100 MR (Magnify table shows 100 in, 100 out; official PDFs say multiples of 100) About the source: Magnify says it read 'the live Amex India transfer page on 18 August 2026'. Magnify sells its own points currency (Mag Miles) and promotes it in its articles, but this list is specific, dated and matches the other sites where they overlap. It does not say which card's transfer page it viewed."
+    }
+  ]
+}

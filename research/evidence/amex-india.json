@@ -1,0 +1,173 @@
+{
+  "bank": "American Express India",
+  "checked_on": "2026-12-10",
+  "summary": "Amex India's official Membership Rewards T&C (Option 2) confirms transfers to 'participating Frequent Customer/Guest Programs' exist but says the partner list and conversion levels are on americanexpress.co.in at Amex's sole discretion. The India partner/ratio pages (americanexpress.com/en-in/rewards/membership-rewards/travel/...) are behind an Akamai Access Denied / tunnel failure from this container, and the Air India Maharaja Club partner page returned 502. So the ONLY official ratio read today is Marriott Bonvoy 100 MR = 100 Bonvoy, quoted in two expired promotional offer T&C PDFs (2023 and 2025). No airline ratio is verified. Air India/Amex status unverified.",
+  "cards": [
+    {
+      "slug": "amex-india-platinum-charge",
+      "name": "American Express Platinum Card",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+      "notes": "Official name per Amex India all-cards page. Individual card URL guessed 404; using all-cards listing."
+    },
+    {
+      "slug": "amex-india-platinum-reserve",
+      "name": "American Express Platinum Reserve Credit Card",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/",
+      "notes": "Official name per Amex India all-cards page."
+    },
+    {
+      "slug": "amex-india-gold-charge",
+      "name": "American Express Gold Card",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+      "notes": "Official name per Amex India all-cards page. Individual card URL guessed 404; using all-cards listing."
+    },
+    {
+      "slug": "amex-india-membership-rewards-credit-card",
+      "name": "American Express Membership Rewards Credit Card",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+      "notes": "Official name per Amex India all-cards page. Individual card URL guessed 404; using all-cards listing."
+    },
+    {
+      "slug": "amex-india-platinum-travel",
+      "name": "American Express Platinum Travel Credit Card",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+      "notes": "Official name per Amex India all-cards page."
+    },
+    {
+      "slug": "amex-india-smartearn",
+      "name": "American Express SmartEarn Credit Card",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+      "notes": "Not in your list; listed in the 2023 Marriott offer T&C and on all-cards page."
+    },
+    {
+      "slug": "amex-india-centurion",
+      "name": "American Express Centurion Card",
+      "points_name": "Membership Rewards points",
+      "card_page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+      "notes": "Not in your list; named in the Marriott offer T&Cs (invitation-only)."
+    }
+  ],
+  "transfers": [
+    {
+      "card_slugs": [
+        "amex-india-platinum-charge",
+        "amex-india-centurion"
+      ],
+      "program": "Marriott Bonvoy",
+      "program_kind": "hotel",
+      "ratio_points": 100,
+      "ratio_miles": 100,
+      "min_transfer": "100 MR points per transaction",
+      "cap": "900,000 points per redemption transaction",
+      "fee": null,
+      "transfer_time": "base transfer may be immediate but could take up to 7 days (per 2025 offer T&C)",
+      "conditions": "From an EXPIRED promotional offer (period 17 Feb 2025 to 16 April 2025) with 10% bonus; ratio/min/multiples stated as the program's normal terms ('governed by the transfer ratios, minimum thresholds and transfer charges specified by American Express'). Multiples of 100. Own Bonvoy account only, names must match, irreversible. Current-day applicability not confirmed on a live partner page; fee not stated.",
+      "source_url": "https://www.americanexpress.com/content/dam/amex/en-in/benefits/rewards/membership-rewards/MarriotOffer-terms.pdf",
+      "source_quote": "Membership Rewards points transfers must be made in multiples of 100 points. The Membership Rewards Points transfer ratio is 100 MR Points = 100 Marriott Bonvoy Points",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "amex-india-platinum-charge",
+        "amex-india-gold-charge",
+        "amex-india-platinum-reserve",
+        "amex-india-platinum-travel",
+        "amex-india-membership-rewards-credit-card",
+        "amex-india-smartearn",
+        "amex-india-centurion"
+      ],
+      "program": "Marriott Bonvoy",
+      "program_kind": "hotel",
+      "ratio_points": 100,
+      "ratio_miles": 100,
+      "min_transfer": "100 points per redemption transaction",
+      "cap": "900,000 points per redemption transaction or in a calendar year",
+      "fee": null,
+      "transfer_time": "normally immediate, allow up to 48 hours (per 2023 offer T&C)",
+      "conditions": "From an EXPIRED promotional offer (16 Nov to 15 Dec 2023, 30% bonus) that listed these cards as eligible. Over two years old; the 2025 PDF lists only Centurion and Platinum and states 7 days. Treat as evidence the partnership existed, not as current terms. Multiples of 100; irreversible.",
+      "source_url": "https://www.americanexpress.com/content/dam/amex/en-in/benefits/marriottrewardpointsTnCs.pdf",
+      "source_quote": "Membership Rewards point transfers must be made in multiples of 100 points. The MR Points transfer ratio is 100 MR Points = 100 Marriott Bonvoy Points.",
+      "confidence": "official_partial"
+    },
+    {
+      "card_slugs": [
+        "amex-india-platinum-charge",
+        "amex-india-gold-charge",
+        "amex-india-platinum-reserve",
+        "amex-india-platinum-travel",
+        "amex-india-membership-rewards-credit-card"
+      ],
+      "program": "Air India Maharaja Club",
+      "program_kind": "airline",
+      "ratio_points": null,
+      "ratio_miles": null,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "UNVERIFIED. A web-search tool summary (not read by me) says the Air India page 'Convert Amex Membership Rewards to Maharaja Points' exists, with 900-point minimum and Maharaja Club enrolment required. Page returned HTTP 502 here. No ratio known. Do not state Air India is or is not a partner.",
+      "source_url": "https://www.airindia.com/in/en/maharaja-club/partner-offers/american-express.html",
+      "source_quote": null,
+      "confidence": "unverified"
+    }
+  ],
+  "could_not_verify": [
+    {
+      "claim": "Full list of airline and hotel transfer partners for Amex India, ratios, minimums, transfer times",
+      "why": "Official page americanexpress.com/en-in/rewards/membership-rewards/travel/airlines (and /all, /) failed with ERR_TUNNEL_CONNECTION_FAILED in Playwright; curl got Akamai 'Access Denied'. Not retried beyond UA change per instructions. Search-tool summaries (unverified) listed ~16 partners (Aer Lingus, Aeromexico, Air Canada Aeroplan, Flying Blue, Delta, Emirates, Hilton, Iberia, JetBlue, Marriott, Qantas, Qatar Privilege Club, KrisFlyer, BA Club, Leading Hotels, Virgin Atlantic) with mostly 1,000:1,000 - none confirmed by me.",
+      "where_i_looked": [
+        "https://www.americanexpress.com/en-in/rewards/membership-rewards/travel/airlines",
+        "https://www.americanexpress.com/en-in/rewards/membership-rewards/travel/all",
+        "https://www.americanexpress.com/en-in/rewards/membership-rewards/"
+      ]
+    },
+    {
+      "claim": "Whether Amex India transfers to Air India Maharaja Club",
+      "why": "Air India page 502; see transfer row.",
+      "where_i_looked": [
+        "https://www.airindia.com/in/en/maharaja-club/partner-offers/american-express.html"
+      ]
+    },
+    {
+      "claim": "Per-card differences in transfer terms",
+      "why": "No live per-card page read. Official MR T&C (Others) PDF is generic: 'The list of participating partners / programs and Point conversion levels is at the sole discretion of American Express and subject to change without any notice.' Separate Centurion T&C PDF exists (TermsandConditionCenturian.pdf; fetched, only generic Option 2 text checked via the Others PDF).",
+      "where_i_looked": [
+        "https://www.americanexpress.com/content/dam/amex/in/benefits/Membership_Rewards_Terms_Others.pdf",
+        "https://www.americanexpress.com/content/dam/amex/in/benefits/TermsandConditionCenturian.pdf"
+      ]
+    },
+    {
+      "claim": "Transfer fee",
+      "why": "Not stated on any page read. Marriott offer T&C only says 'transfer charges specified by American Express'.",
+      "where_i_looked": []
+    },
+    {
+      "claim": "Official statement of how transfers work",
+      "why": "Read OK: FAQ says you must first register your Frequent Flyer/Guest number online or via helpline, then transfer. https://www.americanexpress.com/in/customer-service/faq.how-do-i-transfer-my-points-to-another-loyalty-program.html . Quote: 'Transferring your points to a participating frequent flyer partner programme or frequent guest programme is easy.' Also card pages: Amex says new card applications in India are temporarily paused.",
+      "where_i_looked": [
+        "https://www.americanexpress.com/in/customer-service/faq.how-do-i-transfer-my-points-to-another-loyalty-program.html",
+        "https://www.americanexpress.com/in/credit-cards/all-cards/"
+      ]
+    }
+  ],
+  "blocked_hosts": [
+    {
+      "host": "www.airindia.com",
+      "needed_for": "Amex-to-Maharaja partner page (HTTP 502)"
+    },
+    {
+      "host": "global.americanexpress.com",
+      "needed_for": "Amex global transfer page (policy 403); probably not India-authoritative anyway"
+    },
+    {
+      "host": "www.aexp-static.com",
+      "needed_for": "static assets of Amex pages, possibly needed for partner pages to render (policy 403)"
+    }
+  ]
+}

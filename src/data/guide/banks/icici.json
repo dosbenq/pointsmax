@@ -1,0 +1,116 @@
+{
+  "bank": "ICICI Bank",
+  "bank_slug": "icici",
+  "checked_on": "2026-12-10",
+  "summary": "ICICI's own card pages mention no airline or hotel transfers and Air India's ICICI page could not be loaded, so everything here is reported by trackers: Emeralde Private Metal and Times Black convert to Air India Maharaja Club at 1:1. Live From A Lounge (6 Mar 2025) and PointsMath (2024-2025) also list 6 ICICI points = 1 Maharaja Point for other eligible ICICI cards, but Magnify (27 Jan 2026) says only the ultra-premium cards can transfer, so that rate is disputed.",
+  "cards": [
+    {
+      "slug": "icici-emeralde-private-metal",
+      "name": "ICICI Emeralde Private Metal",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+      "notes": "ICICI's card page lists only catalogue, voucher and product redemptions."
+    },
+    {
+      "slug": "icici-times-black",
+      "name": "Times Black ICICI Bank",
+      "points_name": "Reward Points",
+      "card_page_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+      "notes": "ICICI's card page and terms list only voucher, product and statement redemptions."
+    }
+  ],
+  "transfers": [
+    {
+      "card_slugs": [
+        "icici-emeralde-private-metal"
+      ],
+      "program": "Air India Maharaja Club",
+      "program_slug": "air-india-maharaja-club",
+      "program_kind": "airline",
+      "program_name_in_source": "Air India Maharaja Club",
+      "ratio_points": 1,
+      "ratio_miles": 1,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "ICICI's own pages do not mention this transfer, and Air India's ICICI page could not be loaded.",
+      "confidence": "reported",
+      "source_name": "CardInsider",
+      "source_url": "https://cardinsider.com/icici-bank/icici-bank-emeralde-private-metal-credit-card/",
+      "source_date": "2026-09-17",
+      "source_quote": "Points earned with the ICICI Bank Emeralde Private Credit Card can also be transferred to the Air India Maharaja Club at a 1:1 ratio.",
+      "corroborating_sources": [
+        {
+          "name": "Magnify",
+          "url": "https://magnify.club/guides/transfer-points-air-india-maharaja-club/",
+          "date": "2026-01-27",
+          "quote": "Emeralde Private Metal\t1:1\t1 Maharaja Club point per ICICI point\t1"
+        },
+        {
+          "name": "CardExpert",
+          "url": "https://www.cardexpert.in/air-india-maharaja-club-points-fest-may-2026/",
+          "date": "2026-05-02",
+          "quote": "ICICI Bank\t1:1 on few cards ... select ICICI cards like Emeralde Private (Metal) & SBI Air India Signature Credit Card are the lucrative options."
+        },
+        {
+          "name": "CardInsider",
+          "url": "https://cardinsider.com/travel/all-about-air-india-maharaja-club/",
+          "date": "2026-04-20",
+          "quote": "ICICI Bank Emeralde Private Metal\t6 Reward Points/₹200 Spent\t1:1"
+        },
+        {
+          "name": "Live From A Lounge",
+          "url": "https://livefromalounge.com/maharaja-club-points-transfer-bonus-2025/",
+          "date": "2025-03-06",
+          "quote": "Emeralde Private Metal Credit Card (1 ICICI Bank Point = 1 Air India Point)"
+        },
+        {
+          "name": "PointsMath",
+          "url": "https://pointsmath.com/maharaja-club-points-plus-transfer/",
+          "date": "2025-03-09",
+          "quote": "Emeralde Private Metal Credit Card: 1:1 Ratio"
+        }
+      ],
+      "stale": false,
+      "details": "All sites agree. Min transfer: Magnify says 1 point; no other site gives one. An earlier 'minimum 2,000 points' came only from a search summary and was NOT found on any page read. Irreversibility, own-account-only and the 5-working-day credit from an earlier search summary were also not found on any page read. Not ICICI-specific: Magnify (2 May 2026) says base transfers 'usually lands within 2 working days from most banks, with Air India's official SLA being up to 15 days', and that conversion is triggered from the partner side ('ICICI iMobile'). Transfer time (research note): unknown for ICICI; see conditions. About the source: CardInsider's card page (updated 17 Sep 2026) is a card-review page, not a news report; it gives no link to ICICI or Air India. Magnify is a gift-card app that sells its own Air India route (Mag Miles); the article is dated 27 Jan 2026 but mentions September 2026 events, so it was edited after that date. It gives 'MIN TRANSFER 1' for both ICICI cards."
+    },
+    {
+      "card_slugs": [
+        "icici-times-black"
+      ],
+      "program": "Air India Maharaja Club",
+      "program_slug": "air-india-maharaja-club",
+      "program_kind": "airline",
+      "program_name_in_source": "Air India Maharaja Club",
+      "ratio_points": 1,
+      "ratio_miles": 1,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "Fewer trackers name Times Black than Emeralde Private Metal; ICICI's own pages do not mention this transfer.",
+      "confidence": "reported",
+      "source_name": "Magnify",
+      "source_url": "https://magnify.club/guides/transfer-points-air-india-maharaja-club/",
+      "source_date": "2026-01-27",
+      "source_quote": "Times Black\t1:1\t1 Maharaja Club point per ICICI point\t1",
+      "corroborating_sources": [
+        {
+          "name": "CardInsider",
+          "url": "https://cardinsider.com/travel/all-about-air-india-maharaja-club/",
+          "date": "2026-04-20",
+          "quote": "Times Black ICICI Bank \t2.5% RPs on International Spends and 2% RPs on Domestic Spends\t1:1"
+        },
+        {
+          "name": "CardExpert",
+          "url": "https://www.cardexpert.in/air-india-maharaja-club-points-fest-may-2026/",
+          "date": "2026-05-02",
+          "quote": "ICICI Bank\t1:1 on few cards"
+        }
+      ],
+      "stale": false,
+      "details": "Two sites name Times Black at 1:1. CardExpert says only '1:1 on few cards' without naming Times Black. The 2025 lists (Live From A Lounge, PointsMath) name only Emeralde Private Metal at 1:1 and do not mention Times Black. Live From A Lounge (23 Mar 2026) says it is waiting 'until their house is in order on the ICICI Bank Emeralde Private Metal and the Times Black', with no ratio. Not ICICI-specific: Magnify (2 May 2026) says base transfers 'usually lands within 2 working days from most banks, with Air India's official SLA being up to 15 days', and that conversion is triggered from the partner side ('ICICI iMobile'). Transfer time (research note): unknown for ICICI; see conditions. About the source: Magnify is a gift-card app that sells its own Air India route (Mag Miles); the article is dated 27 Jan 2026 but mentions September 2026 events, so it was edited after that date. It gives 'MIN TRANSFER 1' for both ICICI cards."
+    }
+  ]
+}

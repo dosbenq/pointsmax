@@ -1,0 +1,88 @@
+{
+  "bank": "ICICI Bank",
+  "checked_on": "2026-12-10",
+  "summary": "Nothing on ICICI's own pages (read today) states any airline-miles or hotel-points transfer for credit cards. ICICI's current card pages (Emeralde Private Metal, Times Black, rewards page, Times Black T&C PDF, MITC PDF) list only catalogue/voucher/statement redemption. The Air India Maharaja Club partner page (the only lead for an ICICI transfer) could not be read: www.airindia.com returned HTTP 502 'upstream request failed' to Playwright and the proxy connection failed for curl. So no ICICI transfer is verified. NOT a verified 'no transfer partners' either: absence on ICICI pages is not a denial, and the Air India lead is unresolved.",
+  "cards": [
+    {
+      "slug": "icici-emeralde-private-metal",
+      "name": "Emeralde Private Metal Credit Card",
+      "points_name": "ICICI Bank Reward Points",
+      "card_page_url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+      "notes": "Page lists redemption for Health and Beauty, Travel and Luggage, Shopping Voucher, Home Appliances, Electronics, Fashion and Lifestyle. No airline/hotel transfer mentioned. Earn: 6 points per Rs 200 retail spend."
+    },
+    {
+      "slug": "icici-times-black",
+      "name": "Times Black ICICI Bank Credit Card",
+      "points_name": "ICICI Bank reward points",
+      "card_page_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+      "notes": "Page and T&C PDF mention redemption through iMobile/Internet Banking (movie and travel vouchers, lifestyle products, mobiles, appliances); no airline/hotel transfer mentioned. T&C PDF: 'Value of 1 ICICI Bank reward point is up to Rs 1'; statement redemption Rs 1 = 0.4."
+    }
+  ],
+  "transfers": [
+    {
+      "card_slugs": [
+        "icici-emeralde-private-metal",
+        "icici-times-black"
+      ],
+      "program": "Air India Maharaja Club",
+      "program_kind": "airline",
+      "ratio_points": 1,
+      "ratio_miles": 1,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "UNVERIFIED. Ratio taken only from a web-search tool's summary of the Air India page, not read by me (page returned HTTP 502). Search summary also claimed: other eligible ICICI cards 6:1 with 2,000-point minimum, own Maharaja Club ID only, irreversible, credited in 5 working days, via internet banking/iMobile. None of that is confirmed. Do not publish.",
+      "source_url": "https://www.airindia.com/in/en/maharaja-club/partner-offers/icici.html",
+      "source_quote": null,
+      "confidence": "unverified"
+    }
+  ],
+  "could_not_verify": [
+    {
+      "claim": "Air India Maharaja Club conversion from ICICI points (ratios, eligible cards, minimum, time)",
+      "why": "www.airindia.com returned 502 'upstream request failed' in Playwright with desktop UA (also on /jp/en/ variant, partner-offers index and Maharaja Club T&C page); curl via proxy got no response. No bot-wall workaround attempted.",
+      "where_i_looked": [
+        "https://www.airindia.com/in/en/maharaja-club/partner-offers/icici.html",
+        "https://www.airindia.com/jp/en/maharaja-club/partner-offers/icici.html",
+        "https://www.airindia.com/in/en/maharaja-club/partner-offers.html",
+        "https://www.airindia.com/in/en/maharaja-club/terms-conditions.html"
+      ]
+    },
+    {
+      "claim": "Whether ICICI's own pages mention an Air India / airline conversion",
+      "why": "Not found on pages read: Emeralde page, Times Black page + T&C PDF + MITC PDF, rewards landing page, rewards FAQs. The /terms-condition/icicibank-rewards-terms-conditions page loaded only as a link hub (no T&C body in text; probably links to a PDF I did not locate). ICICI net-banking/iMobile (login-only) is where the conversion would be done, so cannot be seen.",
+      "where_i_looked": [
+        "https://www.icicibank.com/terms-condition/icicibank-rewards-terms-conditions",
+        "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/cards/credit-card/times-black-icici-credit-card-terms-conditions.pdf",
+        "https://www.icici.bank.in/content/dam/managed-assets/docs/personal/cards/MITC_cc.pdf",
+        "https://www.icicibank.com/personal-banking/rewards/icici-bank-rewards-programme-faqs"
+      ]
+    },
+    {
+      "claim": "Legacy 'Hand-picked Rewards' FAQ mentions airline frequent-flyer transfers (about 15 working days, call customer care, irreversible; old air-miles partners Jet Airways, Singapore Airlines, Kingfisher)",
+      "why": "Official ICICI page but evidently legacy (names defunct Jet/Kingfisher, says redeem via phone); applies to 'select cards' under Hand-picked Rewards, not stated for Emeralde/Times Black/Sapphiro. Not usable as a current fact. Quote: 'Point transfers to airline frequent flyer programmes are irreversible.'",
+      "where_i_looked": [
+        "https://www.icici.bank.in/campaigns/offers/cc-offers/rewards/hand-picked-rewards/faqs"
+      ]
+    },
+    {
+      "claim": "Emirates Skywards co-brand cards (Rubyx/Sapphiro/Emeralde) earn Skywards miles directly",
+      "why": "Search results only (ICICI news-room URL); that is direct earning on a co-brand, not a points transfer. Not checked.",
+      "where_i_looked": [
+        "https://www.icici.bank.in/about-us/news-room/2022/news-icici-bank-launches-cobranded-credit-cards-with-emirates-skywards"
+      ]
+    },
+    {
+      "claim": "Sapphiro and other ICICI cards",
+      "why": "Sapphiro card page not opened.",
+      "where_i_looked": []
+    }
+  ],
+  "blocked_hosts": [
+    {
+      "host": "www.airindia.com",
+      "needed_for": "Maharaja Club partner page for ICICI (HTTP 502 from this container, not a policy block)"
+    }
+  ]
+}
