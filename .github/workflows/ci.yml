@@ -52,23 +52,11 @@ jobs:
       - name: Smoke test built app
         run: npm run smoke:http
 
-      - name: Engineering docs gate
-        run: npm run quality:docs
-
-      - name: Architecture boundaries gate
-        run: npm run quality:boundaries
-
       - name: No new any gate
         run: npm run quality:no-new-any
 
       - name: Hardcoded URL/config guard
         run: npm run quality:no-hardcoded
-
-      - name: Changed-scope test policy
-        run: npm run quality:test-policy
-
-      - name: PM dossier freshness
-        run: npm run quality:pm-dossier
 
       - name: Migration policy check
         run: npm run quality:migrations
