@@ -80,7 +80,5 @@ Leads only, gathered from blogs. **Confirm each one on the bank's own page befor
 - **Migrations:** they live in `db/migrations` and the app applies them itself. Never edit one that has shipped; `npm run quality:migrations` enforces this. Use `npm run db:generate` to create new ones.
 - **CI quality gates** (see `.github/workflows/ci.yml`):
   - `no-hardcoded`: URLs in `src` must live under `src/config`. It only checks committed changes, so run it after committing.
-  - `test-policy`: every source change needs a test change.
-  - `pm-dossier`: run `npm run pm:dossier:sync` before committing.
   - `smoke:http`: expects the literal text "What can your points book?" on `/us` and `/in`.
 - **Dropped:** AI features and card affiliate links. The privacy page says there are no affiliate links.

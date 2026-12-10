@@ -10,16 +10,6 @@ export type ProgramType =
   | 'hotel_points'
   | 'cashback'
 
-export type RedemptionCategory =
-  | 'transfer_partner'
-  | 'travel_portal'
-  | 'statement_credit'
-  | 'cashback'
-  | 'gift_cards'
-  | 'pay_with_points'
-
-export type ValuationSource = 'tpg' | 'nerdwallet' | 'manual'
-
 export type SubscriptionTier = 'free' | 'premium'
 
 // ─────────────────────────────────────────────
@@ -40,17 +30,6 @@ export interface Program {
   display_order: number
   created_at: string
   updated_at: string
-}
-
-export interface Valuation {
-  id: string
-  program_id: string
-  cpp_cents: number          // e.g. 2.05 = 2.05 cents per point
-  source: ValuationSource
-  source_url: string | null
-  effective_date: string
-  notes: string | null
-  created_at: string
 }
 
 export interface TransferPartner {
@@ -90,16 +69,6 @@ export interface TransferBonus {
   active?: boolean           // Added in migration 019
 }
 
-export interface RedemptionOption {
-  id: string
-  program_id: string
-  category: RedemptionCategory
-  cpp_cents: number
-  label: string
-  notes: string | null
-  updated_at: string
-}
-
 export interface User {
   id: string
   email: string
@@ -127,65 +96,8 @@ export interface AlertSubscription {
   created_at: string
 }
 
-export interface AdminAuditLogEntry {
-  id: string
-  admin_email: string
-  action: string
-  target_id: string | null
-  payload: Record<string, unknown> | null
-  created_at: string
-}
-
-export interface FlightWatch {
-  id: string
-  user_id: string
-  origin: string
-  destination: string
-  cabin: 'economy' | 'premium_economy' | 'business' | 'first'
-  start_date: string
-  end_date: string
-  max_points: number | null
-  is_active: boolean
-  last_checked_at: string | null
-  created_at: string
-}
-
-export interface BookingUrl {
-  id: string
-  program_slug: string
-  label: string
-  url: string
-  region: 'us' | 'in' | 'global'
-  sort_order: number
-  is_active: boolean
-  created_at: string
-  updated_at: string
-}
-
 // ─────────────────────────────────────────────
-// VIEW ROWS (joined/computed from DB views)
-// ─────────────────────────────────────────────
-
-export interface LatestValuation extends Valuation {
-  program_name: string
-  program_slug: string
-  program_type: ProgramType
-}
-
-export interface ActiveBonus extends TransferBonus {
-  from_program_id: string
-  to_program_id: string
-  ratio_from: number
-  ratio_to: number
-  from_program_name: string
-  from_program_slug: string
-  to_program_name: string
-  to_program_slug: string
-  is_active_now: boolean
-}
-
-// ─────────────────────────────────────────────
-// CARDS & EARNING RATES
+// CARDS
 // ─────────────────────────────────────────────
 
 export type SpendCategory =
@@ -221,58 +133,4 @@ export interface Card {
   expert_summary?: string | null
   sources?: string | null
   welcome_benefit?: string | null
-}
-
-export interface CardEarningRate {
-  id: string
-  card_id: string
-  category: SpendCategory
-  earn_multiplier: number
-}
-
-export interface CardWithRates extends Omit<Card, 'earning_rates'> {
-  program_name: string
-  program_slug: string
-  cpp_cents: number
-  earning_rates: Record<SpendCategory, number>
-  /** Optional — not yet stored in DB; used by compare grid */
-  signup_bonus_timeframe_months?: number | null
-  /** Optional — not yet stored in DB; used by compare grid */
-  forex_fee_pct?: number | null
-}
-
-// ─────────────────────────────────────────────
-// DOMAIN TYPES (used in business logic / API responses)
-// ─────────────────────────────────────────────
-
-/** A single user-entered balance */
-export interface BalanceInput {
-  program_id: string
-  amount: number
-}
-
-/** One redemption option with computed dollar value */
-export interface RedemptionResult {
-  label: string                  // "Transfer to Hyatt" or "Chase Travel Portal"
-  category: RedemptionCategory
-  from_program: Pick<Program, 'id' | 'name' | 'short_name' | 'slug' | 'color_hex'>
-  to_program?: Pick<Program, 'id' | 'name' | 'short_name' | 'slug' | 'color_hex'>
-  points_in: number              // points you put in
-  points_out: number             // points/miles you receive (after transfer ratio)
-  cpp_cents: number              // effective cents per point
-  total_value_cents: number      // points_out × cpp_cents
-  active_bonus_pct?: number      // bonus applied, if any
-  is_instant: boolean
-  transfer_time_max_hrs?: number
-  is_best: boolean               // true for the top result
-}
-
-/** Full API response from /api/calculate */
-export interface CalculateResponse {
-  total_cash_value_cents: number | null    // sum of cash-out baselines, null when any balance lacks one
-  total_optimal_value_cents: number // sum of best redemption per program
-  value_left_on_table_cents: number | null // difference = money you're leaving behind when cash baseline exists
-  cash_baseline_available: boolean
-  results: RedemptionResult[]       // all options, sorted by value DESC
-  valuation_source: string          // e.g. "TPG April 2026 · DB-backed"
 }
