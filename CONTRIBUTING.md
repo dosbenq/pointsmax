@@ -1,16 +1,5 @@
 # Contributing to PointsMax
 
-## Engineering Constitution
-
-Before contributing, read the engineering constitution:
-
-- [`Documentation/engineering/01-architecture.md`](./Documentation/engineering/01-architecture.md) - Architecture boundaries and vertical slice standards
-- [`Documentation/engineering/02-coding-standards.md`](./Documentation/engineering/02-coding-standards.md) - TypeScript and coding conventions
-- [`Documentation/engineering/03-testing-strategy.md`](./Documentation/engineering/03-testing-strategy.md) - Required tests by change type
-- [`Documentation/engineering/04-pr-review-checklist.md`](./Documentation/engineering/04-pr-review-checklist.md) - Review criteria and reject conditions
-- [`Documentation/engineering/05-agent-contribution-contract.md`](./Documentation/engineering/05-agent-contribution-contract.md) - Task and output format requirements
-- [`Documentation/engineering/06-release-quality-gates.md`](./Documentation/engineering/06-release-quality-gates.md) - CI quality gates and branch protection
-
 ## Contribution Workflow
 
 1. Create a scoped task with acceptance criteria and required tests.
@@ -28,10 +17,6 @@ npm run lint
 npx tsc --noEmit
 npm run test -- --run
 npm run build
-
-# Dossier verification (regenerate if product changes)
-npm run pm:dossier:sync
-npm run pm:dossier:check
 
 # Run all quality gates
 npm run quality:gates
@@ -61,7 +46,6 @@ PRs will be rejected if any of the following conditions are true:
 - Use the repository PR template and fill all mandatory sections.
 - PR description must include: architecture impact, test mapping to acceptance criteria, hardcode/config impact, rollout/rollback notes (if operational risk).
 - Reviewers may reject PRs that violate checklist rules.
-- If your change touched product behavior, APIs, schema, workflows, or env vars, regenerate `Documentation/PM_PROJECT_DOSSIER.md`.
 
 ## Reviewer Notes
 
