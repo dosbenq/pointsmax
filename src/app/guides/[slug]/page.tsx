@@ -1,143 +1,146 @@
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { GuideCard } from '@/components/guide/GuideCard'
+import { ChangeExplorer } from '@/components/changes/ChangeExplorer'
 import { GuideShell } from '@/components/guide/GuideShell'
 import { guideMetadata } from '@/components/guide/meta'
-import { Photo } from '@/components/guide/Photo'
-import { PickBlock, RankBadge, type PickView } from '@/components/guide/PickBlock'
-import { ArrowLink, Eyebrow, Wrap } from '@/components/guide/ui'
-import { CardObject } from '@/components/ui/CardObject'
-import { StatusMark } from '@/components/ui/StatusMark'
-import { transfer, type ClientCard, type Route } from '@/lib/guide/calc'
-import { formatDate, formatNumber, perPoint, ratioText, unitWord } from '@/lib/guide/calc/format'
-import { data, EXAMPLE_POINTS, RATES_CHECKED } from '@/lib/guide/client-data'
-import { guideImage } from '@/lib/guide/images'
-import { getGuideModel } from '@/lib/guide/load'
+import { CapKindPicks } from '@/components/guides/CapKindPicks'
+import { CapsIsland } from '@/components/guides/CapsIsland'
+import { ChangeBandPicks } from '@/components/guides/ChangeBandPicks'
+import { GUIDE_SOURCES, guideBySlug, type Guide } from '@/components/guides/content'
+import { FamilyIsland } from '@/components/guides/FamilyIsland'
+import { GuideHero, Prose, RelatedGuides, Sections, ShortAnswer } from '@/components/guides/GuideParts'
+import { PreflightIsland } from '@/components/guides/PreflightIsland'
+import { ReachIsland } from '@/components/guides/ReachIsland'
+import { Container, Surface } from '@/components/ui/Surface'
+import { BRAND_ACCENT, accentStyle, bankAccent } from '@/lib/guide/accents'
+import { todayISO } from '@/lib/guide/calc/format'
+import { data, RATES_CHECKED } from '@/lib/guide/client-data'
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return getGuideModel().guides.map((g) => ({ slug: g.slug }))
+  return GUIDE_SOURCES.map((g) => ({ slug: g.slug }))
 }
 
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
-  const guide = getGuideModel().guides.find((g) => g.slug === slug)
+  const guide = guideBySlug(data, slug)
   if (!guide) return {}
-  return guideMetadata({ title: `${guide.title} | PointsMax`, description: guide.dek, path: `/guides/${slug}`, sample: guide.sample })
+  return guideMetadata({ title: `${guide.title} | PointsMax`, description: guide.dek, path: `/guides/${slug}`, sample: false })
+}
+
+function SectionTitle({ id, title, line }: { id: string; title: string; line?: string }) {
+  return (
+    <header className="mb-8 max-w-[44rem]">
+      <h2 id={id} className="pm-g-h2">{title}</h2>
+      {line ? <p className="-mt-2 text-g-body text-fg-soft">{line}</p> : null}
+    </header>
+  )
+}
+
+function LiveBody({ guide, buildDate }: { guide: Guide; buildDate: string }) {
+  if (guide.kind === 'change' && guide.change) {
+    const card = data.card(guide.change.card)!
+    return (
+      <>
+        <SectionTitle id="picks-h" title="Partner by partner" line={`${card.name}’s partners grouped by what the change does to them, the deepest cut first.`} />
+        <ChangeBandPicks card={card.slug} effective={guide.change.effective} />
+        <div className="mt-16">
+          <SectionTitle id="try-h" title="Try your own balance" line="One balance, both dates, within the caps on each." />
+          <ChangeExplorer card={card.slug} effective={guide.change.effective} buildDate={buildDate} accent={bankAccent(card.bank)} />
+        </div>
+      </>
+    )
+  }
+  if (guide.kind === 'reach' && guide.reach) return <ReachIsland reach={guide.reach.map((r) => ({ programme: r.programme, target: r.target }))} buildDate={buildDate} />
+  if (guide.kind === 'family' && guide.cards) return <FamilyIsland cards={guide.cards} buildDate={buildDate} />
+  if (guide.kind === 'caps' && guide.cards) {
+    return (
+      <>
+        <SectionTitle id="try-h" title="Watch an allowance drain" line="Two transfers from one card, drawing on one shared allowance." />
+        <CapsIsland cards={guide.cards} initial={guide.demo?.card ?? guide.cards[0]} />
+        <div className="mt-16">
+          <SectionTitle id="picks-h" title="Every kind of limit, on the card that shows it best" />
+          <CapKindPicks cards={guide.cards} />
+        </div>
+      </>
+    )
+  }
+  if (guide.kind === 'how-to' && guide.demo?.programme) {
+    return (
+      <>
+        <SectionTitle id="try-h" title="Check your own transfer" line="Pick the card, the partner and the amount. Every check runs on the bank’s stated terms." />
+        <PreflightIsland initialCard={guide.demo.card} initialProgramme={guide.demo.programme} buildDate={buildDate} />
+        <div className="mt-16">
+          <SectionTitle id="checks-h" title="The checks, one by one" />
+          <ol className="pm-g-picks">
+            {guide.checks.map((c, i) => (
+              <li key={c.id} className="pm-pick pm-accent" style={accentStyle(BRAND_ACCENT)}>
+                <header className="pm-pick__band"><span className="pm-pick__rank">{i + 1}</span><p className="pm-pick__job">{c.title}</p></header>
+                <div className="px-[1.1rem] pb-5 pt-3"><Prose paragraphs={c.body} /></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        {guide.rules.length ? (
+          <div className="mt-16">
+            <SectionTitle id="rules-h" title="What each bank states" line="The account rules banks publish for their own transfers, in plain words." />
+            <div className="pm-g-rules">
+              {guide.rules.map((r) => (
+                <section key={r.bank} className="pm-g-rule pm-accent" style={accentStyle(bankAccent(r.bank))} aria-label={data.bank(r.bank)?.name}>
+                  <h3>{data.bank(r.bank)?.name ?? r.bank}</h3>
+                  <ul>{r.items.map((t) => <li key={t}>{t}</li>)}</ul>
+                </section>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </>
+    )
+  }
+  return null
 }
 
 export default async function GuidePage({ params }: Props) {
   const { slug } = await params
-  const model = getGuideModel()
-  const guide = model.guides.find((g) => g.slug === slug)
+  const guide = guideBySlug(data, slug)
   if (!guide) notFound()
-
-  // Prose and order come from the guide file; every figure comes from the client data through the engine.
-  const resolved = guide.picks.flatMap((p) => {
-    const card = data.card(p.card.slug)
-    const route = card ? data.route(card.slug, p.transfer.programSlug) : undefined
-    return card && route ? [{ rank: p.rank, label: p.label, body: p.body, card, route }] : []
-  })
-  const oneProgramme = new Set(resolved.map((p) => p.route.programme)).size === 1
-  const tierRank = (r: Route) => (r.tier === 'confirmed' ? 0 : 1)
-  const top = [...resolved].filter((p) => p.route.ratio).sort((a, b) => perPoint(b.route.ratio!) - perPoint(a.route.ratio!) || tierRank(a.route) - tierRank(b.route))[0]
-  const picks: PickView[] = resolved.map((p) => ({
-    ...p,
-    best: oneProgramme && Boolean(top) && p.route.tier === top.route.tier && p.route.ratio !== null && top.route.ratio !== null && perPoint(p.route.ratio) === perPoint(top.route.ratio),
-  }))
-  const showCards = new Set(picks.map((p) => p.card.slug)).size > 1
-  const others = model.guides.filter((g) => g.slug !== guide.slug).slice(0, 3)
-
-  const quickLine = (card: ClientCard, route: Route) => {
-    const r = transfer(data, card.slug, route.programme, EXAMPLE_POINTS)
-    if (r.status !== 'ok') return 'No figure: unconfirmed'
-    const capped = r.limits.some((l) => l.kind === 'allowance')
-    return `${capped ? `Up to ${formatNumber(r.pointsUsed)}` : formatNumber(r.pointsUsed)} ${card.pointsName} → ${formatNumber(r.miles)} ${unitWord(route.kind, r.miles)}`
+  const buildDate = todayISO()
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.title,
+    description: guide.dek,
+    dateModified: RATES_CHECKED,
+    author: { '@type': 'Organization', name: 'PointsMax' },
   }
 
   return (
-    <GuideShell sample={guide.sample} current="/guides">
+    <GuideShell sample={false} current="/guides" surface="night">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article>
-        <header>
-          <Wrap narrow className="pt-10 md:pt-16">
-            <nav aria-label="Breadcrumb" className="text-[0.8125rem] text-fg-muted">
-              <Link href="/guides" className="inline-flex min-h-11 items-center hover:text-fg">← All guides</Link>
-            </nav>
-            <Eyebrow className="mt-6 text-accent">{guide.category}</Eyebrow>
-            <h1 className="mt-4 font-display text-g-h1 font-normal text-fg [font-variation-settings:'opsz'_144]">{guide.title}</h1>
-            <p className="mt-5 text-g-lead text-fg-soft">{guide.dek}</p>
-            <p className="mt-6 flex flex-wrap gap-x-2 gap-y-1 border-t border-rule pt-4 text-[0.8125rem] text-fg-muted">
-              <span>By PointsMax</span><span aria-hidden>·</span>
-              <span>Rates checked <time dateTime={RATES_CHECKED}>{formatDate(RATES_CHECKED)}</time></span><span aria-hidden>·</span>
-              <span>{picks.length} picks</span><span aria-hidden>·</span>
-              <Link href="/how-we-check" className="underline decoration-rule-strong underline-offset-4 hover:text-fg">How we check</Link>
-            </p>
-          </Wrap>
-          <Wrap className="mt-10 max-w-[1100px] md:mt-12">
-            <Photo image={guideImage(guide.image)} priority sizes="(min-width: 1100px) 1100px, 100vw" className="aspect-[16/10] rounded-[var(--pm-r-md)] md:aspect-[2/1]" />
-          </Wrap>
-        </header>
-
-        <Wrap narrow className="mt-12 md:mt-16">
-          <div className="space-y-5 text-g-body text-fg-soft">
-            {guide.intro.map((p, i) => <p key={p} className={i === 0 ? 'text-g-lead text-fg' : undefined}>{p}</p>)}
-          </div>
-
-          <section aria-labelledby="quick-picks" className="mt-14 rounded-[var(--pm-r-md)] bg-raised px-5 py-7 shadow-[inset_0_0_0_1px_rgb(var(--pm-rule))] sm:px-8">
-            <h2 id="quick-picks" className="pm-label">The picks at a glance, for an example {formatNumber(EXAMPLE_POINTS)} points</h2>
-            <ol className="mt-5 divide-y divide-rule">
-              {picks.map((p) => (
-                <li key={p.rank}>
-                  <a href={`#pick-${p.rank}`} className="group grid grid-cols-[2.25rem_1fr_auto] items-center gap-4 py-4">
-                    <RankBadge rank={p.rank} />
-                    <span className="min-w-0">
-                      <span className="pm-label block text-accent">{p.label}</span>
-                      <span className="mt-1 block font-display text-[1.1875rem] leading-snug text-fg group-hover:text-accent">{guide.pickHeading === 'program' ? data.programme(p.route.programme)?.name : p.card.name}</span>
-                      <span className="mt-0.5 block text-[0.8125rem] text-fg-muted">
-                        {quickLine(p.card, p.route)}
-                        {p.route.change ? <span className="text-accent"> · changes {formatDate(p.route.change.effective)}</span> : null}
-                      </span>
-                    </span>
-                    <span className="flex items-center gap-3">
-                      {p.route.ratio ? <span className="pm-num hidden text-[1.5rem] sm:block">{ratioText(p.route.ratio)}</span> : null}
-                      <StatusMark tier={p.route.tier} compact />
-                      {showCards ? <CardObject card={p.card} size="xs" tilt={false} /> : null}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <div className="mt-16 space-y-12 md:mt-20 md:space-y-14">
-            {picks.map((pick) => <PickBlock key={pick.rank} pick={pick} heading={guide.pickHeading} />)}
-          </div>
-
-          {guide.outro.length > 0 ? (
-            <div className="mt-16 space-y-5 border-t border-fg pt-8 text-g-body text-fg-soft">
-              <h2 className="font-display text-g-h3 text-fg">Before you transfer</h2>
-              {guide.outro.map((p) => <p key={p}>{p}</p>)}
-            </div>
-          ) : null}
-        </Wrap>
+        <GuideHero guide={guide} buildDate={buildDate} />
+        <Surface tone="paper" pad="tight">
+          <Container narrow>
+            <ShortAnswer paragraphs={guide.short} />
+            <Prose paragraphs={guide.intro} className="mt-10" />
+          </Container>
+        </Surface>
+        <Surface tone="paper" pad="tight" className="!pt-4">
+          <Container>
+            <LiveBody guide={guide} buildDate={buildDate} />
+          </Container>
+        </Surface>
+        {guide.sections.length ? (
+          <Surface tone="paper" pad="section">
+            <Container narrow>
+              <Sections sections={guide.sections} />
+            </Container>
+          </Surface>
+        ) : null}
       </article>
-
-      {others.length > 0 ? (
-        <section aria-labelledby="more-guides" className="mt-24">
-          <Wrap>
-            <div className="flex items-end justify-between border-t border-fg pt-6">
-              <h2 id="more-guides" className="font-display text-g-h2 text-fg">More guides</h2>
-              <ArrowLink href="/guides">All guides</ArrowLink>
-            </div>
-            <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {others.map((g) => <GuideCard key={g.slug} guide={g} />)}
-            </div>
-          </Wrap>
-        </section>
-      ) : null}
+      <RelatedGuides guide={guide} />
     </GuideShell>
   )
 }

@@ -1,0 +1,84 @@
+{
+  "slug": "axis-magnus-for-burgundy-changes",
+  "title": "Axis Magnus for Burgundy: the rate cuts on {{date:axis-magnus-for-burgundy-2027-group-a}}, and the pooling change after them",
+  "dek": "Lower rates and smaller yearly caps from {{date:axis-magnus-for-burgundy-2027-group-a}}, then no more combining points with other Axis cards. What each does to the miles a year can make.",
+  "category": "Card guide",
+  "image": "airport-lounge",
+  "kind": "change",
+  "group": "changing",
+  "eyebrow": "Changing soon",
+  "change": {
+    "card": "axis-magnus-for-burgundy",
+    "effective": "2027-01-01"
+  },
+  "stage": [
+    "axis-magnus-for-burgundy",
+    "axis-magnus"
+  ],
+  "emblems": [
+    "air-india-maharaja-club",
+    "united-mileageplus",
+    "ihg-one-rewards"
+  ],
+  "short": [
+    "From {{date:axis-magnus-for-burgundy-2027-group-a}}, Group A partners such as KrisFlyer, Air India and Turkish go from {{ratio:axis-magnus-for-burgundy>singapore-krisflyer}} to {{ratio:axis-magnus-for-burgundy>singapore-krisflyer|after}}, and the Group A cap falls from {{cap:axis-magnus-for-burgundy>singapore-krisflyer}} to {{cap:axis-magnus-for-burgundy>singapore-krisflyer|after}}. Together, a full year of Group A transfers makes {{full:axis-magnus-for-burgundy>singapore-krisflyer}} miles today and {{full:axis-magnus-for-burgundy>singapore-krisflyer|after}} after.",
+    "Group B partners such as Hilton, IHG and SpiceJet go from {{ratio:axis-magnus-for-burgundy>hilton-honors}} to {{ratio:axis-magnus-for-burgundy>hilton-honors|after}}, with a smaller cap too. From {{notice:axis-magnus-for-burgundy>pooling}}, Burgundy points can no longer be combined with points from other Axis cards."
+  ],
+  "intro": [
+    "Axis's notice for Magnus for Burgundy changes three things on two dates: the rates and the yearly caps on {{date:axis-magnus-for-burgundy-2027-group-a}}, and pooling on {{notice:axis-magnus-for-burgundy>pooling}}. Plain Axis Magnus is a different card, with its own rates, and its notice changes pooling only.",
+    "Set your balance below to see it at today's rates and the new ones side by side: every figure is worked out within the caps that apply on each date."
+  ],
+  "picks": [
+    {
+      "card": "axis-magnus-for-burgundy",
+      "program": "singapore-krisflyer",
+      "label": "Group A",
+      "body": "Group A partners at the best rate today, with rates changing from {{date:axis-magnus-for-burgundy-2027-group-a}}."
+    },
+    {
+      "card": "axis-magnus-for-burgundy",
+      "program": "hilton-honors",
+      "label": "Group B",
+      "body": "Group B partners at the best rate today, with rates changing from {{date:axis-magnus-for-burgundy-2027-group-a}}."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Before the date, as arithmetic",
+      "body": [
+        "The Burgundy allowances run by calendar year. What is left of this year's Group A allowance, up to {{cap:axis-magnus-for-burgundy>singapore-krisflyer}}, can still move at {{ratio:axis-magnus-for-burgundy>singapore-krisflyer}} until the year ends; on {{date:axis-magnus-for-burgundy-2027-group-a}} a new, smaller allowance of {{cap:axis-magnus-for-burgundy>singapore-krisflyer|after}} starts at {{ratio:axis-magnus-for-burgundy>singapore-krisflyer|after}}.",
+        "Because the cap shrinks as well as the rate, the most a year of Group A transfers can make falls by more than the rate alone suggests: from {{full:axis-magnus-for-burgundy>singapore-krisflyer}} miles to {{full:axis-magnus-for-burgundy>singapore-krisflyer|after}}."
+      ]
+    },
+    {
+      "heading": "Pooling, and points that came from other cards",
+      "body": [
+        "Until {{notice:axis-magnus-for-burgundy>pooling}}, Axis lets you combine Burgundy points with points from your other Axis cards and transfer them together. After that date it does not. If you hold points on another Axis card, such as Magnus or Reserve, they convert at that card's own rate, {{ratio:axis-magnus>singapore-krisflyer}} to KrisFlyer on Magnus, within that card's own allowance."
+      ]
+    },
+    {
+      "heading": "What the notice does not settle",
+      "body": [
+        "The notice gives one new ratio per group without naming partners. Partners already at {{ratio:axis-magnus-for-burgundy>british-airways-club}} today, such as British Airways, Qatar, Finnair and ALL Accor, and IndiGo BluChip in Group B, get no new rate on our pages. Axis also changes the Burgundy annual fee from {{notice:axis-magnus-for-burgundy>fee}}; the changes page has the notice's terms."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "slug": "axis-atlas-rate-change",
+      "reason": "Atlas changes on the same day, by more per point, with its caps unchanged."
+    },
+    {
+      "slug": "which-axis-card",
+      "reason": "How Burgundy compares with the rest of the Axis family after the cut."
+    },
+    {
+      "slug": "how-much-can-i-transfer",
+      "reason": "Why the size of the yearly allowance matters as much as the rate."
+    },
+    {
+      "slug": "cards-that-transfer-to-air-india-maharaja-club",
+      "reason": "Every card that reaches Air India, ranked, if Burgundy's new rate falls short."
+    }
+  ]
+}

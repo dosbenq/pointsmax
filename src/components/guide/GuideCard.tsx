@@ -1,62 +1,48 @@
 import Link from 'next/link'
-import { guideImage } from '@/lib/guide/images'
+import { GuideScene } from '@/components/guides/GuideParts'
+import { BRAND_ACCENT, accentStyle, bankAccent } from '@/lib/guide/accents'
+import { data } from '@/lib/guide/client-data'
 import type { Guide } from '@/lib/guide/types'
 import { cn } from './cn'
-import { Photo } from './Photo'
-import { Eyebrow } from './ui'
 
-function Meta({ guide }: { guide: Guide }) {
-  return (
-    <p className="font-text text-[0.8125rem] text-fg-muted">
-      {guide.picks.length} {guide.picks.length === 1 ? 'pick' : 'picks'}
-    </p>
-  )
+/** The cards and programmes a guide is about, for its staged scene. */
+function sceneOf(guide: Guide) {
+  const stage = [...new Set(guide.picks.map((p) => p.card.slug))].filter((s) => data.card(s)).slice(0, 3)
+  const emblems = [...new Set(guide.picks.map((p) => p.transfer.programSlug))].filter((s) => data.programme(s)).slice(0, 3)
+  return { slug: guide.slug, stage, emblems }
 }
 
-/** A guide teaser. `feature` is the large lead story; `row` is a compact list item. */
-export function GuideCard({ guide, variant = 'grid', priority = false }: { guide: Guide; variant?: 'feature' | 'grid' | 'row'; priority?: boolean }) {
-  const image = guideImage(guide.image)
-
-  if (variant === 'feature') {
-    return (
-      <Link href={`/guides/${guide.slug}`} className="pm-teaser group grid gap-6 md:grid-cols-[1.25fr_1fr] md:gap-12 lg:gap-16">
-        <Photo image={image} priority={priority} sizes="(min-width: 768px) 58vw, 100vw" className="aspect-[4/3] md:aspect-[5/4]" />
-        <div className="flex flex-col justify-center">
-          <Eyebrow className="text-accent">{guide.category}</Eyebrow>
-          <h3 className="mt-4 font-display text-g-h1 font-normal text-fg [font-variation-settings:'opsz'_120] transition-colors duration-300 group-hover:text-accent">
-            <span className="pm-title-line">{guide.title}</span>
-          </h3>
-          <p className="mt-5 max-w-[34rem] font-text text-g-lead text-fg-soft">{guide.dek}</p>
-          <div className="mt-6"><Meta guide={guide} /></div>
-          <span className="mt-6 inline-flex min-h-11 items-center gap-2 font-text text-[0.9375rem] font-semibold text-fg underline decoration-rule-strong underline-offset-[6px] transition-colors duration-300 group-hover:text-accent group-hover:decoration-accent">
-            Read the guide <span aria-hidden className="pm-nudge">→</span>
-          </span>
-        </div>
-      </Link>
-    )
-  }
-
+/**
+ * A guide teaser, staged: the guide's cards fanned on a tinted stage with its
+ * programme emblems, lifting on hover. Same props as before, so card,
+ * programme and home pages keep working. `feature` is the large lead, `row`
+ * a compact list item, `grid` the default tile.
+ */
+export function GuideCard({ guide, variant = 'grid', className }: { guide: Guide; variant?: 'feature' | 'grid' | 'row'; priority?: boolean; className?: string }) {
+  const scene = sceneOf(guide)
+  const first = data.card(scene.stage[0] ?? '')
+  const style = accentStyle(first ? bankAccent(first.bank) : BRAND_ACCENT)
   if (variant === 'row') {
     return (
-      <Link href={`/guides/${guide.slug}`} className="pm-teaser group grid grid-cols-[7.5rem_1fr] items-start gap-5 py-6 sm:grid-cols-[12rem_1fr] sm:gap-8">
-        <Photo image={image} sizes="(min-width: 640px) 192px, 120px" className="aspect-[4/3]" />
-        <div>
-          <Eyebrow className="text-accent">{guide.category}</Eyebrow>
-          <h3 className="mt-2 font-display text-g-h3 font-normal text-fg transition-colors duration-300 group-hover:text-accent"><span className="pm-title-line">{guide.title}</span></h3>
-          <p className="mt-2 hidden font-text text-g-small text-fg-soft sm:block">{guide.dek}</p>
-          <div className="mt-3"><Meta guide={guide} /></div>
+      <Link href={`/guides/${guide.slug}`} className={cn('pm-g-tile pm-g-tile--row pm-accent', className)} style={style}>
+        <div className="pm-g-tile__stage"><GuideScene guide={scene} size="tile" /></div>
+        <div className="pm-g-tile__body">
+          <p className="pm-g-tile__eyebrow">{guide.category}</p>
+          <h3 className="pm-g-tile__title">{guide.title}</h3>
+          <p className="pm-g-tile__dek hidden sm:block">{guide.dek}</p>
         </div>
       </Link>
     )
   }
-
   return (
-    <Link href={`/guides/${guide.slug}`} className={cn('pm-teaser group flex flex-col')}>
-      <Photo image={image} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="aspect-[3/2]" />
-      <Eyebrow className="mt-5 text-accent">{guide.category}</Eyebrow>
-      <h3 className="mt-3 font-display text-g-h3 font-normal text-fg transition-colors duration-300 group-hover:text-accent"><span className="pm-title-line">{guide.title}</span></h3>
-      <p className="mt-3 font-text text-g-small text-fg-soft">{guide.dek}</p>
-      <div className="mt-4"><Meta guide={guide} /></div>
+    <Link href={`/guides/${guide.slug}`} className={cn('pm-g-tile pm-accent', variant === 'feature' && 'pm-g-feature', className)} style={style}>
+      <div className="pm-g-tile__stage"><GuideScene guide={scene} size={variant === 'feature' ? 'hero' : 'tile'} /></div>
+      <div className="pm-g-tile__body">
+        <p className="pm-g-tile__eyebrow">{guide.category}</p>
+        <h3 className="pm-g-tile__title">{guide.title}</h3>
+        <p className="pm-g-tile__dek">{guide.dek}</p>
+        <p className="pm-g-tile__go">Read the guide <span aria-hidden>→</span></p>
+      </div>
     </Link>
   )
 }

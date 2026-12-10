@@ -1,0 +1,148 @@
+{
+  "slug": "before-you-transfer",
+  "title": "Before you transfer: the checks that stop points getting stuck",
+  "dek": "Minimums, steps, caps left this year, arrival times, announced changes and the account rules banks state. Run your own transfer through the checks before you send it.",
+  "category": "How to",
+  "image": "departures-board",
+  "kind": "how-to",
+  "group": "understand",
+  "eyebrow": "How to",
+  "demo": {
+    "card": "sbi-card-miles-elite",
+    "programme": "air-india-maharaja-club"
+  },
+  "stage": [
+    "sbi-card-miles-elite",
+    "axis-atlas",
+    "kotak-solitaire"
+  ],
+  "short": [
+    "Check that the route is confirmed, that the amount clears the minimum and fits the bank's steps, that this period's allowance has room, how long the bank allows for it to arrive, and whether a change is announced. Then check the account: the banks that state a rule send points only to an account in your own name, and treat a transfer as final.",
+    "The check below runs those tests on your own card, partner and balance, with the same engine as every other page here."
+  ],
+  "intro": [
+    "Most transfers that go wrong go wrong for reasons the bank states in advance: an amount below the minimum, a balance that does not divide into the bank's steps, a cap already used by an earlier transfer, a partner account in a slightly different name. None of them needs luck to avoid. Each check below says what to look for, and the live check runs them for you."
+  ],
+  "picks": [
+    {
+      "card": "sbi-card-miles-elite",
+      "program": "air-india-maharaja-club",
+      "label": "Steps",
+      "body": "Moves in fixed steps."
+    },
+    {
+      "card": "axis-atlas",
+      "program": "singapore-krisflyer",
+      "label": "Allowance",
+      "body": "A shared yearly allowance, with rates changing from {{date:axis-atlas-2027-group-a}}."
+    }
+  ],
+  "checks": [
+    {
+      "id": "route",
+      "title": "Is the route there, and is the rate the bank's own?",
+      "body": [
+        "A rate with no mark on PointsMax is the bank's own. Reported rates come from independent trackers because the bank does not publish them where we can read them; Unconfirmed routes show no number at all. Before a large transfer on a Reported or Unconfirmed route, check the rate in your bank's app."
+      ]
+    },
+    {
+      "id": "minimum",
+      "title": "Does the amount clear the minimum?",
+      "body": [
+        "Below the minimum, nothing moves. Minimums differ a lot: Axis Atlas asks for {{min:axis-atlas>singapore-krisflyer}} EDGE Miles, SBI Card's MILES cards for {{min:sbi-card-miles-elite>air-india-maharaja-club}} Travel Credits, Kotak Solitaire for {{min:kotak-solitaire>air-india-maharaja-club}} Air Miles."
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Does the balance fit the steps?",
+      "body": [
+        "Points move in whole steps: the bank's own multiple, and the ratio's block. At {{ratio:axis-magnus-for-burgundy>singapore-krisflyer}}, points move in blocks of the first number; SBI Card moves Travel Credits in fixed multiples. Whatever does not make a whole step stays on your card, which is fine, but it means the miles that arrive can be fewer than a simple multiplication suggests."
+      ]
+    },
+    {
+      "id": "allowance",
+      "title": "How much of this period's allowance is left?",
+      "body": [
+        "Most caps are one allowance shared by many partners, and they count everything you have moved this period. If you sent points to KrisFlyer from Atlas earlier this year, Air India gets only what is left of the same {{cap:axis-atlas>singapore-krisflyer}}. Axis and Kotak count by calendar year; HDFC's SmartBuy counts by month."
+      ]
+    },
+    {
+      "id": "time",
+      "title": "How long will it take, and what does it cost?",
+      "body": [
+        "Banks state how long they allow, and it varies by partner: Axis allows {{time:axis-atlas>united-mileageplus}} for United but {{time:axis-atlas>singapore-krisflyer}} for KrisFlyer, and SBI Card allows {{time:sbi-card-miles-elite>air-india-maharaja-club}}. Atlas charges {{fee:axis-atlas>singapore-krisflyer}}. If you need the miles by a date, allow for the longest time the bank states."
+      ]
+    },
+    {
+      "id": "change",
+      "title": "Is a change announced?",
+      "body": [
+        "When a bank has announced a new rate, a transfer before the date gets the old one and a transfer after gets the new one. The notices we hold do not say which rate applies to a transfer requested before the date and completed after it, so leave a margin. Every announced change is on the changes page."
+      ]
+    },
+    {
+      "id": "account",
+      "title": "Is the partner account right?",
+      "body": [
+        "The banks that state a rule send points only to an account in the cardholder's own name, and Axis says the names must match. Link the partner account before you need it, because Axis makes you wait after linking. And treat every transfer as final: the banks that state it say a transfer cannot be reversed."
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "bank": "axis",
+      "items": [
+        "Transfers go only to your own linked partner account, in the same name as on the card.",
+        "After linking a new partner account, Axis asks you to wait some working days before transferring; Burgundy Private is exempt.",
+        "Axis does not reverse a transfer once it is made.",
+        "ALL Accor issues a new membership number when your status tier changes, so link the new one."
+      ]
+    },
+    {
+      "bank": "sbi-card",
+      "items": [
+        "Only the primary cardholder can convert Travel Credits, and only to their own account.",
+        "Travel Credits move in fixed multiples, through one table for every partner."
+      ]
+    },
+    {
+      "bank": "kotak",
+      "items": [
+        "Transfers are made in the Kotak app, and the partner list there may differ from Kotak's published tables.",
+        "Kotak publishes no transfer time or fee."
+      ]
+    },
+    {
+      "bank": "hdfc",
+      "items": [
+        "HDFC shows its SmartBuy partner table only after you log in, which is why most HDFC rates here are Reported.",
+        "On Infinia, the monthly SmartBuy cap is shared with flight and hotel bookings made through SmartBuy."
+      ]
+    },
+    {
+      "bank": "amex-india",
+      "items": [
+        "Register your frequent flyer or hotel membership number with Amex before the first transfer.",
+        "Points are now kept per card, and cannot be combined across your Amex cards."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "slug": "how-much-can-i-transfer",
+      "reason": "The allowance check in depth, with meters for every kind of cap."
+    },
+    {
+      "slug": "axis-atlas-rate-change",
+      "reason": "The change check in practice: what moving before {{date:axis-atlas-2027-group-a}} gets you."
+    },
+    {
+      "slug": "cards-that-transfer-to-air-india-maharaja-club",
+      "reason": "Minimums and arrival times differ most between the cards that reach Air India."
+    },
+    {
+      "slug": "avios-british-airways-qatar-finnair",
+      "reason": "The same partner can take very different minimums from different banks."
+    }
+  ]
+}

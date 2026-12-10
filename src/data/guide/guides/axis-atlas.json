@@ -1,67 +1,90 @@
 {
   "slug": "axis-atlas-rate-change",
-  "title": "Axis Atlas: what changes on {{date:axis-atlas-2027-group-a}}, and what to do with your EDGE Miles before then",
-  "dek": "Axis has announced lower transfer ratios for Atlas from {{date:axis-atlas-2027-group-a}}. Here is what its notice says, partner by partner, and what follows from today's rates and caps.",
+  "title": "Axis Atlas before {{date:axis-atlas-2027-group-a}}: what changes, and what your EDGE Miles become",
+  "dek": "Axis cuts Atlas transfer rates on {{date:axis-atlas-2027-group-a}}. What a full allowance makes before and after, partner by partner, and the arithmetic of moving first.",
   "category": "Card guide",
   "image": "window-sunset",
-  "order": "best_rate",
-  "pick_heading": "program",
+  "kind": "change",
+  "group": "changing",
+  "eyebrow": "Changing soon",
+  "change": {
+    "card": "axis-atlas",
+    "effective": "2027-01-01"
+  },
+  "stage": [
+    "axis-atlas"
+  ],
+  "emblems": [
+    "singapore-krisflyer",
+    "air-india-maharaja-club",
+    "hilton-honors"
+  ],
+  "short": [
+    "From {{date:axis-atlas-2027-group-a}}, Atlas's best rate to Group A partners such as KrisFlyer, Air India and United goes from {{ratio:axis-atlas>singapore-krisflyer}} to {{ratio:axis-atlas>singapore-krisflyer|after}}: {{fraction:axis-atlas>singapore-krisflyer}} miles per EDGE Mile. Group B partners such as Hilton, IHG and SpiceJet go from {{ratio:axis-atlas>hilton-honors}} to {{ratio:axis-atlas>hilton-honors|after}}: {{fraction:axis-atlas>hilton-honors}}.",
+    "The yearly caps do not change, and they run by calendar year. A full Group A allowance makes {{full:axis-atlas>singapore-krisflyer}} miles at today's rate and {{full:axis-atlas>singapore-krisflyer|after}} at the new one. What is left of this year's allowance is the only part that can still move at today's rate."
+  ],
   "intro": [
-    "Axis has published a notice on its own site: from {{date:axis-atlas-2027-group-a}}, Atlas converts EDGE Miles at one new ratio for its Group A partners and another for Group B. For partners at Atlas's best rate today, the Group A change means a quarter as many miles or points per EDGE Mile, and the Group B change means half as many. Every row below shows today's rate with the new one, or the notice's own words, beside it.",
-    "The notice does not change Atlas's yearly caps, and those caps are what limit Atlas most. Group A's cap is small and shared by KrisFlyer, Air India, United, Turkish and most of Atlas's other airlines. Group B, with Hilton, IHG, SpiceJet and AirAsia, has a much larger one. Both caps run by calendar year, so a fresh allowance starts on the same day the new ratios do.",
-    "What follows from that. If you hold EDGE Miles and already know which partner you want, a transfer made before {{date:axis-atlas-2027-group-a}} gets today's rate on this page, up to what is left of this year's cap. The notice does not say whether a request placed just before the date but completed after it gets the old rate, so leave a margin. Axis makes you wait a few working days after linking a new partner account, charges a fee on each Atlas transfer, and does not reverse transfers. Move points only for a booking you mean to make."
+    "Axis has published a notice on its own site: from {{date:axis-atlas-2027-group-a}}, Atlas converts EDGE Miles at one new ratio for its Group A partners and another for Group B. The partners at Atlas's best rate today are the ones the change cuts most.",
+    "Set your balance below to see it today and from {{date:axis-atlas-2027-group-a}} side by side: every figure is worked out within Atlas's caps, which are what limit Atlas most."
   ],
   "picks": [
     {
       "card": "axis-atlas",
       "program": "singapore-krisflyer",
-      "label": "Group A: best rate today, a quarter from {{date:axis-atlas-2027-group-a}}",
-      "body": "KrisFlyer is at Atlas's best rate until the change, and draws on the small shared Group A cap. Under the new Group A ratio it drops below the rate HDFC's own form gives Infinia for KrisFlyer. KrisFlyer transfers can take longer to arrive than most, so this is the partner where leaving a margin before the date matters most."
-    },
-    {
-      "card": "axis-atlas",
-      "program": "air-india-maharaja-club",
-      "label": "Group A: same cut as KrisFlyer on {{date:axis-atlas-2027-group-a}}",
-      "body": "Air India has the same rate today and the same change. After it, Atlas's Air India rate is level with Kotak Air+ Prime and below SBI Card's MILES cards and Kotak Solitaire, all confirmed on those banks' own pages. If you use both Air India and KrisFlyer, they share this year's Group A cap."
-    },
-    {
-      "card": "axis-atlas",
-      "program": "united-mileageplus",
-      "label": "Group A: quick to arrive, a quarter from {{date:axis-atlas-2027-group-a}}",
-      "body": "United gets Atlas's best rate today and Axis says transfers arrive within a working day, the fastest of the Group A airlines here. After the change, Atlas's United rate is the same as Kotak's published rate."
+      "label": "Group A",
+      "body": "Group A partners at the best rate today, with rates changing from {{date:axis-atlas-2027-group-a}}."
     },
     {
       "card": "axis-atlas",
       "program": "hilton-honors",
-      "label": "Group B: half from {{date:axis-atlas-2027-group-a}}, with room to use it",
-      "body": "Hilton is in Group B, whose cap is several times larger than Group A's, so this is where Atlas's best rate can be used in volume before the change. After it, the Group B ratio still matches what Axis Horizon gets for Hilton today."
-    },
-    {
-      "card": "axis-atlas",
-      "program": "ihg-one-rewards",
-      "label": "Group B: same rate, cap and cut as Hilton",
-      "body": "IHG has the same rate, the same shared Group B cap and the same cut on {{date:axis-atlas-2027-group-a}} as Hilton. After the change, Atlas's IHG rate matches SBI Card's MILES cards, which state no maximum."
-    },
-    {
-      "card": "axis-atlas",
-      "program": "spicejet-spiceclub",
-      "label": "Group B: an Indian airline at the top rate until {{date:axis-atlas-2027-group-a}}",
-      "body": "SpiceJet SpiceClub and AirAsia Rewards both get Atlas's best rate today in Group B, without touching the Group A cap. Axis allows them as long to arrive as KrisFlyer. After the change, SpiceJet's Atlas rate matches SBI Card's."
-    },
-    {
-      "card": "axis-atlas",
-      "program": "indigo-bluchip",
-      "label": "Group B, but not clearly covered by the {{date:axis-atlas-2027-group-a}} notice",
-      "body": "IndiGo BluChip has a low standard rate on Atlas and a better introductory offer with no end date. Axis's notice gives one Group B ratio without naming partners, and IndiGo is not at the rate it replaces, so we show no new rate for it. If you want IndiGo at the offer rate, Axis can withdraw the offer at any time."
+      "label": "Group B",
+      "body": "Group B partners at the best rate today, with rates changing from {{date:axis-atlas-2027-group-a}}."
     },
     {
       "card": "axis-atlas",
       "program": "british-airways-club",
-      "label": "Group A partners already at the lower rate before {{date:axis-atlas-2027-group-a}}",
-      "body": "British Airways, Qatar, Finnair, Cathay, Vietnam Airlines and ALL Accor already convert at Atlas's lower rate today. The notice gives one Group A ratio without naming partners, so we show its wording on these rows, not a computed rate. The partners at Atlas's best rate today are the ones the change cuts most, so they are where this year's Group A cap does most before the date."
+      "label": "No new rate",
+      "body": "Partners the notice does not clearly cover, with rates changing from {{date:axis-atlas-2027-group-a}}."
     }
   ],
-  "outro": [
-    "Axis's notice also raises the Atlas annual fee for renewals from a later date, and says the bank may change partners, ratios, group limits and group membership without prior notice. Axis has also announced lower transfer ratios for Magnus for Burgundy from the same date; its card page shows them. We found no such notice for Olympus, Horizon, Reserve or Burgundy Private."
+  "sections": [
+    {
+      "heading": "Before the date, as arithmetic",
+      "body": [
+        "Atlas's allowances run by calendar year, so whatever is left of this year's ends with the year, and a fresh one starts on {{date:axis-atlas-2027-group-a}} at the new rate. That makes this year's unused allowance use it or lose it: up to {{cap:axis-atlas>singapore-krisflyer}} to Group A partners, which makes {{full:axis-atlas>singapore-krisflyer}} miles today, and up to {{cap:axis-atlas>hilton-honors}} to Group B, which makes {{full:axis-atlas>hilton-honors}}.",
+        "Points beyond this year's allowance cannot move before the date at all, so for them the question does not arise: they move next year, at the new rate, whatever you decide now."
+      ]
+    },
+    {
+      "heading": "What the notice does not settle",
+      "body": [
+        "British Airways, Qatar, Finnair, Cathay, Vietnam Airlines and ALL Accor already convert at {{ratio:axis-atlas>british-airways-club}} today. The notice gives one Group A ratio without naming partners, so we show no new rate for them. In Group B, IndiGo BluChip, Orchid, Radisson and Miles & More are not at the best rate today, and are in the same position.",
+        "The notice does not say whether a transfer requested just before the date but completed after it gets the old rate. Axis allows {{time:axis-atlas>singapore-krisflyer}} for KrisFlyer to arrive, and asks you to wait some working days after linking a new partner account, so leave a margin."
+      ]
+    },
+    {
+      "heading": "The rest of the transfer terms",
+      "body": [
+        "Atlas charges {{fee:axis-atlas>singapore-krisflyer}}, the minimum is {{min:axis-atlas>singapore-krisflyer}} EDGE Miles, transfers go only to your own linked account in your own name, and Axis does not reverse them. Axis has also announced a higher Atlas annual fee for renewals from a later date; the changes page has it."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "slug": "axis-magnus-for-burgundy-changes",
+      "reason": "The other Axis card whose rates change on {{date:axis-atlas-2027-group-a}}, with smaller caps as well."
+    },
+    {
+      "slug": "which-axis-card",
+      "reason": "Where Atlas stands in the Axis family before and after the change."
+    },
+    {
+      "slug": "how-much-can-i-transfer",
+      "reason": "How shared allowances work, with Atlas's two groups as the example."
+    },
+    {
+      "slug": "cards-that-transfer-to-krisflyer",
+      "reason": "Every other way into KrisFlyer, if Atlas's new rate is not enough."
+    }
   ]
 }

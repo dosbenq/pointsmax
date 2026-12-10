@@ -25,6 +25,13 @@ const REMOVED_PAGES = [
   'auth',
 ]
 
+/** Guides replaced in v2, and the page that now answers each one's question. */
+export const RETIRED_GUIDES: [slug: string, destination: string][] = [
+  ['hdfc-infinia-transfer-partners', '/cards/hdfc-infinia'],
+  ['amex-india-membership-rewards-partners', '/cards/amex-india-platinum-charge'],
+  ['sbi-card-miles-and-kotak-air-cards', '/guides/cards-that-transfer-to-air-india-maharaja-club'],
+]
+
 export const LEGACY_REDIRECTS: Redirect[] = [
   // Region-prefixed pages with a direct successor. Order matters: first match wins.
   ...['privacy', 'terms', 'cards', 'programs'].map((page) => ({
@@ -37,6 +44,8 @@ export const LEGACY_REDIRECTS: Redirect[] = [
   // Everything else under /in and /us (including /in itself) goes home.
   { source: `/${REGION}/:path*`, destination: '/', permanent: true },
   ...REMOVED_PAGES.map((page) => ({ source: `/${page}/:path*`, destination: '/', permanent: true as const })),
+  // Guides retired in v2: each goes to the page that now answers its question.
+  ...RETIRED_GUIDES.map(([slug, destination]) => ({ source: `/guides/${slug}`, destination, permanent: true as const })),
 ]
 
 /**
