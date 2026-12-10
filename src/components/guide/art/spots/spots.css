@@ -1,0 +1,46 @@
+/* Spot illustrations: ink hairlines, one accent (terracotta on Paper, amber on Night). */
+.pma-spot { display: block; color: var(--pm-ink, #1e1a16); --pma-accent: var(--pm-terracotta, #a13f1d); --pma-fill: #efe6d8; overflow: visible; }
+.pma-spot[data-tone='night'] { color: var(--pm-paper, #f7f2ea); --pma-accent: var(--pm-amber, #e9b872); --pma-fill: #241d18; }
+.pma-spot * { vector-effect: non-scaling-stroke; }
+.pma-spot path, .pma-spot rect, .pma-spot circle, .pma-spot ellipse { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pma-spot .s { opacity: 0.4; }
+.pma-spot .f { fill: var(--pma-fill); stroke: none; }
+.pma-spot .a { stroke: var(--pma-accent); }
+.pma-spot .af { fill: var(--pma-accent); stroke: none; }
+.pma-spot .d { stroke-dasharray: 3 3; }
+.pma-spot .spot-plane {
+  offset-path: path('M134 40a54 18 0 1 1-108 0a54 18 0 1 1 108 0');
+  offset-rotate: auto;
+  offset-distance: 88%;
+  animation: pma-hold 12s linear infinite;
+}
+@keyframes pma-hold {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pma-spot .spot-plane { animation: none; }
+}
+
+/* ---- Skeleton shimmer, on Paper and Night ---- */
+.pma-skel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 0.75rem;
+  background: #ebe3d6;
+}
+.pma-skel[data-tone='night'] { background: #241d18; }
+.pma-skel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 251 244 / 0.7) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: pma-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.pma-skel[data-tone='night']::after { background: linear-gradient(100deg, transparent 30%, rgb(233 184 114 / 0.12) 50%, transparent 70%); }
+@keyframes pma-shimmer { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .pma-skel::after { animation: none; opacity: 0; }
+}

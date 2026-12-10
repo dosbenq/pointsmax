@@ -1,0 +1,351 @@
+/*
+ * WalletSurface: five materials around the same card slots, built like a shelf.
+ *  - The backdrop (bg-<material>.webp, baked by scripts/art/wallet-backdrops.mjs) carries all the
+ *    light: a warm pool from the upper left. Nothing here simulates light beyond edge highlights.
+ *  - CSS draws the object (organiser panel or tray), a lip across each row that tucks the lower
+ *    quarter of every card, a contact shadow per card and a cast shadow tinted to the material.
+ *  - One light direction everywhere: highlights on top edges, shadows falling down and right.
+ * Per-material variables (set on [data-m]): --pma-cast (cast shadow colour as "r g b"),
+ * --pma-stitch, --pma-ghost, --pma-ghost-fill. Sizes use cqw (the wallet's own width).
+ * Only the material cross-fade and a hover lift animate (opacity, transform).
+ */
+
+.pma-wallet {
+  --pma-tex-leather: url('/art/wallet/tex-leather.webp');
+  --pma-tex-saffiano: url('/art/wallet/tex-saffiano.webp');
+  --pma-tex-walnut: url('/art/wallet/tex-walnut.webp');
+  --pma-tex-brushed: url('/art/wallet/tex-brushed.webp');
+  container-type: inline-size;
+  position: relative;
+  border-radius: var(--pma-wallet-radius, 1rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+.pma-wallet__stage { position: relative; aspect-ratio: var(--pma-frame, var(--pma-arn, 0.9)); }
+.pma-wallet__scene { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; aspect-ratio: var(--pma-arn, 0.9); }
+@container (min-width: 560px) {
+  .pma-wallet__stage { aspect-ratio: var(--pma-frame, var(--pma-arw, 1.6)); }
+  .pma-wallet__scene { aspect-ratio: var(--pma-arw, 1.6); }
+}
+
+/* Placement from geometry (see placeVars). Narrow first, wide by container query. */
+.pma-wb {
+  position: absolute;
+  left: var(--nx);
+  top: var(--ny);
+  width: var(--nw);
+  height: var(--nh);
+  display: var(--nd, block);
+  rotate: var(--nr, 0deg);
+  z-index: var(--nz, auto);
+}
+@container (min-width: 560px) {
+  .pma-wb {
+    left: var(--wx);
+    top: var(--wy);
+    width: var(--ww);
+    height: var(--wh);
+    display: var(--wd, block);
+    rotate: var(--wr, 0deg);
+    z-index: var(--wz, auto);
+  }
+}
+
+/* ---- Per-material variables ---- */
+.pma-wallet, .pma-wpart { --pma-cast: 40 22 10; --pma-stitch: rgb(244 226 190 / 0.85); }
+.pma-wallet[data-m='tan-leather'], .pma-wpart[data-m='tan-leather'] { --pma-cast: 30 14 4; }
+.pma-wallet[data-m='black-saffiano'], .pma-wpart[data-m='black-saffiano'] { --pma-cast: 60 44 30; --pma-stitch: rgb(160 150 140 / 0.65); }
+.pma-wallet[data-m='walnut-tray'], .pma-wpart[data-m='walnut-tray'] { --pma-cast: 48 26 10; }
+.pma-wallet[data-m='marble-stand'], .pma-wpart[data-m='marble-stand'] { --pma-cast: 86 74 60; }
+.pma-wallet[data-m='aubergine-travel'], .pma-wpart[data-m='aubergine-travel'] { --pma-cast: 6 2 6; --pma-stitch: rgb(233 184 114 / 0.85); }
+
+/* ---- Cards: tinted cast shadow, hover lift ---- */
+.pma-wslot { pointer-events: none; }
+.pma-wslot__card {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  transition: transform 220ms var(--pm-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+}
+.pma-wslot__card > * { width: 100%; height: 100%; }
+.pma-wslot:hover .pma-wslot__card,
+.pma-wslot:focus-within .pma-wslot__card { transform: translateY(-7%); }
+.pma-wslot__shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: 4.2% / 6.67%;
+  box-shadow:
+    0.25cqw 0.35cqw 0.5cqw rgb(var(--pma-cast) / 0.35),
+    0.9cqw 1.3cqw 2.2cqw -0.4cqw rgb(var(--pma-cast) / 0.42);
+}
+.pma-wallet[data-m='aubergine-travel'] .pma-wslot__shadow {
+  box-shadow: 0 0.5cqw 1.2cqw rgb(0 0 0 / 0.55), 0 0 0.6cqw rgb(233 184 114 / 0.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pma-wslot__card { transition: none; }
+  .pma-wslot:hover .pma-wslot__card,
+  .pma-wslot:focus-within .pma-wslot__card { transform: none; }
+}
+
+/* ---- Name tab: above the card, shown on hover and on focus within the slot ---- */
+.pma-wtab {
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+.pma-wtab > span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.5cqw);
+  translate: -50% 0;
+  max-width: 130%;
+  padding: 0.28rem 0.6rem;
+  border-radius: 0.4rem;
+  background: #fbf7f0;
+  color: #1e1a16;
+  font: 600 0.75rem/1.2 var(--font-g-text), system-ui, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 0.3rem 0.8rem rgb(0 0 0 / 0.22);
+}
+.pma-wallet[data-m='black-saffiano'] .pma-wtab > span { background: #1c1a1b; color: #f7f2ea; }
+.pma-wallet[data-m='aubergine-travel'] .pma-wtab > span { background: #2a1024; color: #f7f2ea; }
+.pma-wallet__scene:has(.pma-wslot[data-i='0']:is(:hover, :focus-within)) .pma-wtab[data-i='0'],
+.pma-wallet__scene:has(.pma-wslot[data-i='1']:is(:hover, :focus-within)) .pma-wtab[data-i='1'],
+.pma-wallet__scene:has(.pma-wslot[data-i='2']:is(:hover, :focus-within)) .pma-wtab[data-i='2'],
+.pma-wallet__scene:has(.pma-wslot[data-i='3']:is(:hover, :focus-within)) .pma-wtab[data-i='3'],
+.pma-wallet__scene:has(.pma-wslot[data-i='4']:is(:hover, :focus-within)) .pma-wtab[data-i='4'],
+.pma-wallet__scene:has(.pma-wslot[data-i='5']:is(:hover, :focus-within)) .pma-wtab[data-i='5'],
+.pma-wallet__scene:has(.pma-wslot[data-i='6']:is(:hover, :focus-within)) .pma-wtab[data-i='6'],
+.pma-wallet__scene:has(.pma-wslot[data-i='7']:is(:hover, :focus-within)) .pma-wtab[data-i='7'],
+.pma-wtab[data-show] { opacity: 1; }
+
+/* ---- Cross-fade between materials ---- */
+.pma-wground, .pma-wpart { pointer-events: none; }
+.pma-wallet [data-phase='in'] { animation: pma-win 420ms var(--pm-ease, cubic-bezier(0.2, 0.7, 0.2, 1)) both; }
+.pma-wallet [data-phase='out'] { animation: pma-wout 320ms ease-in 100ms both; }
+@keyframes pma-win { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pma-wout { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pma-wallet [data-phase] { animation: none !important; }
+  .pma-wallet [data-phase='out'] { opacity: 0; }
+}
+
+/* ---- Backdrops: one baked image each, cover, anchored top ---- */
+.pma-wground { position: absolute; inset: 0; z-index: 0; background-position: center top; background-size: cover; background-repeat: no-repeat; }
+.pma-wground[data-m='tan-leather'] { background-color: #4a3324; background-image: url('/art/wallet/bg-tan-leather.webp'); }
+.pma-wground[data-m='black-saffiano'] { background-color: #cfc2ae; background-image: url('/art/wallet/bg-black-saffiano.webp'); }
+.pma-wground[data-m='walnut-tray'] { background-color: #ddd2c0; background-image: url('/art/wallet/bg-walnut-tray.webp'); }
+.pma-wground[data-m='marble-stand'] { background-color: #ebe6df; background-image: url('/art/wallet/bg-marble-stand.webp'); }
+.pma-wground[data-m='aubergine-travel'] { background-color: #18120f; background-image: url('/art/wallet/bg-aubergine-travel.webp'); }
+
+/* ---- Contact shadow: where a card meets its lip ---- */
+.pma-wpart--contact { background: radial-gradient(50% 50% at 50% 75%, rgb(var(--pma-cast) / 0.6), transparent 100%); }
+.pma-wpart--contact[data-m='aubergine-travel'] { background: radial-gradient(50% 50% at 50% 75%, rgb(0 0 0 / 0.65), transparent 100%); }
+
+/* ---- Ghost slots: an empty place, debossed ---- */
+.pma-wpart--ghost {
+  border-radius: 4.2% / 6.67%;
+  border: max(1px, 0.18cqw) dashed var(--pma-ghost, rgb(255 240 215 / 0.4));
+  background: var(--pma-ghost-fill, rgb(0 0 0 / 0.1));
+  box-shadow: inset 0.2cqw 0.3cqw 0.7cqw rgb(var(--pma-cast) / 0.35), 0 1px 0 rgb(255 245 230 / 0.14);
+}
+.pma-wpart--ghost[data-m='tan-leather'] { --pma-ghost: rgb(255 232 196 / 0.5); --pma-ghost-fill: rgb(60 28 10 / 0.24); }
+.pma-wpart--ghost[data-m='black-saffiano'] { --pma-ghost: rgb(200 190 180 / 0.4); --pma-ghost-fill: rgb(255 255 255 / 0.03); }
+.pma-wpart--ghost[data-m='walnut-tray'] { --pma-ghost: rgb(240 214 170 / 0.5); --pma-ghost-fill: rgb(30 14 4 / 0.22); }
+.pma-wpart--ghost[data-m='marble-stand'] { --pma-ghost: rgb(140 128 114 / 0.5); --pma-ghost-fill: rgb(120 110 100 / 0.06); }
+.pma-wpart--ghost[data-m='aubergine-travel'] { --pma-ghost: rgb(233 184 114 / 0.45); --pma-ghost-fill: rgb(0 0 0 / 0.2); }
+
+/* ---- Shared: stitching on panels and pocket lips ---- */
+.pma-wpart--panel::before,
+.pma-wpart--lip::before { content: ''; position: absolute; pointer-events: none; }
+.pma-wpart--panel[data-m='tan-leather'],
+.pma-wpart--panel[data-m='aubergine-travel'],
+.pma-wpart--panel[data-m='black-saffiano'] { border-radius: 2cqw; }
+.pma-wpart--panel[data-m='tan-leather']::before,
+.pma-wpart--panel[data-m='aubergine-travel']::before,
+.pma-wpart--panel[data-m='black-saffiano']::before {
+  inset: 1.1cqw;
+  border: max(1px, 0.16cqw) dashed var(--pma-stitch);
+  border-radius: 1.2cqw;
+}
+.pma-wpart--lip[data-m='tan-leather'],
+.pma-wpart--lip[data-m='aubergine-travel'],
+.pma-wpart--lip[data-m='black-saffiano'] { border-radius: 0.5cqw 0.5cqw 0.3cqw 0.3cqw; }
+.pma-wpart--lip[data-m='tan-leather']::before,
+.pma-wpart--lip[data-m='aubergine-travel']::before,
+.pma-wpart--lip[data-m='black-saffiano']::before {
+  inset: 0.55cqw 0.9cqw auto;
+  height: 0;
+  border-top: max(1px, 0.16cqw) dashed var(--pma-stitch);
+}
+
+/* ===================== Tan leather organiser on a dark oak desk ===================== */
+.pma-wpart--panel[data-m='tan-leather'] {
+  background:
+    radial-gradient(110% 80% at 18% 0%, rgb(255 224 180 / 0.26), transparent 62%),
+    var(--pma-tex-leather) 0 0 / 15cqw auto,
+    linear-gradient(165deg, #bd7840, #9c5a2c 55%, #7c4321);
+  background-blend-mode: normal, multiply, normal;
+  box-shadow:
+    inset 0 0 0 max(1px, 0.14cqw) rgb(70 34 12 / 0.75),
+    inset 0 0.2cqw 0 rgb(255 228 190 / 0.3),
+    0.2cqw 0.3cqw 0.4cqw rgb(var(--pma-cast) / 0.5),
+    1.2cqw 2.2cqw 4cqw -1cqw rgb(var(--pma-cast) / 0.7);
+}
+.pma-wpart--lip[data-m='tan-leather'] {
+  background:
+    linear-gradient(180deg, rgb(255 226 186 / 0.22), transparent 40%, rgb(40 16 4 / 0.25)),
+    var(--pma-tex-leather) 3cqw 1cqw / 15cqw auto,
+    linear-gradient(180deg, #b36d37, #8f4f26);
+  background-blend-mode: normal, multiply, normal;
+  box-shadow:
+    0 -0.2cqw 0.5cqw rgb(var(--pma-cast) / 0.45),
+    inset 0 max(1px, 0.14cqw) 0 rgb(255 230 195 / 0.55),
+    0.15cqw 0.4cqw 0.6cqw rgb(var(--pma-cast) / 0.45);
+}
+
+/* ===================== Black saffiano holder on warm stone ===================== */
+.pma-wpart--panel[data-m='black-saffiano'] {
+  background:
+    linear-gradient(118deg, rgb(255 255 255 / 0.12), transparent 38%, transparent 70%, rgb(255 255 255 / 0.04)),
+    var(--pma-tex-saffiano) 0 0 / 2.4cqw auto,
+    linear-gradient(170deg, #2a2729, #19171a 60%, #121012);
+  background-blend-mode: normal, overlay, normal;
+  box-shadow:
+    inset 0 0 0 max(1px, 0.2cqw) #8e3a1d,
+    inset 0 0 0 max(2px, 0.34cqw) #141214,
+    0.2cqw 0.3cqw 0.4cqw rgb(var(--pma-cast) / 0.45),
+    1.2cqw 2cqw 3.4cqw -1cqw rgb(var(--pma-cast) / 0.6);
+}
+.pma-wpart--lip[data-m='black-saffiano'] {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.12), transparent 35%),
+    var(--pma-tex-saffiano) 0 0 / 2.4cqw auto,
+    linear-gradient(180deg, #262326, #151315);
+  background-blend-mode: normal, overlay, normal;
+  box-shadow:
+    0 -0.2cqw 0.5cqw rgb(0 0 0 / 0.5),
+    inset 0 max(1px, 0.18cqw) 0 #a13f1d,
+    0.15cqw 0.4cqw 0.6cqw rgb(0 0 0 / 0.5);
+}
+
+/* ===================== Walnut tray with ledges and a brass rim, on linen ===================== */
+.pma-wpart--panel[data-m='walnut-tray'] {
+  border-radius: 2.4cqw;
+  background:
+    linear-gradient(160deg, rgb(255 246 220 / 0.55), transparent 30%, transparent 70%, rgb(80 50 10 / 0.35)),
+    var(--pma-tex-brushed) 0 0 / 30cqw auto,
+    linear-gradient(180deg, #e2c27f, #b88d46 55%, #9a7232);
+  background-blend-mode: normal, overlay, normal;
+  box-shadow:
+    inset 0 max(1px, 0.12cqw) 0 rgb(255 248 225 / 0.8),
+    inset 0 -0.15cqw 0 rgb(70 45 10 / 0.6),
+    0.3cqw 0.4cqw 0.5cqw rgb(var(--pma-cast) / 0.35),
+    1.4cqw 2.4cqw 4cqw -1.2cqw rgb(var(--pma-cast) / 0.5);
+}
+.pma-wpart--panel[data-m='walnut-tray']::before {
+  inset: 1.2cqw;
+  border-radius: 1.4cqw;
+  background:
+    radial-gradient(100% 80% at 20% 0%, rgb(255 210 160 / 0.16), transparent 60%),
+    var(--pma-tex-walnut) 0 0 / 42cqw auto,
+    linear-gradient(170deg, #8a5c3a, #6a4329 60%, #553420);
+  background-blend-mode: normal, multiply, normal;
+  box-shadow: inset 0.3cqw 0.6cqw 1.2cqw rgb(25 12 4 / 0.55), inset 0 0 0 max(1px, 0.12cqw) rgb(40 20 8 / 0.6);
+}
+/* A walnut ledge: a rounded front edge (four stops) and a lit top lip. */
+.pma-wpart--lip[data-m='walnut-tray'] {
+  border-radius: 0.4cqw;
+  background:
+    linear-gradient(180deg, #a77650 0%, #7a5134 30%, #6b4429 70%, #3d2414 100%),
+    var(--pma-tex-walnut) 0 0 / 30cqw auto;
+  background-blend-mode: multiply;
+  box-shadow:
+    inset 0 max(1px, 0.12cqw) 0 rgb(255 226 180 / 0.6),
+    0 -0.2cqw 0.4cqw rgb(var(--pma-cast) / 0.4),
+    0.2cqw 0.5cqw 0.8cqw -0.1cqw rgb(var(--pma-cast) / 0.6);
+}
+
+/* ===================== Brass rails on a marble wall ===================== */
+.pma-wpart--lip[data-m='marble-stand'] {
+  border-radius: 0.3cqw 0.3cqw 0.6cqw 0.6cqw;
+  background:
+    linear-gradient(180deg, rgb(255 250 230 / 0.95) 0 max(1px, 0.12cqw), transparent max(1px, 0.12cqw) 28%, rgb(70 45 10 / 0.32)),
+    var(--pma-tex-brushed) 0 0 / 30cqw auto,
+    linear-gradient(180deg, #edd597, #c49a52 50%, #8e6528);
+  background-blend-mode: normal, overlay, normal;
+  box-shadow:
+    inset 0 0.3cqw 0 rgb(90 60 20 / 0.35),
+    0 -0.15cqw 0.35cqw rgb(var(--pma-cast) / 0.35),
+    0.4cqw 0.9cqw 1.4cqw -0.2cqw rgb(var(--pma-cast) / 0.5);
+}
+
+/* ===================== Aubergine travel wallet at dusk ===================== */
+.pma-wpart--panel[data-m='aubergine-travel'] {
+  background:
+    radial-gradient(110% 80% at 18% 0%, rgb(255 190 140 / 0.2), transparent 60%),
+    var(--pma-tex-leather) 0 0 / 15cqw auto,
+    linear-gradient(165deg, #5c2a50, #4a2140 55%, #34152d);
+  background-blend-mode: normal, multiply, normal;
+  box-shadow:
+    inset 0 0 0 max(1px, 0.14cqw) #220c1c,
+    inset 0 0.2cqw 0 rgb(255 200 160 / 0.22),
+    0.2cqw 0.3cqw 0.4cqw rgb(0 0 0 / 0.5),
+    1.2cqw 2.2cqw 4cqw -1cqw rgb(0 0 0 / 0.75);
+}
+.pma-wpart--lip[data-m='aubergine-travel'] {
+  background:
+    linear-gradient(180deg, rgb(255 200 160 / 0.16), transparent 40%, rgb(0 0 0 / 0.25)),
+    var(--pma-tex-leather) 3cqw 1cqw / 15cqw auto,
+    linear-gradient(180deg, #582a4c, #40193a);
+  background-blend-mode: normal, multiply, normal;
+  box-shadow:
+    0 -0.2cqw 0.5cqw rgb(0 0 0 / 0.5),
+    inset 0 max(1px, 0.14cqw) 0 rgb(233 184 114 / 0.5),
+    0.15cqw 0.4cqw 0.6cqw rgb(0 0 0 / 0.5);
+}
+
+/* ---- Swatches and switcher ---- */
+.pma-wswatch {
+  display: inline-block;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.3);
+}
+.pma-wswatch[data-m='tan-leather'] { background: url('/art/wallet/tex-leather.webp') 0 0 / 60px, linear-gradient(160deg, #c07b42, #8a4b24); background-blend-mode: multiply; }
+.pma-wswatch[data-m='black-saffiano'] { background: url('/art/wallet/tex-saffiano.webp') 0 0 / 14px, linear-gradient(160deg, #2c292b, #121012); background-blend-mode: overlay; box-shadow: inset 0 0 0 2px #8e3a1d; }
+.pma-wswatch[data-m='walnut-tray'] { background: radial-gradient(circle, transparent 52%, #c9a25e 54%, #9a7232 70%, #e2c27f 72%), url('/art/wallet/tex-walnut.webp') 0 0 / 80px, linear-gradient(#8a5c3a, #553420); background-blend-mode: normal, multiply; }
+.pma-wswatch[data-m='marble-stand'] { background: url('/art/wallet/tex-marble.webp') 30% 40% / 90px, #eeeae4; background-blend-mode: multiply; box-shadow: inset 0 -3px 0 #c49a52, inset 0 0 0 1px rgb(0 0 0 / 0.14); }
+.pma-wswatch[data-m='aubergine-travel'] { background: url('/art/wallet/tex-leather.webp') 0 0 / 60px, linear-gradient(160deg, #62305a, #34152d); background-blend-mode: multiply; box-shadow: inset 0 0 0 1px #220c1c, 0 0 0 1px rgb(233 184 114 / 0.5); }
+
+.pma-wswitch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-g-text), system-ui, sans-serif;
+  font-size: 0.875rem;
+}
+.pma-wswitch__legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pma-wswitch__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid rgb(30 26 22 / 0.18);
+  color: var(--pm-ink, #1e1a16);
+  cursor: pointer;
+  transition: background-color 160ms, border-color 160ms;
+}
+.pma-wswitch[data-tone='night'] .pma-wswitch__chip { border-color: rgb(247 242 234 / 0.2); color: var(--pm-paper, #f7f2ea); }
+.pma-wswitch__chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pma-wswitch__chip:has(input:checked) { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; font-weight: 600; }
+.pma-wswitch__chip:has(input:focus-visible) { outline: 2px solid var(--pm-terracotta, #a13f1d); outline-offset: 2px; }

@@ -1,0 +1,65 @@
+/*
+ * PointsMax art: shared tokens and the programme emblem.
+ *
+ * Every art stylesheet reads the site's tokens through CSS variables with fallbacks, so the
+ * pieces look right on their own and adopt the foundation theme when it defines these:
+ *   --pm-paper #F7F2EA   --pm-ink #1E1A16       --pm-terracotta #A13F1D
+ *   --pm-night #14110E   --pm-amber #E9B872     --pm-aubergine #3B2238   --pm-indigo #1C1B33
+ *   --pm-ease  cubic-bezier(.2,.7,.2,1)
+ * Fonts: var(--font-g-display) (Fraunces) and var(--font-g-text) (Inter), set by fonts.ts.
+ * All class names start with `pma-` so they never collide with the foundation's own.
+ */
+
+.pma-mark {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  overflow: visible;
+}
+.pma-mark__keyline {
+  fill: none;
+  stroke-width: 1px;
+  stroke: rgb(30 26 22 / 0.14);
+}
+.pma-mark[data-tone='night'] .pma-mark__keyline { stroke: rgb(233 184 114 / 0.3); }
+.pma-mark[data-tone='night'] { filter: drop-shadow(0 1px 6px rgb(0 0 0 / 0.35)); }
+
+/* Contact sheet */
+.pma-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem 1.5rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: var(--pm-paper, #f7f2ea);
+  color: var(--pm-ink, #1e1a16);
+}
+.pma-sheet[data-tone='night'] {
+  background: var(--pm-night, #14110e);
+  color: var(--pm-paper, #f7f2ea);
+}
+.pma-sheet__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  margin: 0;
+}
+.pma-sheet__sizes {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+.pma-sheet__name {
+  font-family: var(--font-g-text), system-ui, sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.pma-sheet__meta {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}

@@ -15,7 +15,13 @@
     "smoke:http": "node scripts/smoke-http.mjs",
     "quality:no-new-any": "node scripts/quality/check-no-new-any.mjs",
     "quality:no-hardcoded": "node scripts/quality/check-no-hardcoded-prod-urls.mjs",
-    "quality:gates": "npm run quality:no-new-any && npm run quality:no-hardcoded"
+    "quality:gates": "npm run quality:no-new-any && npm run quality:no-hardcoded",
+    "art:marks": "node scripts/art/programme-marks.mjs",
+    "art:card-backs": "node scripts/art/card-backs.mjs",
+    "art:wallet-textures": "node scripts/art/wallet-textures.mjs",
+    "art:wallet-backdrops": "node scripts/art/wallet-backdrops.mjs",
+    "art:photos": "node scripts/art/photos.mjs",
+    "art:posters": "node scripts/art/posters.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",

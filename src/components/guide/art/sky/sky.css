@@ -1,0 +1,263 @@
+/*
+ * DuskSky: the Night surface's living sky. Layers, back to front:
+ *   base (gradient) > glow (sun halo, breathes) > stars (three twinkle groups) > clouds far/near
+ *   (drift) > sun disc > plane (a light crossing) > horizon silhouette + approach lights >
+ *   canvas (optional WebGL) > grain > vignette > content.
+ * Every animation is transform or opacity only. [data-still] and prefers-reduced-motion stop
+ * them; [data-paused] (set when off-screen or the tab is hidden) pauses them.
+ */
+
+.pma-sky {
+  --pma-hz: 74%;                 /* horizon height from the top */
+  --pma-sun-x: 62%;              /* sun position across */
+  --pma-i: 1;                    /* intensity 0..1 */
+  --pma-px: 0;                   /* pointer -1..1, set by DuskSky */
+  --pma-py: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--pm-paper, #f7f2ea);
+  background: var(--pm-night, #14110e);
+  contain: paint;
+}
+.pma-sky[data-variant='panel'] { --pma-hz: 104%; --pma-sun-x: 78%; }
+.pma-sky[data-variant='band'] { --pma-hz: 66%; }
+
+.pma-sky__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---- Base gradient ---- */
+.pma-sky__base {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgb(28 27 51 / 0.9), transparent 60%),
+    linear-gradient(
+      180deg,
+      #0f0d16 0%,
+      var(--pm-indigo, #1c1b33) calc(var(--pma-hz) - 58%),
+      var(--pm-aubergine, #3b2238) calc(var(--pma-hz) - 34%),
+      #6a2a2e calc(var(--pma-hz) - 17%),
+      var(--pm-terracotta, #a13f1d) calc(var(--pma-hz) - 7%),
+      #d7834a calc(var(--pma-hz) - 1.6%),
+      var(--pm-amber, #e9b872) var(--pma-hz),
+      #1f1813 calc(var(--pma-hz) + 0.2%),
+      var(--pm-night, #14110e) 100%
+    );
+}
+
+/* Sun halo: one wide warm bloom and a tighter core; it breathes very slowly. */
+.pma-sky__glow {
+  opacity: calc(0.55 + 0.45 * var(--pma-i));
+  background:
+    radial-gradient(38% 30% at var(--pma-sun-x) var(--pma-hz), rgb(255 214 150 / 0.75), rgb(233 150 90 / 0.25) 45%, transparent 75%),
+    radial-gradient(90% 55% at var(--pma-sun-x) var(--pma-hz), rgb(214 108 60 / 0.45), transparent 70%);
+  transform-origin: var(--pma-sun-x) var(--pma-hz);
+  animation: pma-breathe 14s var(--pm-ease, cubic-bezier(0.2, 0.7, 0.2, 1)) infinite alternate;
+}
+@keyframes pma-breathe {
+  from { transform: scale(1); opacity: calc(0.5 + 0.4 * var(--pma-i)); }
+  to { transform: scale(1.06); opacity: calc(0.6 + 0.4 * var(--pma-i)); }
+}
+
+/* ---- Stars ---- */
+.pma-sky__stars {
+  bottom: auto;
+  height: calc(var(--pma-hz) * 0.62);
+  -webkit-mask-image: linear-gradient(#000 30%, transparent);
+  mask-image: linear-gradient(#000 30%, transparent);
+  transform: translate3d(calc(var(--pma-px) * -4px), calc(var(--pma-py) * -3px), 0);
+  transition: transform 1.2s var(--pm-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+}
+.pma-sky__stars svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pma-sky__twinkle { animation: pma-twinkle 7s ease-in-out infinite alternate; }
+.pma-sky__twinkle:nth-child(2) { animation-duration: 9s; animation-delay: -3s; }
+.pma-sky__twinkle:nth-child(3) { animation-duration: 5.5s; animation-delay: -1s; }
+@keyframes pma-twinkle {
+  0%, 30% { opacity: 1; }
+  100% { opacity: 0.25; }
+}
+
+/* ---- Clouds: two tiles side by side drift left by one tile, forever ---- */
+.pma-sky__clouds {
+  transform: translate3d(calc(var(--pma-px) * var(--pma-par, -10px)), calc(var(--pma-py) * -4px), 0);
+  transition: transform 1.4s var(--pm-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+}
+.pma-sky__drift {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  display: flex;
+  animation: pma-drift var(--pma-dur, 240s) linear infinite;
+  will-change: transform;
+}
+.pma-sky__drift svg { display: block; width: 50%; height: 100%; flex: none; }
+@keyframes pma-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.pma-sky__clouds--far { --pma-par: -6px; opacity: 0.8; }
+.pma-sky__clouds--far .pma-sky__drift { top: calc(var(--pma-hz) * 0.18); height: calc(var(--pma-hz) * 0.5); --pma-dur: 420s; }
+.pma-sky__clouds--near { --pma-par: -14px; }
+.pma-sky__clouds--near .pma-sky__drift { top: calc(var(--pma-hz) * 0.56); height: calc(var(--pma-hz) * 0.42); --pma-dur: 260s; }
+.pma-sky[data-variant='panel'] .pma-sky__clouds--near { opacity: 0.55; }
+
+/* ---- Sun ---- */
+.pma-sky__sun {
+  position: absolute;
+  left: var(--pma-sun-x);
+  top: var(--pma-hz);
+  width: clamp(54px, 7vw, 120px);
+  aspect-ratio: 1;
+  translate: -50% -56%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #fff3dc, #f8d095 50%, #eda968 76%, rgb(233 167 101 / 0) 80%);
+  box-shadow: 0 0 40px 12px rgb(246 196 130 / 0.35);
+}
+
+/* ---- A light crossing the sky, once a minute ---- */
+.pma-sky__plane {
+  top: calc(var(--pma-hz) * 0.3);
+  height: 0;
+  animation: pma-cross 64s linear infinite;
+  animation-delay: -18s;
+}
+.pma-sky__plane i {
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff6e8;
+  box-shadow: 0 0 6px 1px rgb(255 240 220 / 0.7);
+  animation: pma-climb 64s ease-in-out infinite, pma-blink 1.6s steps(1) infinite;
+  animation-delay: -18s, 0s;
+}
+@keyframes pma-cross {
+  0% { transform: translate3d(-4%, 0, 0); opacity: 0; }
+  4% { opacity: 1; }
+  52% { opacity: 1; }
+  58%, 100% { transform: translate3d(104%, 0, 0); opacity: 0; }
+}
+@keyframes pma-climb {
+  0% { transform: translateY(18px); }
+  58%, 100% { transform: translateY(-30px); }
+}
+@keyframes pma-blink {
+  0%, 86% { opacity: 1; }
+  87%, 100% { opacity: 0.25; }
+}
+
+/* ---- Horizon silhouette, rim-lit by the sun ---- */
+.pma-sky__horizon {
+  top: auto;
+  bottom: calc(100% - var(--pma-hz) - 1px);
+  height: clamp(36px, 9vw, 120px);
+  transform: translate3d(calc(var(--pma-px) * -18px), 0, 0);
+  transition: transform 1.6s var(--pm-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+  left: -24px;
+  right: -24px;
+}
+.pma-sky__horizon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pma-sky__ground {
+  top: calc(var(--pma-hz) - 1px);
+  background:
+    linear-gradient(180deg, rgb(233 184 114 / 0.18), transparent 1px),
+    radial-gradient(60% 120% at var(--pma-sun-x) 0%, rgb(161 63 29 / 0.32), transparent 70%),
+    linear-gradient(180deg, #1c1512, var(--pm-night, #14110e) 60%);
+}
+
+/* Approach lights: a row of amber points with a white flash running towards the runway. */
+.pma-sky__lights {
+  top: calc(var(--pma-hz) + 0.6%);
+  bottom: auto;
+  height: 6px;
+  left: 6%;
+  right: auto;
+  width: 34%;
+}
+.pma-sky__lights b {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #f3b766;
+  box-shadow: 0 0 5px rgb(243 183 102 / 0.8);
+  opacity: 0.75;
+}
+.pma-sky__lights b::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 0 8px 2px rgb(255 250 240 / 0.9);
+  opacity: 0;
+  animation: pma-rabbit 2.4s linear infinite;
+  animation-delay: calc(var(--k) * 0.12s);
+}
+@keyframes pma-rabbit {
+  0%, 6% { opacity: 1; }
+  12%, 100% { opacity: 0; }
+}
+
+/* ---- Canvas enhancement: fades in over the CSS clouds once it has drawn ---- */
+.pma-sky__gl {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.6s var(--pm-ease, cubic-bezier(0.2, 0.7, 0.2, 1));
+}
+.pma-sky[data-gl='on'] .pma-sky__gl { opacity: 1; }
+.pma-sky[data-gl='on'] .pma-sky__clouds { opacity: 0; transition: opacity 1.6s; }
+
+/* ---- Film grain ----
+ * Static and normally blended on purpose: a jittering or overlay-blended full-size layer costs a
+ * composite of the whole hero every frame (measured: 30fps instead of 60 under 4x CPU throttle at
+ * 1440px), and still grain reads the same once the clouds are moving. */
+.pma-sky__grain {
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 2.2 -.6'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.pma-sky__vignette {
+  background:
+    radial-gradient(140% 100% at 50% 40%, transparent 55%, rgb(10 8 12 / 0.55)),
+    linear-gradient(180deg, rgb(10 8 14 / 0.35), transparent 22%);
+}
+
+.pma-sky__content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Variants ---- */
+.pma-sky[data-variant='panel'] .pma-sky__sun,
+.pma-sky[data-variant='panel'] .pma-sky__horizon,
+.pma-sky[data-variant='panel'] .pma-sky__lights,
+.pma-sky[data-variant='panel'] .pma-sky__plane,
+.pma-sky[data-variant='band'] .pma-sky__plane,
+.pma-sky[data-variant='band'] .pma-sky__clouds--far { display: none; }
+.pma-sky[data-variant='band'] .pma-sky__stars { opacity: 0.6; }
+
+/* ---- Motion off: still, paused, reduced ---- */
+.pma-sky[data-paused] *,
+.pma-sky[data-paused] *::after { animation-play-state: paused !important; }
+.pma-sky[data-still] *,
+.pma-sky[data-still] *::after { animation: none !important; transition: none !important; }
+.pma-sky[data-still] .pma-sky__plane { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pma-sky *,
+  .pma-sky *::after { animation: none !important; transition: none !important; }
+  .pma-sky .pma-sky__plane { display: none; }
+  .pma-sky .pma-sky__clouds,
+  .pma-sky .pma-sky__stars,
+  .pma-sky .pma-sky__horizon { transform: none; }
+}
+
+/* The band is short: a lower airfield and a smaller sun. */
+.pma-sky[data-variant='band'] .pma-sky__horizon { height: clamp(22px, 3.6vw, 52px); }
+.pma-sky[data-variant='band'] .pma-sky__sun { width: clamp(28px, 3.4vw, 60px); }
+.pma-sky[data-variant='band'] .pma-sky__lights { display: none; }

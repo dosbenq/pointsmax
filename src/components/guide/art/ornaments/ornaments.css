@@ -1,0 +1,36 @@
+/* Chart ornaments: quiet hairline details for Donut, BarList and StatTile. */
+.pma-ringcap__rim { fill: var(--pm-paper, #f7f2ea); }
+.pma-ringcap[data-tone='night'] .pma-ringcap__rim { fill: var(--pm-night, #14110e); }
+.pma-ringcap__glint { fill: #fff; opacity: 0.35; }
+
+.pma-ticks { fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; opacity: 0.32; }
+
+.pma-tickrule { display: block; color: var(--pm-ink, #1e1a16); }
+.pma-tickrule[data-tone='night'] { color: var(--pm-paper, #f7f2ea); }
+.pma-tickrule path { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.35; shape-rendering: crispEdges; }
+
+.pma-spark { display: block; color: var(--pm-terracotta, #a13f1d); }
+.pma-spark[data-tone='night'] { color: var(--pm-amber, #e9b872); }
+.pma-spark__line { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; }
+.pma-spark__rule { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 0.1 5; stroke-linecap: round; opacity: 0.6; }
+.pma-spark__dot { fill: currentColor; opacity: 0.6; }
+.pma-spark__end { fill: none; stroke: currentColor; stroke-width: 1.25; }
+
+.pma-corners {
+  position: absolute;
+  inset: var(--pma-ci, 8px);
+  pointer-events: none;
+  color: var(--pm-ink, #1e1a16);
+  opacity: 0.28;
+  --pma-cl: linear-gradient(currentColor, currentColor);
+  background:
+    var(--pma-cl) 0 0 / var(--pma-c) 1px no-repeat,
+    var(--pma-cl) 0 0 / 1px var(--pma-c) no-repeat,
+    var(--pma-cl) 100% 0 / var(--pma-c) 1px no-repeat,
+    var(--pma-cl) 100% 0 / 1px var(--pma-c) no-repeat,
+    var(--pma-cl) 0 100% / var(--pma-c) 1px no-repeat,
+    var(--pma-cl) 0 100% / 1px var(--pma-c) no-repeat,
+    var(--pma-cl) 100% 100% / var(--pma-c) 1px no-repeat,
+    var(--pma-cl) 100% 100% / 1px var(--pma-c) no-repeat;
+}
+.pma-corners[data-tone='night'] { color: var(--pm-amber, #e9b872); opacity: 0.45; }

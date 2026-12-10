@@ -1,0 +1,156 @@
+/*
+ * Boarding-pass ornaments. Pure CSS utilities, all masks, so they cut real holes and work on
+ * any background (paper, night, photos, the dusk sky). Combine freely on one element:
+ *
+ *   .pma-notch          two half-circle notches cut at the stub line (vertical stub at --pma-stub, default 72%)
+ *   .pma-notch--h       notches on the left and right edges at --pma-stub from the top (stub below)
+ *   .pma-cut-round      rounded corners (uses --pma-r, default 14px)
+ *   .pma-cut-chamfer    clipped corners (--pma-r)
+ *   .pma-cut-scallop    concave scooped corners (--pma-r)
+ *   .pma-edge-tear      a fine serrated edge on the right side, like a torn-off stub
+ *   .pma-perf           a vertical line of punched holes, placed at --pma-stub (use on a child or ::after via .pma-perf-line)
+ *   .pma-paper          card-stock texture on Paper; add data-tone="night" for dark stock
+ *
+ * Variables: --pma-stub (position of the stub line), --pma-notch (notch radius, default 9px),
+ * --pma-r (corner radius), --pma-hole (perforation hole size, default 2.2px), --pma-gap (hole pitch, 7px).
+ * Masks compose: classes multiply their masks with mask-composite: intersect.
+ */
+
+.pma-notch,
+.pma-notch--h,
+.pma-cut-chamfer,
+.pma-cut-scallop,
+.pma-edge-tear {
+  --pma-n: var(--pma-notch, 9px);
+  --pma-r0: var(--pma-r, 14px);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.pma-notch {
+  -webkit-mask-image:
+    radial-gradient(circle at var(--pma-stub, 72%) 0, transparent var(--pma-n), #000 calc(var(--pma-n) + 0.5px)),
+    radial-gradient(circle at var(--pma-stub, 72%) 100%, transparent var(--pma-n), #000 calc(var(--pma-n) + 0.5px));
+  mask-image:
+    radial-gradient(circle at var(--pma-stub, 72%) 0, transparent var(--pma-n), #000 calc(var(--pma-n) + 0.5px)),
+    radial-gradient(circle at var(--pma-stub, 72%) 100%, transparent var(--pma-n), #000 calc(var(--pma-n) + 0.5px));
+}
+.pma-notch--h {
+  -webkit-mask-image:
+    radial-gradient(circle at 0 var(--pma-stub, 72%), transparent var(--pma-n), #000 calc(var(--pma-n) + 0.5px)),
+    radial-gradient(circle at 100% var(--pma-stub, 72%), transparent var(--pma-n), #000 calc(var(--pma-n) + 0.5px));
+  mask-image:
+    radial-gradient(circle at 0 var(--pma-stub, 72%), transparent var(--pma-n), #000 calc(var(--pma-n) + 0.5px)),
+    radial-gradient(circle at 100% var(--pma-stub, 72%), transparent var(--pma-n), #000 calc(var(--pma-n) + 0.5px));
+}
+
+.pma-cut-round { border-radius: var(--pma-r, 14px); }
+
+.pma-cut-chamfer {
+  clip-path: polygon(var(--pma-r0) 0, calc(100% - var(--pma-r0)) 0, 100% var(--pma-r0), 100% calc(100% - var(--pma-r0)), calc(100% - var(--pma-r0)) 100%, var(--pma-r0) 100%, 0 calc(100% - var(--pma-r0)), 0 var(--pma-r0));
+}
+
+.pma-cut-scallop {
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at 0 100%, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px));
+  mask-image:
+    radial-gradient(circle at 0 0, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at 0 100%, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px));
+}
+/* Scallop combined with notches: both masks. */
+.pma-cut-scallop.pma-notch {
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at 0 100%, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at var(--pma-stub, 72%) 0, transparent var(--pma-n), #000 calc(var(--pma-n) + 0.5px)),
+    radial-gradient(circle at var(--pma-stub, 72%) 100%, transparent var(--pma-n), #000 calc(var(--pma-n) + 0.5px));
+  mask-image:
+    radial-gradient(circle at 0 0, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at 0 100%, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--pma-r0), #000 calc(var(--pma-r0) + 0.5px)),
+    radial-gradient(circle at var(--pma-stub, 72%) 0, transparent var(--pma-n), #000 calc(var(--pma-n) + 0.5px)),
+    radial-gradient(circle at var(--pma-stub, 72%) 100%, transparent var(--pma-n), #000 calc(var(--pma-n) + 0.5px));
+}
+/* Round corners plus notches (the most common pass). */
+.pma-cut-round.pma-notch { border-radius: var(--pma-r, 14px); }
+
+.pma-edge-tear {
+  -webkit-mask-image:
+    linear-gradient(#000, #000) 0 0 / calc(100% - 4px) 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 2.2px, #000 2.7px) right 0 top 0 / 4px 6px repeat-y;
+  mask-image:
+    linear-gradient(#000, #000) 0 0 / calc(100% - 4px) 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 2.2px, #000 2.7px) right 0 top 0 / 4px 6px repeat-y;
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+
+/* A punched perforation line at the stub: place .pma-perf-line inside a positioned pass. */
+.pma-perf-line {
+  position: absolute;
+  top: calc(var(--pma-notch, 9px) + 4px);
+  bottom: calc(var(--pma-notch, 9px) + 4px);
+  left: var(--pma-stub, 72%);
+  width: var(--pma-hole, 2.2px);
+  translate: -50% 0;
+  background: radial-gradient(circle, currentColor calc(var(--pma-hole, 2.2px) / 2 - 0.2px), transparent calc(var(--pma-hole, 2.2px) / 2 + 0.3px)) 0 0 / 100% var(--pma-gap, 7px) repeat-y;
+  opacity: 0.32;
+  pointer-events: none;
+}
+.pma-perf-line--h {
+  top: var(--pma-stub, 72%);
+  bottom: auto;
+  left: calc(var(--pma-notch, 9px) + 4px);
+  right: calc(var(--pma-notch, 9px) + 4px);
+  width: auto;
+  height: var(--pma-hole, 2.2px);
+  translate: 0 -50%;
+  background-size: var(--pma-gap, 7px) 100%;
+  background-repeat: repeat-x;
+}
+
+/* Card-stock: a fine fibre noise and a soft sheen. */
+.pma-paper {
+  background-color: var(--pma-paper-base, #fbf7f0);
+  background-image:
+    linear-gradient(135deg, rgb(255 255 255 / 0.5), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .25' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--pm-ink, #1e1a16);
+}
+.pma-paper[data-tone='night'] {
+  --pma-paper-base: #221c17;
+  background-image:
+    linear-gradient(135deg, rgb(233 184 114 / 0.08), transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .25' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .75 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--pm-paper, #f7f2ea);
+}
+
+/* ---- Microtext ---- */
+.pma-microtext {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-g-text), system-ui, sans-serif;
+  font-size: 5px;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  user-select: none;
+}
+.pma-microframe { position: absolute; inset: 5px; pointer-events: none; }
+.pma-microframe > .pma-microtext { position: absolute; }
+.pma-microframe > :nth-child(1) { top: 0; left: 0; right: 0; }
+.pma-microframe > :nth-child(2) { bottom: 0; left: 0; right: 0; }
+.pma-microframe > :nth-child(3) { top: 0; bottom: 0; left: 0; width: 5px; writing-mode: vertical-rl; rotate: 180deg; }
+.pma-microframe > :nth-child(4) { top: 0; bottom: 0; right: 0; width: 5px; writing-mode: vertical-rl; }
+
+.pma-barcode { display: block; color: currentColor; }
