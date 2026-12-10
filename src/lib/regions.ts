@@ -89,7 +89,7 @@ export const PROGRAM_GOAL_MAP: Record<string, string[]> = {
   ...REGIONS.in.programGoalMap,
 }
 
-export const DEFAULT_REGION: Region = 'us'
+export const DEFAULT_REGION: Region = 'in'
 
 /**
  * Normalize region string to the canonical DB format.

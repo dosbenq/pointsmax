@@ -1066,8 +1066,8 @@
     "transfer_time_min_hrs": 2,
     "transfer_time_max_hrs": 24,
     "is_instant": false,
-    "is_active": true,
-    "notes": "HDFC to Air India",
+    "is_active": false,
+    "notes": "Unverified: hidden 2026-12-10 until confirmed on the bank's own page",
     "created_at": "2026-02-22T02:37:46.480494+00:00",
     "updated_at": "2026-02-22T02:37:46.480494+00:00"
   },
@@ -1082,8 +1082,8 @@
     "transfer_time_min_hrs": 2,
     "transfer_time_max_hrs": 24,
     "is_instant": false,
-    "is_active": true,
-    "notes": "HDFC to IndiGo",
+    "is_active": false,
+    "notes": "Unverified: hidden 2026-12-10 until confirmed on the bank's own page",
     "created_at": "2026-02-22T02:37:46.480494+00:00",
     "updated_at": "2026-02-22T02:37:46.480494+00:00"
   },
@@ -1098,8 +1098,8 @@
     "transfer_time_min_hrs": 2,
     "transfer_time_max_hrs": 24,
     "is_instant": false,
-    "is_active": true,
-    "notes": "HDFC to Taj",
+    "is_active": false,
+    "notes": "Unverified: hidden 2026-12-10 until confirmed on the bank's own page",
     "created_at": "2026-02-22T02:37:46.480494+00:00",
     "updated_at": "2026-02-22T02:37:46.480494+00:00"
   },
@@ -1114,8 +1114,8 @@
     "transfer_time_min_hrs": 2,
     "transfer_time_max_hrs": 24,
     "is_instant": false,
-    "is_active": true,
-    "notes": "Axis EDGE to Air India",
+    "is_active": false,
+    "notes": "Unverified: hidden 2026-12-10 until confirmed on the bank's own page",
     "created_at": "2026-02-22T02:37:46.480494+00:00",
     "updated_at": "2026-02-22T02:37:46.480494+00:00"
   },
@@ -1130,8 +1130,8 @@
     "transfer_time_min_hrs": 2,
     "transfer_time_max_hrs": 24,
     "is_instant": false,
-    "is_active": true,
-    "notes": "Axis EDGE to IndiGo",
+    "is_active": false,
+    "notes": "Unverified: hidden 2026-12-10 until confirmed on the bank's own page",
     "created_at": "2026-02-22T02:37:46.480494+00:00",
     "updated_at": "2026-02-22T02:37:46.480494+00:00"
   },
@@ -1146,8 +1146,8 @@
     "transfer_time_min_hrs": 2,
     "transfer_time_max_hrs": 24,
     "is_instant": false,
-    "is_active": true,
-    "notes": "Axis EDGE to Taj",
+    "is_active": false,
+    "notes": "Unverified: hidden 2026-12-10 until confirmed on the bank's own page",
     "created_at": "2026-02-22T02:37:46.480494+00:00",
     "updated_at": "2026-02-22T02:37:46.480494+00:00"
   },
@@ -1162,8 +1162,8 @@
     "transfer_time_min_hrs": 2,
     "transfer_time_max_hrs": 24,
     "is_instant": false,
-    "is_active": true,
-    "notes": "Amex India to Marriott",
+    "is_active": false,
+    "notes": "Unverified: hidden 2026-12-10 until confirmed on the bank's own page",
     "created_at": "2026-02-22T02:37:46.480494+00:00",
     "updated_at": "2026-02-22T02:37:46.480494+00:00"
   },
@@ -1178,8 +1178,8 @@
     "transfer_time_min_hrs": 2,
     "transfer_time_max_hrs": 24,
     "is_instant": false,
-    "is_active": true,
-    "notes": "Amex India to Air India",
+    "is_active": false,
+    "notes": "Unverified: hidden 2026-12-10 until confirmed on the bank's own page",
     "created_at": "2026-02-22T02:37:46.480494+00:00",
     "updated_at": "2026-02-22T02:37:46.480494+00:00"
   },
@@ -1194,8 +1194,8 @@
     "transfer_time_min_hrs": 2,
     "transfer_time_max_hrs": 24,
     "is_instant": false,
-    "is_active": true,
-    "notes": "Amex India to Taj",
+    "is_active": false,
+    "notes": "Unverified: hidden 2026-12-10 until confirmed on the bank's own page",
     "created_at": "2026-02-22T02:37:46.480494+00:00",
     "updated_at": "2026-02-22T02:37:46.480494+00:00"
   }

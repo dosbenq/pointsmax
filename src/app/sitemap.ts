@@ -3,7 +3,8 @@ import { getConfiguredAppOrigin } from '@/lib/app-origin'
 
 const BASE_URL = getConfiguredAppOrigin()
 
-const REGIONS = ['us', 'in'] as const
+// The US edition is hidden (it redirects to /in), so only India is listed.
+const REGIONS = ['in'] as const
 
 // Pages per region. Removed pages (cards, programs, hotels, how-it-works…)
 // redirect to the region home.

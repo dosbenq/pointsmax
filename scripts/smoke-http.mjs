@@ -7,10 +7,8 @@ const START_TIMEOUT_MS = 90_000
 
 const ROUTES = [
   '/',
-  '/us',
   '/in',
   '/profile',
-  '/us/profile',
   '/in/profile',
   '/robots.txt',
   '/sitemap.xml',
@@ -20,8 +18,7 @@ const ROUTES = [
 // Reference data ships with the build, so these must show real content even
 // though CI points the app at an unreachable database.
 const REQUIRED_CONTENT = {
-  '/us': ['What can your points book?'],
-  '/in': ['What can your points book?'],
+  '/in': ['What can your points book?', 're-checking every transfer rate'],
   '/api/valuations': ['chase-ur'],
   '/sitemap.xml': ['/in/terms'],
 }
@@ -119,7 +116,9 @@ const REDIRECTS = {
 }
 // Paused pages redirect temporarily (they will come back).
 const PAUSED = { '/us/pricing': '/us' }
-const MUST_404 = ['/us/not-a-real-page']
+// The US edition is hidden: it redirects temporarily to the India equivalent.
+const HIDDEN_US = { '/': '/in', '/us': '/in', '/us/profile': '/in/profile', '/us/trips/abc': '/in/trips/abc' }
+const MUST_404 = ['/in/not-a-real-page']
 
 async function verifyRedirectsAndNotFound() {
   for (const [route, target] of Object.entries(REDIRECTS)) {
@@ -130,6 +129,13 @@ async function verifyRedirectsAndNotFound() {
     }
   }
   for (const [route, target] of Object.entries(PAUSED)) {
+    const res = await fetch(`${BASE_URL}${route}`, { redirect: 'manual' })
+    const location = res.headers.get('location') ?? ''
+    if (res.status !== 307 || new URL(location, BASE_URL).pathname !== target) {
+      throw new Error(`Expected ${route} to redirect temporarily to ${target}, got ${res.status} ${location}`)
+    }
+  }
+  for (const [route, target] of Object.entries(HIDDEN_US)) {
     const res = await fetch(`${BASE_URL}${route}`, { redirect: 'manual' })
     const location = res.headers.get('location') ?? ''
     if (res.status !== 307 || new URL(location, BASE_URL).pathname !== target) {

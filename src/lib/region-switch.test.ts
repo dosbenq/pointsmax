@@ -3,7 +3,14 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { getCatalogCards } from '@/lib/catalog'
 import { CARD_ART_MAP } from '@/lib/card-tools'
-import { getRegionSwitchHref } from '@/lib/regions'
+import { getRegionFromPath, getRegionSwitchHref } from '@/lib/regions'
+
+describe('getRegionFromPath', () => {
+  it('defaults to India for pages outside a region', () => {
+    expect(getRegionFromPath('/profile')).toBe('in')
+    expect(getRegionFromPath('/us/profile')).toBe('us')
+  })
+})
 
 describe('getRegionSwitchHref', () => {
   it('keeps the same page when it exists in both regions', () => {
