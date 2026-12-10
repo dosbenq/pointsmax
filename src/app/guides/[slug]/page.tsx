@@ -36,6 +36,8 @@ export default async function GuidePage({ params }: Props) {
   if (!guide) notFound()
 
   const quick = guide.picks
+  // A card image helps tell picks apart; in a guide about one card it would only repeat.
+  const showCards = new Set(guide.picks.map((p) => p.card.slug)).size > 1
   const others = model.guides.filter((g) => g.slug !== guide.slug).slice(0, 3)
 
   return (
@@ -80,7 +82,7 @@ export default async function GuidePage({ params }: Props) {
                 const reported = p.transfer.confidence === 'reported'
                 return (
                   <li key={p.rank}>
-                    <a href={`#pick-${p.rank}`} className="group grid grid-cols-[2rem_1fr_auto] items-center gap-4 py-4">
+                    <a href={`#pick-${p.rank}`} className="group grid grid-cols-[2.25rem_1fr_auto] items-center gap-4 py-4">
                       <RankBadge rank={p.rank} />
                       <span className="min-w-0">
                         <span className="block font-text text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-g-accent">{p.label}</span>
@@ -96,7 +98,7 @@ export default async function GuidePage({ params }: Props) {
                         {rated ? (
                           <span className={cn('hidden font-display text-[1.5rem] tabular-nums sm:block', reported ? 'font-light text-g-ink-soft' : 'text-g-ink')}>{ratioLabel(p.transfer)}</span>
                         ) : null}
-                        {guide.pickHeading === 'card' ? <CardArt card={p.card} size="sm" className="hidden sm:block" /> : null}
+                        {showCards ? <CardArt card={p.card} size="sm" /> : null}
                       </span>
                     </a>
                   </li>

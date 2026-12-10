@@ -1,0 +1,27 @@
+import type { MetadataRoute } from 'next'
+import { latestDate, transfersForProgram } from '@/lib/guide/model'
+import type { GuideModel } from '@/lib/guide/types'
+
+type Entry = MetadataRoute.Sitemap[number]
+
+/** Every page of the site: home, the three indexes, each guide, card and programme, privacy and terms. */
+export function buildSitemap(model: GuideModel, origin: string): MetadataRoute.Sitemap {
+  const at = (path: string, lastChecked: string | null, priority: number): Entry => ({
+    url: `${origin}${path}`,
+    ...(lastChecked ? { lastModified: lastChecked } : {}),
+    priority,
+  })
+  const newest = latestDate(model.transfers.map((t) => t.checkedOn))
+
+  return [
+    at('/', newest, 1),
+    at('/guides', newest, 0.9),
+    at('/cards', newest, 0.9),
+    at('/programs', newest, 0.9),
+    ...model.guides.map((g) => at(`/guides/${g.slug}`, g.checkedOn, 0.8)),
+    ...model.cards.map((c) => at(`/cards/${c.slug}`, c.checkedOn, 0.7)),
+    ...model.programs.map((p) => at(`/programs/${p.slug}`, latestDate(transfersForProgram(model, p.slug).map((t) => t.checkedOn)), 0.7)),
+    at('/privacy', null, 0.2),
+    at('/terms', null, 0.2),
+  ]
+}

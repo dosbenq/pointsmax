@@ -16,6 +16,7 @@ function cardEntry(model: GuideModel, card: Card): CardEntry {
     name: card.name,
     bank: card.bank,
     bankSlug: card.bankSlug,
+    art: card.art,
     featured: card.featured,
     programmes: new Set(transfers.map((t) => t.programSlug)).size,
     best: best ? `best confirmed rate ${ratioLabel(best)}` : reported ? `reported only, best ${ratioLabel(reported)}` : null,

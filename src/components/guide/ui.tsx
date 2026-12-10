@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from './cn'
+import './styles/details.css'
 
 export function Wrap({ children, className, narrow = false }: { children: ReactNode; className?: string; narrow?: boolean }) {
   return (
@@ -15,10 +16,11 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return <p className={cn('font-text text-g-eyebrow font-semibold uppercase text-g-ink-muted', className)}>{children}</p>
 }
 
-type TagTone = 'plain' | 'accent' | 'partial' | 'reported' | 'disputed' | 'sample' | 'solid'
+type TagTone = 'plain' | 'accent' | 'confirmed' | 'partial' | 'reported' | 'disputed' | 'sample' | 'solid'
 
 const TAG_TONES: Record<TagTone, string> = {
   plain: 'border border-g-rule-strong text-g-ink-soft',
+  confirmed: 'text-g-ink-muted ring-1 ring-inset ring-g-rule',
   reported: 'bg-g-paper-deep text-g-ink-soft ring-1 ring-inset ring-g-rule-strong',
   disputed: 'border border-g-accent/50 text-g-accent-deep',
   accent: 'bg-g-accent-soft text-g-accent-deep',
@@ -30,8 +32,9 @@ const TAG_TONES: Record<TagTone, string> = {
 export function Tag({ children, tone = 'plain', className }: { children: ReactNode; tone?: TagTone; className?: string }) {
   return (
     <span
+      data-tone={tone}
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 font-text text-[0.6875rem] font-semibold uppercase leading-none tracking-[0.12em]',
+        'pm-tag inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 font-text text-[0.6875rem] font-semibold uppercase leading-none tracking-[0.12em]',
         TAG_TONES[tone],
         className,
       )}
@@ -46,12 +49,12 @@ export function ArrowLink({ href, children, className }: { href: string; childre
     <Link
       href={href}
       className={cn(
-        'group inline-flex min-h-11 items-center gap-2 font-text text-[0.9375rem] font-semibold text-g-ink underline decoration-g-rule-strong decoration-1 underline-offset-[6px] transition-colors hover:text-g-accent hover:decoration-g-accent',
+        'group inline-flex min-h-11 items-center gap-2 font-text text-[0.9375rem] font-semibold text-g-ink underline decoration-g-rule-strong decoration-1 underline-offset-[6px] transition-colors duration-300 hover:text-g-accent hover:decoration-g-accent',
         className,
       )}
     >
       {children}
-      <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+      <span aria-hidden className="transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-x-1 group-focus-visible:translate-x-1">→</span>
     </Link>
   )
 }

@@ -4,12 +4,18 @@ import { PHOTO_LICENCE_URL } from '@/config/guide'
 import { cn } from './cn'
 import { displayFont, textFont } from './fonts'
 import { Wrap } from './ui'
+import './styles/details.css'
 
 export const GUIDE_NAV = [
   { href: '/guides', label: 'Guides' },
   { href: '/cards', label: 'Cards' },
   { href: '/programs', label: 'Programmes' },
   { href: '/#how-we-check', label: 'How we check' },
+] as const
+
+export const LEGAL_NAV = [
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
 ] as const
 
 export function Wordmark({ className }: { className?: string }) {
@@ -22,7 +28,7 @@ export function Wordmark({ className }: { className?: string }) {
 
 export function SiteHeader({ current }: { current?: string }) {
   return (
-    <header className="border-b border-g-rule bg-g-paper">
+    <header className="pm-sticky-header border-b border-g-rule bg-g-paper">
       <Wrap className="flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
         <Link href="/" className="flex min-h-11 items-center gap-3" aria-label="PointsMax home">
           <Wordmark />
@@ -45,9 +51,6 @@ export function SiteHeader({ current }: { current?: string }) {
             ))}
           </ul>
         </nav>
-        <Link href="/in" className="hidden min-h-11 items-center rounded-full border border-g-ink px-4 font-text text-sm font-semibold text-g-ink transition-colors hover:bg-g-ink hover:text-g-paper lg:inline-flex">
-          Search tool
-        </Link>
       </Wrap>
       {/* Phone: the same links as a row under the wordmark, no menu to open. */}
       <nav aria-label="Main" className="border-t border-g-rule md:hidden">
@@ -57,7 +60,7 @@ export function SiteHeader({ current }: { current?: string }) {
               <Link
                 href={item.href}
                 aria-current={current === item.href ? 'page' : undefined}
-                className="inline-flex min-h-11 items-center font-text text-[0.875rem] text-g-ink-soft aria-[current=page]:font-semibold aria-[current=page]:text-g-ink"
+                className="inline-flex min-h-11 items-center font-text text-[0.875rem] text-g-ink-soft aria-[current=page]:font-semibold aria-[current=page]:text-g-ink aria-[current=page]:underline aria-[current=page]:decoration-g-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[8px]"
               >
                 {item.label}
               </Link>
@@ -93,11 +96,15 @@ export function SiteFooter({ sample = false }: { sample?: boolean }) {
           </ul>
         </nav>
         <div>
-          <p className="font-text text-g-eyebrow font-semibold uppercase text-g-paper/50">More</p>
+          <p className="font-text text-g-eyebrow font-semibold uppercase text-g-paper/50">About</p>
           <ul className="mt-4 space-y-1">
-            <li><Link href="/in" className="inline-flex min-h-10 items-center font-text text-[0.9375rem] text-g-paper/85 hover:text-white">Search tool</Link></li>
-            <li><Link href="/in/privacy" className="inline-flex min-h-10 items-center font-text text-[0.9375rem] text-g-paper/85 hover:text-white">Privacy</Link></li>
-            <li><Link href="/in/terms" className="inline-flex min-h-10 items-center font-text text-[0.9375rem] text-g-paper/85 hover:text-white">Terms</Link></li>
+            {LEGAL_NAV.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="inline-flex min-h-10 items-center font-text text-[0.9375rem] text-g-paper/85 hover:text-white">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </Wrap>

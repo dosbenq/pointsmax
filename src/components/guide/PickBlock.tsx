@@ -5,28 +5,42 @@ import type { GuidePick } from '@/lib/guide/types'
 import { CardArt } from './CardArt'
 import { ConfidenceTags, Evidence, OfferNote, RatioFigure, SourceSummary, TransferTerms, UpcomingNote } from './TransferFacts'
 import { Tag } from './ui'
+import type React from 'react'
 
+/** The rank as a display-face numeral in a dark disc. */
 export function RankBadge({ rank }: { rank: number }) {
   return (
-    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-g-ink font-text text-[0.8125rem] font-semibold tabular-nums text-g-paper">
+    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-g-ink pt-px font-display text-[1.125rem] leading-none tabular-nums text-g-paper [font-variation-settings:'opsz'_36]">
       {rank}
     </span>
   )
 }
 
-/** "1,00,000 Reward Points become 50,000 miles": the worked example, as a figure. */
+/** A tiny tracked label over a big figure. */
+function FigureLabel({ children }: { children: React.ReactNode }) {
+  return <p className="mb-2 font-text text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-g-ink-muted">{children}</p>
+}
+
+/** "50,000 miles from 1,00,000 Reward Points": big serif numeral, small sans unit, tiny label above. */
 export function ExampleFigure({ pick }: { pick: Pick<GuidePick, 'card' | 'transfer'> }) {
   // Disputed rows never get a worked example.
   if (!hasRatio(pick.transfer)) return null
   const out = convert(EXAMPLE_POINTS, pick.transfer)
   const reported = pick.transfer.confidence === 'reported'
+  const label = reported
+    ? 'If the reported rate holds'
+    : pick.transfer.upcoming && pick.transfer.upcoming.ratioPoints !== null
+      ? `Before ${formatDate(pick.transfer.upcoming.effective)}`
+      : `From ${formatNumberIN(EXAMPLE_POINTS)} points`
   return (
     <div>
-      {reported ? <p className="mb-2 font-text text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-g-ink-muted">If the reported rate holds</p> : null}
-      {pick.transfer.upcoming && !reported ? <p className="mb-2 font-text text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-g-ink-muted">Before {formatDate(pick.transfer.upcoming.effective)}</p> : null}
-      <p className={cn('font-display text-g-figure tabular-nums', reported ? 'font-light text-g-ink-soft' : 'text-g-ink')}>{formatNumberIN(out)}</p>
-      <p className="mt-2 font-text text-g-small text-g-ink-soft">
-        {pick.transfer.program} {unitWord(pick.transfer.programKind, out)} from {formatNumberIN(EXAMPLE_POINTS)} {pick.card.pointsName}
+      <FigureLabel>{label}</FigureLabel>
+      <p className="flex flex-wrap items-baseline gap-x-2">
+        <span className={cn('font-display text-g-figure tabular-nums', reported ? 'font-light text-g-ink-soft' : 'text-g-ink')}>{formatNumberIN(out)}</span>
+        <span className="font-text text-g-small font-medium text-g-ink-soft">{unitWord(pick.transfer.programKind, out)}</span>
+      </p>
+      <p className="mt-2 font-text text-[0.8125rem] text-g-ink-muted">
+        {pick.transfer.program}, from {formatNumberIN(EXAMPLE_POINTS)} {pick.card.pointsName}
       </p>
     </div>
   )
@@ -38,8 +52,8 @@ export function PickBlock({ pick, heading = 'card' }: { pick: GuidePick; heading
   const cardLink = <Link href={`/cards/${card.slug}`} className="underline decoration-g-rule-strong underline-offset-4 hover:text-g-accent">{card.name}</Link>
   const programLink = <Link href={`/programs/${transfer.programSlug}`} className="underline decoration-g-rule-strong underline-offset-4 hover:text-g-accent">{transfer.program}</Link>
   return (
-    <article id={`pick-${pick.rank}`} className="scroll-mt-8 border-t border-g-ink pt-7">
-      <div className="flex flex-wrap items-center gap-3">
+    <article id={`pick-${pick.rank}`} className="scroll-mt-24 border-t border-g-ink">
+      <div className="-mx-4 flex flex-wrap items-center gap-3 bg-g-paper-deep px-4 py-3 sm:mx-0">
         <RankBadge rank={pick.rank} />
         <p className="font-text text-g-eyebrow font-semibold uppercase text-g-accent">{pick.label}</p>
         {pick.bestRatio ? <Tag tone="accent">Best rate in this guide</Tag> : null}
@@ -59,7 +73,7 @@ export function PickBlock({ pick, heading = 'card' }: { pick: GuidePick; heading
             {heading === 'program' ? <>From {cardLink}, {card.bank}</> : <>{card.bank} <span aria-hidden className="mx-1">→</span>{programLink}</>}
           </p>
         </div>
-        <CardArt card={card} size="md" className="hidden sm:block" />
+        <CardArt card={card} size="md" className="w-16 sm:w-24" />
       </div>
 
       <div className={cn('mt-6 grid gap-6 border-y border-g-rule py-6 sm:gap-10', hasRatio(transfer) && 'grid-cols-2')}>

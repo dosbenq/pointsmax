@@ -11,6 +11,7 @@ export const REPORTED_EXPLANATION = 'The bank does not publish this where we can
 export function ConfidenceTags({ transfer }: { transfer: Transfer }) {
   return (
     <>
+      {transfer.confidence === 'official' ? <Tag tone="confirmed">Confirmed</Tag> : null}
       {transfer.confidence === 'official_partial' ? <Tag tone="partial">Partly confirmed</Tag> : null}
       {transfer.confidence === 'reported' ? <Tag tone="reported">Reported</Tag> : null}
       {transfer.confidence === 'disputed' ? <Tag tone="disputed">Sources disagree</Tag> : null}
@@ -285,7 +286,7 @@ export function RatioFigure({ transfer, pointsName, compact = false }: { transfe
   const reported = transfer.confidence === 'reported'
   return (
     <div>
-      {reported && !compact ? <p className="mb-2 font-text text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-g-ink-muted">Reported rate</p> : null}
+      {!compact ? <p className="mb-2 font-text text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-g-ink-muted">{reported ? 'Reported rate' : 'Rate'}</p> : null}
       <p
         className={cn(
           'whitespace-nowrap font-display tabular-nums',

@@ -11,6 +11,8 @@ export interface CardEntry {
   name: string
   bank: string
   bankSlug: string
+  /** Card illustration under /public, if we have one. */
+  art: string | null
   featured: boolean
   programmes: number
   /** "Best confirmed rate 1 : 2", "Best reported rate 1 : 1" or null. */
@@ -68,7 +70,7 @@ export function CardFinder({ banks }: { banks: BankEntry[] }) {
 
   return (
     <div>
-      <div className="z-10 -mx-5 border-b md:sticky md:top-0 border-g-rule bg-g-paper/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+      <div className="-mx-5 border-b border-g-rule bg-g-paper/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="relative w-full md:max-w-sm">
             <label htmlFor={inputId} className="sr-only">Find a card by name</label>

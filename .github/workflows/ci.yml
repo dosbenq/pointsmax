@@ -11,9 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
+      # Canonical URLs and the sitemap point at the smoke test's server.
       NEXT_PUBLIC_APP_URL: http://127.0.0.1:4010
-      CORS_ALLOWED_ORIGINS: http://127.0.0.1:4010,http://localhost:3000
-      HEALTHCHECK_SECRET: ci-health-secret
       QUALITY_GATE_MODE: enforce
       BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
       HEAD_SHA: ${{ github.sha }}
@@ -34,7 +33,7 @@ jobs:
         run: npm ci
 
       - name: Security audit
-        run: npm audit --omit=dev --audit-level=critical
+        run: npm audit --omit=dev --audit-level=high
 
       - name: Lint
         run: npm run lint
@@ -56,9 +55,6 @@ jobs:
 
       - name: Hardcoded URL/config guard
         run: npm run quality:no-hardcoded
-
-      - name: Migration policy check
-        run: npm run quality:migrations
 
   quality-gate:
     runs-on: ubuntu-latest

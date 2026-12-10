@@ -1,120 +1,54 @@
 import type { Metadata } from 'next'
-import { GeistMono, GeistSans } from 'geist/font'
 import './globals.css'
-import { AuthProvider } from '@/lib/auth-context'
-import MonitoringBoot from '@/components/MonitoringBoot'
-import PostHogIdentify from '@/components/PostHogIdentify'
-import { ThemeProvider } from '@/components/theme-provider'
-import { Toaster } from '@/components/ui/toaster'
+import { displayFont, textFont } from '@/components/guide/fonts'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteOrigin } from '@/config/site'
 import { createSafeJsonLdScript } from '@/lib/jsonld-sanitize'
-import { getConfiguredAppOrigin } from '@/lib/app-origin'
 
-const BASE_URL = getConfiguredAppOrigin()
+const ORIGIN = siteOrigin()
 
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
+  metadataBase: new URL(ORIGIN),
   title: {
-    default: 'PointsMax — Maximize Your Loyalty Points',
-    template: '%s | PointsMax',
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    'Find the highest-value redemption for your Chase, Amex, Capital One, airline, and hotel points. Free AI-powered analysis across 20+ loyalty programs.',
-  keywords: [
-    'points calculator',
-    'miles calculator',
-    'credit card points',
-    'Chase Ultimate Rewards calculator',
-    'Amex Membership Rewards calculator',
-    'award travel',
-    'cents per point',
-    'transfer partners',
-    'loyalty points value',
-    'best use of points',
-  ],
-  authors: [{ name: 'PointsMax' }],
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
   openGraph: {
     type: 'website',
-    siteName: 'PointsMax',
-    title: 'PointsMax — Maximize Your Loyalty Points',
-    description:
-      'Find the highest-value redemption for your Chase, Amex, Capital One, airline, and hotel points. Free across 20+ programs.',
-    url: BASE_URL,
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'PointsMax — Maximize Your Loyalty Points',
-      },
-    ],
+    siteName: SITE_NAME,
+    locale: 'en_IN',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PointsMax — Maximize Your Loyalty Points',
-    description:
-      'Find the highest-value redemption for your Chase, Amex, Capital One, airline, and hotel points.',
-    images: ['/opengraph-image'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-snippet': -1,
-      'max-image-preview': 'large',
-    },
-  },
-  alternates: {
-    canonical: BASE_URL,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 }
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'PointsMax',
-  url: BASE_URL,
-  description:
-    'AI-powered loyalty points calculator that finds the highest-value redemption across 20+ programs including Chase, Amex, United, Delta, Hyatt, and more.',
-  applicationCategory: 'FinanceApplication',
-  operatingSystem: 'Web',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-  featureList: [
-    'Points value calculator across 20+ loyalty programs',
-    'Transfer partner mapping',
-    'Award flight search',
-    'AI-powered travel advisor',
-    'Cents-per-point (CPP) valuations sourced from TPG',
-  ],
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: ORIGIN,
+  description: SITE_DESCRIPTION,
+  inLanguage: 'en-IN',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${GeistSans.variable} ${GeistMono.variable} font-sans`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${displayFont.variable} ${textFont.variable}`}>
+      <body className="bg-g-paper font-text text-g-ink antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-pm-accent focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-g-ink focus:px-4 focus:py-2 focus:text-g-paper focus:outline-none"
         >
           Skip to main content
         </a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={createSafeJsonLdScript(jsonLd)}
-        />
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
-          <AuthProvider>
-            <MonitoringBoot />
-            <PostHogIdentify />
-            {children}
-            <Toaster />
-          </AuthProvider>
-        </ThemeProvider>
+        <script type="application/ld+json" dangerouslySetInnerHTML={createSafeJsonLdScript(jsonLd)} />
+        {children}
       </body>
     </html>
   )

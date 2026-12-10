@@ -1,0 +1,74 @@
+import type { Metadata } from 'next'
+import { LegalPage, LegalSection } from '@/components/LegalPage'
+import { CONTACT_EMAIL } from '@/config/site'
+
+export const dynamic = 'force-static'
+
+export const metadata: Metadata = {
+  title: 'Privacy',
+  description: 'What PointsMax collects when you read the site: anonymous analytics from PostHog and error reports from Sentry. No accounts, no payments.',
+  alternates: { canonical: '/privacy' },
+}
+
+export default function PrivacyPage() {
+  return (
+    <LegalPage
+      title="Privacy"
+      updated="2026-12-10"
+      intro="PointsMax is a reading site. There are no accounts, nothing to buy and no forms, so we never ask for your name, email address or card details. Two services help us run it, and this page says what each one sees."
+    >
+      <LegalSection title="Analytics: PostHog">
+        <p>
+          We use PostHog to learn which pages people read and what they click, so we know what to improve. When you visit, PostHog
+          records:
+        </p>
+        <ul>
+          <li>the pages you view, how long you stay and the links and buttons you click;</li>
+          <li>the site that sent you here, if any;</li>
+          <li>your browser, device type and screen size;</li>
+          <li>your approximate location (country and city), which PostHog works out from your IP address.</li>
+        </ul>
+        <p>
+          PostHog keeps a random identifier in a cookie and in your browser&apos;s local storage so that repeat visits count as one
+          visitor. It is not linked to your name or email, because we never have them. Session recording is switched off: we do
+          not record your screen. Analytics requests go through our own domain and on to PostHog&apos;s servers in the United States.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Error reports: Sentry">
+        <p>
+          If a page breaks, Sentry sends us a report so we can fix it. A report holds the error message, the page address, your
+          browser and operating system, and the clicks, page changes and network requests just before the error. In production we also send timing
+          data for one in ten page loads, so we can see slow pages. We have not turned on Sentry&apos;s option to send personal data
+          such as IP addresses.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Hosting">
+        <p>
+          The site is hosted on Vercel. Like any web host, Vercel keeps short-lived request logs (IP address, browser and the page
+          asked for) to run and protect the service.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="What we don’t do">
+        <ul>
+          <li>We don&apos;t sell or share data with banks, card issuers, airlines or hotels.</li>
+          <li>We don&apos;t show ads, use affiliate links or run sponsored placements.</li>
+          <li>We don&apos;t build profiles of individual readers.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection title="Your choices">
+        <p>
+          The site works the same with cookies blocked or with a tracker blocker turned on. To ask a question about your data or ask
+          us to delete analytics linked to your browser&apos;s identifier, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Changes">
+        <p>If we change what we collect, we will update this page and the date at the top.</p>
+      </LegalSection>
+    </LegalPage>
+  )
+}

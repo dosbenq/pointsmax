@@ -6,8 +6,8 @@ import { Eyebrow, Tag, Wrap } from './ui'
 export const HOW_WE_CHECK = [
   {
     title: 'Confirmed on the bank’s own site',
-    tag: null,
-    body: 'Where a bank publishes its partner table, terms or form, we read it there, quote the exact words, link the page and date our check. These rows carry no label: they are the plain facts.',
+    tag: 'confirmed',
+    body: 'Where a bank publishes its partner table, terms or form, we read it there, quote the exact words, link the page and date our check.',
   },
   {
     title: 'Partly confirmed',
@@ -31,7 +31,7 @@ export const HOW_WE_CHECK = [
   },
 ] as const
 
-const TAG_LABEL = { partial: 'Partly confirmed', reported: 'Reported', disputed: 'Sources disagree' } as const
+const TAG_LABEL = { confirmed: 'Confirmed', partial: 'Partly confirmed', reported: 'Reported', disputed: 'Sources disagree' } as const
 
 /** The trust section: how a fact gets onto this site. */
 export function HowWeCheck({ lastChecked }: { lastChecked: string | null }) {

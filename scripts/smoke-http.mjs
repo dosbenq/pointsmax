@@ -1,67 +1,48 @@
 #!/usr/bin/env node
+// Starts the built app (`npm run build` first) and checks it over HTTP:
+// every page in the sitemap answers 200 with one <h1>, the index pages show
+// their headings, legacy URLs redirect permanently, unknown slugs are 404,
+// and /api/health, robots.txt, sitemap.xml and the security headers are right.
 import { spawn } from 'node:child_process'
 
 const PORT = Number(process.env.SMOKE_PORT ?? 4010)
 const BASE_URL = `http://127.0.0.1:${PORT}`
 const START_TIMEOUT_MS = 90_000
 
-const ROUTES = [
-  '/',
-  '/guides',
-  '/cards',
-  '/cards/hdfc-infinia',
-  '/programs',
-  '/programs/air-india-maharaja-club',
-  '/in',
-  '/profile',
-  '/in/profile',
-  '/robots.txt',
-  '/sitemap.xml',
-]
-
-// Reference data ships with the build, so these must show real content even
-// though CI points the app at an unreachable database.
-const REQUIRED_CONTENT = {
-  // India guide (src/app/page.tsx and friends), built from src/data/guide.
-  '/': ['What your card points can', 'How we check', 'Browse by card', 'Browse by programme'],
-  '/guides': ['One question, one answer'],
-  '/cards': ['Find your card', 'HDFC Infinia'],
-  '/cards/hdfc-infinia': ['At a glance', 'Air India Maharaja Club', 'Checked '],
-  '/programs': ['Where your points can land', 'Air India Maharaja Club'],
-  '/programs/air-india-maharaja-club': ['Confirmed on the bank', 'Best rate first', 'Checked '],
-  '/in': ['What can your points book?', 're-checking every transfer rate'],
-  '/sitemap.xml': ['/in/terms'],
+// Index and fixed pages: the <title> and <h1> text they must show.
+const PAGES = {
+  '/': { title: 'PointsMax', h1: /points/i },
+  '/guides': { title: 'Guides', h1: /./ },
+  '/cards': { title: 'Cards', h1: /./ },
+  '/programs': { title: 'programmes', h1: /./ },
+  '/privacy': { title: 'Privacy', h1: /^Privacy$/ },
+  '/terms': { title: 'Terms', h1: /^Terms$/ },
 }
 
-function isoDate(daysFromNow) {
-  return new Date(Date.now() + daysFromNow * 86_400_000).toISOString().slice(0, 10)
+// Old app URLs: permanent redirect to the closest page of the guide.
+const REDIRECTS = {
+  '/in': '/',
+  '/us': '/',
+  '/in/privacy': '/privacy',
+  '/in/terms': '/terms',
+  '/us/terms': '/terms',
+  '/in/cards': '/cards',
+  '/in/programs': '/programs',
+  '/in/profile': '/',
+  '/us/trips/abc': '/',
+  '/profile': '/',
+  '/pricing': '/',
+  '/calculator': '/',
+  '/award-search': '/',
+  '/how-it-works': '/',
+  '/guides/': '/guides',
 }
 
-async function postJson(path, body) {
-  const res = await fetch(`${BASE_URL}${path}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-  })
-  const json = await res.json().catch(() => null)
-  if (res.status !== 200) throw new Error(`Expected 200 for POST ${path}, got ${res.status}: ${JSON.stringify(json)}`)
-  return json
-}
+const MUST_404 = ['/not-a-real-page', '/cards/not-a-real-card', '/guides/not-a-real-guide', '/programs/not-a-real-programme']
 
-async function verifyCatalogApis() {
-  const programs = await (await fetch(`${BASE_URL}/api/programs?region=US`)).json()
-  const chase = (programs.programs ?? programs).find?.((p) => p.slug === 'chase-ur')
-  if (!chase) throw new Error('/api/programs did not include chase-ur')
-
-  const options = await postJson('/api/transfer-options', {
-    region: 'US',
-    balances: [{ program_id: chase.id, amount: 100000 }],
-    trip: { origin: 'JFK', destination: 'LHR', date: isoDate(60), cabin: 'business', passengers: 1 },
-  })
-  const united = (options.options ?? []).find((o) => o.program_slug === 'united')
-  if (!united || united.miles_available !== 100000 || !united.airline_search?.url) {
-    throw new Error(`/api/transfer-options did not convert Chase points to United: ${JSON.stringify(options).slice(0, 200)}`)
-  }
+const failures = []
+function check(ok, message) {
+  if (!ok) failures.push(message)
 }
 
 function sleep(ms) {
@@ -72,8 +53,8 @@ async function waitForServer() {
   const deadline = Date.now() + START_TIMEOUT_MS
   while (Date.now() < deadline) {
     try {
-      const res = await fetch(`${BASE_URL}/`, { redirect: 'manual' })
-      if (res.status >= 200 && res.status < 500) return
+      const res = await fetch(`${BASE_URL}/api/health`)
+      if (res.ok) return
     } catch {
       // Keep polling until timeout.
     }
@@ -82,104 +63,102 @@ async function waitForServer() {
   throw new Error(`Server did not become ready within ${START_TIMEOUT_MS}ms`)
 }
 
-async function verifyRoutes() {
-  for (const route of ROUTES) {
-    const res = await fetch(`${BASE_URL}${route}`, { redirect: 'follow' })
-    if (res.status !== 200) {
-      throw new Error(`Expected 200 for ${route}, got ${res.status}`)
-    }
-    const text = await res.text()
-    if (route === '/') {
-      if (!text.includes('PointsMax')) {
-        throw new Error('Homepage did not include expected "PointsMax" marker')
-      }
-    }
-    if (route === '/profile' || route === '/us/profile' || route === '/in/profile') {
-      if (!text.includes('Wallet')) {
-        throw new Error(`${route} did not render Wallet content`)
-      }
-    }
-    for (const marker of REQUIRED_CONTENT[route] ?? []) {
-      if (!text.includes(marker)) {
-        throw new Error(`${route} did not include expected content "${marker}"`)
-      }
-    }
-  }
+function textOf(html, tag) {
+  return [...html.matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'g'))].map((m) =>
+    m[1].replace(/<[^>]+>/g, '').replace(/&#x27;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(),
+  )
 }
 
-// Removed pages must redirect permanently (old links and search results),
-// and unknown pages must be real 404s.
-const REDIRECTS = {
-  '/us/cards': '/us',
-  '/us/cards/chase-sapphire-preferred-chase': '/us',
-  '/in/programs/hdfc-millennia': '/in',
-  '/us/card-recommender': '/us',
-  '/in/earning-calculator': '/in',
-  '/card-recommender': '/',
-  '/us/hotel-search': '/us',
-  '/in/how-it-works': '/in',
-  '/how-it-works': '/',
-  '/calculator': '/',
-  '/us/calculator': '/us',
-  '/in/award-search': '/in',
-  '/us/onboarding': '/us',
+async function getPage(path) {
+  const res = await fetch(`${BASE_URL}${path}`, { redirect: 'manual' })
+  return { res, html: await res.text() }
 }
-// Paused pages redirect temporarily (they will come back).
-const PAUSED = { '/us/pricing': '/us' }
-// The US edition is hidden: it redirects temporarily to the India equivalent.
-const HIDDEN_US = { '/us': '/in', '/us/profile': '/in/profile', '/us/trips/abc': '/in/trips/abc' }
-const MUST_404 = ['/in/not-a-real-page', '/cards/not-a-real-card', '/guides/not-a-real-guide']
 
-async function verifyRedirectsAndNotFound() {
-  for (const [route, target] of Object.entries(REDIRECTS)) {
-    const res = await fetch(`${BASE_URL}${route}`, { redirect: 'manual' })
-    const location = res.headers.get('location') ?? ''
-    if (res.status !== 308 || new URL(location, BASE_URL).pathname !== target) {
-      throw new Error(`Expected ${route} to redirect permanently to ${target}, got ${res.status} ${location}`)
-    }
+async function checkPage(path, expect = {}) {
+  const { res, html } = await getPage(path)
+  check(res.status === 200, `${path}: expected 200, got ${res.status}`)
+  if (res.status !== 200) return
+  const h1s = textOf(html, 'h1')
+  check(h1s.length === 1, `${path}: expected one <h1>, found ${h1s.length}`)
+  if (expect.h1) check(expect.h1.test(h1s[0] ?? ''), `${path}: <h1> "${h1s[0]}" does not match ${expect.h1}`)
+  const [title] = textOf(html, 'title')
+  check(Boolean(title?.includes(expect.title ?? 'PointsMax')), `${path}: <title> "${title}" lacks "${expect.title ?? 'PointsMax'}"`)
+  check(html.includes('href="/privacy"') && html.includes('href="/terms"'), `${path}: footer links to privacy and terms missing`)
+}
+
+async function sitemapPaths() {
+  const res = await fetch(`${BASE_URL}/sitemap.xml`)
+  check(res.status === 200, `/sitemap.xml: expected 200, got ${res.status}`)
+  const xml = await res.text()
+  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
+  for (const path of Object.keys(PAGES)) check(paths.includes(path), `/sitemap.xml: missing ${path}`)
+  for (const kind of ['guides', 'cards', 'programs']) {
+    check(paths.some((p) => p.startsWith(`/${kind}/`)), `/sitemap.xml: no /${kind}/<slug> page listed`)
   }
-  for (const [route, target] of Object.entries(PAUSED)) {
-    const res = await fetch(`${BASE_URL}${route}`, { redirect: 'manual' })
-    const location = res.headers.get('location') ?? ''
-    if (res.status !== 307 || new URL(location, BASE_URL).pathname !== target) {
-      throw new Error(`Expected ${route} to redirect temporarily to ${target}, got ${res.status} ${location}`)
-    }
-  }
-  for (const [route, target] of Object.entries(HIDDEN_US)) {
-    const res = await fetch(`${BASE_URL}${route}`, { redirect: 'manual' })
-    const location = res.headers.get('location') ?? ''
-    if (res.status !== 307 || new URL(location, BASE_URL).pathname !== target) {
-      throw new Error(`Expected ${route} to redirect temporarily to ${target}, got ${res.status} ${location}`)
-    }
-  }
-  for (const route of MUST_404) {
-    const res = await fetch(`${BASE_URL}${route}`, { redirect: 'follow' })
-    if (res.status !== 404) throw new Error(`Expected 404 for ${route}, got ${res.status}`)
-  }
+  return paths
 }
 
 async function main() {
-  const startProc = spawn(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'start', '--', '-p', String(PORT)], {
-    env: {
-      ...process.env,
-      PORT: String(PORT),
-    },
+  // Every page the sitemap lists, including the detail pages built from the data.
+  const paths = await sitemapPaths()
+  for (const path of paths) await checkPage(path, PAGES[path])
+
+  for (const [from, to] of Object.entries(REDIRECTS)) {
+    const res = await fetch(`${BASE_URL}${from}`, { redirect: 'manual' })
+    const location = new URL(res.headers.get('location') ?? '', BASE_URL)
+    const target = location.pathname + location.hash
+    check(res.status === 308 && (target === to || location.pathname === to), `${from}: expected 308 to ${to}, got ${res.status} ${target}`)
+  }
+
+  for (const path of MUST_404) {
+    const { res, html } = await getPage(path)
+    check(res.status === 404, `${path}: expected 404, got ${res.status}`)
+    check(html.includes('find that page'), `${path}: 404 page content missing`)
+  }
+
+  const health = await fetch(`${BASE_URL}/api/health`)
+  const body = await health.json().catch(() => null)
+  check(health.status === 200 && body?.ok === true && typeof body?.version === 'string', `/api/health: got ${health.status} ${JSON.stringify(body)}`)
+
+  const robots = await fetch(`${BASE_URL}/robots.txt`)
+  const robotsText = await robots.text()
+  check(robots.status === 200 && /Allow: \/\s/.test(robotsText) && robotsText.includes('/sitemap.xml'), `/robots.txt: unexpected ${robots.status} ${robotsText}`)
+
+  const home = await fetch(`${BASE_URL}/`)
+  const csp = home.headers.get('content-security-policy') ?? ''
+  check(csp.split('default-src').length === 2, `/: expected exactly one Content-Security-Policy, got "${csp}"`)
+  check(csp.includes('https://*.sentry.io') && !/stripe|google/i.test(csp), `/: unexpected CSP "${csp}"`)
+
+  for (const path of ['/opengraph-image', '/icon', '/apple-icon']) {
+    const res = await fetch(`${BASE_URL}${path}`)
+    check(res.status === 200 && res.headers.get('content-type') === 'image/png', `${path}: expected a PNG, got ${res.status} ${res.headers.get('content-type')}`)
+  }
+
+  return paths.length
+}
+
+async function run() {
+  const server = spawn(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'start', '--', '-p', String(PORT)], {
+    env: { ...process.env, PORT: String(PORT) },
     stdio: ['ignore', 'pipe', 'pipe'],
     // Own process group, so stopping it also stops the `next start` child npm spawns.
     detached: process.platform !== 'win32',
   })
-
-  startProc.stdout.on('data', (chunk) => process.stdout.write(chunk))
-  startProc.stderr.on('data', (chunk) => process.stderr.write(chunk))
+  server.stdout.on('data', (chunk) => process.stdout.write(chunk))
+  server.stderr.on('data', (chunk) => process.stderr.write(chunk))
 
   try {
     await waitForServer()
-    await verifyRoutes()
-    await verifyRedirectsAndNotFound()
-    await verifyCatalogApis()
-    console.log(`Smoke checks passed against ${BASE_URL}`)
+    const pages = await main()
+    if (failures.length) {
+      console.error(`Smoke checks failed (${failures.length}):`)
+      for (const f of failures) console.error(`- ${f}`)
+      process.exitCode = 1
+    } else {
+      console.log(`Smoke checks passed against ${BASE_URL}: ${pages} sitemap pages, ${Object.keys(REDIRECTS).length} redirects, ${MUST_404.length} 404s`)
+    }
   } finally {
-    await stopServer(startProc)
+    await stopServer(server)
   }
 }
 
@@ -197,9 +176,7 @@ async function stopServer(proc) {
   signal('SIGKILL')
 }
 
-main()
-  .then(() => process.exit(0))
-  .catch((err) => {
-    console.error(err)
-    process.exit(1)
-  })
+run().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})

@@ -2,52 +2,37 @@
 
 import * as Sentry from '@sentry/nextjs'
 import { useEffect } from 'react'
+import './globals.css'
+import { displayFont, textFont } from '@/components/guide/fonts'
 
-export default function GlobalError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string }
-  reset: () => void
-}) {
+// Replaces the root layout when it fails, so it brings its own <html> and fonts.
+export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     Sentry.captureException(error)
   }, [error])
 
   return (
-    <html lang="en">
-      <body style={{ margin: 0, fontFamily: 'system-ui, sans-serif', backgroundColor: '#fcfcfc' }}>
-        <div style={{
-          minHeight: '100vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '1rem'
-        }}>
-          <div style={{ textAlign: 'center', maxWidth: '400px' }}>
-            <h1 style={{ fontSize: '1.5rem', fontWeight: 600, marginBottom: '1rem', color: '#18181b' }}>
-              Something went wrong
-            </h1>
-            <p style={{ color: '#71717a', marginBottom: '1.5rem' }}>
-              An unexpected error occurred. Please try refreshing the page.
-            </p>
+    <html lang="en-IN" className={`${displayFont.variable} ${textFont.variable}`}>
+      <body className="flex min-h-screen items-center bg-g-paper px-5 font-text text-g-ink antialiased">
+        <main className="mx-auto w-full max-w-[640px]">
+          <p className="font-text text-g-eyebrow font-semibold uppercase text-g-ink-muted">Error</p>
+          <h1 className="mt-5 font-display text-g-h1 font-light [font-variation-settings:'opsz'_144]">Something went wrong</h1>
+          <p className="mt-6 text-g-lead text-g-ink-soft">The page failed to load. Try again, or go back to the home page.</p>
+          <div className="mt-8 flex flex-wrap items-center gap-6">
             <button
+              type="button"
               onClick={reset}
-              style={{
-                padding: '0.75rem 1.5rem',
-                borderRadius: '0.75rem',
-                backgroundColor: '#0f766e',
-                color: 'white',
-                border: 'none',
-                cursor: 'pointer',
-                fontWeight: 500,
-                fontSize: '0.875rem',
-              }}
+              className="inline-flex min-h-11 items-center rounded-full bg-g-ink px-5 text-[0.9375rem] font-semibold text-g-paper transition-colors hover:bg-g-accent"
             >
               Try again
             </button>
+            {/* A plain link: the app's router may be what failed. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/" className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold underline decoration-g-rule-strong underline-offset-[6px] hover:text-g-accent">
+              Home page
+            </a>
           </div>
-        </div>
+        </main>
       </body>
     </html>
   )
