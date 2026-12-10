@@ -47,6 +47,20 @@ side. Data: 6 banks, 56 cards, 36 programmes, rates checked 10 Dec 2026.
 - The yearly "State of Indian card transfers" report (a later piece, from the change
   timeline).
 
+## Known rough edges (next pass)
+
+- Route rows (home board, card routes, programme table, compare, guides) and the two
+  filter sheets (cards index, programme wall) look related but are separate components.
+  One `RouteRow` family and one `FilterSheet` in `src/components/ui` would finish the job.
+- Two large countdown designs (home, `/changes`).
+- Programme emblems ship as inline JS (`marks.generated.ts`, about 78 KB parsed) on every
+  page that draws one in a client component; the `/art/marks/*.svg` files could be used.
+- `tailwind-merge` (26 KB parsed) rides on every page through `src/components/guide/cn.ts`.
+- Home loads card-back art before any card is turned over; the wallet loads all five
+  material textures for its swatches.
+- No screen-reader pass (VoiceOver, TalkBack) and no real-device touch test yet. The
+  automated audit (`npm run a11y`) reports no serious findings.
+
 ## Open data questions
 
 Tracked, with the reasoning, in `research/CURATION_NOTES.md` ("Open questions for the

@@ -82,7 +82,7 @@ function gapLine(ins: WalletInsights): string {
   const share = (t: { reached: number; total: number }) => t.reached / t.total
   const thin = [...cats].sort((a, b) => share(a) - share(b) || a.total - b.total)[0]
   if (!thin) return 'Airlines and hotels are both in reach.'
-  if (share(thin) >= COVERED_SHARE) return 'Every alliance and hotels are covered.'
+  if (share(thin) >= COVERED_SHARE) return 'Every alliance is covered, and hotels too.'
   const covered = cats.filter((t) => t !== thin && share(t) >= COVERED_SHARE).sort((a, b) => share(b) - share(a)).slice(0, 2).map((t) => t.trait)
   if (covered.length === 2 && covered[0] === 'oneworld') covered.reverse()
   const weakness = thin.reached === 0 ? `${thin.trait} ${verb([thin.trait])} out of reach` : `${thin.trait} ${verb([thin.trait])} the thinnest`
