@@ -1,119 +1,66 @@
 import { ImageResponse } from 'next/og'
+import { SITE_TITLE } from '@/config/site'
+import { OG, ogFonts } from './og-fonts'
 
-export const runtime = 'edge'
-export const alt = 'PointsMax — Maximize Your Loyalty Points'
+export const alt = SITE_TITLE
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-export default function Image() {
+export default async function Image() {
   return new ImageResponse(
     (
       <div
         style={{
-          background: 'white',
           width: '100%',
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif',
-          padding: '80px',
+          justifyContent: 'space-between',
+          background: OG.paper,
+          color: OG.ink,
+          padding: '72px 80px',
+          fontFamily: 'Inter',
         }}
       >
-        {/* Wordmark */}
-        <div
-          style={{
-            fontSize: 52,
-            fontWeight: 600,
-            color: '#0f172a',
-            letterSpacing: '-1px',
-            marginBottom: 16,
-          }}
-        >
-          PointsMax
-        </div>
-
-        {/* Tagline */}
-        <div
-          style={{
-            fontSize: 26,
-            color: '#64748b',
-            marginBottom: 56,
-            letterSpacing: '-0.3px',
-          }}
-        >
-          Your points are worth more than you think.
-        </div>
-
-        {/* Sample result card */}
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            border: '1px solid #e2e8f0',
-            borderRadius: 20,
-            overflow: 'hidden',
-            width: 440,
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              padding: '18px 28px',
-              background: 'white',
-              borderBottom: '1px solid #f1f5f9',
-            }}
-          >
-            <span style={{ color: '#64748b', fontSize: 17 }}>Cash value</span>
-            <span style={{ color: '#0f172a', fontWeight: 600, fontSize: 17 }}>$800</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
+          <div style={{ display: 'flex', fontFamily: 'Fraunces', fontSize: 52, letterSpacing: '-1px' }}>
+            Points<span style={{ fontStyle: 'italic', color: OG.accent }}>Max</span>
           </div>
           <div
             style={{
               display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              padding: '18px 28px',
-              background: '#0f172a',
+              borderLeft: `2px solid ${OG.rule}`,
+              paddingLeft: 24,
+              fontSize: 20,
+              letterSpacing: '3px',
+              textTransform: 'uppercase',
+              color: OG.inkMuted,
             }}
           >
-            <span style={{ color: 'white', fontSize: 17 }}>Best value</span>
-            <span style={{ color: 'white', fontWeight: 600, fontSize: 17 }}>$2,000</span>
-          </div>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              padding: '18px 28px',
-              background: 'white',
-            }}
-          >
-            <span style={{ color: '#64748b', fontSize: 17 }}>Extra value</span>
-            <span style={{ color: '#059669', fontWeight: 600, fontSize: 17 }}>+$1,200</span>
+            India
           </div>
         </div>
 
-        {/* Supporting labels */}
-        <div
-          style={{
-            display: 'flex',
-            gap: 32,
-            marginTop: 48,
-            color: '#94a3b8',
-            fontSize: 16,
-          }}
-        >
-          <span>20+ programs</span>
-          <span>·</span>
-          <span>AI-powered</span>
-          <span>·</span>
-          <span>Free forever</span>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {/* One span per word so the line can wrap between them; satori collapses spaces at span edges. */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 22, fontFamily: 'Fraunces', fontSize: 84, lineHeight: 1.04, letterSpacing: '-2px', maxWidth: 980 }}>
+            {['What', 'your', 'card', 'points', 'can'].map((word) => (
+              <span key={word}>{word}</span>
+            ))}
+            <span style={{ fontStyle: 'italic', color: OG.accent }}>really</span>
+            <span>book.</span>
+          </div>
+          <div style={{ display: 'flex', marginTop: 28, fontSize: 28, color: OG.inkSoft, maxWidth: 900 }}>
+            Every transfer checked on the bank’s own page, quoted and dated.
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 22, color: OG.inkMuted }}>
+          <div style={{ display: 'flex', width: 48, height: 4, background: OG.accent }} />
+          Independent · No affiliate links · Nothing sponsored
         </div>
       </div>
     ),
-    { width: 1200, height: 630 },
+    { ...size, fonts: await ogFonts() },
   )
 }

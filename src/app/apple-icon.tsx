@@ -1,13 +1,11 @@
 import { ImageResponse } from 'next/og'
+import { OG, ogFonts } from './og-fonts'
 
-export const size = {
-  width: 180,
-  height: 180,
-}
-
+export const size = { width: 180, height: 180 }
 export const contentType = 'image/png'
 
-export default function AppleIcon() {
+/** Same mark as icon.tsx; iOS rounds the corners itself. */
+export default async function AppleIcon() {
   return new ImageResponse(
     (
       <div
@@ -17,20 +15,18 @@ export default function AppleIcon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#0f766e',
-          color: '#ffffff',
-          borderRadius: '36px',
-          fontSize: 112,
-          fontWeight: 700,
-          fontFamily: 'Arial, sans-serif',
+          background: OG.ink,
+          color: OG.paper,
+          fontFamily: 'Fraunces',
+          fontStyle: 'italic',
+          fontSize: 136,
           lineHeight: 1,
+          paddingBottom: 10,
         }}
       >
         P
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size, fonts: await ogFonts() },
   )
 }

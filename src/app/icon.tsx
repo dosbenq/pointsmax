@@ -1,13 +1,11 @@
 import { ImageResponse } from 'next/og'
+import { OG, ogFonts } from './og-fonts'
 
-export const size = {
-  width: 64,
-  height: 64,
-}
-
+export const size = { width: 64, height: 64 }
 export const contentType = 'image/png'
 
-export default function Icon() {
+/** An italic "P" from the wordmark, paper on ink. */
+export default async function Icon() {
   return new ImageResponse(
     (
       <div
@@ -17,20 +15,19 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#0f766e',
-          color: '#ffffff',
-          borderRadius: '14px',
-          fontSize: 40,
-          fontWeight: 700,
-          fontFamily: 'Arial, sans-serif',
+          background: OG.ink,
+          color: OG.paper,
+          borderRadius: 14,
+          fontFamily: 'Fraunces',
+          fontStyle: 'italic',
+          fontSize: 50,
           lineHeight: 1,
+          paddingBottom: 4,
         }}
       >
         P
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size, fonts: await ogFonts() },
   )
 }

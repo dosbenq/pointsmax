@@ -12,6 +12,11 @@ export const GUIDE_NAV = [
   { href: '/#how-we-check', label: 'How we check' },
 ] as const
 
+export const LEGAL_NAV = [
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
+] as const
+
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn('font-display text-[1.625rem] leading-none tracking-[-0.02em] text-g-ink [font-variation-settings:"opsz"_72]', className)}>
@@ -45,9 +50,6 @@ export function SiteHeader({ current }: { current?: string }) {
             ))}
           </ul>
         </nav>
-        <Link href="/in" className="hidden min-h-11 items-center rounded-full border border-g-ink px-4 font-text text-sm font-semibold text-g-ink transition-colors hover:bg-g-ink hover:text-g-paper lg:inline-flex">
-          Search tool
-        </Link>
       </Wrap>
       {/* Phone: the same links as a row under the wordmark, no menu to open. */}
       <nav aria-label="Main" className="border-t border-g-rule md:hidden">
@@ -93,11 +95,15 @@ export function SiteFooter({ sample = false }: { sample?: boolean }) {
           </ul>
         </nav>
         <div>
-          <p className="font-text text-g-eyebrow font-semibold uppercase text-g-paper/50">More</p>
+          <p className="font-text text-g-eyebrow font-semibold uppercase text-g-paper/50">About</p>
           <ul className="mt-4 space-y-1">
-            <li><Link href="/in" className="inline-flex min-h-10 items-center font-text text-[0.9375rem] text-g-paper/85 hover:text-white">Search tool</Link></li>
-            <li><Link href="/in/privacy" className="inline-flex min-h-10 items-center font-text text-[0.9375rem] text-g-paper/85 hover:text-white">Privacy</Link></li>
-            <li><Link href="/in/terms" className="inline-flex min-h-10 items-center font-text text-[0.9375rem] text-g-paper/85 hover:text-white">Terms</Link></li>
+            {LEGAL_NAV.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="inline-flex min-h-10 items-center font-text text-[0.9375rem] text-g-paper/85 hover:text-white">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </Wrap>

@@ -1,84 +1,69 @@
-# PointsMax handoff (29 Nov 2026)
+# PointsMax handoff (10 Dec 2026)
 
-State of the project when work stopped, so the next session can pick up
-without the earlier conversation. Next step: restart with the Seats.aero MCP
-connected and check what it covers before building anything on it.
+Where the project stands, so the next session can start without the earlier
+conversations. How to run and change things is in `README.md`.
 
-## Live site (pointsmax-delta.vercel.app)
+## What the site is
 
-- **Data and sign-in:**
-  - Postgres on Neon (Drizzle), with Google sign-in through Better Auth.
-  - The one-off copy from Supabase finished, and the owner's sign-in linked to their old profile and balances.
-  - Supabase has been removed from the code.
-- **Search (`/us`, `/in`):**
-  - Takes your points and a trip, and lists the airline programs you can reach.
-  - Shows the exact transfer ratio, any verified bonus, the transfer time and the miles that would arrive, with a link to each airline's own award search.
-  - Shows no estimated prices or cents-per-point.
-  - Seat availability is not checked yet.
-- **Airport search:** 4,008 airports from OurAirports (public domain), with city groups: NYC = JFK, EWR, LGA; LON = six airports; TYO; PAR; and others. Code is in `src/lib/airports.ts` and `src/data/airports.json`.
-- **Removed pages:** Cards, Programs, Calculator, Hotels, How it works and Onboarding were removed earlier and now redirect. Pricing and Pro checkout are paused (`PRO_CHECKOUT_ENABLED`).
-- **Health checks:** `/api/health` and `/api/setup/status` (settings present, Google credentials accepted, schema applied).
+A static, India-only guide to transferring credit card points to airline and
+hotel programmes: home, guides, cards, programmes, privacy, terms. Pages are
+built from JSON in `src/data/guide/`; the evidence behind that JSON is in
+`research/`. Analytics: PostHog (anonymous, no session recording). Errors:
+Sentry. Hosting: Vercel.
 
-## Waiting on the owner
+## Decisions
 
-- Delete `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` from Vercel. That's safe now.
-- Keep the Supabase project for about two weeks as a backup, then pause or delete it.
-- In the Google OAuth client, the old `supabase.co` redirect URI can be removed.
+- **Guide first.** Answer questions with sourced pages before building tools.
+- **India only.** The US edition and its data are gone; old `/us` and `/in`
+  URLs redirect to the guide.
+- **Static.** No accounts, database, payments, email or background jobs. The
+  only API route is `/api/health`.
+- **Four confidence tiers** for every transfer: `official`, `official_partial`
+  ("Partly confirmed"), `reported` (named trackers, when the bank shows it only
+  after login) and `disputed` ("Sources disagree", never a single ratio).
+  `unverified` is never shown.
+- **Facts only.** No estimated award prices, cents-per-point, seat counts or
+  bonuses we have not seen on a source. Every number has a source link and a
+  checked-on date.
+- **Independent.** No affiliate links, no sponsored placements.
 
-## Decisions made
+## Deliberately not built yet
 
-- **Design: direction C, "Boarding passes."**
-  - Editorial paper-and-ink style. It asks one question at a time, results are a deck of boarding passes, and a tear-off stub holds live seats.
-  - Code: branch `claude/design-lab`, `src/app/lab/pass/`. The draft PR, dosbenq/pointsmax#79, is preview only and will not be merged.
-  - Directions A (board) and B (flow) were rejected; delete them along with `/lab` when C moves onto the real routes.
-- **Flow:** results should lead with live seats for the chosen date. Transfer details become a supporting line, and airlines we can't check get no pass.
-- **Landing page:** the first question is the landing page, plus one line on what PointsMax does, an honest list of what's supported, and how the live check works. No sample results, counts or testimonials.
-- **Scope:** India first, Air India first, plus 4–5 big banks whose points really transfer to Air India. Everything else is hidden, not deleted; the US comes later.
-- **Facts only:** never show invented prices, seat counts or bonuses. Bonuses count only when `is_verified = true`.
-- **Merging:** the owner allows merging PRs after CI and Vercel pass.
+- The "what can my points book?" tool (points + trip in, options out). The old
+  version was removed; a rebuild should read the same `src/data/guide/` JSON.
+- Award charts and award prices.
+- Live seat availability (Seats.aero's API terms need a commercial agreement;
+  Air India's site refuses server requests).
+- Accounts, saved wallets, alerts, paid plans.
 
-## Seats.aero (the owner's new direction)
+## Open data questions
 
-- Official MCP server: `https://seats.aero/mcp`, built for AI assistants.
-  - Cached search works without an account.
-  - A Seats.aero Pro account (OAuth) adds live search and alerts.
-  - In cloud sessions, connect it as a claude.ai connector or add it to `.mcp.json`. `claude mcp add` on a laptop doesn't carry over.
-- The API terms forbid commercial use without written permission, and Live Search needs a commercial agreement (https://docs.seats.aero/article/68-do-you-have-an-api).
-- To show seats on PointsMax there are two options:
-  - email support@seats.aero for a commercial agreement;
-  - use "Login with Seats.aero", where each user connects their own Pro account ($9.99/month).
-- **Unknown:** whether Seats.aero covers Air India Maharaja Club. Check this first with the MCP. If it doesn't, consider the programs it does cover that Indian bank points transfer to.
+Tracked in `research/CURATION_NOTES.md`. Until the real data replaces every
+`"sample": true` record, pages show a "Layout preview" ribbon.
 
-## Fallback: browser extension (`extension/`)
+## Removed in the December 2026 cleanup
 
-- A Manifest V3 capture build for www.airindia.com, merged in dosbenq/pointsmax#80.
-- It records the award-search JSON the page receives and strips personal data (tested in `extension/test/redact.test.js`). Nothing is sent anywhere.
-- The owner hasn't done a capture run yet.
-- Air India's website refuses server and datacenter requests, so any Air India check has to run in the user's own browser.
-- `src/lib/live-seats.ts` (on `claude/design-lab`) defines the seat states a check returns.
+Sign-in (Better Auth, Google), the Neon/Drizzle database and migrations,
+Stripe Pro, Resend email alerts and their cron job, Inngest jobs, the AI
+features, the Seats.aero/award-search code, the browser extension, the US
+catalog, airports data and the old search page.
 
-## India bank research (stopped before it finished; nothing verified)
+## Waiting on the owner (by hand; nothing in the code needs these any more)
 
-Leads only, gathered from blogs. **Confirm each one on the bank's own page before using it.**
-
-| Bank | What the blogs say about transfers to Air India |
-|---|---|
-| HDFC | Infinia and Diners Black 2:1, Regalia Gold 3:1, via SmartBuy. HDFC's own Infinia T&C does confirm a 1,50,000 reward points per month cap on SmartBuy flights, hotels and airmiles transfers. |
-| Axis (EDGE Miles/Rewards) | Atlas 1:2, Magnus and Reserve 5:2, Select and Privilege 10:1, via Travel EDGE. Air India may have moved to "Group A", which has a lower annual cap. |
-| SBI Card | The Air India co-brand cards convert by phone, minimum 5,000 points, only after a first Air India flight. Status of the SBI Card Miles cards is unclear. |
-| Kotak | Air 3:1, Air+ 2:1, Solitaire 1:1. |
-| ICICI | Unclear. The owner believes ICICI doesn't transfer. |
-| Amex India | Most sources say it doesn't transfer to Air India. |
-
-- Transfer rules in India seem to depend on the specific card, not the bank, so the wallet unit may need to be the card.
-- The current catalog (`src/data/catalog/transfer-partners.json`) has wrong India entries; for example, it lists HDFC Millennia → Air India 1:1. Don't trust it until it's re-verified.
-- The session's network allowlist now includes Air India and the banks' official sites (`www.*.bank.in`, `www.sbicard.com`, `images.kotak.bank.in` and others) for this research.
-
-## Working notes
-
-- **Stack:** Next.js 16 on Vercel (Hobby), Node 26, Vitest, Drizzle, Better Auth. The catalog is JSON in `src/data/catalog/`.
-- **Migrations:** they live in `db/migrations` and the app applies them itself. Never edit one that has shipped; `npm run quality:migrations` enforces this. Use `npm run db:generate` to create new ones.
-- **CI quality gates** (see `.github/workflows/ci.yml`):
-  - `no-hardcoded`: URLs in `src` must live under `src/config`. It only checks committed changes, so run it after committing.
-  - `smoke:http`: expects the literal text "What can your points book?" on `/us` and `/in`.
-- **Dropped:** AI features and card affiliate links. The privacy page says there are no affiliate links.
+- **Vercel environment variables to delete:** `DATABASE_URL`, `POSTGRES_URL`
+  (and the other `POSTGRES_*`/`PG*` variables the Neon integration added),
+  `DATABASE_POOL_MAX`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`,
+  `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `STRIPE_SECRET_KEY`,
+  `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRO_PRICE_ID`, `STRIPE_PRO_PRICE_ID_INR`,
+  `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `PRO_CHECKOUT_ENABLED`,
+  `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CRON_SECRET`, `ALERTS_TOKEN_SECRET`,
+  `CORS_ALLOWED_ORIGINS`, `HEALTHCHECK_SECRET`, `UPSTASH_REDIS_REST_URL`,
+  `UPSTASH_REDIS_REST_TOKEN`, `SEATS_AERO_API_KEY`, `GEMINI_API_KEY` (and any
+  `GEMINI_*`, `ANTHROPIC_API_KEY`, `SERPAPI_KEY`), `INNGEST_EVENT_KEY`,
+  `INNGEST_SIGNING_KEY`, `ADMIN_EMAIL`, `SENTRY_DSN` (the server now uses
+  `NEXT_PUBLIC_SENTRY_DSN`), and any `NEXT_PUBLIC_SUPABASE_*` /
+  `SUPABASE_SERVICE_ROLE_KEY` still there.
+- **Services to close:** the Neon database (export first if you want the old
+  user data), the Google OAuth client, the Stripe products, prices and webhook
+  endpoint, the Resend domain/API key, the Inngest app, the Upstash Redis
+  database, the Seats.aero key, the Gemini key, and the Supabase project.

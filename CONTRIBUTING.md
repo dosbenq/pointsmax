@@ -1,59 +1,32 @@
 # Contributing to PointsMax
 
-## Contribution Workflow
-
-1. Create a scoped task with acceptance criteria and required tests.
-2. Implement only in declared scope.
-3. Run required validation commands.
-4. Open PR with required metadata.
-
-## Required Local Checks
-
-Run these checks before submitting a PR:
+## Before you open a pull request
 
 ```bash
-# Core quality checks
 npm run lint
 npx tsc --noEmit
 npm run test -- --run
 npm run build
-
-# Run all quality gates
-npm run quality:gates
+npm run smoke:http      # if pages, routes, redirects or headers changed
+npm run quality:gates   # run after committing: it checks the committed diff
 ```
 
-## Architecture and Quality Rules
+CI (`.github/workflows/ci.yml`) runs all of these plus `npm audit --omit=dev`
+(fails on high or critical advisories). Fill in the pull request template.
 
-- Use vertical slices for net-new/refactored feature code.
-- No hardcoded mutable business config in routes/pages.
-- No `any` without explicit waiver.
-- Behavior changes require test changes.
+## Rules
 
-## Reject Criteria Summary
-
-PRs will be rejected if any of the following conditions are true:
-
-| Violation | Description |
-|-----------|-------------|
-| New `any` without waiver | Introduces `any` type without explicit waiver |
-| Behavior without tests | Changes behavior but does not update tests |
-| Hardcoded production config | Adds hardcoded production URLs/config in feature code |
-| Boundary violations | Violates feature boundary import rules |
-| Scope creep | Includes unrelated changes beyond declared scope |
-
-## PR Requirements
-
-- Use the repository PR template and fill all mandatory sections.
-- PR description must include: architecture impact, test mapping to acceptance criteria, hardcode/config impact, rollout/rollback notes (if operational risk).
-- Reviewers may reject PRs that violate checklist rules.
-
-## Reviewer Notes
-
-Reviewers verify:
-- Feature/bug behavior matches acceptance criteria
-- Required tests are added/updated and pass
-- CI quality gates pass
-- No architecture boundary violations
-- No hardcoded mutable business constants in routes/pages
-
-A task can move to `done` only after human review confirms acceptance criteria, local/CI checks pass, and no boundary/policy violations remain.
+- **Facts only.** Every transfer on the site needs a source and a checked-on
+  date. Never add estimated prices, cents-per-point, seat counts or bonuses
+  that no source shows. Data changes go through `research/` and
+  `src/data/guide/` (see `README.md`).
+- **Tests with behaviour.** A change in behaviour comes with a test change.
+  Never skip or weaken a test to get green.
+- **No `any`** without an `@any-waiver` comment explaining why
+  (`quality:no-new-any`).
+- **URLs in code live in `src/config/`** (`quality:no-hardcoded`). Source links
+  in the guide JSON are data and are fine where they are.
+- **Security headers and the Content-Security-Policy** are defined once, in
+  `src/config/security-headers.ts`. If you add a third-party service, add its
+  host there and say why.
+- **Keep the scope small.** One concern per pull request.

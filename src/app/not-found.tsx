@@ -1,23 +1,31 @@
-import Link from 'next/link'
+import type { Metadata } from 'next'
+import { GuideShell } from '@/components/guide/GuideShell'
+import { ArrowLink, Eyebrow, Wrap } from '@/components/guide/ui'
+import { getGuideModel } from '@/lib/guide/load'
+
+export const metadata: Metadata = {
+  title: 'Page not found',
+  robots: { index: false },
+}
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-pm-bg flex items-center justify-center px-4">
-      <div className="text-center max-w-md">
-        <h1 className="text-6xl font-bold text-pm-accent mb-4">404</h1>
-        <h2 className="text-2xl font-semibold text-pm-ink-900 mb-4">
-          Page not found
-        </h2>
-        <p className="text-pm-ink-500 mb-8">
-          The page you&apos;re looking for doesn&apos;t exist or has been moved.
+    <GuideShell sample={getGuideModel().hasSample}>
+      <Wrap narrow className="pt-16 md:pt-24">
+        <Eyebrow>404</Eyebrow>
+        <h1 className="mt-5 font-display text-g-h1 font-light text-g-ink [font-variation-settings:'opsz'_144]">
+          We couldn&apos;t find that page
+        </h1>
+        <p className="mt-6 font-text text-g-lead text-g-ink-soft">
+          It may have moved when the site became a guide. Start from one of these instead.
         </p>
-        <Link
-          href="/us"
-          className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-pm-accent text-white font-medium hover:opacity-90 transition-opacity"
-        >
-          Go to Homepage
-        </Link>
-      </div>
-    </div>
+        <ul className="mt-8 flex flex-col gap-1 sm:flex-row sm:gap-8">
+          <li><ArrowLink href="/">Home</ArrowLink></li>
+          <li><ArrowLink href="/guides">Guides</ArrowLink></li>
+          <li><ArrowLink href="/cards">Cards</ArrowLink></li>
+          <li><ArrowLink href="/programs">Programmes</ArrowLink></li>
+        </ul>
+      </Wrap>
+    </GuideShell>
   )
 }
