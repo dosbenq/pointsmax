@@ -22,10 +22,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Agent orchestration runtime artifacts
-agents/outbox/**
-!agents/outbox/.gitkeep
-agents/runtime/**
-!agents/runtime/.gitkeep
-.agent-state/
+# Claude Code local state and agent worktrees
+.claude/
 .vercel
