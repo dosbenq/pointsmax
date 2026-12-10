@@ -15,6 +15,6 @@ jobs:
       APP_URL: ${{ vars.APP_URL || 'https://pointsmax-delta.vercel.app' }}
     steps:
       - name: Homepage responds
-        run: curl -fsS --retry 3 --retry-delay 10 --max-time 30 -o /dev/null "$APP_URL/us"
+        run: curl -fsS --retry 3 --retry-delay 10 --max-time 30 -o /dev/null "$APP_URL/in"
       - name: Health check (database reachable)
         run: curl -fsS --retry 3 --retry-delay 10 --max-time 30 "$APP_URL/api/health"

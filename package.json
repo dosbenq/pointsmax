@@ -20,7 +20,6 @@
     "smoke:http": "node scripts/smoke-http.mjs",
     "check:seats-aero": "node scripts/check-seats-aero.mjs",
     "smoke:prod": "node scripts/smoke-prod.mjs",
-    "ops:watchdog": "node scripts/automation-watchdog.mjs",
     "smoke:stripe:webhook": "node scripts/smoke-stripe-webhook.mjs",
     "pm:dossier:sync": "node scripts/docs/generate-pm-dossier.mjs",
     "pm:dossier:check": "node scripts/docs/generate-pm-dossier.mjs --check",
