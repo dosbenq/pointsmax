@@ -1,84 +1,69 @@
 import Link from 'next/link'
-import { bestByTier, bestRateLabel, formatDate, isAhead, noticesForCard, transfersForCard, transfersForProgram } from '@/lib/guide/model'
+import { TransitionLink } from '../ui/view-transitions'
+import { formatDate, ratioText } from '@/lib/guide/calc/format'
+import { data } from '@/lib/guide/client-data'
 import { programImage } from '@/lib/guide/images'
-import type { Card, GuideModel, Program } from '@/lib/guide/types'
-import { CardArt } from './CardArt'
-import { TierTag } from './TierTag'
+import { cardSummary, programmeSummary } from '@/lib/guide/views'
+import type { ClientCard, ClientProgramme } from '@/lib/guide/calc'
+import { CardObject } from '../ui/CardObject'
+import { StatusMark } from '../ui/StatusMark'
 import type { BankEntry, CardEntry } from './CardFinder'
 import { Photo } from './Photo'
 import type { ProgramEntry } from './ProgramFinder'
 
-function cardEntry(model: GuideModel, card: Card): CardEntry {
-  const transfers = transfersForCard(model, card.slug)
-  const best = bestByTier(transfers)
+/** One card for the card lists: counts, best rate and tier, change date and status, from the engine's views. */
+export function cardEntry(card: ClientCard): CardEntry {
+  const s = cardSummary(data, card.slug)
   return {
-    slug: card.slug,
-    name: card.name,
-    bank: card.bank,
-    bankSlug: card.bankSlug,
-    art: card.art,
-    featured: card.featured,
-    programmes: new Set(transfers.map((t) => t.programSlug)).size,
-    best: best ? bestRateLabel(best) : null,
-    bestTier: best?.tier ?? null,
-    none: transfers.length === 0 ? card.notes : null,
-    status: card.status?.short ?? null,
-    change: (() => {
-      const next = noticesForCard(model, card.slug).find((n) => n.kind === 'transfer')
-      return next ? `rates ${isAhead(next.effective) ? 'change' : 'changed'} ${formatDate(next.effective)}` : null
-    })(),
+    card,
+    programmes: s.programmes,
+    best: s.best ? `best rate ${ratioText(s.best.ratio)}` : null,
+    bestTier: s.best?.tier ?? null,
+    change: s.change ? `rates change ${formatDate(s.change)}` : null,
+    status: card.status?.text ?? null,
+    statusTier: card.status?.tier ?? null,
   }
 }
 
 /** Banks with their cards, ready for the card finder. */
-export function bankEntries(model: GuideModel): BankEntry[] {
-  return model.banks.map((b) => ({
-    slug: b.slug,
-    name: b.name,
-    summary: b.summary,
-    checked: formatDate(b.checkedOn),
-    cards: model.cards.filter((c) => c.bankSlug === b.slug).map((c) => cardEntry(model, c)),
-  }))
+export function bankEntries(): BankEntry[] {
+  return data.banks.map((b) => ({ slug: b.slug, name: b.name, cards: data.cards.filter((c) => c.bank === b.slug).map(cardEntry) }))
 }
 
-export function programEntry(model: GuideModel, program: Program): ProgramEntry {
-  const transfers = transfersForProgram(model, program.slug)
-  const best = bestByTier(transfers)
+export function programEntry(program: ClientProgramme): ProgramEntry {
+  const s = programmeSummary(data, program.slug)
   return {
     slug: program.slug,
     name: program.name,
     operator: program.operator,
     alliance: program.alliance,
     kind: program.kind,
-    aliases: program.aliases,
-    cards: new Set(transfers.map((t) => t.cardSlug)).size,
-    banks: new Set(transfers.map((t) => t.bankSlug)).size,
-    best: best ? bestRateLabel(best) : 'sources disagree on the rate',
-    bestTier: best?.tier ?? null,
+    cards: s.cards,
+    banks: s.banks,
+    best: s.best ? `best rate ${ratioText(s.best.ratio)}` : 'no confirmed rate',
+    bestTier: s.best?.tier ?? null,
     image: programImage(program),
   }
 }
 
 /** The cards people actually hold, for the home page. */
-export function FeaturedCards({ model, limit = 9 }: { model: GuideModel; limit?: number }) {
-  const cards = model.cards.filter((c) => c.featured).slice(0, limit).map((c) => cardEntry(model, c))
+export function FeaturedCards({ limit = 9 }: { limit?: number }) {
+  const cards = data.cards.filter((c) => c.featured).slice(0, limit).map(cardEntry)
   return (
     <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-      {cards.map((card) => (
-        <li key={card.slug} className="border-b border-g-rule">
-          <Link href={`/cards/${card.slug}`} className="group flex min-h-[5.25rem] items-center gap-4 py-4">
-            <CardArt card={card} size="sm" />
+      {cards.map((e) => (
+        <li key={e.card.slug} className="border-b border-rule">
+          <TransitionLink href={`/cards/${e.card.slug}`} className="pm-co-host group flex min-h-[5.25rem] items-center gap-4 py-4">
+            <CardObject card={e.card} size="sm" transitionName />
             <span className="min-w-0 flex-1">
-              <span className="block font-display text-[1.1875rem] leading-snug text-g-ink group-hover:text-g-accent-deep">{card.name}</span>
-              <span className="mt-1 block font-text text-[0.8125rem] text-g-ink-muted">
-                {card.programmes} {card.programmes === 1 ? 'programme' : 'programmes'}{card.best ? <> · {card.best}</> : null}
-                {card.bestTier ? <TierTag tier={card.bestTier} /> : null}
-                {card.change ? <span className="text-g-accent-deep"> · {card.change}</span> : null}
-                {card.status ? <span> · {card.status}</span> : null}
+              <span className="block font-display text-[1.1875rem] leading-snug text-fg group-hover:text-accent">{e.card.name}</span>
+              <span className="mt-1 block text-[0.8125rem] text-fg-muted">
+                {e.programmes} {e.programmes === 1 ? 'programme' : 'programmes'}{e.best ? <> · {e.best}</> : null} <StatusMark tier={e.bestTier} compact />
+                {e.change ? <span className="text-accent"> · {e.change}</span> : null}
               </span>
             </span>
-            <span aria-hidden className="font-text text-g-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-g-accent">→</span>
-          </Link>
+            <span aria-hidden className="text-fg-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent">→</span>
+          </TransitionLink>
         </li>
       ))}
     </ul>
@@ -86,21 +71,16 @@ export function FeaturedCards({ model, limit = 9 }: { model: GuideModel; limit?:
 }
 
 /** The programmes the most cards reach, as photo tiles, for the home page. */
-export function TopPrograms({ model, limit = 8 }: { model: GuideModel; limit?: number }) {
-  const entries = model.programs.map((p) => programEntry(model, p))
-    .sort((a, b) => b.cards - a.cards || a.name.localeCompare(b.name))
-    .slice(0, limit)
+export function TopPrograms({ limit = 8 }: { limit?: number }) {
+  const entries = data.programmes.map(programEntry).sort((a, b) => b.cards - a.cards || a.name.localeCompare(b.name)).slice(0, limit)
   return (
     <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8 lg:grid-cols-4">
       {entries.map((p) => (
         <li key={p.slug}>
           <Link href={`/programs/${p.slug}`} className="group block">
-            <Photo image={p.image} sizes="(min-width: 1024px) 22vw, 45vw" className="aspect-[4/3]" imgClassName="transition-transform duration-700 group-hover:scale-[1.03]" />
-            <span className="mt-3 block font-display text-[1.125rem] leading-snug text-g-ink group-hover:text-g-accent-deep">{p.name}</span>
-            <span className="mt-1 block font-text text-[0.8125rem] text-g-ink-muted">
-              {p.cards} cards · {p.best}
-              {p.bestTier ? <TierTag tier={p.bestTier} /> : null}
-            </span>
+            <Photo image={p.image} sizes="(min-width: 1024px) 22vw, 45vw" className="aspect-[4/3] rounded-[var(--pm-r-sm)]" imgClassName="transition-transform duration-700 group-hover:scale-[1.03]" />
+            <span className="mt-3 block font-display text-[1.125rem] leading-snug text-fg group-hover:text-accent">{p.name}</span>
+            <span className="mt-1 block text-[0.8125rem] text-fg-muted">{p.cards} cards · {p.best} <StatusMark tier={p.bestTier} compact /></span>
           </Link>
         </li>
       ))}

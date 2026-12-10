@@ -6,7 +6,7 @@
   "image": "jewel-changi",
   "order": "best_rate",
   "intro": [
-    "More of the cards we cover reach KrisFlyer than any other airline or hotel programme. Much of that comes from HDFC, whose redemption form lists KrisFlyer as its only airline. That form is on HDFC's own site, but it does not settle every condition, so those rows are marked Partly confirmed.",
+    "More of the cards we cover reach KrisFlyer than any other airline or hotel programme. Much of that comes from HDFC, whose redemption form lists KrisFlyer as its only airline. That form is on HDFC's own site, but it does not settle every condition, so those rows are marked Reported.",
     "Axis publishes a KrisFlyer rate for every card in its table, and its EDGE Miles cards lead this list. American Express and several HDFC cards rely on tracker reports and come last."
   ],
   "picks": [
@@ -26,7 +26,7 @@
       "card": "hdfc-infinia",
       "program": "singapore-krisflyer",
       "label": "HDFC's best confirmed route",
-      "body": "HDFC's redemption form gives Infinia this rate and waives the redemption fee for it, and trackers report the same rate on SmartBuy. It is Partly confirmed because the form's table says only AirMiles; KrisFlyer is the one airline the form names. Diners Club Black has the same rate and fee waiver. Transfers through the form cannot be cancelled."
+      "body": "HDFC's redemption form gives Infinia this rate and waives the redemption fee for it, and trackers report the same rate on SmartBuy. It is marked Reported because the form's table says only AirMiles; KrisFlyer is the one airline the form names. Diners Club Black has the same rate and fee waiver. Transfers through the form cannot be cancelled."
     },
     {
       "card": "axis-burgundy-private",
@@ -50,7 +50,7 @@
       "card": "hdfc-regalia-gold",
       "program": "singapore-krisflyer",
       "label": "Reported by one tracker",
-      "body": "Only PointsMath reports this Regalia Gold rate, and HDFC shows its SmartBuy table only after login, so treat it with care. If it holds, it sits inside Regalia Gold's monthly cap on SmartBuy miles transfers."
+      "body": "Only one tracker reports this Regalia Gold rate, and HDFC shows its SmartBuy table only after login, so treat it with care. If it holds, it sits inside Regalia Gold's monthly cap on SmartBuy miles transfers."
     },
     {
       "card": "amex-india-platinum-travel",
@@ -60,6 +60,6 @@
     }
   ],
   "outro": [
-    "The HDFC form rates on this page come from one HDFC document. HDFC's own card pages quote different figures for Superia and for the Millennia group of cards, and we show the form's figure while noting the conflict. If the two disagree for your card, ask HDFC which one applies before you transfer."
+    "The HDFC form rates on this page come from one HDFC document. HDFC's own card pages quote different figures for Superia and for the Millennia group of cards, and we show the form's figure. If the two disagree for your card, ask HDFC which one applies before you transfer."
   ]
 }

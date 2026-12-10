@@ -9,10 +9,15 @@ describe('sitemap', () => {
   const model = getGuideModel()
   const urls = buildSitemap(model, ORIGIN).map((entry) => entry.url)
 
-  it('lists the home page, the three indexes, privacy and terms', () => {
-    for (const path of ['/', '/guides', '/cards', '/programs', '/privacy', '/terms']) {
+  it('lists the home page, the indexes, wallet, changes, how we check, privacy and terms', () => {
+    for (const path of ['/', '/guides', '/cards', '/programs', '/wallet', '/changes', '/how-we-check', '/privacy', '/terms']) {
       expect(urls).toContain(`${ORIGIN}${path}`)
     }
+  })
+
+  it('leaves out the holding compare page and the kit', () => {
+    expect(urls).not.toContain(`${ORIGIN}/compare`)
+    expect(urls).not.toContain(`${ORIGIN}/kit`)
   })
 
   it('lists every guide, card and programme page from the data', () => {

@@ -6,6 +6,7 @@ import { ProgramFinder } from '@/components/guide/ProgramFinder'
 import { Wrap } from '@/components/guide/ui'
 import { GUIDE_IMAGES } from '@/lib/guide/images'
 import { getGuideModel } from '@/lib/guide/load'
+import { data } from '@/lib/guide/client-data'
 
 export const dynamic = 'force-static'
 
@@ -26,10 +27,10 @@ export default function ProgramsIndexPage() {
         image={GUIDE_IMAGES['traveller-silhouette']}
         eyebrow="Programmes"
         title="Where your points can land"
-        intro="The airline and hotel programmes Indian card points move to. Open one to see every card that reaches it, bank-confirmed rates first."
+        intro="The airline and hotel programmes Indian card points move to. Open one to see every card that reaches it, best rate first, and how many points a target takes."
       />
       <Wrap className="mt-12 md:mt-16">
-        <ProgramFinder programs={model.programs.map((p) => programEntry(model, p))} />
+        <ProgramFinder programs={data.programmes.map(programEntry)} />
       </Wrap>
     </GuideShell>
   )

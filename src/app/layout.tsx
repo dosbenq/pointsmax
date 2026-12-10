@@ -3,6 +3,9 @@ import './globals.css'
 import { displayFont, textFont } from '@/components/guide/fonts'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteOrigin } from '@/config/site'
 import { createSafeJsonLdScript } from '@/lib/jsonld-sanitize'
+import { Toaster } from '@/components/ui/Toast'
+import { RouteChangeSignal } from '@/components/ui/view-transitions'
+import { WalletPrepaint } from '@/lib/guide/store/prepaint'
 
 const ORIGIN = siteOrigin()
 
@@ -39,7 +42,12 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${displayFont.variable} ${textFont.variable}`}>
+    <html lang="en-IN" className={`${displayFont.variable} ${textFont.variable}`} suppressHydrationWarning>
+      <head>
+        <WalletPrepaint />
+        {/* In <head>, so <body> holds only what React hydrates. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={createSafeJsonLdScript(jsonLd)} />
+      </head>
       <body className="bg-g-paper font-text text-g-ink antialiased">
         <a
           href="#main-content"
@@ -47,8 +55,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        <script type="application/ld+json" dangerouslySetInnerHTML={createSafeJsonLdScript(jsonLd)} />
         {children}
+        <Toaster />
+        <RouteChangeSignal />
       </body>
     </html>
   )

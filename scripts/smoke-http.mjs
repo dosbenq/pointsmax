@@ -4,6 +4,11 @@
 // their headings, legacy URLs redirect permanently, unknown slugs are 404,
 // and /api/health, robots.txt, sitemap.xml and the security headers are right.
 import { spawn } from 'node:child_process'
+import { readdirSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+import { decodeHtml, evidenceTokens } from './evidence-tokens.mjs'
+
+const EVIDENCE = evidenceTokens()
 
 const PORT = Number(process.env.SMOKE_PORT ?? 4010)
 const BASE_URL = `http://127.0.0.1:${PORT}`
@@ -17,7 +22,13 @@ const PAGES = {
   '/programs': { title: 'programmes', h1: /./ },
   '/privacy': { title: 'Privacy', h1: /^Privacy$/ },
   '/terms': { title: 'Terms', h1: /^Terms$/ },
+  '/wallet': { title: 'wallet', h1: /./ },
+  '/changes': { title: 'changes', h1: /./ },
+  '/how-we-check': { title: 'How we check', h1: /./ },
 }
+
+// Pages that exist but are not in the sitemap (holding or internal).
+const UNLISTED = ['/compare', '/kit']
 
 // Old app URLs: permanent redirect to the closest page of the guide.
 const REDIRECTS = {
@@ -84,6 +95,10 @@ async function checkPage(path, expect = {}) {
   const [title] = textOf(html, 'title')
   check(Boolean(title?.includes(expect.title ?? 'PointsMax')), `${path}: <title> "${title}" lacks "${expect.title ?? 'PointsMax'}"`)
   check(html.includes('href="/privacy"') && html.includes('href="/terms"'), `${path}: footer links to privacy and terms missing`)
+  // No evidence in the page: not in the text, not in the React payload.
+  const text = decodeHtml(html)
+  const leaks = EVIDENCE.filter((t) => text.includes(t))
+  check(leaks.length === 0, `${path}: evidence in the page: ${leaks.slice(0, 3).map((t) => JSON.stringify(t)).join(', ')}`)
 }
 
 async function sitemapPaths() {
@@ -102,6 +117,10 @@ async function main() {
   // Every page the sitemap lists, including the detail pages built from the data.
   const paths = await sitemapPaths()
   for (const path of paths) await checkPage(path, PAGES[path])
+  for (const path of UNLISTED) {
+    check(!paths.includes(path), `/sitemap.xml: ${path} should not be listed`)
+    await checkPage(path, { title: 'PointsMax', h1: /./ })
+  }
 
   for (const [from, to] of Object.entries(REDIRECTS)) {
     const res = await fetch(`${BASE_URL}${from}`, { redirect: 'manual' })
@@ -133,6 +152,23 @@ async function main() {
     const res = await fetch(`${BASE_URL}${path}`)
     check(res.status === 200 && res.headers.get('content-type') === 'image/png', `${path}: expected a PNG, got ${res.status} ${res.headers.get('content-type')}`)
   }
+
+  // No evidence in any script the browser can load either.
+  const chunks = []
+  const walk = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name)
+      if (e.isDirectory()) walk(p)
+      else if (e.name.endsWith('.js')) chunks.push(p)
+    }
+  }
+  walk(path.join(process.cwd(), '.next', 'static'))
+  for (const file of chunks) {
+    const js = readFileSync(file, 'utf8')
+    const leaks = EVIDENCE.filter((t) => js.includes(t) || js.includes(JSON.stringify(t).slice(1, -1)))
+    check(leaks.length === 0, `${path.relative(process.cwd(), file)}: evidence in a browser script: ${leaks.slice(0, 3).map((t) => JSON.stringify(t)).join(', ')}`)
+  }
+  check(chunks.length > 0, '.next/static: no scripts found (run npm run build first)')
 
   return paths.length
 }

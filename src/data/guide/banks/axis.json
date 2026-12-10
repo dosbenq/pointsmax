@@ -194,7 +194,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -232,7 +238,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -289,7 +301,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -326,7 +344,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -363,7 +387,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -400,7 +430,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -439,7 +475,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -476,7 +518,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -513,7 +561,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -570,7 +624,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -608,7 +668,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -665,7 +731,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -702,7 +774,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -739,7 +817,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -776,7 +860,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -815,7 +905,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -852,7 +948,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -889,7 +991,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -946,7 +1054,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -984,7 +1098,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1041,7 +1161,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1078,7 +1204,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1115,7 +1247,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1152,7 +1290,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1191,7 +1335,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1228,7 +1378,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1265,7 +1421,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1322,7 +1484,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1360,7 +1528,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1417,7 +1591,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1454,7 +1634,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1491,7 +1677,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1528,7 +1720,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1567,7 +1765,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1604,7 +1808,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1641,7 +1851,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1698,7 +1914,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1736,7 +1958,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1793,7 +2021,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1830,7 +2064,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1867,7 +2107,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1904,7 +2150,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1943,7 +2195,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1980,7 +2238,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2017,7 +2281,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2074,7 +2344,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2112,7 +2388,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2169,7 +2451,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2206,7 +2494,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2243,7 +2537,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2280,7 +2580,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2319,7 +2625,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2356,7 +2668,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2393,7 +2711,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2450,7 +2774,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2488,7 +2818,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2545,7 +2881,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2582,7 +2924,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2619,7 +2967,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2656,7 +3010,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2695,7 +3055,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2732,7 +3098,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2769,7 +3141,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2826,7 +3204,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2864,7 +3248,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2921,7 +3311,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2958,7 +3354,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -2995,7 +3397,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3032,7 +3440,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3071,7 +3485,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3108,7 +3528,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3145,7 +3571,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3205,7 +3637,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3246,7 +3684,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3306,7 +3750,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3346,7 +3796,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3386,7 +3842,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3426,7 +3888,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3468,7 +3936,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3508,7 +3982,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3548,7 +4028,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3605,7 +4091,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3643,7 +4135,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3700,7 +4198,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3737,7 +4241,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3774,7 +4284,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3811,7 +4327,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3850,7 +4372,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3887,7 +4415,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -3924,7 +4458,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4001,7 +4541,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": 3000,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4049,7 +4595,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": 3000,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4116,7 +4668,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": 3000,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4163,7 +4721,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": 3000,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4210,7 +4774,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": 3000,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4257,7 +4827,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": 3000,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4306,7 +4882,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": 3000,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4353,7 +4935,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": 3000,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4400,7 +4988,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": 3000,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4457,7 +5051,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4495,7 +5095,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4552,7 +5158,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4589,7 +5201,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4626,7 +5244,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4663,7 +5287,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4702,7 +5332,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4739,7 +5375,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4776,7 +5418,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4833,7 +5481,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4871,7 +5525,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4928,7 +5588,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -4965,7 +5631,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5002,7 +5674,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5039,7 +5717,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5078,7 +5762,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5115,7 +5805,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5152,7 +5848,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5209,7 +5911,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5247,7 +5955,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5304,7 +6018,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5341,7 +6061,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5378,7 +6104,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5415,7 +6147,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5454,7 +6192,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5491,7 +6235,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5528,7 +6278,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5585,7 +6341,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5623,7 +6385,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5680,7 +6448,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5717,7 +6491,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5754,7 +6534,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5791,7 +6577,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5830,7 +6622,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5867,7 +6665,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5904,7 +6708,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5961,7 +6771,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -5999,7 +6815,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6056,7 +6878,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6093,7 +6921,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6130,7 +6964,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6167,7 +7007,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6206,7 +7052,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6243,7 +7095,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6280,7 +7138,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6337,7 +7201,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6375,7 +7245,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6432,7 +7308,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6469,7 +7351,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6506,7 +7394,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6543,7 +7437,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6582,7 +7482,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6619,7 +7525,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6656,7 +7568,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6713,7 +7631,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6751,7 +7675,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6808,7 +7738,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6845,7 +7781,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6882,7 +7824,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6919,7 +7867,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6958,7 +7912,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -6995,7 +7955,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7032,7 +7998,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7089,7 +8061,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7127,7 +8105,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7184,7 +8168,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7221,7 +8211,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7258,7 +8254,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7295,7 +8297,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7334,7 +8342,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7371,7 +8385,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7408,7 +8428,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7465,7 +8491,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7503,7 +8535,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7560,7 +8598,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7597,7 +8641,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7634,7 +8684,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7671,7 +8727,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7710,7 +8772,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7747,7 +8815,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7784,7 +8858,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7860,7 +8940,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7898,7 +8984,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7955,7 +9047,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -7992,7 +9090,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8029,7 +9133,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8066,7 +9176,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8105,7 +9221,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8142,7 +9264,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8179,7 +9307,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8236,7 +9370,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8274,7 +9414,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8331,7 +9477,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8368,7 +9520,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8405,7 +9563,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8442,7 +9606,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8481,7 +9651,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8518,7 +9694,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8555,7 +9737,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8612,7 +9800,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8650,7 +9844,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8707,7 +9907,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8744,7 +9950,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8781,7 +9993,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8818,7 +10036,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8857,7 +10081,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8894,7 +10124,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8931,7 +10167,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -8988,7 +10230,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9026,7 +10274,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9083,7 +10337,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9120,7 +10380,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9157,7 +10423,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9194,7 +10466,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9233,7 +10511,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9270,7 +10554,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9307,7 +10597,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9364,7 +10660,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9402,7 +10704,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9459,7 +10767,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9496,7 +10810,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9533,7 +10853,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9570,7 +10896,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9609,7 +10941,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9646,7 +10984,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9683,7 +11027,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9740,7 +11090,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9778,7 +11134,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9835,7 +11197,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9872,7 +11240,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9909,7 +11283,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9946,7 +11326,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -9985,7 +11371,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -10022,7 +11414,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -10059,7 +11457,13 @@
           "shared_with": "all Group B partners",
           "group": "B"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -10116,7 +11520,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -10154,7 +11564,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -10211,7 +11627,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -10248,7 +11670,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -10285,7 +11713,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -10322,7 +11756,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -10361,7 +11801,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -10398,7 +11844,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -10435,7 +11887,13 @@
           "shared_with": "all Group A partners",
           "group": "A"
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     }
   ],
   "upcoming_changes": [
@@ -10575,7 +12033,7 @@
       ],
       "effective": "2027-07-01",
       "kind": "fee",
-      "text": "Axis's Magnus notice changes the annual fee from this date; our evidence does not record the new amount.",
+      "text": "Axis's Magnus notice changes the annual fee from this date; the new amount is not stated on the card page.",
       "source_name": "Axis Magnus card page (links Axis's notice)",
       "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card"
     }

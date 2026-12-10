@@ -97,7 +97,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 900,
+        "multiple_of": 900,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -144,7 +150,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 900,
+        "multiple_of": 900,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -200,7 +212,8 @@
       ],
       "stale": false,
       "details": "Magnify's table shows 800 MR in -> 400 out; the 800 is probably the minimum/step but Magnify does not say so. Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. About Magnify: Magnify says it read 'the live Amex India transfer page on 18 August 2026'. Magnify sells its own points currency (Mag Miles) and promotes it in its articles, but this list is specific, dated and matches the other sites where they overlap. It does not say which card's transfer page it viewed.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -244,7 +257,8 @@
       ],
       "stale": false,
       "details": "Magnify's table shows 500 MR in -> 250 out; the 500 is probably the minimum/step but Magnify does not say so. No second independent source less than 12 months old: the other independent sources (PointsMath Jan 2025, Live From A Lounge Dec 2023) are older but agree. Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. About Magnify: Magnify says it read 'the live Amex India transfer page on 18 August 2026'. Magnify sells its own points currency (Mag Miles) and promotes it in its articles, but this list is specific, dated and matches the other sites where they overlap. It does not say which card's transfer page it viewed.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -294,7 +308,8 @@
       ],
       "stale": false,
       "details": "Magnify's table shows 800 MR in -> 400 out; the 800 is probably the minimum/step but Magnify does not say so. No second independent source less than 12 months old: the other independent sources (PointsMath Jan 2025, Live From A Lounge Dec 2023) are older but agree. Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. About Magnify: Magnify says it read 'the live Amex India transfer page on 18 August 2026'. Magnify sells its own points currency (Mag Miles) and promotes it in its articles, but this list is specific, dated and matches the other sites where they overlap. It does not say which card's transfer page it viewed.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -344,7 +359,8 @@
       ],
       "stale": false,
       "details": "Magnify's table shows 1,200 MR in -> 600 out; the 1,200 is probably the minimum/step but Magnify does not say so. No second independent source less than 12 months old: the other independent sources (PointsMath Jan 2025, Live From A Lounge Dec 2023) are older but agree. Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. About Magnify: Magnify says it read 'the live Amex India transfer page on 18 August 2026'. Magnify sells its own points currency (Mag Miles) and promotes it in its articles, but this list is specific, dated and matches the other sites where they overlap. It does not say which card's transfer page it viewed.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -394,7 +410,13 @@
       ],
       "stale": false,
       "details": "Changed 18 Aug 2026 from 2:1. Same permanence dispute as the Hilton row (CardExpert: permanent; CardInsider: communicated to cardholders; Magnify: unannounced, may be an unlabelled bonus). Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. Minimum, in the source's words: 800 MR per transaction, multiples of 400 (CardInsider) Transfer time, in the source's words: normally immediately; up to 48 hours; exceptionally up to 7 days (CardInsider) About Live From A Lounge: Four sites agree on the ratio.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": {
+        "points": 800,
+        "multiple_of": 400,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -444,7 +466,13 @@
       ],
       "stale": false,
       "details": "Changed 18 Aug 2026 from 1 MR = 0.9 Hilton points. The sites disagree on whether it is permanent: CardExpert says 'meaningful, permanent improvements'; CardInsider says the change came in 'a recent communication sent to eligible Amex cardholders'; Magnify says 'Amex has not announced either one' and that the exact 66.7%/60% uplifts look like an unlabelled transfer bonus. No article found after Aug 2026 confirming it is still live in Dec 2026. Since 15 Nov 2026 Amex India keeps Membership Rewards balances per basic card (Live From A Lounge, 9 and 17 Oct 2026), and the Air India launch (8 Dec 2026) already has per-card ratios. This ratio was reported in Aug 2026, before that change, without any per-card split; whether it still applies to every card is not known. Minimum, in the source's words: 1,000 MR per transaction (CardInsider) Transfer time, in the source's words: normally immediate; up to 7 days (CardInsider) About Live From A Lounge: Four sites agree on the ratio. Permanence disputed.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -512,7 +540,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 100,
+        "multiple_of": 100,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -577,7 +611,13 @@
           "shared_with": null,
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 100,
+        "multiple_of": 100,
+        "programme_units": null,
+        "uncertain": false
+      }
     }
   ]
 }

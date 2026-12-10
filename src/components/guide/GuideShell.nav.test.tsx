@@ -15,7 +15,10 @@ describe('site header and footer', () => {
       Guides: '/guides',
       Cards: '/cards',
       Programmes: '/programs',
-      'How we check': '/#how-we-check',
+      Compare: '/compare',
+      Changes: '/changes',
+      Wallet: '/wallet',
+      'How we check': '/how-we-check',
       Privacy: '/privacy',
       Terms: '/terms',
     })

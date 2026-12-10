@@ -2,7 +2,8 @@
 """Build the PointsMax guide data set from the raw research evidence.
 
 Reads  research/evidence/*.json  (evidence, never modified)
-Writes src/data/guide/banks/<bank-slug>.json and src/data/guide/programs.json
+Writes src/data/guide/banks/<bank-slug>.json, src/data/guide/programs.json and
+       src/data/guide/client.json (the slim bundle the browser gets: no evidence)
 
 All judgement calls live in the tables in this file (programme aliases, card
 display names and notes, per-row short-field rewrites, drops).  The script ends
@@ -645,6 +646,264 @@ def add_cap_terms(bank_outputs, errors):
                 else:
                     # The notice keeps today's caps (checked in add_axis_changes).
                     u["cap_terms"] = terms
+
+
+# ---------------------------------------------------------------------------
+# Minimum transfers as numbers
+# ---------------------------------------------------------------------------
+# Every row's `min_transfer` text also gets a structured `min_terms`, read by the
+# calculation engine: the fewest card points one transfer may move, the step the
+# bank moves them in ("in multiples of 2,000"), and the fewest programme units the
+# programme accepts per transfer (Miles & More). Where trackers disagree on the
+# minimum, the higher figure is kept and `uncertain` is set, so a computed transfer
+# never goes below a minimum someone reports. A minimum with a digit that no rule
+# parses fails the build.
+#
+# min_terms = {points, multiple_of, programme_units, uncertain} or None
+
+MIN_UNITS = r"(?:EDGE Miles|EDGE Reward Points|Air Miles|Travel Credits|points)"
+MIN_RULES = [
+    # "900 points, in multiples of 900", "2,000 Travel Credits, in multiples of 2,000"
+    (re.compile(NUM + r" " + MIN_UNITS + r", in multiples of (?P<step>\d{1,3}(?:,\d{2,3})*)"),
+     lambda m: {"points": _amount(m.group("amount")), "multiple_of": _amount(m.group("step"))}),
+    # "500 EDGE Miles", "1,000 Air Miles per transfer", "500 points"
+    (re.compile(NUM + r" " + MIN_UNITS + r"(?: per transfer)?"),
+     lambda m: {"points": _amount(m.group("amount"))}),
+    # "at least 3,000 Miles & More miles per transfer"
+    (re.compile(r"at least " + NUM + r" Miles & More miles per transfer"),
+     lambda m: {"programme_units": _amount(m.group("amount"))}),
+    # "100 or 200 points; trackers disagree": keep the higher figure
+    (re.compile(r"(?P<low>\d{1,3}(?:,\d{2,3})*) or " + NUM + r" points"),
+     lambda m: {"points": max(_amount(m.group("low")), _amount(m.group("amount"))), "uncertain": True}),
+]
+MIN_IGNORED_SEGMENTS = {"trackers disagree"}
+
+
+def parse_min(value):
+    """min_transfer -> (min_terms, error). None when no minimum is stated."""
+    if value is None:
+        return None, None
+    if isinstance(value, (int, float)):
+        return {"points": int(value), "multiple_of": None, "programme_units": None, "uncertain": False}, None
+    out = {"points": None, "multiple_of": None, "programme_units": None, "uncertain": False}
+    for seg in value.split("; "):
+        if seg in MIN_IGNORED_SEGMENTS:
+            continue
+        for rx, fn in MIN_RULES:
+            m = rx.fullmatch(seg)
+            if m:
+                for k, v in fn(m).items():
+                    if k != "uncertain" and out[k] is not None:
+                        return None, f"min_transfer {value!r}: {k} given twice"
+                    out[k] = v
+                break
+        else:
+            if re.search(r"\d", seg):
+                return None, f"min_transfer {value!r}: segment {seg!r} has a number but no rule parses it"
+    if out["points"] is None and out["programme_units"] is None:
+        return None, None
+    if out["multiple_of"] is not None and out["points"] % out["multiple_of"] != 0:
+        return None, f"min_transfer {value!r}: minimum is not a multiple of its step"
+    return out, None
+
+
+# ---------------------------------------------------------------------------
+# The client bundle: what the browser may see
+# ---------------------------------------------------------------------------
+# src/data/guide/client.json is the only data the interface reads. It carries
+# answers, never evidence: no quotes, URLs, source or tracker names, research
+# details, conditions, card notes or bank summaries. Tiers are folded into what
+# the interface shows:
+#   official (not stale)                        -> "confirmed"  (no marker)
+#   official_partial, reported, stale official  -> "reported"   (quiet marker)
+#   disputed, or no stated rate                 -> "unconfirmed" (no numbers)
+# The calculation engine (src/lib/guide/calc/) works on this file alone.
+
+CLIENT_FILE = os.path.join(OUT_DIR, "client.json")
+SITE_FILE = os.path.join(OUT_DIR, "site.json")
+CLIENT_SCHEMA = 1
+CLIENT_ROUTE_KEYS = {"id", "bank", "cards", "programme", "kind", "tier", "ratio", "offer", "group", "caps",
+                     "min", "fee", "time", "change"}
+# Words that must never reach the client bundle's free text (fee, time, notices).
+CLIENT_BANNED = re.compile(r"https?://|PointsMath|CardInsider|Live From A Lounge|Magnify|CardExpert|Book1A|"
+                           r"PickMyCard|CardExpress|\btrackers?\b|\bsources?\b|\bevidence\b|\bquoted?\b", re.I)
+
+
+def client_tier(r):
+    if r["confidence"] == "disputed" or not r.get("ratio_points") or not r.get("ratio_miles"):
+        return "unconfirmed"
+    if r["confidence"] == "official" and not r.get("stale"):
+        return "confirmed"
+    return "reported"
+
+
+def _client_caps(terms):
+    if terms is None:
+        return None
+    return [{"amount": t["amount"], "unit": t["unit"], "counts": t["counts"], "period": t["period"],
+             "per": t["per"], "shared": t["shared"], "sharedWith": t["shared_with"], "group": t["group"]}
+            for t in terms]
+
+
+def _client_min(m):
+    if m is None:
+        return None
+    return {"points": m["points"], "multipleOf": m["multiple_of"], "programmeUnits": m["programme_units"],
+            "uncertain": m["uncertain"]}
+
+
+def _client_text(s):
+    if s is None:
+        return None
+    s = re.sub(r",? per trackers$", "", s)
+    return s
+
+
+def _by_order(items, key, order):
+    rank = {s: i for i, s in enumerate(order or [])}
+    return [x for _, _, x in sorted(((rank.get(key(x), float("inf")), i, x) for i, x in enumerate(items)),
+                                    key=lambda t: (t[0], t[1]))]
+
+
+# Whether a card can be applied for, as a structured flag, so the interface never
+# reads prose. "closed": the bank or reports say it is not open to new applicants
+# (or no longer issued); "invitation": invitation only; "open" otherwise.
+# `availabilityTier` is "reported" when only trackers say so.
+AVAILABILITY_RULES = [
+    (re.compile(r"\b(?:Not open to new applicants|No longer issued)\b", re.I), "closed"),
+    (re.compile(r"\bInvit(?:ation|e) only\b", re.I), "invitation"),
+]
+
+
+def card_availability(card):
+    st = card.get("status")
+    if st and re.search(r"closed to new applicants", st.get("short") or "", re.I):
+        return "closed", "reported" if st["confidence"] == "reported" else "unconfirmed"
+    for rx, value in AVAILABILITY_RULES:
+        if rx.search(card.get("notes") or ""):
+            return value, "confirmed"
+    return "open", "confirmed"
+
+
+def build_client(bank_outputs, programs_out, errors):
+    """The slim bundle the browser gets. Order follows site.json as the site's model does."""
+    with open(SITE_FILE, encoding="utf-8") as fh:
+        site = json.load(fh)
+    art_dir = os.path.join(REPO, "public", "card-art")
+    featured = set(site.get("featured_cards") or [])
+
+    banks = _by_order(sorted(({"slug": d["bank_slug"], "name": d["bank"], "checkedOn": d["checked_on"]}
+                              for d in bank_outputs.values()), key=lambda b: b["name"]),
+                      lambda b: b["slug"], site.get("bank_order"))
+    bank_rank = {b["slug"]: i for i, b in enumerate(banks)}
+
+    cards = []
+    for d in bank_outputs.values():
+        for c in d["cards"]:
+            st = c.get("status")
+            status = None
+            if st:
+                text = re.sub(r"^reported\s+", "", st["short"]).strip()
+                status = {"text": text[:1].upper() + text[1:],
+                          "tier": "reported" if st["confidence"] == "reported" else "unconfirmed"}
+            cards.append({"slug": c["slug"], "name": c["name"], "bank": d["bank_slug"], "pointsName": c["points_name"],
+                          "art": os.path.exists(os.path.join(art_dir, c["slug"] + ".svg")),
+                          "featured": c["slug"] in featured, "status": status,
+                          "availability": card_availability(c)[0], "availabilityTier": card_availability(c)[1]})
+    cards = _by_order(cards, lambda c: c["slug"], site.get("featured_cards"))
+    cards = [c for _, _, c in sorted(((bank_rank.get(c["bank"], 0), i, c) for i, c in enumerate(cards)),
+                                     key=lambda t: (t[0], t[1]))]
+
+    used = set()
+    routes = []
+    for d in bank_outputs.values():
+        changes = {c["id"]: c for c in d.get("upcoming_changes", [])}
+        for i, r in enumerate(d["transfers"]):
+            if r["confidence"] == "unverified":
+                continue
+            used.add(r["program_slug"])
+            tier = client_tier(r)
+            numeric = tier != "unconfirmed"
+            change = None
+            u = r.get("upcoming")
+            if u:
+                has_rate = u.get("ratio_points") is not None
+                change = {"id": u["change_id"], "effective": changes[u["change_id"]]["effective"],
+                          "ratio": [u["ratio_points"], u["ratio_miles"]] if has_rate and numeric else None,
+                          "caps": _client_caps(u.get("cap_terms")) if numeric else None}
+            offer = None
+            if numeric and r.get("offer_ratio_points"):
+                offer = [r["offer_ratio_points"], r["offer_ratio_miles"]]
+            route = {
+                "id": f"{d['bank_slug']}#{i}", "bank": d["bank_slug"], "cards": list(r["card_slugs"]),
+                "programme": r["program_slug"], "kind": r["program_kind"], "tier": tier,
+                "ratio": [r["ratio_points"], r["ratio_miles"]] if numeric else None,
+                "offer": offer, "group": r.get("group"),
+                "caps": _client_caps(r.get("cap_terms")) if numeric else None,
+                "min": _client_min(r.get("min_terms")) if numeric else None,
+                "fee": _client_text(r.get("fee")) if numeric else None,
+                "time": _client_text(r.get("transfer_time")) if numeric else None,
+                "change": change,
+            }
+            for k in ("fee", "time"):
+                if route[k] and CLIENT_BANNED.search(route[k]):
+                    errors.append(f"client {route['id']}: {k} {route[k]!r} reads like evidence")
+            routes.append(route)
+
+    notices = []
+    for d in bank_outputs.values():
+        for n in d.get("card_notices", []):
+            if CLIENT_BANNED.search(n["text"]):
+                errors.append(f"client notice {n['effective']} {n['card_slugs']}: text reads like evidence")
+            notices.append({"effective": n["effective"], "cards": list(n["card_slugs"]), "kind": n["kind"],
+                            "text": n["text"]})
+    notices.sort(key=lambda n: n["effective"])
+
+    programmes = [{"slug": p["slug"], "name": p["name"], "shortName": p["short_name"], "operator": p["operator"],
+                   "kind": p["kind"], "alliance": p["alliance"]}
+                  for p in programs_out if p["slug"] in used]
+    programmes.sort(key=lambda p: re.sub(r"^the\s+", "", p["name"], flags=re.I).lower())
+
+    # Cap terms repeat across hundreds of rows: store each once and refer to it by index.
+    terms, index = [], {}
+
+    def ref(caps):
+        if caps is None:
+            return None
+        out = []
+        for t in caps:
+            key = json.dumps(t, sort_keys=True)
+            if key not in index:
+                index[key] = len(terms)
+                terms.append(t)
+            out.append(index[key])
+        return out
+
+    for r in routes:
+        r["caps"] = ref(r["caps"])
+        if r["change"]:
+            r["change"]["caps"] = ref(r["change"]["caps"])
+    checked = sorted({b["checkedOn"] for b in banks})
+    for r in routes:
+        if set(r) != CLIENT_ROUTE_KEYS:
+            errors.append(f"client {r['id']}: unexpected keys {sorted(set(r) ^ CLIENT_ROUTE_KEYS)}")
+    return {"schema": CLIENT_SCHEMA, "checkedOn": checked[-1] if checked else None, "banks": banks,
+            "cards": cards, "programmes": programmes, "capTerms": terms, "routes": routes, "notices": notices}
+
+
+def write_client(client):
+    with open(CLIENT_FILE, "w", encoding="utf-8") as fh:
+        json.dump(client, fh, ensure_ascii=False, separators=(",", ":"))
+        fh.write("\n")
+
+
+def add_min_terms(bank_outputs, errors):
+    for bank, data in bank_outputs.items():
+        for i, r in enumerate(data["transfers"]):
+            terms, err = parse_min(r.get("min_transfer"))
+            if err:
+                errors.append(f"{bank} row {i} ({r['program_slug']}): {err}")
+            r["min_terms"] = terms
 
 
 # Stale flags for official evidence (reported rows carry their own flag)
@@ -1344,7 +1603,7 @@ CARD_NOTICES = [
      "backed_by": ["Regular Magnus notice (same date) changes rewards, fee and pooling but NOT transfer ratios or limits",
                    "Regular Magnus has no transfer-ratio change (only rewards, a 1 Apr 2027 pooling restriction and a 1 Jul 2027 fee change)"]},
     {"card_slugs": ["axis-magnus"], "effective": "2027-07-01", "kind": "fee",
-     "text": "Axis's Magnus notice changes the annual fee from this date; our evidence does not record the new amount.",
+     "text": "Axis's Magnus notice changes the annual fee from this date; the new amount is not stated on the card page.",
      "source_name": "Axis Magnus card page (links Axis's notice)", "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
      "backed_by": ["a 1 Jul 2027 fee change"]},
 ]
@@ -1419,7 +1678,10 @@ def main():
     apply_conflicts(bank_outputs, all_quotes, errors)
     add_axis_changes(bank_outputs, errors)
     add_cap_terms(bank_outputs, errors)
+    add_min_terms(bank_outputs, errors)
+    client = build_client(bank_outputs, programs_out, errors)
     write_outputs(bank_outputs, programs_out)
+    write_client(client)
     errors = validate(research, all_quotes, bank_outputs, programs_out, dropped, errors)
     report(bank_outputs, programs_out, dropped)
     if errors:

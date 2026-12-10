@@ -1,0 +1,23 @@
+.pm-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  padding: 0 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+  transform: translateY(110%);
+  transition: transform var(--pm-dur-card) var(--pm-ease);
+  pointer-events: none;
+}
+.pm-sticky-bar[data-show='true'] { transform: none; pointer-events: auto; }
+.pm-sticky-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0.55rem 0.55rem 0.55rem 1.1rem;
+  border-radius: var(--pm-r-pill);
+  box-shadow: var(--pm-elev-3), 0 0 0 1px rgb(var(--pm-rule));
+}

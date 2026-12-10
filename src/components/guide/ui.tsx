@@ -135,3 +135,19 @@ export function joinNames(names: string[], max = Number.POSITIVE_INFINITY): stri
   if (shown.length <= 1) return shown.join('')
   return `${shown.slice(0, -1).join(', ')} and ${shown.at(-1)}`
 }
+
+/** "Airlines (12) · Hotels (5)": links to each list on the page, for long pages. */
+export function JumpList({ items, label = 'On this page' }: { items: { href: string; text: string; count: number }[]; label?: string }) {
+  if (items.length < 2) return null
+  return (
+    <nav aria-label={label} className="flex flex-wrap items-center gap-x-1 gap-y-1 border-y border-rule py-2.5">
+      <span className="mr-2 font-text text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-fg-muted">{label}</span>
+      {items.map((i) => (
+        <a key={i.href} href={i.href} className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 font-text text-[0.8125rem] font-semibold text-fg-soft hover:bg-fg/5 hover:text-fg">
+          {i.text}
+          <span className="font-normal tabular-nums text-fg-muted">{i.count}</span>
+        </a>
+      ))}
+    </nav>
+  )
+}

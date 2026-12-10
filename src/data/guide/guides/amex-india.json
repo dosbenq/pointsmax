@@ -1,7 +1,7 @@
 {
   "slug": "amex-india-membership-rewards-partners",
   "title": "Amex India Membership Rewards: where the points go now",
-  "dek": "Amex now keeps points per card, and its newest partner, Air India, pays a different rate on different cards. What we can confirm, and what only trackers report.",
+  "dek": "Amex now keeps points per card, and its newest partner, Air India, pays a different rate on different cards. What the bank confirms, and what is only reported.",
   "category": "Card guide",
   "image": "airport-lounge",
   "order": "best_rate",
@@ -15,7 +15,7 @@
       "card": "amex-india-platinum-travel",
       "program": "marriott-bonvoy",
       "label": "The only rate in Amex's own words",
-      "body": "Amex's offer terms state this Marriott rate, and trackers reported the same rate in August. The terms belong to an expired promotion, and the rate predates points being kept per card, so it is marked Partly confirmed and May be out of date. It is still the strongest Marriott rate we found from any bank."
+      "body": "Amex's offer terms state this Marriott rate, and trackers reported the same rate in August. The terms belong to an expired promotion, and the rate predates points being kept per card, so it is marked Reported. It is still the strongest Marriott rate we found from any bank."
     },
     {
       "card": "amex-india-platinum-travel",
@@ -33,7 +33,7 @@
       "card": "amex-india-platinum-travel",
       "program": "singapore-krisflyer",
       "label": "Reported: a middling airline rate",
-      "body": "KrisFlyer, British Airways, Qatar and Cathay were all reported at the same rate on every card. Several trackers agree, but all of them before the per-card change. Other banks reach all four at bank-confirmed rates at least this good, so Amex is rarely the only way in."
+      "body": "KrisFlyer, British Airways, Qatar and Cathay were all reported at the same rate on every card. The reports all predate the per-card change. Other banks reach all four at bank-confirmed rates at least this good, so Amex is rarely the only way in."
     },
     {
       "card": "amex-india-platinum-charge",

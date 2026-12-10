@@ -1,0 +1,200 @@
+/*
+ * PointsMax v2 design tokens. The contract every page and primitive uses.
+ * Documented in docs/V2_FOUNDATION.md and shown on /kit.
+ *
+ * Two surfaces:
+ *   Paper  reading: warm paper, ink, terracotta
+ *   Night  the instrument: deep warm near-black lit by a dusk gradient
+ * Semantic tokens (--pm-bg, --pm-fg, ...) flip with the surface, so a
+ * primitive written once works on both. Set a surface with
+ * data-surface="paper" | "night" (or the .surface-* classes / <Surface>).
+ * Colours are stored as "R G B" so Tailwind can add alpha: bg-fg/10.
+ */
+
+:root {
+  /* ---- Palette (fixed) ---- */
+  --pm-c-paper: 247 242 234;        /* #F7F2EA */
+  --pm-c-paper-deep: 238 230 216;   /* #EEE6D8 */
+  --pm-c-paper-raised: 252 250 246; /* #FCFAF6 */
+  --pm-c-ink: 30 26 22;             /* #1E1A16 */
+  --pm-c-ink-soft: 70 63 55;        /* #463F37 */
+  --pm-c-ink-muted: 107 98 86;      /* #6B6256: 5.6:1 on paper */
+  --pm-c-terracotta: 161 63 29;     /* #A13F1D */
+  --pm-c-terracotta-deep: 128 48 26;/* #80301A */
+  --pm-c-terracotta-soft: 243 226 214;
+  --pm-c-night: 20 17 14;           /* #14110E */
+  --pm-c-night-deep: 13 11 9;
+  --pm-c-night-raised: 33 28 23;    /* #211C17 */
+  --pm-c-night-line: 52 45 38;
+  --pm-c-chalk: 244 236 224;        /* #F4ECE0: text on night */
+  --pm-c-chalk-soft: 214 203 188;
+  --pm-c-chalk-muted: 168 155 138;  /* 6.8:1 on night */
+  --pm-c-ember: 233 135 94;         /* #E9875E: terracotta lit for night (6.9:1) */
+  --pm-c-amber: 233 184 114;        /* #E9B872 */
+  --pm-c-aubergine: 59 36 51;
+  --pm-c-indigo: 37 42 68;
+  --pm-c-sage: 122 140 112;         /* a quiet second hue for charts */
+  --pm-c-slate: 96 112 134;
+
+  /*
+   * The same palette as plain colours, under the names the art library
+   * (src/components/guide/art) reads. Use the --pm-c-* triplets in our own
+   * CSS (they take alpha: rgb(var(--pm-c-ink) / 0.5)); these are for the art.
+   */
+  --pm-paper: rgb(var(--pm-c-paper));
+  --pm-ink: rgb(var(--pm-c-ink));
+  --pm-terracotta: rgb(var(--pm-c-terracotta));
+  --pm-night: rgb(var(--pm-c-night));
+  --pm-amber: rgb(var(--pm-c-amber));
+  --pm-aubergine: rgb(var(--pm-c-aubergine));
+  --pm-indigo: rgb(var(--pm-c-indigo));
+
+  /* ---- Type ---- */
+  --pm-font-display: var(--font-g-display), Georgia, serif;
+  --pm-font-text: var(--font-g-text), system-ui, sans-serif;
+  /* Numbers are heroes: lining, tabular figures in the display face. */
+  --pm-num: lining-nums tabular-nums;
+
+  /* ---- Space and rhythm ---- */
+  --pm-gutter: clamp(1.25rem, 0.8rem + 2vw, 3rem);
+  --pm-section: clamp(4rem, 2.5rem + 6vw, 8.5rem);
+  --pm-section-tight: clamp(2.5rem, 1.8rem + 3vw, 5rem);
+  --pm-max: 80rem;
+  --pm-measure: 40rem;
+
+  /* ---- Radii ---- */
+  --pm-r-xs: 4px;
+  --pm-r-sm: 8px;
+  --pm-r-md: 14px;
+  --pm-r-lg: 22px;
+  --pm-r-pill: 999px;
+  /* An ID-1 card: 85.6 x 53.98 mm with 3.18 mm corners. */
+  --pm-r-card: 3.7% / 5.9%;
+  --pm-card-aspect: 1.586;
+
+  /* ---- Motion ---- */
+  --pm-ease: cubic-bezier(0.2, 0.7, 0.2, 1);       /* UI: out, decisive */
+  --pm-ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);  /* things that cross the screen */
+  --pm-ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);    /* leaving */
+  /* Physical objects: a damped spring (slight overshoot), sampled. */
+  --pm-spring: linear(0, 0.017, 0.061, 0.124, 0.2, 0.283, 0.369, 0.454, 0.536, 0.613, 0.684, 0.748, 0.805, 0.854, 0.896, 0.931, 0.96, 0.983, 1.001, 1.015, 1.025, 1.032, 1.036, 1.038, 1.038, 1.037, 1.035, 1.033, 1.03, 1.027, 1.023, 1.02, 1.017, 1.014, 1.011, 1.009, 1.007, 1.005, 1.004, 1.002, 1);
+  --pm-spring-soft: linear(0, 0.012, 0.044, 0.089, 0.145, 0.207, 0.272, 0.338, 0.403, 0.466, 0.526, 0.583, 0.635, 0.684, 0.727, 0.767, 0.802, 0.834, 0.861, 0.885, 0.906, 0.924, 0.94, 0.953, 0.964, 0.973, 0.981, 0.987, 0.992, 0.996, 0.999, 1.001, 1.003, 1.005, 1.005, 1.006, 1.006, 1.006, 1.006, 1.006, 1);
+  /* The three speeds (use these): interface, cards and containers, physical objects. */
+  --pm-dur-ui: 150ms;
+  --pm-dur-card: 350ms;
+  --pm-dur-object: 450ms;
+  /* Finer steps, for the few places that need them. Durations scale with the size of what moves. */
+  --pm-dur-1: 120ms; /* colour, opacity of small things */
+  --pm-dur-2: 200ms; /* chips, small lifts */
+  --pm-dur-3: 300ms; /* cards in lists, meters */
+  --pm-dur-4: 420ms; /* panels, passes */
+  --pm-dur-5: 500ms; /* hero objects, page-level */
+  --pm-dur-spring: 560ms;
+  --pm-stagger: 45ms;
+
+  /* ---- Focus ---- */
+  --pm-focus-width: 2px;
+  --pm-focus-offset: 3px;
+
+  /* ---- Dusk light for Night ---- */
+  --pm-dusk:
+    radial-gradient(110% 70% at 85% -10%, rgb(var(--pm-c-amber) / 0.26), transparent 58%),
+    radial-gradient(90% 60% at 15% -5%, rgb(var(--pm-c-terracotta) / 0.38), transparent 62%),
+    radial-gradient(70% 70% at -5% 105%, rgb(var(--pm-c-aubergine) / 0.75), transparent 70%),
+    radial-gradient(70% 60% at 105% 100%, rgb(var(--pm-c-indigo) / 0.6), transparent 70%);
+}
+
+/*
+ * ---- One accent per component ----
+ * Set --accent (an "R G B" triplet) on a component: a card item takes its
+ * bank's accent, a programme item its alliance's (src/lib/guide/accents.ts).
+ * Every tint is derived from it against the current surface, so one value
+ * works on Paper and Night: band 8%, border 18%, text 78%, hover 86%.
+ */
+.pm-accent {
+  --accent: var(--pm-accent);
+  --accent-band: color-mix(in oklab, rgb(var(--accent)) var(--pm-mix-band), rgb(var(--pm-bg)));
+  --accent-border: color-mix(in oklab, rgb(var(--accent)) var(--pm-mix-border), rgb(var(--pm-bg)));
+  --accent-text: color-mix(in oklab, rgb(var(--accent)) var(--pm-mix-text), rgb(var(--pm-fg)));
+  --accent-hover: color-mix(in oklab, rgb(var(--accent)) var(--pm-mix-hover), rgb(var(--pm-fg)));
+  --accent-solid: rgb(var(--accent));
+}
+
+/* ---- Semantic tokens per surface ---- */
+:root,
+[data-surface='paper'],
+.surface-paper {
+  --pm-bg: var(--pm-c-paper);
+  --pm-bg-deep: var(--pm-c-paper-deep);
+  --pm-raised: var(--pm-c-paper-raised);
+  --pm-fg: var(--pm-c-ink);
+  --pm-fg-soft: var(--pm-c-ink-soft);
+  --pm-fg-muted: var(--pm-c-ink-muted);
+  --pm-rule: 221 211 196;
+  --pm-rule-strong: 201 188 168;
+  --pm-accent: var(--pm-c-terracotta);
+  --pm-accent-strong: var(--pm-c-terracotta-deep);
+  --pm-accent-soft: var(--pm-c-terracotta-soft);
+  --pm-focus: var(--pm-c-terracotta);
+  --pm-track: 30 26 22;       /* meter tracks, at low alpha */
+  /* Compare: each side keeps one colour across the whole page. */
+  --pm-side-a: 161 63 29;
+  --pm-side-b: 72 96 128;
+  --pm-side-c: 98 120 86;
+  --pm-shadow-color: 40 25 12;
+  --pm-elev-1: 0 1px 1.5px rgb(var(--pm-shadow-color) / 0.12), 0 4px 10px -6px rgb(var(--pm-shadow-color) / 0.25);
+  --pm-elev-2: 0 1px 2px rgb(var(--pm-shadow-color) / 0.1), 0 12px 24px -12px rgb(var(--pm-shadow-color) / 0.32);
+  --pm-elev-3: 0 2px 3px rgb(var(--pm-shadow-color) / 0.08), 0 22px 44px -18px rgb(var(--pm-shadow-color) / 0.42);
+  --pm-elev-4: 0 3px 6px rgb(var(--pm-shadow-color) / 0.1), 0 40px 80px -28px rgb(var(--pm-shadow-color) / 0.5);
+  --pm-edge: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  /* Accent tint strengths (see .pm-accent): on Paper the accent darkens text; on Night it is lifted towards chalk. */
+  --pm-mix-band: 8%;
+  --pm-mix-border: 18%;
+  --pm-mix-text: 78%;
+  --pm-mix-hover: 86%;
+  color-scheme: light;
+}
+
+[data-surface='night'],
+.surface-night {
+  --pm-bg: var(--pm-c-night);
+  --pm-bg-deep: var(--pm-c-night-deep);
+  --pm-raised: var(--pm-c-night-raised);
+  --pm-fg: var(--pm-c-chalk);
+  --pm-fg-soft: var(--pm-c-chalk-soft);
+  --pm-fg-muted: var(--pm-c-chalk-muted);
+  --pm-rule: 61 53 45;
+  --pm-rule-strong: 92 80 68;
+  --pm-accent: var(--pm-c-ember);
+  --pm-accent-strong: var(--pm-c-amber);
+  --pm-accent-soft: 74 40 26;
+  --pm-focus: var(--pm-c-amber);
+  --pm-track: 244 236 224;
+  --pm-side-a: 233 135 94;
+  --pm-side-b: 140 168 204;
+  --pm-side-c: 156 184 140;
+  --pm-shadow-color: 0 0 0;
+  --pm-elev-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 14px -8px rgb(0 0 0 / 0.6);
+  --pm-elev-2: 0 2px 4px rgb(0 0 0 / 0.35), 0 16px 32px -14px rgb(0 0 0 / 0.7);
+  --pm-elev-3: 0 3px 6px rgb(0 0 0 / 0.35), 0 28px 56px -20px rgb(0 0 0 / 0.75);
+  --pm-elev-4: 0 4px 8px rgb(0 0 0 / 0.4), 0 48px 96px -30px rgb(0 0 0 / 0.85);
+  --pm-edge: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --pm-mix-band: 14%;
+  --pm-mix-border: 32%;
+  --pm-mix-text: 48%;
+  --pm-mix-hover: 40%;
+  color-scheme: dark;
+}
+
+/* A surface paints itself. Night carries the dusk light. */
+[data-surface],
+.surface-paper,
+.surface-night {
+  background-color: rgb(var(--pm-bg));
+  color: rgb(var(--pm-fg));
+}
+[data-surface='night'][data-dusk],
+.surface-night.dusk {
+  background-image: var(--pm-dusk);
+  background-repeat: no-repeat;
+}

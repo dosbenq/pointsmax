@@ -1,0 +1,108 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { allowancesFor, changeDates, stepOf, nextInWallet, readWallet, termsAt, transfer, walletInsights } from './calc'
+import { clientData, data, EXAMPLE_WALLET } from './client-data'
+import { evidenceTokens } from '../../../scripts/evidence-tokens.mjs'
+import { loadGuideModel } from './load'
+import { exampleFor, hasRatio } from './model'
+
+const model = loadGuideModel()
+
+describe('client.json against the full data', () => {
+  it('has every card, in the site order, and every programme with a route', () => {
+    expect(clientData.cards.map((c) => c.slug)).toEqual(model.cards.map((c) => c.slug))
+    expect(new Set(clientData.programmes.map((p) => p.slug))).toEqual(new Set(model.programs.map((p) => p.slug)))
+    expect(clientData.banks.map((b) => b.slug)).toEqual(model.banks.map((b) => b.slug))
+    for (const c of model.cards) expect(data.card(c.slug)?.art).toBe(c.art !== null)
+  })
+
+  it('carries every shown transfer with its rate, folded tier and caps', () => {
+    for (const t of model.transfers) {
+      const r = data.route(t.cardSlug, t.programSlug)
+      expect(r, t.id).toBeDefined()
+      if (!r) continue
+      const tier = !hasRatio(t) ? 'unconfirmed' : t.confidence === 'official' && !t.stale ? 'confirmed' : 'reported'
+      expect(r.tier, t.id).toBe(tier)
+      if (tier === 'unconfirmed') {
+        expect(r.ratio).toBeNull()
+        expect(r.caps).toBeNull()
+        continue
+      }
+      expect(r.ratio, t.id).toEqual([t.ratioPoints, t.ratioMiles])
+      expect(data.capTerms(r.caps), t.id).toEqual(t.capTerms)
+      expect(r.change?.effective ?? null).toBe(t.upcoming?.effective ?? null)
+    }
+    const pairs = new Set(model.transfers.map((t) => `${t.cardSlug}>${t.programSlug}`))
+    expect(clientData.routes.reduce((n, r) => n + r.cards.length, 0)).toBe(pairs.size)
+  })
+
+  it('gives each allowance one amount per card and date', () => {
+    for (const card of clientData.cards) {
+      for (const when of ['today', ...changeDates(data, [card.slug])]) {
+        const seen = new Map<string, number>()
+        for (const route of data.routesForCard(card.slug)) {
+          for (const a of allowancesFor(route, card.slug, termsAt(data, route, when).caps)) {
+            if (seen.has(a.id)) expect(seen.get(a.id), `${card.slug} ${a.id} ${when}`).toBe(a.amount)
+            seen.set(a.id, a.amount)
+          }
+        }
+      }
+    }
+  })
+
+  it('agrees with the old worked examples for one lakh points', () => {
+    let compared = 0
+    for (const t of model.transfers) {
+      if (!hasRatio(t)) continue
+      const r = data.route(t.cardSlug, t.programSlug)
+      if (!r?.ratio || 100_000 % stepOf(r.ratio, r.min) !== 0) continue
+      const ex = exampleFor(t)
+      expect(transfer(data, t.cardSlug, t.programSlug, 100_000).miles, t.id).toBe(ex.out)
+      compared++
+    }
+    expect(compared).toBeGreaterThan(300)
+  })
+})
+
+describe('the engine on real routes', () => {
+  it('Atlas to Aeroplan: one lakh EDGE Miles move only 30,000 a year', () => {
+    const r = transfer(data, 'axis-atlas', 'air-canada-aeroplan', 100_000)
+    expect(r).toMatchObject({ pointsUsed: 30_000, miles: 60_000, tier: 'confirmed' })
+    const later = transfer(data, 'axis-atlas', 'air-canada-aeroplan', 100_000, '2027-01-01')
+    expect(later).toMatchObject({ pointsUsed: 30_000, miles: 15_000, changed: true })
+  })
+
+  it('Infinia draws on one monthly allowance across SmartBuy partners', () => {
+    const r = transfer(data, 'hdfc-infinia', 'air-india-maharaja-club', 200_000)
+    expect(r.pointsUsed).toBe(150_000)
+    expect(r.allowances[0].allowance).toMatchObject({ period: 'month', amount: 150_000 })
+  })
+})
+
+describe('the example wallet', () => {
+  it('uses real cards and reads sensibly', () => {
+    for (const slug of EXAMPLE_WALLET) expect(data.card(slug)).toBeDefined()
+    const ins = walletInsights(data, EXAMPLE_WALLET.map((card) => ({ card })), { today: clientData.checkedOn })
+    const read = readWallet(data, ins)
+    expect(read.headline).not.toMatch(/\d/)
+    expect(read.headline.length).toBeGreaterThan(10)
+    expect(ins.programmes.reached).toBeGreaterThan(20)
+    expect(ins.changes.some((c) => c.card === 'axis-atlas')).toBe(true)
+    for (const s of nextInWallet(ins.gaps)) expect(data.card(s.card)?.availability).not.toBe('closed')
+  })
+})
+
+describe('no evidence in the client bundle', () => {
+  it('contains no source URL, tracker name, quote or research detail', () => {
+    const text = readFileSync(path.join(process.cwd(), 'src', 'data', 'guide', 'client.json'), 'utf8')
+    const tokens = evidenceTokens()
+    expect(tokens.length).toBeGreaterThan(200)
+    const leaks = tokens.filter((t) => text.includes(t))
+    expect(leaks).toEqual([])
+    expect(text).not.toMatch(/https?:\/\//)
+    for (const key of ['source', 'quote', 'details', 'conditions', 'notes', 'summary', 'corroborating', 'dispute', 'url']) {
+      expect(text, key).not.toMatch(new RegExp(`"${key}[a-z_]*"\\s*:`, 'i'))
+    }
+  })
+})

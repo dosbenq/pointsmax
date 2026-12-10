@@ -16,8 +16,8 @@ describe('posthog browser client', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('starts once, through the /ingest proxy, with pageviews on navigation and no session recording', () => {
-    posthog.initPosthogClient()
-    posthog.initPosthogClient()
+    posthog.initPosthogClient({ immediate: true })
+    posthog.initPosthogClient({ immediate: true })
 
     expect(posthogMock.init).toHaveBeenCalledTimes(1)
     expect(posthogMock.init).toHaveBeenCalledWith('phc_test', expect.objectContaining({
@@ -26,6 +26,7 @@ describe('posthog browser client', () => {
       capture_pageview: 'history_change',
       person_profiles: 'identified_only',
       disable_session_recording: true,
+      external_scripts_inject_target: 'head',
     }))
   })
 })

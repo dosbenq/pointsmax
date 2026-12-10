@@ -1,111 +1,88 @@
 import Link from 'next/link'
-import { capAmountText, capPeriodWord, capScopeText, exampleFor, formatDate, formatNumberIN, hasRatio, unitWord } from '@/lib/guide/model'
-import { cn } from './cn'
-import type { GuidePick } from '@/lib/guide/types'
-import { CardArt } from './CardArt'
-import { CardStatusNote, ConfidenceTags, Evidence, OfferNote, RatioFigure, SourceSummary, TransferTerms, UpcomingNote } from './TransferFacts'
-import { Tag } from './ui'
-import type React from 'react'
+import { transfer, type ClientCard, type Route } from '@/lib/guide/calc'
+import { describeRatio, formatDate, formatNumber, periodWord, unitWord } from '@/lib/guide/calc/format'
+import { data, EXAMPLE_POINTS } from '@/lib/guide/client-data'
+import { BoardingPass, PassField } from '../ui/BoardingPass'
+import { CardObject } from '../ui/CardObject'
+import { StatusMark, UnconfirmedNote } from '../ui/StatusMark'
+import { RateFigure, RouteTerms } from './RouteRow'
 
 /** The rank as a display-face numeral in a dark disc. */
 export function RankBadge({ rank }: { rank: number }) {
   return (
-    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-g-ink pt-px font-display text-[1.125rem] leading-none tabular-nums text-g-paper [font-variation-settings:'opsz'_36]">
+    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-fg pt-px font-display text-[1.125rem] leading-none tabular-nums text-bg [font-variation-settings:'opsz'_36]">
       {rank}
     </span>
   )
 }
 
-/** A tiny tracked label over a big figure. */
-function FigureLabel({ children }: { children: React.ReactNode }) {
-  return <p className="mb-2 font-text text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-g-ink-muted">{children}</p>
+export interface PickView {
+  rank: number
+  label: string
+  body: string
+  card: ClientCard
+  route: Route
+  best: boolean
 }
 
-/**
- * "50,000 miles from 1,00,000 Reward Points": big serif numeral, small sans unit,
- * tiny label above. When the row's cap allows less than one lakh in a year or
- * month, the figure is what the cap allows, and the line under it says which cap.
- */
-export function ExampleFigure({ pick }: { pick: Pick<GuidePick, 'card' | 'transfer'> }) {
-  // Disputed rows never get a worked example.
-  if (!hasRatio(pick.transfer)) return null
-  const t = pick.transfer
-  const ex = exampleFor(t)
-  const reported = t.confidence === 'reported'
-  const label = reported
-    ? 'If the reported rate holds'
-    : t.upcoming && t.upcoming.ratioPoints !== null
-      ? `Before ${formatDate(t.upcoming.effective)}`
-      : ex.cap
-        ? `Most ${capPeriodWord(ex.cap.period)}, within the cap`
-        : `From ${formatNumberIN(ex.points)} points`
+/** What one lakh points becomes on this pick, within its caps: the figure for a pass's stub. */
+export function PickFigure({ pick }: { pick: PickView }) {
+  const r = transfer(data, pick.card.slug, pick.route.programme, EXAMPLE_POINTS)
+  if (r.status !== 'ok') return <p className="text-[0.875rem] text-fg-soft">No figure</p>
+  const lim = r.limits.find((l) => l.kind === 'allowance')
+  const a = lim && lim.kind === 'allowance' ? r.allowances.find((x) => x.allowance.id === lim.allowanceId)?.allowance : undefined
   return (
     <div>
-      <FigureLabel>{label}</FigureLabel>
-      <p className="flex flex-wrap items-baseline gap-x-2">
-        <span className={cn('font-display text-g-figure tabular-nums', reported ? 'font-light text-g-ink-soft' : 'text-g-ink')}>{formatNumberIN(ex.out)}</span>
-        <span className="font-text text-g-small font-medium text-g-ink-soft">{unitWord(t.programKind, ex.out)}</span>
-      </p>
-      <p className="mt-2 font-text text-[0.8125rem] text-g-ink-muted">
-        {ex.cap ? (
-          <>{t.program}, from {capAmountText(ex.cap, pick.card.pointsName).replace(/^Up to/, 'up to')}: {capScopeText(ex.cap).replace(/^(?!Group )./, (c) => c.toLowerCase())}</>
-        ) : (
-          <>
-            {t.program}, from {formatNumberIN(ex.points)} {pick.card.pointsName}
-            {t.capTerms === null ? <>, before caps, minimums and fees</> : t.capTerms.length === 0 ? <>; no maximum stated</> : <>, within the cap</>}
-          </>
-        )}
-      </p>
+      <p className="pm-label">{a ? `Most ${periodWord(a.period)}` : `From ${formatNumber(EXAMPLE_POINTS)}`}</p>
+      <p className="mt-1.5"><span className="pm-num text-num-md">{formatNumber(r.miles)}</span> <span className="text-[0.8125rem] text-fg-soft">{unitWord(pick.route.kind, r.miles)}</span></p>
+      <p className="mt-1 text-[0.75rem] text-fg-muted">{a ? `from ${formatNumber(r.pointsUsed)} ${pick.card.pointsName}, the cap` : `from ${formatNumber(r.pointsUsed)} ${pick.card.pointsName}`}</p>
     </div>
   )
 }
 
-/** One ranked pick in a guide: label, the key facts, the verdict, then the terms and the source. */
-export function PickBlock({ pick, heading = 'card', showStatus = true }: { pick: GuidePick; heading?: 'card' | 'program'; /** Off in a one-card guide, which states the card's status once above the picks. */ showStatus?: boolean }) {
-  const { card, transfer } = pick
-  const cardLink = <Link href={`/cards/${card.slug}`} className="underline decoration-g-rule-strong underline-offset-4 hover:text-g-accent">{card.name}</Link>
-  const programLink = <Link href={`/programs/${transfer.programSlug}`} className="underline decoration-g-rule-strong underline-offset-4 hover:text-g-accent">{transfer.program}</Link>
+/** One ranked pick in a guide, as a boarding pass: card to programme, the rate, the terms; the figure on the stub. */
+export function PickBlock({ pick, heading = 'card' }: { pick: PickView; heading?: 'card' | 'program' }) {
+  const { card, route } = pick
+  const programme = data.programme(route.programme)
+  const numbered = route.tier !== 'unconfirmed'
   return (
-    <article id={`pick-${pick.rank}`} className="scroll-mt-24 border-t border-g-ink">
-      <div className="-mx-4 flex flex-wrap items-center gap-3 bg-g-paper-deep px-4 py-3 sm:mx-0">
-        <RankBadge rank={pick.rank} />
-        <p className="font-text text-g-eyebrow font-semibold uppercase text-g-accent">{pick.label}</p>
-        {pick.bestRatio ? <Tag tone="accent">Best rate in this guide</Tag> : null}
-        <ConfidenceTags transfer={transfer} />
-      </div>
-
-      <div className="mt-5 flex items-start justify-between gap-6">
-        <div className="min-w-0">
-          <h3 className="font-display text-g-h2 font-normal text-g-ink [font-variation-settings:'opsz'_96]">
-            {heading === 'program' ? (
-              <Link href={`/programs/${transfer.programSlug}`} className="hover:text-g-accent-deep">{transfer.program}</Link>
-            ) : (
-              <Link href={`/cards/${card.slug}`} className="hover:text-g-accent-deep">{card.name}</Link>
-            )}
-          </h3>
-          <p className="mt-2 font-text text-g-small text-g-ink-muted">
-            {heading === 'program' ? <>From {cardLink}, {card.bank}</> : <>{card.bank} <span aria-hidden className="mx-1">→</span>{programLink}</>}
-          </p>
+    <div id={`pick-${pick.rank}`} className="scroll-mt-24">
+      <BoardingPass
+        tone={pick.best ? 'ember' : 'paper'}
+        header={
+          <>
+            <RankBadge rank={pick.rank} />
+            <p className="pm-label text-accent">{pick.label}</p>
+            {pick.best ? <span className="pm-label rounded-full bg-accent/10 px-2.5 py-1 text-accent">Best rate in this guide</span> : null}
+            <StatusMark tier={route.tier} />
+          </>
+        }
+        stub={numbered ? <PickFigure pick={pick} /> : undefined}
+      >
+        <div className="flex items-start justify-between gap-6">
+          <div className="min-w-0">
+            <h3 className="font-display text-g-h2 font-normal text-fg [font-variation-settings:'opsz'_96]">
+              {heading === 'program'
+                ? <Link href={`/programs/${route.programme}`} className="hover:text-accent">{programme?.name}</Link>
+                : <Link href={`/cards/${card.slug}`} className="hover:text-accent">{card.name}</Link>}
+            </h3>
+            <p className="mt-2 text-[0.875rem] text-fg-muted">
+              {heading === 'program'
+                ? <>From <Link href={`/cards/${card.slug}`} className="underline decoration-rule-strong underline-offset-4 hover:text-accent">{card.name}</Link></>
+                : <>To <Link href={`/programs/${route.programme}`} className="underline decoration-rule-strong underline-offset-4 hover:text-accent">{programme?.name}</Link></>}
+            </p>
+          </div>
+          <CardObject card={card} size="sm" />
         </div>
-        <CardArt card={card} size="md" className="w-16 sm:w-24" />
-      </div>
-      {showStatus ? <CardStatusNote card={card} className="mt-4" /> : null}
-
-      <div className={cn('mt-6 grid gap-6 border-y border-g-rule py-6 sm:gap-10', hasRatio(transfer) && 'grid-cols-2')}>
-        <ExampleFigure pick={pick} />
-        <RatioFigure transfer={transfer} pointsName={card.pointsName} />
-      </div>
-      {/* An announced change sits right under today's figures, so the two are read together. */}
-      <UpcomingNote transfer={transfer} pointsName={card.pointsName} className="mt-4" />
-
-      <p className="mt-6 font-text text-g-body text-g-ink-soft">{pick.body}</p>
-
-      <div className="mt-6 space-y-4">
-        <TransferTerms transfer={transfer} />
-        <OfferNote transfer={transfer} pointsName={card.pointsName} />
-        <SourceSummary transfer={transfer} />
-        <Evidence transfer={transfer} cardSlugs={[card.slug]} />
-      </div>
-    </article>
+        {numbered && route.ratio ? (
+          <div className="mt-5 grid gap-6 border-t border-rule pt-5 sm:grid-cols-[auto_1fr] sm:items-end">
+            <PassField label="Rate"><RateFigure route={route} className="text-num-md" /></PassField>
+            <p className="text-[0.875rem] text-fg-soft">{describeRatio(route.ratio, card.pointsName, route.kind)}{route.change ? <span className="text-accent">. Changes from {formatDate(route.change.effective)}</span> : null}.</p>
+          </div>
+        ) : <UnconfirmedNote className="mt-5" />}
+        <p className="mt-5 text-g-body text-fg-soft">{pick.body}</p>
+        <div className="mt-5 border-t border-rule pt-5"><RouteTerms route={route} card={card} /></div>
+      </BoardingPass>
+    </div>
   )
 }

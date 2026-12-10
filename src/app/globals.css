@@ -1,24 +1,18 @@
+@import '../styles/tokens.css';
+@import '../styles/base.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Colours, type scale and fonts live in tailwind.config.ts (the g-* tokens). Light theme only. */
+/*
+ * Tokens: src/styles/tokens.css (CSS variables for both surfaces and motion),
+ * exposed to Tailwind in tailwind.config.ts. Base behaviour (focus, reduced
+ * motion, view transitions): src/styles/base.css. See docs/V2_FOUNDATION.md.
+ */
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light;
-}
-
-*:focus-visible {
-  outline: 2px solid #A13F1D;
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }

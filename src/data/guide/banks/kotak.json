@@ -57,7 +57,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -82,7 +88,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -118,7 +130,13 @@
           "shared_with": "all partners on the card account",
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -143,7 +161,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -168,7 +192,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -193,7 +223,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -229,7 +265,13 @@
           "shared_with": "all partners on the card account",
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -254,7 +296,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -279,7 +327,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -352,7 +406,8 @@
           }
         ]
       },
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -388,7 +443,13 @@
           "shared_with": "all partners on the card account",
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -413,7 +474,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -438,7 +505,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -463,7 +536,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -488,7 +567,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -513,7 +598,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -549,7 +640,13 @@
           "shared_with": "all partners on the card account",
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -574,7 +671,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -599,7 +702,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -624,7 +733,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -660,7 +775,13 @@
           "shared_with": "all partners on the card account",
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -685,7 +806,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -710,7 +837,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -735,7 +868,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -771,7 +910,13 @@
           "shared_with": "all partners on the card account",
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -796,7 +941,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -821,7 +972,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -846,7 +1003,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -882,7 +1045,13 @@
           "shared_with": "all partners on the card account",
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -907,7 +1076,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -932,7 +1107,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -957,7 +1138,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -993,7 +1180,13 @@
           "shared_with": "all partners on the card account",
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1018,7 +1211,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1043,7 +1242,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 1000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1068,7 +1273,13 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     }
   ]
 }

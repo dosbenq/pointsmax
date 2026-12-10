@@ -7,7 +7,7 @@
   "order": "best_rate",
   "intro": [
     "SBI Card and Kotak get less attention than Axis and HDFC, but both do something HDFC and Amex do not: they publish their partner tables on their own sites. Every pick below is confirmed on a bank page.",
-    "SBI Card's MILES, MILES PRIME and MILES ELITE all use one table of Travel Credits, with no maximum stated. Transfers go in fixed multiples, only to the primary cardholder's own account, and can take weeks. For some partners SBI prints a ratio without saying which way it runs; trackers read those as Travel Credits first, and we mark them Partly confirmed.",
+    "SBI Card's MILES, MILES PRIME and MILES ELITE all use one table of Travel Credits, with no maximum stated. Transfers go in fixed multiples, only to the primary cardholder's own account, and can take weeks. For some partners SBI prints a ratio without saying which way it runs; trackers read those as Travel Credits first, and we mark them Reported.",
     "Kotak's Air, Air+, Air+ Prime and Solitaire cards each have their own table of Air Miles, moved in the Kotak app. Only Kotak Air has a yearly cap. Kotak publishes no transfer time or fee, and says the app's list can differ from its tables."
   ],
   "picks": [
@@ -44,8 +44,8 @@
     {
       "card": "sbi-card-miles-elite",
       "program": "turkish-miles-smiles",
-      "label": "Partly confirmed: which way does it run?",
-      "body": "For Turkish, United, Emirates, JAL and several others, SBI's table gives a ratio without saying which side is the Travel Credits. Trackers read it as Travel Credits first, which makes these weaker than SBI's other airline rates. We show the trackers' reading, marked Partly confirmed, until SBI says otherwise."
+      "label": "Reported: which way does it run?",
+      "body": "For Turkish, United, Emirates, JAL and several others, SBI's table gives a ratio without saying which side is the Travel Credits. Trackers read it as Travel Credits first, which makes these weaker than SBI's other airline rates. We show that reading, marked Reported, until SBI says otherwise."
     },
     {
       "card": "kotak-air",
@@ -55,6 +55,6 @@
     }
   ],
   "outro": [
-    "SBI also lists Orchid Rewards, but prints the ratio in a form we cannot read, so we show that route as Sources disagree, with no rate. The older Air India SBI cards, no longer issued, convert to Maharaja Points by phone at a rate SBI does not state."
+    "SBI also lists Orchid Rewards, but prints the ratio in a form we cannot read, so we show that route as Unconfirmed, with no rate. The older Air India SBI cards, no longer issued, convert to Maharaja Points by phone at a rate SBI does not state."
   ]
 }

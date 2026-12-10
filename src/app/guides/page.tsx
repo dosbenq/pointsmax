@@ -11,7 +11,7 @@ export const dynamic = 'force-static'
 export function generateMetadata() {
   return guideMetadata({
     title: 'Guides | PointsMax',
-    description: 'Guides to what Indian credit card points can book, each answering one question with ranked, sourced picks.',
+    description: 'Guides to what Indian credit card points can book, each answering one question with ranked picks.',
     path: '/guides',
     sample: getGuideModel().hasSample,
   })
@@ -26,7 +26,7 @@ export default function GuidesIndexPage() {
         image={GUIDE_IMAGES['airport-lounge']}
         eyebrow="Guides"
         title="One question, one answer"
-        intro="Each guide ranks the cards that answer it, shows what one lakh points becomes, and links the bank page behind every number."
+        intro="Each guide ranks the cards that answer it and shows what one lakh points becomes within the caps."
       />
       <Wrap className="mt-12 md:mt-16">
         {lead ? <GuideCard guide={lead} variant="feature" priority /> : <p className="font-text text-g-body text-g-ink-soft">No guides yet.</p>}

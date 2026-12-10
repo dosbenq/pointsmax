@@ -4,8 +4,8 @@ import Link from 'next/link'
 import { useId, useMemo, useState } from 'react'
 import type { GuideImage } from '@/lib/guide/images'
 import { Photo } from './Photo'
-import { TierTag } from './TierTag'
-import type { RateTier } from '@/lib/guide/model'
+import type { Tier } from '@/lib/guide/calc'
+import { StatusMark } from '../ui/StatusMark'
 
 export interface ProgramEntry {
   slug: string
@@ -13,17 +13,16 @@ export interface ProgramEntry {
   operator: string
   alliance: string | null
   kind: 'airline' | 'hotel'
-  aliases: string[]
   cards: number
   banks: number
-  /** "best confirmed rate 1 : 4", "best reported rate 2 : 1" or "sources disagree on the rate". */
+  /** "best rate 1 : 4", or "no confirmed rate". */
   best: string
-  bestTier: RateTier | null
+  bestTier: Tier | null
   image: GuideImage
 }
 
 function matches(p: ProgramEntry, q: string) {
-  const hay = [p.name, p.operator, p.alliance ?? '', ...p.aliases].join(' ').toLowerCase()
+  const hay = [p.name, p.operator, p.alliance ?? ''].join(' ').toLowerCase()
   return q.split(/\s+/).every((word) => hay.includes(word))
 }
 
@@ -35,7 +34,7 @@ function ProgramLine({ program }: { program: ProgramEntry }) {
         <span className="block font-display text-[1.1875rem] leading-snug text-g-ink group-hover:text-g-accent-deep">{program.name}</span>
         <span className="mt-0.5 block font-text text-[0.8125rem] text-g-ink-muted">
           {program.cards} {program.cards === 1 ? 'card' : 'cards'} from {program.banks} {program.banks === 1 ? 'bank' : 'banks'} · {program.best}
-          {program.bestTier ? <TierTag tier={program.bestTier} /> : null}
+          {' '}<StatusMark tier={program.bestTier} compact />
         </span>
       </span>
       <span aria-hidden className="font-text text-g-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-g-accent">→</span>

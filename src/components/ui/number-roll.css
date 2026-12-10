@@ -1,0 +1,49 @@
+/* NumberRoll: each digit is a 0-9 strip in a one-digit window, moved by transform. */
+.pm-roll {
+  display: inline-flex;
+  position: relative;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.pm-roll[style*='--chars'] {
+  min-width: calc(var(--chars) * 0.6em);
+}
+.pm-roll[data-align='end'] { justify-content: flex-end; }
+
+.pm-roll__digits {
+  display: inline-flex;
+  line-height: 1.08;
+}
+.pm-roll__col {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  /* The drum: digits fade at the window's edges as they pass. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  transition: opacity var(--pm-dur-3) var(--pm-ease), transform var(--pm-dur-4) var(--pm-spring);
+}
+@starting-style {
+  /* A new leading digit slides in rather than popping. */
+  .pm-roll__col { opacity: 0; transform: translateY(0.35em); }
+}
+.pm-roll__sizer { visibility: hidden; }
+.pm-roll__strip {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  transform: translate3d(0, calc(var(--d, 0) * -10%), 0);
+  transition: transform var(--pm-dur-5) var(--pm-spring-soft);
+  /* The leftmost digits settle last: the roll reads right to left. */
+  transition-delay: calc(var(--i, 0) * 28ms);
+  will-change: transform;
+}
+.pm-roll__sep { display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-roll__strip, .pm-roll__col { transition: none !important; }
+}

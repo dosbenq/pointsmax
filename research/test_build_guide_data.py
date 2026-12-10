@@ -165,5 +165,55 @@ class Conflicts(unittest.TestCase):
             self.assertIn(part, text)
 
 
+class MinimumParsing(unittest.TestCase):
+    def test_plain_minimums(self):
+        self.assertEqual(b.parse_min("500 EDGE Miles")[0]["points"], 500)
+        self.assertEqual(b.parse_min("1,000 Air Miles per transfer")[0]["points"], 1000)
+        self.assertEqual(b.parse_min(None), (None, None))
+
+    def test_multiples(self):
+        m, err = b.parse_min("2,000 Travel Credits, in multiples of 2,000")
+        self.assertIsNone(err)
+        self.assertEqual((m["points"], m["multiple_of"]), (2000, 2000))
+        m, _ = b.parse_min("800 points, in multiples of 400")
+        self.assertEqual((m["points"], m["multiple_of"]), (800, 400))
+
+    def test_programme_minimum(self):
+        m, _ = b.parse_min("300 EDGE Reward Points; at least 3,000 Miles & More miles per transfer")
+        self.assertEqual((m["points"], m["programme_units"]), (300, 3000))
+
+    def test_disagreement_keeps_the_higher_figure(self):
+        m, _ = b.parse_min("100 or 300 points; trackers disagree")
+        self.assertEqual((m["points"], m["uncertain"]), (300, True))
+
+    def test_unparsed_number_fails(self):
+        m, err = b.parse_min("5 lakh points a fortnight")
+        self.assertIsNone(m)
+        self.assertIn("no rule parses it", err)
+
+
+class ClientBundle(unittest.TestCase):
+    def test_availability(self):
+        self.assertEqual(b.card_availability({"status": {"short": "reported closed to new applicants", "confidence": "reported"}}),
+                         ("closed", "reported"))
+        self.assertEqual(b.card_availability({"notes": "Not open to new applicants. Card page: 1.0 airmile per point."}), ("closed", "confirmed"))
+        self.assertEqual(b.card_availability({"notes": "Invite only. Something else."}), ("invitation", "confirmed"))
+        self.assertEqual(b.card_availability({"notes": "Shares its ratio column with Axis Reserve."}), ("open", "confirmed"))
+
+    def test_tiers(self):
+        self.assertEqual(b.client_tier({"confidence": "official", "ratio_points": 1, "ratio_miles": 2}), "confirmed")
+        self.assertEqual(b.client_tier({"confidence": "official", "stale": True, "ratio_points": 1, "ratio_miles": 2}), "reported")
+        self.assertEqual(b.client_tier({"confidence": "official_partial", "ratio_points": 1, "ratio_miles": 2}), "reported")
+        self.assertEqual(b.client_tier({"confidence": "reported", "ratio_points": 1, "ratio_miles": 2}), "reported")
+        self.assertEqual(b.client_tier({"confidence": "disputed", "ratio_points": 1, "ratio_miles": 2}), "unconfirmed")
+        self.assertEqual(b.client_tier({"confidence": "reported", "ratio_points": None, "ratio_miles": None}), "unconfirmed")
+
+    def test_banned_words(self):
+        self.assertTrue(b.CLIENT_BANNED.search("A few hours, per PointsMath"))
+        self.assertTrue(b.CLIENT_BANNED.search("see https://example.com"))
+        self.assertFalse(b.CLIENT_BANNED.search("Up to 1 working day"))
+        self.assertEqual(b._client_text("A few hours to about 4 days, per trackers"), "A few hours to about 4 days")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

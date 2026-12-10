@@ -228,7 +228,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -266,7 +267,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio). Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -302,7 +304,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -327,7 +330,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -370,7 +374,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -402,7 +407,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -438,7 +444,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -463,7 +470,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -536,7 +544,13 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 200,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": true
+      }
     },
     {
       "card_slugs": [
@@ -599,7 +613,13 @@
       ],
       "stale": false,
       "details": "Ratio agreed by every site read (6 independent-ish articles, 2025-2026). Minimum transfer DISAGREES: CardInsider (1 Mar 2025) says 'A minimum of 100 Reward Points are required for transfers, and it can only be done in multiples of 100s'; Magnify (27 Jan 2026, newer) gives a minimum of 200 for Infinia Metal/DCB. Transfer time: PointsMath (28 Feb 2025) said 'credited ... within 48-96 hours' then updated 'The points transfer took around 2 hours'; PointsMath (15 Aug 2026) says 'it took a few hours'; Magnify says HDFC transfers to Air India take about 4 days. Air India partnership added Feb 2025. Official (Infinia T&C 12c): Infinia SmartBuy redemptions for flights, hotels and airmiles capped at 1,50,000 RP per calendar month. No official miles cap found for Diners Club Black. Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. Transfer time, in the source's words: Reported: a few hours in PointsMath's own tests (Feb 2025, Aug 2026); 48-96 hours stated window; Magnify says ~4 days. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants. Magnify is a gift-card app that sells its own Air India transfer route (Mag Miles) and its articles promote that; its 27 Jan 2026 article mentions September 2026 events, so it was edited after the date shown. Magnify's 2 May 2026 Points Fest article contradicts itself by using 'HDFC Rewards (1:1)' in a worked example.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": {
+        "points": 200,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": true
+      }
     },
     {
       "card_slugs": [
@@ -660,7 +680,13 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": {
+        "points": 300,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": true
+      }
     },
     {
       "card_slugs": [
@@ -685,7 +711,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -710,7 +737,8 @@
       "corroborating_sources": [],
       "stale": true,
       "details": "The official HDFC card page names Air India, but the text is clearly stale (it also lists Jet Airways, which no longer operates), and Air India's own HDFC page could not be loaded (HTTP 502). Minimum, cap and timing are not stated. Fee, in the source's words: Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)')",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -753,7 +781,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -785,7 +814,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio). Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -821,7 +851,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -846,7 +877,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -901,7 +933,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -939,7 +972,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. HDFC's own Infinia terms give the same 2:1. Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. Transfer time, in the source's words: within 24 hours (Magnify, Jan 2026) About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -982,7 +1016,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1007,7 +1042,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1050,7 +1086,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1082,7 +1119,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1125,7 +1163,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1150,7 +1189,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1193,7 +1233,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1225,7 +1266,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio). Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1261,7 +1303,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1286,7 +1329,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1335,7 +1379,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1373,7 +1418,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio). Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1416,7 +1462,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1441,7 +1488,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1484,7 +1532,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1516,7 +1565,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio). Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1559,7 +1609,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1584,7 +1635,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1623,7 +1675,8 @@
       ],
       "stale": false,
       "details": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. Infinia Metal and Diners Black Metal are not named in this table. The form adds: '* Please note for Regalia Gold, Diners Black/Diners Black Metal, and Infinia/Infinia Metal customers, more miles transfer partners are available on smartbuy.' The Diners Club Miles page also says 'Airmiles conversion | 1.0 airmile'. the form states 100RP = 100 AirMiles. Fee, in the source's words: None for Infinia and Diners Black (None for this card: the form says 'Redemption fee is not Applicable for Infinia, Infinia (Metal Edition), Diners Black, Diners Black (Metal Edition), Biz Black, Biz Black (Metal Edition), PhonePe HDFC Bank Ultimo Credit Card, and PhonePe HDFC Bank Uno Credit Card holders'); Diners Clubmiles: Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)') Transfer time, in the source's words: Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.' PointsMath gives the same ratio. PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. HDFC's redemption form (NetBanking route) gives the same 100 points = 100 miles for Infinia and Diners Club Black. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio). Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. Transfer time, in the source's words: 2-3 days (PointsMath, Aug 2026: transfers are immediate in most cases except Air India and Singapore Airlines) About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1659,7 +1712,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1684,7 +1738,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1716,7 +1771,8 @@
       ],
       "stale": true,
       "details": "The Live From A Lounge 'wallet' post (23 Mar 2026) confirms a KrisFlyer transfer exists for Biz Black but gives no ratio. HDFC's official redemption form says the Rs 99 fee is waived for Biz Black. About PointsMath: Only source with a ratio is over 12 months old (Sep 2025).",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1743,7 +1799,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. The Regalia page agrees as a ceiling ('Airmiles conversion | up to 0.5 airmiles'). The Diners Premium page agrees ('0.50 AirMile') and names Singapore Airlines. Fee, in the source's words: Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)') Transfer time, in the source's words: Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1768,7 +1825,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. Infinia Metal and Diners Black Metal are not named in this table. The form adds: '* Please note for Regalia Gold, Diners Black/Diners Black Metal, and Infinia/Infinia Metal customers, more miles transfer partners are available on smartbuy.' The Diners Club Miles page also says 'Airmiles conversion | 1.0 airmile'. the form states 100RP = 100 AirMiles. Fee, in the source's words: None for Infinia and Diners Black (None for this card: the form says 'Redemption fee is not Applicable for Infinia, Infinia (Metal Edition), Diners Black, Diners Black (Metal Edition), Biz Black, Biz Black (Metal Edition), PhonePe HDFC Bank Ultimo Credit Card, and PhonePe HDFC Bank Uno Credit Card holders'); Diners Clubmiles: Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)') Transfer time, in the source's words: Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1795,7 +1853,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. The card pages say 0.30 instead: Diners Rewardz '(1 Reward Point = 0.30 AirMile)' and '*AirMile Partners: Jet Airways (JPMiles) or Singapore Airlines (KrisFlyer Miles).' Regalia First 'Up to 0.3 Airmiles'. Millennia '3. Airmiles = ₹0.30'. Both are recorded here; 333:100 is not rounded to 0.3. Fee, in the source's words: Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)') Transfer time, in the source's words: Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1820,7 +1879,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. Conflict: the Superia card page (https://www.hdfc.bank.in/credit-cards/superia-credit-card) says '1 Reward Point = 0.7 AirMiles' and 'Redeem Reward Points for AirMiles with 20+ international airlines via KrisFlyer by Singapore Airlines.' 0.7 per point and 667RP = 100 (about 0.15 per point) cannot both be right. Check with HDFC before transferring. Fee, in the source's words: Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)') Transfer time, in the source's words: Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1845,7 +1905,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. Conflict: the Superia card page (https://www.hdfc.bank.in/credit-cards/superia-credit-card) says '1 Reward Point = 0.7 AirMiles' and 'Redeem Reward Points for AirMiles with 20+ international airlines via KrisFlyer by Singapore Airlines.' 0.7 per point and 667RP = 100 (about 0.15 per point) cannot both be right. Check with HDFC before transferring. Fee, in the source's words: Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)') Transfer time, in the source's words: Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1871,7 +1932,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. Visually re-checked on 2026-12-10 by rendering page 2 of the PDF to an image. The table row reads 'Moneyback/Solitaire/Business Moneyback/Business Corporate Moneyback | 400RP = 100 AirMiles', and 'Times Platinum | 500RP = 100 AirMiles' is a separate row, so 400:100 is correct for Moneyback/Solitaire. Fee, in the source's words: Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)') Transfer time, in the source's words: Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1897,7 +1959,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Form T&C: '(h) The qualification of redemption is subject to the accrual of minimum mileage points and duration as specified by the respective airline.' '(k) Rewards redemption once done cannot be cancelled.' The form's Air Miles section has the column 'Preferred Airline (Kris Flyer)' and 'Fill for Kris Flyer Air mile Only Frequent Flyer Membership Number'; it does not name any other airline, so the programme is read as KrisFlyer but the table itself just says 'AirMiles'. This is the paper/NetBanking path, not the SmartBuy partner list. Fee, in the source's words: Rs. 99 + applicable taxes handling fee per redemption (form: 'I authorize you to debit my card account with a Fee of Rs.99/- (plus applicable taxes) towards handling charges for all goods and services towards the above redemption (Applicable for Products/Vouchers/Airmiles)') Transfer time, in the source's words: Form T&C (j): 'Please allow the particular airline a period of 5-7 working days to confirm the conversion of reward Points to Air Miles.'",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1922,7 +1985,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Applies only to Diners Privilege cards issued before 15 June 2023, per PointsMath. PointsMath's wording ('Only two partners [Singapore]') is garbled; it names only KrisFlyer. HDFC's own pages show no Diners Privilege airmiles option. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants. Only one source reports this.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1965,7 +2029,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -1997,7 +2062,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio). Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. Transfer time, in the source's words: within 24 hours (CardInsider, Aug 2024) About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2033,7 +2099,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2058,7 +2125,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2094,7 +2162,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2119,7 +2188,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. Only one source (PointsMath) found for this ratio. Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2155,7 +2225,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2180,7 +2251,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2229,7 +2301,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2267,7 +2340,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio). Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2310,7 +2384,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2335,7 +2410,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2390,7 +2466,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2428,7 +2505,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. HDFC's own Infinia terms give the same 2:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio). Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2464,7 +2542,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2489,7 +2568,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2532,7 +2612,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2564,7 +2645,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio). Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2600,7 +2682,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2625,7 +2708,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2668,7 +2752,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2700,7 +2785,8 @@
       ],
       "stale": false,
       "details": "PointsMath table row (columns: '[For Infinia & DCB]' then '[For Regalia Gold]'); this row uses the [For Infinia & DCB] column. PointsMath's 100:33 is shown here as 3:1. Corroborating sources are older than 12 months (the 2023-2024 articles predate later changes but agree on this ratio). Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2736,7 +2822,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2761,7 +2848,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2816,7 +2904,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2854,7 +2943,8 @@
       ],
       "stale": false,
       "details": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Infinia & DCB] column. HDFC's own Infinia terms give the same 2:1. Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2897,7 +2987,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2922,7 +3013,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2965,7 +3057,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -2997,7 +3090,8 @@
       ],
       "stale": false,
       "details": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Infinia & DCB] column. CardInsider (Aug 2024): transfers within 48-96 working hours. Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. Transfer time, in the source's words: 48-96 working hours (CardInsider, Aug 2024) About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3033,7 +3127,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3058,7 +3153,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3101,7 +3197,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3133,7 +3230,8 @@
       ],
       "stale": false,
       "details": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Infinia & DCB] column. Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3169,7 +3267,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3194,7 +3293,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3315,7 +3415,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3426,7 +3527,8 @@
           }
         ]
       },
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3547,7 +3649,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3644,7 +3747,8 @@
           }
         ]
       },
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3680,7 +3784,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3705,7 +3810,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Infinia & DCB] column. Only one source (PointsMath) found for this ratio. Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3741,7 +3847,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3766,7 +3873,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3809,7 +3917,8 @@
           "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3841,7 +3950,8 @@
       ],
       "stale": false,
       "details": "PointsMath hotel table (columns: '[For Infinia & DCB]' then '[For Biz Black & Regalia Gold]'); this row uses the [For Infinia & DCB] column. Cap, in the source's words: Infinia: 1,50,000 RP/month across flights, hotels and airmiles (official). DCB: none found. About PointsMath: PointsMath is a one-author blog (Dharmesh) that reports first-hand transfers; the table is undated per row and gives no link to the SmartBuy page. It is the only full per-partner table found that is less than 12 months old. Its Infinia/DCB column header reads '[For Infinia & DCB]'; it does not name the Metal variants.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3877,7 +3987,8 @@
           "shared_with": "all SmartBuy airline and hotel partners",
           "group": null
         }
-      ]
+      ],
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -3902,7 +4013,8 @@
       "corroborating_sources": [],
       "stale": false,
       "details": "Live From A Lounge lists the ratios as group headings ('2:1 Transfer Ratio' / '3:1 Transfer Ratio') over a list of 22 programme names; it cites a reader's screenshot (via @rhoeshan) and says transfers are hosted on SmartBuy. Added 'earlier this week' (late July 2026). The tiering matches PointsMath's Regalia Gold column, but no second site covering BizPower was found. About Live From A Lounge: Single source. Live From A Lounge is a long-running named-editor site (Ajay Awtaney) and usually quotes bank notices or screenshots; here it relies on a reader screenshot, not an HDFC notice.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     }
   ]
 }

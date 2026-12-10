@@ -111,7 +111,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -157,7 +163,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -203,7 +215,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -241,7 +259,13 @@
       ],
       "stale": false,
       "details": "Direction stated in words by Live From A Lounge ('5 Reward Points = 1 AI Point') and Magnify ('0.2 Maharaja Club points per Aurum point'). Magnify minimum 500. Minimum, in the source's words: 500 Aurum points (Magnify)",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": {
+        "points": 500,
+        "multiple_of": null,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -287,7 +311,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -333,7 +363,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -398,7 +434,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -463,7 +505,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -528,7 +576,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -574,7 +628,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -639,7 +699,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -685,7 +751,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -731,7 +803,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -777,7 +855,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -842,7 +926,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -907,7 +997,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -953,7 +1049,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1024,7 +1126,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1089,7 +1197,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1135,7 +1249,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1200,7 +1320,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1246,7 +1372,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1292,7 +1424,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1351,7 +1489,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     },
     {
       "card_slugs": [
@@ -1397,7 +1541,13 @@
           }
         ]
       },
-      "cap_terms": []
+      "cap_terms": [],
+      "min_terms": {
+        "points": 2000,
+        "multiple_of": 2000,
+        "programme_units": null,
+        "uncertain": false
+      }
     }
   ]
 }

@@ -74,7 +74,8 @@
       ],
       "stale": false,
       "details": "All sites agree. Min transfer: Magnify says 1 point; no other site gives one. A 'minimum 2,000 points' figure seen elsewhere was not found on any page we read. Irreversibility, own-account-only and the 5-working-day credit mentioned elsewhere were also not found on any page we read. Not ICICI-specific: Magnify (2 May 2026) says base transfers 'usually lands within 2 working days from most banks, with Air India's official SLA being up to 15 days', and that conversion is triggered from the partner side ('ICICI iMobile'). Transfer time, in the source's words: unknown for ICICI; see conditions. About CardInsider: CardInsider's card page (updated 17 Sep 2026) is a card-review page, not a news report; it gives no link to ICICI or Air India. Magnify is a gift-card app that sells its own Air India route (Mag Miles); the article is dated 27 Jan 2026 but mentions September 2026 events, so it was edited after that date. It gives 'MIN TRANSFER 1' for both ICICI cards.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     },
     {
       "card_slugs": [
@@ -112,7 +113,8 @@
       ],
       "stale": false,
       "details": "Two sites name Times Black at 1:1. CardExpert says only '1:1 on few cards' without naming Times Black. The 2025 lists (Live From A Lounge, PointsMath) name only Emeralde Private Metal at 1:1 and do not mention Times Black. Live From A Lounge (23 Mar 2026) says it is waiting 'until their house is in order on the ICICI Bank Emeralde Private Metal and the Times Black', with no ratio. Not ICICI-specific: Magnify (2 May 2026) says base transfers 'usually lands within 2 working days from most banks, with Air India's official SLA being up to 15 days', and that conversion is triggered from the partner side ('ICICI iMobile'). Transfer time, in the source's words: unknown for ICICI; see conditions. About Magnify: Magnify is a gift-card app that sells its own Air India route (Mag Miles); the article is dated 27 Jan 2026 but mentions September 2026 events, so it was edited after that date. It gives 'MIN TRANSFER 1' for both ICICI cards.",
-      "cap_terms": null
+      "cap_terms": null,
+      "min_terms": null
     }
   ]
 }

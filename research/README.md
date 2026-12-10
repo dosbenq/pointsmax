@@ -49,6 +49,19 @@ the source says "No maximum". A cap text with a digit that no rule parses fails 
 build. The site uses these for worked examples: when a yearly or monthly cap allows
 less than the example amount, the example shows what the cap allows.
 
+## Minimums as numbers, and the client bundle
+
+Each row's `min_transfer` text also gets `min_terms` (`points`, `multiple_of`,
+`programme_units`, `uncertain`), parsed by explicit rules (`MIN_RULES`); where trackers
+disagree the higher figure is kept. A minimum with a digit that no rule parses fails the build.
+
+The build then writes `src/data/guide/client.json`, the only data the browser gets: cards
+(with a structured `availability`), programmes, deduplicated cap terms, routes with folded
+tiers (confirmed, reported, unconfirmed), minimums, fees, transfer times and announced
+changes. It carries no quotes, URLs, source or tracker names, details, conditions, card notes
+or bank summaries, and the build fails if its text reads like evidence. See
+`docs/V2_FOUNDATION.md`.
+
 ## Re-running the build
 
 ```

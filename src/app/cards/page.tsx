@@ -12,7 +12,7 @@ export const dynamic = 'force-static'
 export function generateMetadata() {
   return guideMetadata({
     title: 'Cards | PointsMax',
-    description: 'Indian credit cards whose points transfer to airline and hotel programmes, grouped by bank, with the rate and source for each transfer.',
+    description: 'Indian credit cards whose points transfer to airline and hotel programmes, grouped by bank, with the rate and caps for each transfer.',
     path: '/cards',
     sample: getGuideModel().hasSample,
   })
@@ -26,10 +26,10 @@ export default function CardsIndexPage() {
         image={GUIDE_IMAGES['wing-above-clouds']}
         eyebrow="Cards"
         title="Find your card"
-        intro="Pick the card you hold to see every airline and hotel programme its points move to, the rate for each, and where that rate comes from."
+        intro="Pick the card you hold to see every airline and hotel programme its points move to, the rate for each, and what your points become within the caps."
       />
       <Wrap className="mt-12 md:mt-16">
-        <CardFinder banks={bankEntries(model)} />
+        <CardFinder banks={bankEntries()} />
       </Wrap>
     </GuideShell>
   )

@@ -23,9 +23,68 @@ const config: Config = {
         'g-body': ['1.0625rem', { lineHeight: '1.7' }],
         'g-small': ['0.875rem', { lineHeight: '1.55' }],
         'g-eyebrow': ['0.75rem', { lineHeight: '1.2', letterSpacing: '0.14em' }],
+        // v2: numbers as heroes, and the tracked label.
+        'num-hero': ['clamp(3.75rem, 1.6rem + 8.4vw, 8.5rem)', { lineHeight: '0.92', letterSpacing: '-0.035em' }],
+        'num-xl': ['clamp(2.75rem, 1.6rem + 4.2vw, 5rem)', { lineHeight: '0.95', letterSpacing: '-0.03em' }],
+        'num-lg': ['clamp(2rem, 1.4rem + 2.2vw, 3.25rem)', { lineHeight: '1', letterSpacing: '-0.025em' }],
+        'num-md': ['1.75rem', { lineHeight: '1', letterSpacing: '-0.02em' }],
+        'num-sm': ['1.25rem', { lineHeight: '1.1', letterSpacing: '-0.01em' }],
+        label: ['0.6875rem', { lineHeight: '1.2', letterSpacing: '0.16em' }],
       },
-      // Warm paper, ink, one terracotta accent.
+      spacing: {
+        section: 'var(--pm-section)',
+        'section-tight': 'var(--pm-section-tight)',
+        gutter: 'var(--pm-gutter)',
+      },
+      maxWidth: { page: 'var(--pm-max)', measure: 'var(--pm-measure)' },
+      borderRadius: { card: 'var(--pm-r-card)', pass: 'var(--pm-r-lg)' },
+      boxShadow: {
+        'elev-1': 'var(--pm-elev-1)',
+        'elev-2': 'var(--pm-elev-2)',
+        'elev-3': 'var(--pm-elev-3)',
+        'elev-4': 'var(--pm-elev-4)',
+        edge: 'var(--pm-edge)',
+      },
+      transitionTimingFunction: { pm: 'var(--pm-ease)', 'pm-in-out': 'var(--pm-ease-in-out)', spring: 'var(--pm-spring)' },
+      transitionDuration: { ui: '150ms', card: '350ms', object: '450ms', 1: '120ms', 2: '200ms', 3: '300ms', 4: '420ms', 5: '500ms' },
+      aspectRatio: { card: '1.586' },
+      // v2 semantic colours: they follow the surface (Paper or Night). See src/styles/tokens.css.
       colors: {
+        bg: { DEFAULT: 'rgb(var(--pm-bg) / <alpha-value>)', deep: 'rgb(var(--pm-bg-deep) / <alpha-value>)' },
+        raised: 'rgb(var(--pm-raised) / <alpha-value>)',
+        // Per-component accent tints (set --accent with accentStyle(); add class pm-accent).
+        'acc-band': 'var(--accent-band)',
+        'acc-border': 'var(--accent-border)',
+        'acc-text': 'var(--accent-text)',
+        'acc-solid': 'var(--accent-solid)',
+        fg: {
+          DEFAULT: 'rgb(var(--pm-fg) / <alpha-value>)',
+          soft: 'rgb(var(--pm-fg-soft) / <alpha-value>)',
+          muted: 'rgb(var(--pm-fg-muted) / <alpha-value>)',
+        },
+        rule: { DEFAULT: 'rgb(var(--pm-rule) / <alpha-value>)', strong: 'rgb(var(--pm-rule-strong) / <alpha-value>)' },
+        accent: {
+          DEFAULT: 'rgb(var(--pm-accent) / <alpha-value>)',
+          strong: 'rgb(var(--pm-accent-strong) / <alpha-value>)',
+          soft: 'rgb(var(--pm-accent-soft) / <alpha-value>)',
+        },
+        // Fixed palette, for the rare place a colour must not follow the surface.
+        pm: {
+          paper: 'rgb(var(--pm-c-paper) / <alpha-value>)',
+          'paper-deep': 'rgb(var(--pm-c-paper-deep) / <alpha-value>)',
+          ink: 'rgb(var(--pm-c-ink) / <alpha-value>)',
+          night: 'rgb(var(--pm-c-night) / <alpha-value>)',
+          'night-raised': 'rgb(var(--pm-c-night-raised) / <alpha-value>)',
+          chalk: 'rgb(var(--pm-c-chalk) / <alpha-value>)',
+          terracotta: 'rgb(var(--pm-c-terracotta) / <alpha-value>)',
+          ember: 'rgb(var(--pm-c-ember) / <alpha-value>)',
+          amber: 'rgb(var(--pm-c-amber) / <alpha-value>)',
+          aubergine: 'rgb(var(--pm-c-aubergine) / <alpha-value>)',
+          indigo: 'rgb(var(--pm-c-indigo) / <alpha-value>)',
+          sage: 'rgb(var(--pm-c-sage) / <alpha-value>)',
+          slate: 'rgb(var(--pm-c-slate) / <alpha-value>)',
+        },
+        // v1 names, kept while the feature agents move pages over.
         g: {
           paper: '#F7F2EA',
           'paper-deep': '#EEE6D8',

@@ -1,0 +1,29 @@
+.pm-flight {
+  display: grid;
+  grid-template-columns: auto minmax(4rem, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.pm-flight__end { min-width: 0; }
+.pm-flight__arc { position: relative; min-width: 0; align-self: center; }
+.pm-flight__arc svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pm-flight__path {
+  fill: none;
+  stroke: rgb(var(--pm-fg) / 0.42);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  animation: pm-flight-dash 1.6s linear infinite;
+  animation-play-state: paused;
+}
+.pm-flight:hover .pm-flight__path { animation-play-state: running; }
+.pm-flight__pin { fill: rgb(var(--pm-bg)); stroke: rgb(var(--pm-fg) / 0.5); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.pm-flight__marker { offset-distance: 100%; offset-rotate: auto; }
+.pm-flight__dot { fill: rgb(var(--pm-accent)); }
+.pm-flight__glow { fill: rgb(var(--pm-accent) / 0.22); }
+.pm-flight__art { position: absolute; inset: 0; pointer-events: none; }
+.pm-flight__label { position: absolute; left: 0; right: 0; bottom: -0.25rem; text-align: center; font-size: 0.75rem; color: rgb(var(--pm-fg-muted)); font-variant-numeric: tabular-nums; }
+@keyframes pm-flight-dash { to { stroke-dashoffset: -16; } }
+@media (prefers-reduced-motion: reduce) { .pm-flight__path { animation: none; } }

@@ -424,7 +424,8 @@ export function parseGuideFile(file: string, data: unknown, imageKeys: readonly 
   const prose = (where: string, value: unknown) => {
     const text = requireString(file, where, value)
     // {{date:<change-id>}} is filled from the data, so its digits do not count.
-    if (DIGIT.test(text.replace(DATE_TOKEN, ''))) {
+    // Tokens ({{date:...}}, {{miles:...}}: see calc/prose.ts) are filled from the data, so their digits do not count.
+    if (DIGIT.test(text.replace(/\{\{[^}]*\}\}/g, ''))) {
       fail(file, `${where} contains a number. Numbers must come from the bank data, not the prose.`)
     }
     return text

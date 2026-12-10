@@ -1,0 +1,25 @@
+// The calculation engine. The only place the site computes a number.
+// Pure TypeScript: every function takes the data index explicitly, so it runs
+// the same on the server (prerendered default state) and in the browser.
+// The real data index is in ../client-data.ts.
+
+export * from './types'
+export { ClientDataError, createIndex, parseClientData, type DataIndex } from './data'
+export {
+  addToLedger, allocate, allowancesFor, allowancesForCard, changeApplies, changeDates, milesFor, roomInPoints, roomLeft, stepOf, termsAt, transfer,
+  type Allocation, type CardAllowance, type Send, type TermsAt, type TransferOptions,
+} from './transfer'
+export { pointsNeeded, reachTarget, type Need, type ReachOptions } from './reverse'
+export {
+  ALLIANCES, POOR_RATE, THIN_SHARE, allianceOf, allocateWallet, cleanHoldings, findGaps, nextInWallet, planGoals, walletInsights, walletReach,
+  type AllianceCoverage, type AllianceName, type CardRoute, type ChangeSoon, type Contribution, type Filler, type Gap, type Goal, type GoalPlan,
+  type GoalResult, type Holding, type InsightOptions, type ProgrammeReach, type Suggestion, type WalletInsights, type WalletSend,
+} from './wallet'
+export { COVERED_SHARE, HEAVY_RATIO, SUGGESTION_LABEL, bankShortName, readWallet, suggestionReason, traits, withArticle, type Trait, type WalletRead } from './read'
+export * from './format'
+export { MIN_MODEST, MIN_SMALL, TIME_FAST_DAYS, TIME_FEW_DAYS, TIME_WEEK_DAYS, capPills, maxDays, minimumPills, timePill, type Pill } from './labels'
+export {
+  OVERLAP_CLOSE, OVERLAP_NEAR, OVERLAP_PARTIAL, bankStats, cardFaq, faqJsonLd, overlap, programmeStats, similarCards,
+  type BankStats, type Faq, type Overlap, type ProgrammeStats,
+} from './relations'
+export { PROSE_TOKEN, ProseError, fillProse, hasLooseDigits } from './prose'

@@ -4,7 +4,7 @@ import type { GuideModel } from '@/lib/guide/types'
 
 type Entry = MetadataRoute.Sitemap[number]
 
-/** Every page of the site: home, the three indexes, each guide, card and programme, privacy and terms. */
+/** Every indexable page: home, the indexes, wallet, changes, how we check, each guide, card and programme, privacy and terms. /compare (holding) and /kit are not listed. */
 export function buildSitemap(model: GuideModel, origin: string): MetadataRoute.Sitemap {
   const at = (path: string, lastChecked: string | null, priority: number): Entry => ({
     url: `${origin}${path}`,
@@ -18,6 +18,9 @@ export function buildSitemap(model: GuideModel, origin: string): MetadataRoute.S
     at('/guides', newest, 0.9),
     at('/cards', newest, 0.9),
     at('/programs', newest, 0.9),
+    at('/wallet', newest, 0.8),
+    at('/changes', newest, 0.8),
+    at('/how-we-check', newest, 0.4),
     ...model.guides.map((g) => at(`/guides/${g.slug}`, g.checkedOn, 0.8)),
     ...model.cards.map((c) => at(`/cards/${c.slug}`, c.checkedOn, 0.7)),
     ...model.programs.map((p) => at(`/programs/${p.slug}`, latestDate(transfersForProgram(model, p.slug).map((t) => t.checkedOn)), 0.7)),

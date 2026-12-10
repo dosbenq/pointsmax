@@ -1,63 +1,53 @@
 'use client'
 
-import Link from 'next/link'
+import { TransitionLink } from '../ui/view-transitions'
 import { useId, useMemo, useState } from 'react'
-import { CardArt } from './CardArt'
+import type { ClientCard, Tier } from '@/lib/guide/calc'
+import { CardObject } from '../ui/CardObject'
+import { StatusMark } from '../ui/StatusMark'
 import { cn } from './cn'
-import { TierTag } from './TierTag'
 import { Eyebrow } from './ui'
-import type { RateTier } from '@/lib/guide/model'
 
 export interface CardEntry {
-  slug: string
-  name: string
-  bank: string
-  bankSlug: string
-  /** Card illustration under /public, if we have one. */
-  art: string | null
-  featured: boolean
+  card: ClientCard
   programmes: number
-  /** "best confirmed rate 1 : 2", "best partly confirmed rate 1 : 1", "best reported rate 5 : 2" or null. */
+  /** "best rate 1 : 2" or null. */
   best: string | null
-  /** The tier of that best rate, shown as a tag beside it. */
-  bestTier: RateTier | null
-  /** Short reason for cards with no programmes. */
-  none: string | null
+  bestTier: Tier | null
   /** "rates change 1 Jan 2027" when the bank has announced a change. */
   change: string | null
-  /** Availability reported by sources, not the bank: "reported closed to new applicants". */
+  /** "Closed to new applicants" (with its tier) when sources say so. */
   status: string | null
+  statusTier: Tier | null
 }
 
 export interface BankEntry {
   slug: string
   name: string
-  summary: string
-  checked: string
   cards: CardEntry[]
 }
 
 function matches(card: CardEntry, q: string) {
-  const hay = `${card.name} ${card.bank}`.toLowerCase()
+  const hay = `${card.card.name} ${card.card.bank} ${card.card.pointsName}`.toLowerCase()
   return q.split(/\s+/).every((word) => hay.includes(word))
 }
 
 function CardLine({ card, big }: { card: CardEntry; big: boolean }) {
   return (
-    <Link href={`/cards/${card.slug}`} className={cn('group flex items-center gap-4', big ? 'min-h-[5rem] py-3.5' : 'min-h-12 py-2.5')}>
-      {big ? <CardArt card={card} size="sm" /> : null}
+    <TransitionLink href={`/cards/${card.card.slug}`} className={cn('pm-co-host group flex items-center gap-4', big ? 'min-h-[5rem] py-3.5' : 'min-h-12 py-2.5')}>
+      {big ? <CardObject card={card.card} size="sm" transitionName /> : null}
       <span className="min-w-0 flex-1">
-        <span className={cn('block text-g-ink group-hover:text-g-accent-deep', big ? 'font-display text-[1.1875rem] leading-snug' : 'font-text text-[0.9375rem] font-medium')}>{card.name}</span>
+        <span className={cn('block text-g-ink group-hover:text-g-accent-deep', big ? 'font-display text-[1.1875rem] leading-snug' : 'font-text text-[0.9375rem] font-medium')}>{card.card.name}</span>
         <span className="mt-0.5 block font-text text-[0.8125rem] text-g-ink-muted">
           {card.programmes > 0 ? `${card.programmes} ${card.programmes === 1 ? 'programme' : 'programmes'}` : 'No transfers found'}
           {card.best ? <> · {card.best}</> : null}
-          {card.bestTier ? <TierTag tier={card.bestTier} /> : null}
-          {card.change ? <span className="text-g-accent-deep"> · {card.change}</span> : null}
-          {card.status ? <span> · {card.status}</span> : null}
+          {' '}<StatusMark tier={card.bestTier} compact />
+          {card.change ? <span className="text-accent"> · {card.change}</span> : null}
+          {card.status ? <span> · {card.status} <StatusMark tier={card.statusTier} compact /></span> : null}
         </span>
       </span>
       <span aria-hidden className="font-text text-g-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-g-accent">→</span>
-    </Link>
+    </TransitionLink>
   )
 }
 
@@ -107,8 +97,8 @@ export function CardFinder({ banks }: { banks: BankEntry[] }) {
 
       <div className="mt-10 space-y-16 md:mt-12 md:space-y-20">
         {filtered.map((bank) => {
-          const lead = q ? bank.cards : bank.cards.filter((c) => c.featured)
-          const rest = q ? [] : bank.cards.filter((c) => !c.featured)
+          const lead = q ? bank.cards : bank.cards.filter((c) => c.card.featured)
+          const rest = q ? [] : bank.cards.filter((c) => !c.card.featured)
           // A bank with few cards shows them all at full size.
           const allBig = !q && bank.cards.length <= 4
           return (
@@ -116,15 +106,14 @@ export function CardFinder({ banks }: { banks: BankEntry[] }) {
               <div className="grid gap-4 border-t border-g-ink pt-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-12">
                 <div>
                   <h2 id={`${bank.slug}-h`} className="font-display text-g-h2 text-g-ink">{bank.name}</h2>
-                  <p className="mt-2 font-text text-[0.8125rem] text-g-ink-muted">
-                    {bank.cards.length} {bank.cards.length === 1 ? 'card' : 'cards'} · checked {bank.checked}
+                  <p className="mt-2 font-text text-[0.8125rem] text-fg-muted">
+                    {bank.cards.length} {bank.cards.length === 1 ? 'card' : 'cards'}
                   </p>
                 </div>
-                {!q ? <p className="font-text text-g-small text-g-ink-soft">{bank.summary}</p> : null}
               </div>
               <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
                 {(allBig ? bank.cards : lead).map((c) => (
-                  <li key={c.slug} className="border-b border-g-rule"><CardLine card={c} big /></li>
+                  <li key={c.card.slug} className="border-b border-rule"><CardLine card={c} big /></li>
                 ))}
               </ul>
               {!allBig && rest.length > 0 ? (
@@ -132,7 +121,7 @@ export function CardFinder({ banks }: { banks: BankEntry[] }) {
                   <Eyebrow>More {bank.name.replace(/ (Bank|Mahindra Bank)$/, '')} cards</Eyebrow>
                   <ul className="mt-2 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
                     {rest.map((c) => (
-                      <li key={c.slug} className="border-b border-g-rule"><CardLine card={c} big={false} /></li>
+                      <li key={c.card.slug} className="border-b border-rule"><CardLine card={c} big={false} /></li>
                     ))}
                   </ul>
                 </div>

@@ -1,0 +1,247 @@
+/*
+ * CardObject: a card as a physical object. Structure (CardObject.tsx):
+ *
+ *   .pm-co             size, perspective; never moves (layout is stable)
+ *   ├ .pm-co__shadow   contact shadow on the surface below; shrinks as the card lifts
+ *   └ .pm-co__body     the card: lift, tilt and flip (transform only)
+ *     ├ .pm-co__front  illustration, then .pm-co__glare (light that follows the pointer)
+ *     └ .pm-co__back   the back face (custom content or our default back)
+ *
+ * Pointer position arrives as --px/--py (0..1) and tilt as --rx/--ry (deg),
+ * written by CardObject on animation frames. Everything that animates is a
+ * transform or an opacity.
+ */
+
+.pm-co {
+  --w: 9rem;
+  --rx: 0deg;
+  --ry: 0deg;
+  --px: 0.5;
+  --py: 0.35;
+  --lift: 0;
+  --flip: 0deg;
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 1.586;
+  flex: none;
+  perspective: var(--persp, calc(var(--w) * 4.5));
+  -webkit-tap-highlight-color: transparent;
+}
+.pm-co[data-size='xs'] { --w: 3.5rem; }
+.pm-co[data-size='sm'] { --w: 5.5rem; }
+.pm-co[data-size='md'] { --w: 9.5rem; }
+.pm-co[data-size='lg'] { --w: clamp(13rem, 9rem + 14vw, 17rem); }
+.pm-co[data-size='hero'] { --w: clamp(16.5rem, 8rem + 34vw, 27rem); }
+.pm-co[data-size='fill'] { --w: 100%; --persp: 40rem; }
+
+.pm-co[data-tilt='on'] { touch-action: pan-y; cursor: grab; }
+.pm-co[data-tracking='on'] { cursor: grabbing; }
+
+/* ---- The card ---- */
+.pm-co__body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  border-radius: var(--pm-r-card);
+  transform:
+    translate3d(0, calc(var(--lift) * -6%), 0)
+    scale(calc(1 + var(--lift) * 0.04))
+    rotateX(var(--rx))
+    rotateY(calc(var(--ry) + var(--flip)));
+  transition: transform var(--pm-dur-spring) var(--pm-spring);
+  will-change: transform;
+}
+/* While a pointer drives it, follow closely (smoothed, not sprung). */
+.pm-co[data-tracking='on'] .pm-co__body {
+  transition: transform 90ms linear;
+}
+.pm-co[data-flipped='true'] { --flip: 180deg; }
+
+.pm-co__front,
+.pm-co__back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  isolation: isolate;
+  background: #2a231d;
+  /* A lit top edge and a dark lower bevel: the card has a thickness. */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(0 0 0 / 0.35),
+    0 0 0 0.5px rgb(0 0 0 / 0.25);
+}
+.pm-co__front { container-type: inline-size; }
+.pm-co__back { transform: rotateY(180deg); }
+
+/* ---- Light ---- */
+/* A soft highlight that follows the pointer: a big gradient moved by transform. */
+.pm-co__glare {
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.1) 18%, transparent 42%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transform: translate3d(calc((var(--px) - 0.5) * 50%), calc((var(--py) - 0.5) * 50%), 0);
+  transition: opacity var(--pm-dur-3) var(--pm-ease);
+}
+/* A specular band, like light across a laminated surface. */
+.pm-co__sheen {
+  position: absolute;
+  inset: -30% -80%;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.2) 49%, rgb(255 255 255 / 0.05) 53%, transparent 60%);
+  opacity: 0;
+  transform: translate3d(calc((var(--px) - 0.5) * -60%), 0, 0);
+  transition: opacity var(--pm-dur-3) var(--pm-ease);
+}
+.pm-co[data-active='on'] .pm-co__glare,
+.pm-co[data-active='on'] .pm-co__sheen,
+.pm-co[data-lifted='true'] .pm-co__sheen { opacity: 1; }
+
+/* ---- Contact shadow ---- */
+.pm-co__shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -7%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--pm-shadow-color, 40 25 12) / 0.42), rgb(var(--pm-shadow-color, 40 25 12) / 0.16) 55%, transparent);
+  filter: blur(calc(var(--w) * 0.035));
+  transform: translate3d(calc(var(--ry) * -0.4%), 0, 0) scale(calc(1 - var(--lift) * 0.12), calc(1 - var(--lift) * 0.2));
+  opacity: calc(1 - var(--lift) * 0.35);
+  transition: transform var(--pm-dur-spring) var(--pm-spring), opacity var(--pm-dur-4) var(--pm-ease);
+  pointer-events: none;
+}
+/* A tight, dark contact line right under the card. */
+.pm-co__shadow::after {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 0;
+  height: 28%;
+  border-radius: 50%;
+  background: rgb(var(--pm-shadow-color, 40 25 12) / 0.35);
+  filter: blur(2px);
+  opacity: calc(1 - var(--lift) * 0.8);
+  transition: opacity var(--pm-dur-3) var(--pm-ease);
+}
+[data-surface='night'] .pm-co__shadow,
+.surface-night .pm-co__shadow { --pm-shadow-color: 0 0 0; }
+.pm-co[data-shadow='off'] .pm-co__shadow { display: none; }
+
+/* ---- Lift: from props, from hover, from focus in a host ---- */
+.pm-co[data-lifted='true'] { --lift: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .pm-co[data-tilt='on']:hover,
+  .pm-co-host:hover .pm-co { --lift: 1; }
+}
+.pm-co-host:focus-visible .pm-co,
+.pm-co-host:has(:focus-visible) .pm-co { --lift: 1; }
+@media (hover: none) {
+  .pm-co-host:active .pm-co { --lift: 0.6; }
+}
+
+/* ---- Default back ---- */
+.pm-co__back-default {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / 0.1), transparent 55%),
+    linear-gradient(140deg, var(--pm-t0, #4a3e33), var(--pm-t1, #2a231d) 55%, var(--pm-t2, #15110e));
+  color: rgb(255 255 255 / 0.82);
+}
+.pm-co__stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11%;
+  height: 17%;
+  background: linear-gradient(180deg, #121010, #232020 60%, #0b0a0a);
+}
+.pm-co__panel {
+  position: absolute;
+  left: 7%;
+  top: 38%;
+  width: 58%;
+  height: 13%;
+  border-radius: 2px;
+  background: repeating-linear-gradient(-12deg, #efe6d6 0 3px, #e3d7c3 3px 6px);
+  opacity: 0.9;
+}
+.pm-co__back-content {
+  position: absolute;
+  inset: 56% 7% 8% 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  container-type: inline-size;
+  font-family: var(--pm-font-text);
+}
+
+/* ---- Reduced motion: no tilt, no travel; light and shadow still respond ---- */
+@media (prefers-reduced-motion: reduce) {
+  .pm-co { --rx: 0deg !important; --ry: 0deg !important; }
+  .pm-co__body { transform: rotateY(var(--flip)) !important; transition: none !important; }
+  .pm-co__glare { transform: none; }
+}
+.pm-co[data-size='fill'] .pm-co__shadow { filter: blur(5px); }
+
+/* ---- Cast shadow: light from the upper right, so it falls left and down, tinted by the surface (--pm-cast) ---- */
+.pm-co__cast {
+  position: absolute;
+  inset: 4% 3%;
+  border-radius: var(--pm-r-card);
+  background: rgb(var(--pm-cast, 40 25 12) / 0.26);
+  filter: blur(calc(var(--w) * 0.045));
+  transform: translate3d(calc(-3% - var(--lift) * 3%), calc(6% + var(--lift) * 7%), 0) scale(calc(0.98 - var(--lift) * 0.02));
+  opacity: calc(1 - var(--lift) * 0.3);
+  transition: transform var(--pm-dur-spring) var(--pm-spring), opacity var(--pm-dur-4) var(--pm-ease);
+  pointer-events: none;
+}
+[data-surface='night'] .pm-co__cast { --pm-cast: 0 0 0; }
+.pm-co[data-shadow='off'] .pm-co__cast { display: none; }
+.pm-co[data-size='fill'] .pm-co__cast { filter: blur(6px); }
+
+/* ---- Name tab: rises above the card, outside it, so nothing can clip it ---- */
+.pm-co__tab {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  z-index: 6;
+  max-width: calc(var(--w) * 1.1);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--pm-r-sm);
+  background: rgb(var(--pm-raised));
+  color: rgb(var(--pm-fg));
+  box-shadow: var(--pm-elev-2), 0 0 0 1px rgb(var(--pm-rule));
+  font-family: var(--pm-font-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-50%, 4px, 0);
+  transition: opacity var(--pm-dur-2) var(--pm-ease), transform var(--pm-dur-2) var(--pm-ease);
+}
+.pm-co[data-lifted='true'] .pm-co__tab,
+.pm-co-host:focus-visible .pm-co__tab,
+.pm-co-host:has(:focus-visible) .pm-co__tab { opacity: 1; transform: translate3d(-50%, 0, 0); }
+@media (hover: hover) and (pointer: fine) {
+  .pm-co:hover .pm-co__tab,
+  .pm-co-host:hover .pm-co__tab { opacity: 1; transform: translate3d(-50%, 0, 0); }
+}
