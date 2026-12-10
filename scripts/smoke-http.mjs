@@ -25,11 +25,15 @@ const PAGES = {
   '/terms': { title: 'Terms', h1: /^Terms$/ },
   '/wallet': { title: 'wallet', h1: /./ },
   '/changes': { title: 'changes', h1: /./ },
+  '/compare': { title: 'Compare', h1: /./ },
   '/how-we-check': { title: 'How we check', h1: /./ },
 }
 
-// Pages that exist but are not in the sitemap (holding or internal).
-const UNLISTED = ['/compare', '/kit']
+// Pages that exist but are not in the sitemap (internal, noindex).
+const UNLISTED = ['/kit']
+
+// Query-string states of static pages: the same page, canonical to the bare path.
+const STATES = ['/wallet?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000', '/compare?cards=axis-atlas,hdfc-infinia', '/?card=axis-atlas&points=50000']
 
 // Old app URLs: permanent redirect to the closest page of the guide.
 const REDIRECTS = {
@@ -75,7 +79,8 @@ async function waitForServer() {
   throw new Error(`Server did not become ready within ${START_TIMEOUT_MS}ms`)
 }
 
-function textOf(html, tag) {
+function textOf(html, tag, headOnly = false) {
+  if (headOnly) html = html.slice(0, html.indexOf('</head>'))
   return [...html.matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'g'))].map((m) =>
     m[1].replace(/<[^>]+>/g, '').replace(/&#x27;|&apos;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(),
   )
@@ -93,9 +98,31 @@ async function checkPage(path, expect = {}) {
   const h1s = textOf(html, 'h1')
   check(h1s.length === 1, `${path}: expected one <h1>, found ${h1s.length}`)
   if (expect.h1) check(expect.h1.test(h1s[0] ?? ''), `${path}: <h1> "${h1s[0]}" does not match ${expect.h1}`)
-  const [title] = textOf(html, 'title')
+  const [title] = textOf(html, 'title', true)
   check(Boolean(title?.includes(expect.title ?? 'PointsMax')), `${path}: <title> "${title}" lacks "${expect.title ?? 'PointsMax'}"`)
   check(html.includes('href="/privacy"') && html.includes('href="/terms"'), `${path}: footer links to privacy and terms missing`)
+  // Canonical: the bare path (query-string states included); noindex pages need none.
+  const bare = path.split('?')[0].replace(/\/$/, '')
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+  if (expect.noindex) check(/<meta name="robots" content="noindex/.test(html), `${path}: expected noindex`)
+  else check(canonical !== undefined && new URL(canonical).pathname.replace(/\/$/, '') === bare, `${path}: canonical ${canonical} is not the bare path`)
+  if (!expect.noindex) check(/<meta property="og:image" content="[^"]+"/.test(html), `${path}: no og:image`)
+  // Structured data: every block parses and names its type; detail pages carry their breadcrumb trail.
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1])
+  const types = []
+  for (const b of blocks) {
+    try {
+      const d = JSON.parse(b)
+      for (const x of Array.isArray(d) ? d : [d]) {
+        check(x['@context'] === 'https://schema.org' && typeof x['@type'] === 'string', `${path}: JSON-LD without @context or @type`)
+        types.push(x['@type'])
+      }
+    } catch {
+      check(false, `${path}: JSON-LD that does not parse`)
+    }
+  }
+  check(types.includes('WebSite'), `${path}: no WebSite JSON-LD`)
+  if (/^\/(cards|programs|banks|guides)\/[^/?]+$/.test(path)) check(types.includes('BreadcrumbList'), `${path}: no BreadcrumbList JSON-LD`)
   // No evidence in the page: not in the text, not in the React payload.
   const text = decodeHtml(html)
   const leaks = EVIDENCE.filter((t) => text.includes(t))
@@ -120,8 +147,23 @@ async function main() {
   for (const path of paths) await checkPage(path, PAGES[path])
   for (const path of UNLISTED) {
     check(!paths.includes(path), `/sitemap.xml: ${path} should not be listed`)
-    await checkPage(path, { title: 'PointsMax', h1: /./ })
+    await checkPage(path, { title: 'PointsMax', h1: /./, noindex: true })
   }
+  for (const path of STATES) await checkPage(path, PAGES[path.split('?')[0]] ?? {})
+
+  // Every prerendered page is in the sitemap or deliberately unlisted, and the other way round.
+  const built = []
+  const appDir = path.join(process.cwd(), '.next', 'server', 'app')
+  const walkHtml = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name)
+      if (e.isDirectory()) walkHtml(p)
+      else if (e.name.endsWith('.html') && !e.name.startsWith('_')) built.push('/' + path.relative(appDir, p).replace(/\.html$/, '').replace(/^index$/, ''))
+    }
+  }
+  walkHtml(appDir)
+  for (const page of built) check(paths.includes(page) || UNLISTED.includes(page), `${page}: prerendered but neither in the sitemap nor unlisted`)
+  for (const page of paths) check(built.includes(page), `${page}: in the sitemap but not prerendered`)
 
   for (const [from, to] of Object.entries(REDIRECTS)) {
     const res = await fetch(`${BASE_URL}${from}`, { redirect: 'manual' })
@@ -148,6 +190,11 @@ async function main() {
   const csp = home.headers.get('content-security-policy') ?? ''
   check(csp.split('default-src').length === 2, `/: expected exactly one Content-Security-Policy, got "${csp}"`)
   check(csp.includes('https://*.sentry.io') && !/stripe|google/i.test(csp), `/: unexpected CSP "${csp}"`)
+
+  for (const asset of ['/art/sky/dusk-og-1200x630.jpg', '/card-art/axis-atlas.svg']) {
+    const res = await fetch(`${BASE_URL}${asset}`)
+    check(res.status === 200 && /max-age=86400/.test(res.headers.get('cache-control') ?? ''), `${asset}: expected a day of caching, got ${res.status} ${res.headers.get('cache-control')}`)
+  }
 
   for (const path of ['/opengraph-image', '/icon', '/apple-icon']) {
     const res = await fetch(`${BASE_URL}${path}`)

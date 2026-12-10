@@ -7,23 +7,40 @@
  * - PostHog analytics, sent to /ingest on our own domain and proxied to
  *   PostHog by next.config.ts rewrites, so it needs nothing beyond 'self';
  * - Sentry error reports, sent straight to Sentry's ingest hosts
- *   (o<id>.ingest.sentry.io or o<id>.ingest.<region>.sentry.io).
+ *   (o<id>.ingest.sentry.io or o<id>.ingest.<region>.sentry.io). The SDK
+ *   itself is a chunk of our own, loaded after the page is interactive.
+ *
+ * Inline scripts: script-src keeps 'unsafe-inline', deliberately. Next.js
+ * streams each page's React Server Components payload as inline
+ * <script>self.__next_f.push(...)</script> elements whose content differs on
+ * every page, and the site is served as prerendered static HTML. Hashes would
+ * need a different header per page (Next's headers() cannot read the build
+ * output), and nonces need every request rendered on the server, which would
+ * end static serving. Our own inline scripts (the wallet pre-paint scripts)
+ * are fixed strings with no user input. What keeps the risk low instead:
+ * no third-party script origin is allowed (script-src is 'self' only), no
+ * eval, no plugins, no framing, no <base> or form hijacking, and the HTML has
+ * no user-generated content (shared wallets are read from the URL by our own
+ * code and rendered as text by React).
  */
 export const SENTRY_INGEST = 'https://*.sentry.io'
 
 export function contentSecurityPolicy({ dev }: { dev: boolean }): string {
   return [
     "default-src 'self'",
-    // Next.js inlines its bootstrap scripts; dev mode also needs eval for fast refresh.
+    // Next.js inlines its RSC payload scripts (see above); dev mode also needs eval for fast refresh.
     `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
-    "font-src 'self' data:",
+    "font-src 'self'",
     `connect-src 'self' ${SENTRY_INGEST}`,
     "frame-ancestors 'none'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
+    "worker-src 'self' blob:",
+    "manifest-src 'self'",
+    ...(dev ? [] : ['upgrade-insecure-requests']),
   ].join('; ')
 }
 
@@ -38,3 +55,12 @@ export function securityHeaders({ dev }: { dev: boolean }): { key: string; value
     ...(dev ? [] : [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' }]),
   ]
 }
+
+/**
+ * Cache rules for files under public/ (Next already serves /_next/static as
+ * immutable). The art and card illustrations are not content-hashed, so they
+ * get a day fresh and a week of stale-while-revalidate: repeat visits and
+ * page-to-page navigation reuse them, and a regenerated file shows within a day.
+ */
+export const PUBLIC_ASSET_CACHE = 'public, max-age=86400, stale-while-revalidate=604800'
+export const PUBLIC_ASSET_PATHS = ['/art/:path*', '/card-art/:path*'] as const

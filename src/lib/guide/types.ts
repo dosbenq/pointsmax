@@ -316,7 +316,6 @@ export interface GuideFile {
   title: string
   dek: string
   category: string
-  image: string
   sample?: boolean
   /**
    * "best_rate": picks are ranked by programme units per card point, best first
@@ -345,7 +344,6 @@ export interface Guide {
   title: string
   dek: string
   category: string
-  image: string
   sample: boolean
   pickHeading: 'card' | 'program'
   intro: string[]

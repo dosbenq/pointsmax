@@ -26,6 +26,13 @@ describe('Content-Security-Policy', () => {
     expect(prod['form-action']).toBe("form-action 'self'")
   })
 
+  it('loads scripts and fonts from the site only, and upgrades stray http requests in production', () => {
+    expect(prod['script-src']).toBe("script-src 'self' 'unsafe-inline'")
+    expect(prod['font-src']).toBe("font-src 'self'")
+    expect(prod['upgrade-insecure-requests']).toBe('upgrade-insecure-requests')
+    expect(directives(contentSecurityPolicy({ dev: true }))['upgrade-insecure-requests']).toBeUndefined()
+  })
+
   it('allows eval only in development', () => {
     expect(prod['script-src']).not.toContain('unsafe-eval')
     expect(contentSecurityPolicy({ dev: true })).toContain("'unsafe-eval'")

@@ -419,7 +419,7 @@ function parseNotices(file: string, value: unknown): RawCardNotice[] {
 const DIGIT = /\d/
 
 /** Checks one guide file. Prose may not contain digits: every number comes from the bank data. */
-export function parseGuideFile(file: string, data: unknown, imageKeys: readonly string[]): GuideFile {
+export function parseGuideFile(file: string, data: unknown): GuideFile {
   if (!isRecord(data)) fail(file, 'must be a JSON object')
   const prose = (where: string, value: unknown) => {
     const text = requireString(file, where, value)
@@ -431,8 +431,6 @@ export function parseGuideFile(file: string, data: unknown, imageKeys: readonly 
     return text
   }
   const slug = requireSlug(file, 'slug', data.slug)
-  const image = requireString(file, 'image', data.image)
-  if (!imageKeys.includes(image)) fail(file, `image "${image}" is not in the photo library`)
   if (!Array.isArray(data.intro) || data.intro.length === 0) fail(file, 'intro must have at least one paragraph')
   if (!Array.isArray(data.picks) || data.picks.length === 0) fail(file, 'picks must have at least one pick')
   const outro = data.outro === undefined ? [] : data.outro
@@ -447,7 +445,6 @@ export function parseGuideFile(file: string, data: unknown, imageKeys: readonly 
     title: prose('title', data.title),
     dek: prose('dek', data.dek),
     category: requireString(file, 'category', data.category),
-    image,
     sample: data.sample === true,
     order,
     pick_heading: pickHeading,
@@ -468,26 +465,6 @@ export function parseGuideFile(file: string, data: unknown, imageKeys: readonly 
 /** Programme units per card point. Higher is better for the cardholder. */
 export function milesPerPoint(t: Pick<Transfer, 'ratioPoints' | 'ratioMiles'>): number {
   return t.ratioMiles / t.ratioPoints
-}
-
-/** Programme units you get for `points` card points, rounded down. */
-export function convert(points: number, t: Pick<Transfer, 'ratioPoints' | 'ratioMiles'>): number {
-  return Math.floor((points * t.ratioMiles) / t.ratioPoints + 1e-9)
-}
-
-export function unitFor(kind: ProgramKind): string {
-  return kind === 'airline' ? 'miles' : 'points'
-}
-
-const IN_NUMBER = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 })
-
-/** Indian digit grouping: 100000 -> "1,00,000". */
-export function formatNumberIN(n: number): string {
-  return IN_NUMBER.format(n)
-}
-
-export function ratioLabel(t: Pick<Transfer, 'ratioPoints' | 'ratioMiles'>): string {
-  return `${formatNumberIN(t.ratioPoints)} : ${formatNumberIN(t.ratioMiles)}`
 }
 
 /** A date that guide prose takes from an announced change: {{date:axis-atlas-2027-group-a}}. */
@@ -763,7 +740,6 @@ export function buildModel({ bankFiles, programs: registry, guideFiles, site = {
       title: fill(data.title),
       dek: fill(data.dek),
       category: data.category,
-      image: data.image,
       sample: data.sample === true || picks.some((p) => p.transfer.sample || p.card.sample),
       pickHeading: data.pick_heading ?? 'card',
       intro: data.intro.map(fill),
@@ -790,28 +766,10 @@ export function buildModel({ bankFiles, programs: registry, guideFiles, site = {
   }
 }
 
-export function transfersForCard(model: GuideModel, cardSlug: string): Transfer[] {
-  const name = (t: Transfer) => programSortName(t.program)
-  return model.transfers
-    .filter((t) => t.cardSlug === cardSlug)
-    .sort((a, b) => (a.programKind === b.programKind ? compareTransfers(a, b, name) : a.programKind === 'airline' ? -1 : 1))
-}
-
 export function transfersForProgram(model: GuideModel, programSlug: string): Transfer[] {
   const cardName = new Map(model.cards.map((c) => [c.slug, c.name]))
   const name = (t: Transfer) => cardName.get(t.cardSlug) ?? t.cardSlug
   return model.transfers.filter((t) => t.programSlug === programSlug).sort((a, b) => compareTransfers(a, b, name))
-}
-
-/**
- * Transfers grouped by the data row they came from, in the order given. Cards
- * that share every term (rate, cap, source) share a row, so a programme page
- * can show "Axis Magnus, Axis Reserve" once instead of twice.
- */
-export function groupByRow(transfers: Transfer[]): Transfer[][] {
-  const groups = new Map<string, Transfer[]>()
-  for (const t of transfers) groups.set(t.rowId, [...(groups.get(t.rowId) ?? []), t])
-  return [...groups.values()]
 }
 
 export function guidesForCard(model: GuideModel, cardSlug: string): Guide[] {
@@ -820,282 +778,4 @@ export function guidesForCard(model: GuideModel, cardSlug: string): Guide[] {
 
 export function guidesForProgram(model: GuideModel, programSlug: string): Guide[] {
   return model.guides.filter((g) => g.picks.some((p) => p.transfer.programSlug === programSlug))
-}
-
-/** "mile"/"miles" for airlines, "point"/"points" for hotels. */
-export function unitWord(kind: ProgramKind, n: number): string {
-  const plural = unitFor(kind)
-  return n === 1 ? plural.slice(0, -1) : plural
-}
-
-function singular(name: string): string {
-  return name.endsWith('s') ? name.slice(0, -1) : name
-}
-
-/** "2 Reward Points become 1 mile". */
-export function describeRatio(t: Pick<Transfer, 'ratioPoints' | 'ratioMiles' | 'programKind'>, pointsName: string): string {
-  if (!(t.ratioPoints > 0 && t.ratioMiles > 0)) return 'Rate not stated'
-  const pts = t.ratioPoints === 1 ? singular(pointsName) : pointsName
-  const verb = t.ratioPoints === 1 ? 'becomes' : 'become'
-  return `${formatNumberIN(t.ratioPoints)} ${pts} ${verb} ${formatNumberIN(t.ratioMiles)} ${unitWord(t.programKind, t.ratioMiles)}`
-}
-
-/** The amount used in worked examples: one lakh points. */
-export const EXAMPLE_POINTS = 100_000
-
-/** "hdfc.bank.in" from a source URL, for link text. */
-export function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '')
-  } catch {
-    return url
-  }
-}
-
-function highest(list: Transfer[]): Transfer | null {
-  return list.reduce<Transfer | null>((best, t) => (!best || milesPerPoint(t) > milesPerPoint(best) ? t : best), null)
-}
-
-/**
- * Best (highest) programme units per card point among rows in the Confirmed
- * tier only: read on the bank's own page with nothing left unsettled. Partly
- * confirmed rows never count as "confirmed". Null when there are none.
- */
-export function bestTransfer(transfers: Transfer[]): Transfer | null {
-  return highest(transfers.filter((t) => t.confidence === 'official' && hasRatio(t)))
-}
-
-/** Best reported rate, for cards with no bank-confirmed rows (shown labelled "reported"). */
-export function bestReportedTransfer(transfers: Transfer[]): Transfer | null {
-  return highest(transfers.filter((t) => t.confidence === 'reported' && hasRatio(t)))
-}
-
-export type RateTier = 'official' | 'official_partial' | 'reported'
-
-/**
- * The best rate from the strongest tier the rows have: Confirmed if any row is
- * confirmed, else Partly confirmed, else Reported. Disputed rows never count.
- */
-export function bestByTier(transfers: Transfer[]): { tier: RateTier; transfer: Transfer } | null {
-  for (const tier of ['official', 'official_partial', 'reported'] as const) {
-    const best = highest(transfers.filter((t) => t.confidence === tier && hasRatio(t)))
-    if (best) return { tier, transfer: best }
-  }
-  return null
-}
-
-/** "best confirmed rate 1 : 2", "best partly confirmed rate 1 : 1", "best reported rate 5 : 2". */
-export function bestRateLabel(best: { tier: RateTier; transfer: Transfer }): string {
-  const word = best.tier === 'official' ? 'confirmed' : best.tier === 'official_partial' ? 'partly confirmed' : 'reported'
-  return `best ${word} rate ${ratioLabel(best.transfer)}${best.transfer.stale ? ', may be out of date' : ''}`
-}
-
-/** The tag that goes with a tier. */
-export const TIER_TAG: Record<RateTier, { tone: 'confirmed' | 'partial' | 'reported'; text: string }> = {
-  official: { tone: 'confirmed', text: 'Confirmed' },
-  official_partial: { tone: 'partial', text: 'Partly confirmed' },
-  reported: { tone: 'reported', text: 'Reported' },
-}
-
-/** Rows for a worked example: bank-confirmed first, then reported. Disputed rows never get one. */
-export function exampleTransfers(transfers: Transfer[]): Transfer[] {
-  return transfers.filter(hasRatio).sort((a, b) => tierOf(a) - tierOf(b))
-}
-
-type Ratio = Pick<Transfer, 'ratioPoints' | 'ratioMiles'>
-
-/** How many card points a cap lets through at this rate (a cap in miles is converted back). */
-export function capInCardPoints(term: CapTerm, ratio: Ratio): number {
-  return term.counts === 'card_points' ? term.amount : Math.floor((term.amount * ratio.ratioPoints) / ratio.ratioMiles + 1e-9)
-}
-
-/**
- * Caps that limit what one person can move in a period. A per-transaction cap
- * does not: you can make another transfer. "Per transaction or calendar year"
- * is read as the stricter, yearly limit.
- */
-function limitsVolume(term: CapTerm): boolean {
-  return term.period !== 'transaction'
-}
-
-export interface WorkedExample {
-  /** Card points that go in: the example amount, or what the cap allows when that is less. */
-  points: number
-  /** Programme units that come out, rounded down. */
-  out: number
-  /** The cap that cut the example down, or null when the example fits. */
-  cap: CapTerm | null
-  /** The example amount asked for, before any cap. */
-  asked: number
-}
-
-/**
- * What `points` card points become at this rate, within the caps. When a cap
- * allows less than `points`, the example uses what the cap allows, so the
- * figure is one a reader can actually get in that period.
- */
-export function workedExample(ratio: Ratio, capTerms: CapTerm[] | null, points = EXAMPLE_POINTS): WorkedExample {
-  let limit = points
-  let cap: CapTerm | null = null
-  for (const term of capTerms ?? []) {
-    if (!limitsVolume(term)) continue
-    const allowed = capInCardPoints(term, ratio)
-    if (allowed < limit) {
-      limit = allowed
-      cap = term
-    }
-  }
-  return { points: limit, out: convert(limit, ratio), cap, asked: points }
-}
-
-/** Today's worked example for a row. */
-export function exampleFor(t: Pick<Transfer, 'ratioPoints' | 'ratioMiles' | 'capTerms'>, points = EXAMPLE_POINTS): WorkedExample {
-  return workedExample(t, t.capTerms, points)
-}
-
-/** The worked example under an announced new rate, with the caps that apply from then. */
-export function upcomingExample(t: Pick<Transfer, 'upcoming' | 'capTerms'>, points = EXAMPLE_POINTS): WorkedExample | null {
-  const next = upcomingRatio(t)
-  if (!next || !t.upcoming) return null
-  return workedExample(next, t.upcoming.capTerms ?? t.capTerms, points)
-}
-
-/** True when the row states a cap that can limit how much moves in a period. */
-export function hasVolumeCap(t: Pick<Transfer, 'capTerms'>): boolean {
-  return (t.capTerms ?? []).some(limitsVolume)
-}
-
-/** "a year", "a month". */
-export function capPeriodWord(period: CapTerm['period']): string {
-  if (period === 'month') return 'a month'
-  if (period === 'transaction') return 'per transfer'
-  return 'a year'
-}
-
-/** The cap's unit as the reader knows it: the card's own points name for "points". */
-export function capUnit(term: CapTerm, pointsName: string): string {
-  if (term.counts === 'programme_units') return term.unit
-  return term.unit === 'points' ? pointsName : term.unit
-}
-
-/** "Up to 30,000 EDGE Miles a year". */
-export function capAmountText(term: CapTerm, pointsName: string): string {
-  return `Up to ${formatNumberIN(term.amount)} ${capUnit(term, pointsName)} ${capPeriodWord(term.period)}`
-}
-
-/** "Group A cap, shared by all Group A partners", or what else limits the example. */
-export function capScopeText(term: CapTerm): string {
-  const parts: string[] = []
-  if (term.group) parts.push(`Group ${term.group} cap`)
-  if (term.shared && term.sharedWith) parts.push(`shared by ${term.sharedWith}`)
-  if (term.period === 'transaction_or_year') parts.push('the source says per transaction or calendar year, read here as a yearly limit')
-  if (parts.length === 0) return term.counts === 'programme_units' ? 'The programme’s own yearly limit for this route' : 'For this partner only'
-  const text = parts.join(', ')
-  return text.charAt(0).toUpperCase() + text.slice(1)
-}
-
-export interface RateStep {
-  /** Card points that go in: EXAMPLE_POINTS, or what the cap allows when that is less. */
-  points: number
-  /** The cap that limits this step, shared by every row on it. */
-  cap: CapTerm | null
-  /** Programme units from `points` card points. */
-  out: number
-  ratioPoints: number
-  ratioMiles: number
-  kind: ProgramKind
-  /** True when every row on this step is reported, not bank-confirmed. */
-  reported: boolean
-  /**
-   * The announced change shared by every row on this step: a new rate,
-   * "unclear" (the notice covers the group but not clearly these partners), or null.
-   */
-  upcoming: { effective: string; ratioPoints: number; ratioMiles: number; out: number; points: number; cap: CapTerm | null } | 'unclear' | null
-  transfers: Transfer[]
-}
-
-function capKey(cap: CapTerm | null): string {
-  return cap ? `${cap.amount}:${cap.counts}:${cap.period}:${cap.group ?? ''}:${cap.sharedWith ?? ''}` : '-'
-}
-
-/**
- * A card's partners grouped by what one lakh points becomes within their caps,
- * best first: "2,00,000 points: Hilton, IHG, ...", then "60,000 miles (up to
- * 30,000 a year, Group A): Air India, KrisFlyer, ...". Bank-confirmed and
- * reported rows never share a step, nor do rows with different caps or
- * announced changes. Disputed rows and rows with no rate are left out.
- */
-export function rateLadder(transfers: Transfer[]): RateStep[] {
-  const steps = new Map<string, RateStep>()
-  for (const t of transfers) {
-    if (!hasRatio(t)) continue
-    const reported = !isBankConfirmed(t)
-    const next = upcomingRatio(t)
-    const nextEx = upcomingExample(t)
-    const upcoming: RateStep['upcoming'] = next && nextEx && t.upcoming
-      ? { effective: t.upcoming.effective, ...next, out: nextEx.out, points: nextEx.points, cap: nextEx.cap }
-      : t.upcoming ? 'unclear' : null
-    const upKey = upcoming === null ? '-' : upcoming === 'unclear' ? '?' : `${upcoming.effective}:${upcoming.ratioPoints}:${upcoming.ratioMiles}:${capKey(upcoming.cap)}`
-    const ex = exampleFor(t)
-    const key = `${t.programKind}|${t.ratioPoints}:${t.ratioMiles}|${reported}|${capKey(ex.cap)}|${upKey}`
-    const step = steps.get(key) ?? {
-      points: ex.points,
-      cap: ex.cap,
-      out: ex.out,
-      ratioPoints: t.ratioPoints,
-      ratioMiles: t.ratioMiles,
-      kind: t.programKind,
-      reported,
-      upcoming,
-      transfers: [],
-    }
-    step.transfers.push(t)
-    steps.set(key, step)
-  }
-  const after = (s: RateStep) => (s.upcoming && s.upcoming !== 'unclear' ? s.upcoming.ratioMiles / s.upcoming.ratioPoints : 0)
-  // What a reader can actually get comes first: a capped step sorts by its capped figure.
-  return [...steps.values()].sort((a, b) =>
-    Number(a.reported) - Number(b.reported)
-    || b.out - a.out
-    || b.ratioMiles / b.ratioPoints - a.ratioMiles / a.ratioPoints
-    || (a.kind === b.kind ? 0 : a.kind === 'airline' ? -1 : 1)
-    || after(b) - after(a))
-}
-
-/** Summary counts for the home page, worded by tier. Pairs are (card, programme). */
-export function evidenceCounts(model: GuideModel) {
-  const pairs = (list: Transfer[]) => new Set(list.map((t) => `${t.cardSlug}--${t.programSlug}`)).size
-  return {
-    bankConfirmed: pairs(model.transfers.filter(isBankConfirmed)),
-    reported: pairs(model.transfers.filter((t) => t.confidence === 'reported')),
-    disputed: pairs(model.transfers.filter((t) => t.confidence === 'disputed')),
-    cards: model.cards.length,
-    banks: model.banks.length,
-    programs: model.programs.length,
-  }
-}
-
-/** Today as YYYY-MM-DD. Pages are static, so this is the build date. */
-export function todayISO(now = new Date()): string {
-  return now.toISOString().slice(0, 10)
-}
-
-/** True while an announced change has not yet taken effect (compared with the build date). */
-export function isAhead(effective: string, today = todayISO()): boolean {
-  return effective > today
-}
-
-/** Rows that have an announced new rate (not just the notice's wording). */
-export function hasUpcomingRate(t: Pick<Transfer, 'upcoming'>): boolean {
-  return t.upcoming !== null && t.upcoming.ratioPoints !== null && t.upcoming.ratioMiles !== null
-}
-
-/** The announced rate as a ratio pair, for convert() and ratioLabel(). */
-export function upcomingRatio(t: Pick<Transfer, 'upcoming'>): { ratioPoints: number; ratioMiles: number } | null {
-  const u = t.upcoming
-  return u && u.ratioPoints !== null && u.ratioMiles !== null ? { ratioPoints: u.ratioPoints, ratioMiles: u.ratioMiles } : null
-}
-
-export function noticesForCard(model: GuideModel, cardSlug: string): CardNotice[] {
-  return model.notices.filter((n) => n.cardSlugs.includes(cardSlug))
 }

@@ -4,10 +4,26 @@ import { describe, expect, it } from 'vitest'
 import { allowancesFor, changeDates, stepOf, nextInWallet, readWallet, termsAt, transfer, walletInsights } from './calc'
 import { clientData, data, EXAMPLE_WALLET } from './client-data'
 import { evidenceTokens } from '../../../scripts/evidence-tokens.mjs'
+import keys from '@/data/guide/client-keys.json'
+import { KNOWN_SLUGS } from './store/known-slugs'
 import { loadGuideModel } from './load'
-import { exampleFor, hasRatio } from './model'
+import { hasRatio } from './model'
+import type { Transfer } from './types'
 
 const model = loadGuideModel()
+
+// An independent reference for the engine on one transfer: what `points` become
+// at the row's rate within its caps (a per-transaction cap does not limit volume;
+// a cap counted in programme units is converted back to card points).
+function referenceMiles(t: Transfer, points: number): number {
+  let limit = points
+  for (const term of t.capTerms ?? []) {
+    if (term.period === 'transaction') continue
+    const allowed = term.counts === 'card_points' ? term.amount : Math.floor((term.amount * t.ratioPoints) / t.ratioMiles + 1e-9)
+    limit = Math.min(limit, allowed)
+  }
+  return Math.floor((limit * t.ratioMiles) / t.ratioPoints + 1e-9)
+}
 
 describe('client.json against the full data', () => {
   it('has every card, in the site order, and every programme with a route', () => {
@@ -27,6 +43,15 @@ describe('client.json against the full data', () => {
     }
     expect(data.card('hdfc-infinia')?.shortName).toBe('HDFC Infinia')
     expect(data.card('axis-atlas')?.shortName).toBe('Axis Atlas')
+  })
+
+  it('client-keys.json lists exactly the card and programme slugs of the bundle (the wallet store checks against it)', () => {
+    expect(keys.cards).toEqual(clientData.cards.map((c) => c.slug))
+    expect(keys.programmes).toEqual(clientData.programmes.map((p) => p.slug))
+    for (const c of clientData.cards) expect(KNOWN_SLUGS.card(c.slug)).toBeTruthy()
+    for (const p of clientData.programmes) expect(KNOWN_SLUGS.programme(p.slug)).toBeTruthy()
+    expect(KNOWN_SLUGS.card('not-a-card')).toBeFalsy()
+    expect(KNOWN_SLUGS.programme(clientData.cards[0].slug)).toBeFalsy()
   })
 
   it('carries every shown transfer with its rate, folded tier and caps', () => {
@@ -63,14 +88,13 @@ describe('client.json against the full data', () => {
     }
   })
 
-  it('agrees with the old worked examples for one lakh points', () => {
+  it('agrees with an independent reference calculation for one lakh points on every real route', () => {
     let compared = 0
     for (const t of model.transfers) {
       if (!hasRatio(t)) continue
       const r = data.route(t.cardSlug, t.programSlug)
       if (!r?.ratio || 100_000 % stepOf(r.ratio, r.min) !== 0) continue
-      const ex = exampleFor(t)
-      expect(transfer(data, t.cardSlug, t.programSlug, 100_000).miles, t.id).toBe(ex.out)
+      expect(transfer(data, t.cardSlug, t.programSlug, 100_000).miles, t.id).toBe(referenceMiles(t, 100_000))
       compared++
     }
     expect(compared).toBeGreaterThan(300)

@@ -86,7 +86,8 @@ class ReaderText(unittest.TestCase):
     def test_built_data_has_no_process_words(self):
         research, quotes, banks, programs, dropped, errors = b.build()
         b.apply_conflicts(banks, quotes, errors)
-        b.add_axis_changes(banks, errors)
+        b.add_axis_groups(banks, errors)
+        b.add_announced_changes(banks, errors)
         b.add_cap_terms(banks, errors)
         errors = b.validate(research, quotes, banks, programs, dropped, errors)
         self.assertEqual([e for e in errors if "internal note" in e], [])
@@ -96,7 +97,8 @@ class ReaderText(unittest.TestCase):
 def _built():
     research, quotes, banks, programs, dropped, errors = b.build()
     b.apply_conflicts(banks, quotes, errors)
-    b.add_axis_changes(banks, errors)
+    b.add_axis_groups(banks, errors)
+    b.add_announced_changes(banks, errors)
     b.add_cap_terms(banks, errors)
     return banks, errors
 

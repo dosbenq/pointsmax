@@ -1,6 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import { GUIDE_IMAGE_KEYS } from './images'
 import { buildModel, GuideDataError, parseBankFile, parseGuideFile, parseProgramsFile, parseSiteFile } from './model'
 import type { GuideModel } from './types'
 
@@ -36,7 +35,7 @@ export function loadGuideModel(dataDir = DATA_DIR, cardArtDir = CARD_ART_DIR): G
   const sitePath = path.join(dataDir, 'site.json')
   const site = existsSync(sitePath) ? parseSiteFile('guide/site.json', readJson(sitePath, 'guide/site.json')) : {}
   const guideFiles = readJsonDir(path.join(dataDir, 'guides'))
-    .map(({ file, data }) => ({ file, data: parseGuideFile(file, data, GUIDE_IMAGE_KEYS) }))
+    .map(({ file, data }) => ({ file, data: parseGuideFile(file, data) }))
   return buildModel({
     bankFiles,
     programs,

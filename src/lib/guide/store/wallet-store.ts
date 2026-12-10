@@ -7,12 +7,12 @@
 // through useSyncExternalStore so the server render and the first client
 // render agree (no hydration mismatch); saved state arrives on the next render.
 
-import { useCallback, useEffect, useMemo, useSyncExternalStore } from 'react'
+import { useMemo, useSyncExternalStore } from 'react'
 import { useHydrated } from '../../hooks/use-hydrated'
-import { data } from '../client-data'
+import { KNOWN_SLUGS } from './known-slugs'
 import type { Goal } from '../calc/wallet'
 import {
-  decodeWallet, EMPTY_WALLET, encodeWallet, MAX_CARDS, MAX_GOALS, MAX_POINTS, migrateWallet, sanitizeWallet, SHARE_PARAM,
+  decodeWallet, EMPTY_WALLET, MAX_CARDS, MAX_GOALS, MAX_POINTS, migrateWallet, sanitizeWallet, SHARE_PARAM,
   type WalletMaterial, type WalletState,
 } from './wallet-state'
 
@@ -63,7 +63,7 @@ export function loadWallet(storage: StorageLike | null): WalletState {
   try {
     const text = storage.getItem(STORAGE_KEY)
     if (!text) return EMPTY_WALLET
-    return sanitizeWallet(migrateWallet(JSON.parse(text)), data)
+    return sanitizeWallet(migrateWallet(JSON.parse(text)), KNOWN_SLUGS)
   } catch {
     return EMPTY_WALLET
   }
@@ -85,7 +85,7 @@ export function createWalletStore(storage: StorageLike | null, initial?: WalletS
   }
   const set: WalletStore['set'] = (next) => {
     const value = typeof next === 'function' ? next(state) : next
-    const clean = sanitizeWallet(value, data)
+    const clean = sanitizeWallet(value, KNOWN_SLUGS)
     if (JSON.stringify(clean) === JSON.stringify(state)) return
     state = clean
     save()
@@ -162,18 +162,12 @@ export function useWalletOrExample(example: WalletState): { state: WalletState; 
   return { state: own ? state : example, isExample: !own, hydrated, store }
 }
 
-/** The part of the wallet a component needs; re-renders only when it changes. */
-export function useWalletSelector<T>(select: (s: WalletState) => T): T {
-  const store = getWalletStore()
-  return useSyncExternalStore(store.subscribe, () => select(store.getState()), () => select(EMPTY_WALLET))
-}
-
 export { useHydrated }
 
 /** The wallet in the current URL (?w=...), for the read-only shared view. Null when there is none or it is unreadable. */
 export function readSharedWallet(search: string): WalletState | null {
   try {
-    return decodeWallet(new URLSearchParams(search).get(SHARE_PARAM), data)
+    return decodeWallet(new URLSearchParams(search).get(SHARE_PARAM), KNOWN_SLUGS)
   } catch {
     return null
   }
@@ -184,26 +178,4 @@ export function useSharedWallet(): WalletState | null {
   const hydrated = useHydrated()
   const search = hydrated && typeof window !== 'undefined' ? window.location.search : ''
   return useMemo(() => (search ? readSharedWallet(search) : null), [search])
-}
-
-/**
- * Keeps ?w= in the address bar in step with the wallet (replaceState, so the
- * back button is not flooded). Use on pages where the URL is the share link.
- */
-export function useWalletUrlSync(enabled = true, options?: { balances?: boolean }): void {
-  const { state, hydrated } = useWallet()
-  const encoded = encodeWallet(state, options)
-  useEffect(() => {
-    if (!enabled || !hydrated) return
-    const url = new URL(window.location.href)
-    if (state.cards.length === 0 && state.goals.length === 0) url.searchParams.delete(SHARE_PARAM)
-    else url.searchParams.set(SHARE_PARAM, encoded)
-    const next = url.pathname + (url.search ? `?${url.searchParams.toString().replace(/%7E/gi, '~').replace(/%3A/gi, ':')}` : '') + url.hash
-    if (next !== window.location.pathname + window.location.search + window.location.hash) window.history.replaceState(window.history.state, '', next)
-  }, [enabled, hydrated, encoded, state.cards.length, state.goals.length])
-}
-
-/** Copies the shared wallet into the reader's own ("make it mine"). */
-export function useAdoptWallet(): (shared: WalletState) => void {
-  return useCallback((s: WalletState) => getWalletStore().set({ ...s, active: null }), [])
 }

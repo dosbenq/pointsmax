@@ -88,7 +88,6 @@ export interface ClientCard {
   /** True when public/card-art/<slug>.svg exists. */
   art: boolean
   featured: boolean
-  status: { text: string; tier: Exclude<Tier, 'confirmed'> } | null
   /** Whether new applicants can get the card. Never suggest a "closed" card. */
   availability: 'open' | 'closed' | 'invitation'
   /** "reported" when only trackers say the card is closed. */

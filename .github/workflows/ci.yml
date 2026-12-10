@@ -38,8 +38,11 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Type check
-        run: npx tsc --noEmit
+      - name: Type check (app and tests)
+        run: npm run typecheck
+
+      - name: Data build is reproducible (evidence -> src/data, no diff)
+        run: npm run data:check
 
       - name: Unit tests
         run: npm run test -- --run
@@ -50,11 +53,8 @@ jobs:
       - name: Smoke test built app
         run: npm run smoke:http
 
-      - name: No new any gate
-        run: npm run quality:no-new-any
-
-      - name: Hardcoded URL/config guard
-        run: npm run quality:no-hardcoded
+      - name: Quality gates (no new any, no hardcoded URLs)
+        run: npm run quality:gates
 
   quality-gate:
     runs-on: ubuntu-latest

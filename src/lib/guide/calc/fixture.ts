@@ -23,11 +23,11 @@ export const FIXTURE: ClientData = {
     { slug: 'amex-india', name: 'American Express India', checkedOn: '2026-12-10' },
   ],
   cards: [
-    { slug: 'atlas', name: 'Axis Atlas', shortName: 'Axis Atlas', bank: 'axis', pointsName: 'EDGE Miles', art: true, featured: true, status: null, availability: 'closed', availabilityTier: 'reported' },
-    { slug: 'magnus', name: 'Axis Magnus', shortName: 'Axis Magnus', bank: 'axis', pointsName: 'EDGE Reward Points', art: true, featured: true, status: null, availability: 'open', availabilityTier: 'confirmed' },
-    { slug: 'infinia', name: 'HDFC Infinia', shortName: 'HDFC Infinia', bank: 'hdfc', pointsName: 'Reward Points', art: true, featured: true, status: null, availability: 'open', availabilityTier: 'confirmed' },
-    { slug: 'elite', name: 'SBI Card Miles Elite', shortName: 'SBI Miles Elite', bank: 'sbi-card', pointsName: 'Travel Credits', art: true, featured: true, status: null, availability: 'open', availabilityTier: 'confirmed' },
-    { slug: 'plat', name: 'Amex Platinum', shortName: 'Amex Platinum', bank: 'amex-india', pointsName: 'Membership Rewards points', art: false, featured: false, status: null, availability: 'open', availabilityTier: 'confirmed' },
+    { slug: 'atlas', name: 'Axis Atlas', shortName: 'Axis Atlas', bank: 'axis', pointsName: 'EDGE Miles', art: true, featured: true, availability: 'closed', availabilityTier: 'reported' },
+    { slug: 'magnus', name: 'Axis Magnus', shortName: 'Axis Magnus', bank: 'axis', pointsName: 'EDGE Reward Points', art: true, featured: true, availability: 'open', availabilityTier: 'confirmed' },
+    { slug: 'infinia', name: 'HDFC Infinia', shortName: 'HDFC Infinia', bank: 'hdfc', pointsName: 'Reward Points', art: true, featured: true, availability: 'open', availabilityTier: 'confirmed' },
+    { slug: 'elite', name: 'SBI Card Miles Elite', shortName: 'SBI Miles Elite', bank: 'sbi-card', pointsName: 'Travel Credits', art: true, featured: true, availability: 'open', availabilityTier: 'confirmed' },
+    { slug: 'plat', name: 'Amex Platinum', shortName: 'Amex Platinum', bank: 'amex-india', pointsName: 'Membership Rewards points', art: false, featured: false, availability: 'open', availabilityTier: 'confirmed' },
   ],
   programmes: [
     { slug: 'aeroplan', name: 'Aeroplan', shortName: 'Aeroplan', operator: 'Air Canada', kind: 'airline', alliance: 'Star Alliance' },

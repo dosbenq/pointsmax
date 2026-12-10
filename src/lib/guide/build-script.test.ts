@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -7,13 +7,11 @@ import { describe, expect, it } from 'vitest'
 describe('research/build_guide_data.py', () => {
   it('passes its unit tests', () => {
     const script = path.join(process.cwd(), 'research', 'test_build_guide_data.py')
-    let output = ''
-    try {
-      output = execFileSync('python3', ['-I', script], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
-    } catch (error) {
-      const e = error as { stdout?: string; stderr?: string }
-      throw new Error(`Python tests failed:\n${e.stdout ?? ''}\n${e.stderr ?? ''}`)
-    }
-    expect(output).toBeDefined()
+    const run = spawnSync('python3', ['-I', script], { encoding: 'utf8' })
+    if (run.status !== 0) throw new Error(`Python tests failed:\n${run.stdout}\n${run.stderr}`)
+    // unittest reports on stderr: "Ran N tests ... OK".
+    const ran = Number(/Ran (\d+) tests?/.exec(run.stderr)?.[1] ?? 0)
+    expect(ran).toBeGreaterThan(10)
+    expect(run.stderr).toMatch(/\nOK\b/)
   }, 30_000)
 })

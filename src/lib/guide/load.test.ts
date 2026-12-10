@@ -1,11 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { GUIDE_IMAGE_KEYS, GUIDE_IMAGES, PROGRAM_IMAGES, guideImage, programImage } from './images'
 import { loadGuideModel } from './load'
-import { evidenceCounts, hasRatio, isBankConfirmed, transfersForCard, transfersForProgram } from './model'
+import { hasRatio, isBankConfirmed, transfersForProgram } from './model'
 
 const model = loadGuideModel()
+const forCard = (card: string) => model.transfers.filter((t) => t.cardSlug === card)
 const PUBLIC = path.join(process.cwd(), 'public')
 const DATA = path.join(process.cwd(), 'src', 'data', 'guide')
 
@@ -84,7 +84,7 @@ describe('guide data in src/data/guide', () => {
   })
 
   it('keeps the tiers as the research set them', () => {
-    const tiers = (card: string) => new Set(transfersForCard(model, card).map((t) => t.confidence))
+    const tiers = (card: string) => new Set(forCard(card).map((t) => t.confidence))
     expect(tiers('axis-atlas')).toEqual(new Set(['official']))
     expect(tiers('icici-times-black')).toEqual(new Set(['reported']))
     const orchid = transfersForProgram(model, 'orchid-rewards').filter((t) => t.bankSlug === 'sbi-card')
@@ -93,7 +93,7 @@ describe('guide data in src/data/guide', () => {
   })
 
   it('puts the Axis IndiGo introductory offer next to the standard rate', () => {
-    const indigo = transfersForCard(model, 'axis-atlas').find((t) => t.programSlug === 'indigo-bluchip')
+    const indigo = forCard('axis-atlas').find((t) => t.programSlug === 'indigo-bluchip')
     expect(indigo).toMatchObject({ ratioPoints: 2, ratioMiles: 1, offer: { ratioPoints: 1, ratioMiles: 2 } })
     expect(model.transfers.filter((t) => t.offer).every((t) => t.programSlug === 'indigo-bluchip')).toBe(true)
   })
@@ -102,7 +102,7 @@ describe('guide data in src/data/guide', () => {
     for (const slug of ['hdfc-tata-neu-infinity', 'hdfc-marriott-bonvoy', 'hdfc-regalia-activ', 'sbi-air-india-signature']) {
       const card = model.cards.find((c) => c.slug === slug)
       expect(card?.notes.length, slug).toBeGreaterThan(0)
-      expect(transfersForCard(model, slug)).toEqual([])
+      expect(forCard(slug)).toEqual([])
     }
   })
 
@@ -110,12 +110,6 @@ describe('guide data in src/data/guide', () => {
     const hdfc = model.cards.filter((c) => c.bankSlug === 'hdfc')
     expect(hdfc.slice(0, 3).map((c) => c.slug)).toEqual(['hdfc-infinia', 'hdfc-diners-club-black', 'hdfc-regalia-gold'])
     expect(model.cards[0].slug).toBe('hdfc-infinia')
-  })
-
-  it('counts evidence by tier for the home page', () => {
-    const counts = evidenceCounts(model)
-    expect(counts.bankConfirmed + counts.reported + counts.disputed).toBe(model.transfers.length)
-    expect(counts.bankConfirmed).toBe(model.transfers.filter(isBankConfirmed).length)
   })
 
   it('gives every guide pick a real card and transfer', () => {
@@ -172,35 +166,23 @@ describe('Axis changes announced for 1 Jan 2027', () => {
   })
 })
 
-describe('guide photo library', () => {
-  const credits = JSON.parse(readFileSync(path.join(PUBLIC, 'images/guide/credits.json'), 'utf8')) as {
+describe('photo sources', () => {
+  const SOURCES = path.join(process.cwd(), 'scripts', 'art', 'sources', 'photos')
+  const credits = JSON.parse(readFileSync(path.join(SOURCES, 'credits.json'), 'utf8')) as {
     photos: { file: string; licence: string; source_page: string }[]
   }
+  const manifest = JSON.parse(readFileSync(path.join(process.cwd(), 'src', 'components', 'guide', 'art', 'photos', 'manifest.json'), 'utf8')) as {
+    photos: Record<string, { source: string; files: Record<string, { src: string }> }>
+  }
 
-  it('has a file and a credit for every photo', () => {
-    for (const key of GUIDE_IMAGE_KEYS) {
-      const image = GUIDE_IMAGES[key]
-      expect(existsSync(path.join(PUBLIC, image.src)), image.src).toBe(true)
-      const credit = credits.photos.find((p) => `/images/guide/${p.file}` === image.src)
-      expect(credit, `credit for ${image.src}`).toBeDefined()
-      expect(credit?.licence).toMatch(/Unsplash|Pexels/)
+  it('has a source file and a free-licence credit for every graded photo the site serves', () => {
+    for (const [name, photo] of Object.entries(manifest.photos)) {
+      expect(existsSync(path.join(process.cwd(), photo.source)), photo.source).toBe(true)
+      const credit = credits.photos.find((p) => p.file === `${name}.webp`)
+      expect(credit?.licence, name).toMatch(/Unsplash|Pexels/)
+      expect(new URL(credit!.source_page).hostname).toMatch(/(^|\.)unsplash\.com$|(^|\.)pexels\.com$/)
+      for (const file of Object.values(photo.files)) expect(existsSync(path.join(PUBLIC, file.src)), file.src).toBe(true)
     }
-  })
-
-  it('only credits free-licence sources', () => {
-    for (const p of credits.photos) {
-      expect(new URL(p.source_page).hostname).toMatch(/(^|\.)unsplash\.com$|(^|\.)pexels\.com$/)
-    }
-  })
-
-  it('gives every programme its own photo', () => {
-    for (const p of model.programs) expect(PROGRAM_IMAGES[p.slug], p.slug).toBeDefined()
-    const used = model.programs.map((p) => programImage(p).src)
-    expect(new Set(used).size).toBe(used.length)
-  })
-
-  it('gives every guide its own photo', () => {
-    const used = model.guides.map((g) => guideImage(g.image).src)
-    expect(new Set(used).size).toBe(used.length)
+    expect(credits.photos).toHaveLength(Object.keys(manifest.photos).length)
   })
 })

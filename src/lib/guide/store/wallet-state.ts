@@ -2,13 +2,11 @@
 // it is written to localStorage and to a share URL. Pure: no React, no window.
 // The store (wallet-store.ts) wraps this.
 
-import type { DataIndex } from '../calc/data'
 import type { Goal } from '../calc/wallet'
 
-import { WALLET_MATERIAL_IDS, walletMaterials, type WalletMaterialId } from '@/components/guide/art/wallet/materials'
+import { WALLET_MATERIAL_IDS, type WalletMaterialId } from '@/components/guide/art/wallet/materials'
 
-/** The wallet materials the art library draws (src/components/guide/art/wallet/materials.ts). */
-export const WALLET_MATERIALS = WALLET_MATERIAL_IDS.map((id) => ({ id, label: walletMaterials[id].name }))
+/** A wallet material the art library draws (src/components/guide/art/wallet/materials.ts). */
 export type WalletMaterial = WalletMaterialId
 
 export interface WalletCard {
@@ -48,11 +46,18 @@ function isMaterial(value: unknown): value is WalletMaterial {
 }
 
 /**
+ * What the wallet needs to know about the data: which card and programme
+ * slugs exist. The full index (`data`) satisfies it; the store uses the light
+ * `KNOWN_SLUGS` so pages with only an "Add to wallet" button skip the bundle.
+ */
+export type KnownSlugs = { card(slug: string): unknown; programme(slug: string): unknown }
+
+/**
  * Turns anything (an old saved state, a hand-edited URL) into a valid state:
  * unknown cards, programmes and materials are dropped, numbers are clamped,
  * duplicates removed. Never throws.
  */
-export function sanitizeWallet(raw: unknown, index: DataIndex): WalletState {
+export function sanitizeWallet(raw: unknown, index: KnownSlugs): WalletState {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
   const seen = new Set<string>()
   const cards: WalletCard[] = (Array.isArray(r.cards) ? r.cards : []).flatMap((c): WalletCard[] => {
@@ -103,7 +108,7 @@ export function encodeWallet(state: Pick<WalletState, 'cards' | 'goals' | 'mater
 }
 
 /** Reads a share string; anything unreadable gives null (the caller falls back). */
-export function decodeWallet(text: string | null | undefined, index: DataIndex): WalletState | null {
+export function decodeWallet(text: string | null | undefined, index: KnownSlugs): WalletState | null {
   if (!text) return null
   const [version, cardPart = '', ...rest] = text.split('~')
   if (version !== SHARE_VERSION) return null

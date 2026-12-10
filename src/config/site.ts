@@ -2,10 +2,10 @@
 
 export const SITE_NAME = 'PointsMax'
 
-export const SITE_TITLE = 'PointsMax: what Indian credit card points can book'
+export const SITE_TITLE = 'PointsMax: what Indian credit card points can become'
 
 export const SITE_DESCRIPTION =
-  'An independent guide to transferring Indian credit card points to airlines and hotels. Every transfer checked on the bank’s own page, quoted and dated.'
+  'See what your Indian credit card points become in airline and hotel programmes, within every cap and shared allowance, today and after announced changes. Independent, no accounts, no affiliate links.'
 
 /** Address for privacy and other requests, shown on the privacy and terms pages. */
 export const CONTACT_EMAIL = 'hello@pointsmax.com'

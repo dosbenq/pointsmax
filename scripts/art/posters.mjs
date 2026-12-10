@@ -4,8 +4,9 @@
 //
 //   node scripts/art/posters.mjs http://localhost:3000/kit
 //
-// Writes public/art/wallet/poster-<material>.webp (+ .jpg for Open Graph) and
-// public/art/sky/<name>.webp (dusk-og-1200x630 as .jpg too). Needs Playwright, which is not a
+// Writes the Open Graph posters the site uses, as JPEG (what every link preview reads):
+// public/art/wallet/poster-<material>.jpg and public/art/sky/dusk-og-1200x630.jpg. Other
+// data-poster elements in the Gallery are skipped. Needs Playwright, which is not a
 // project dependency: it is loaded from the environment (NODE_PATH or a global install).
 import { mkdirSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -36,7 +37,8 @@ if (!url) {
 const browser = await playwright.chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, reducedMotion: 'reduce' })
 await page.goto(url, { waitUntil: 'networkidle' })
-const names = await page.$$eval('[data-poster]', (els) => els.map((e) => e.getAttribute('data-poster')))
+const names = (await page.$$eval('[data-poster]', (els) => els.map((e) => e.getAttribute('data-poster'))))
+  .filter((name) => name.startsWith('wallet-') || name.includes('og'))
 for (const name of names) {
   const el = await page.$(`[data-poster="${name}"]`)
   await el.scrollIntoViewIfNeeded()
@@ -45,8 +47,7 @@ for (const name of names) {
   const dir = path.join(ROOT, 'public/art', name.startsWith('wallet-') ? 'wallet' : 'sky')
   mkdirSync(dir, { recursive: true })
   const base = name.startsWith('wallet-') ? `poster-${name.slice(7)}` : name
-  await sharp(png).webp({ quality: 78, effort: 6 }).toFile(path.join(dir, `${base}.webp`))
-  if (name.startsWith('wallet-') || name.includes('og')) await sharp(png).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(dir, `${base}.jpg`))
-  console.log(`${base}.webp ${statSync(path.join(dir, `${base}.webp`)).size} B`)
+  await sharp(png).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(dir, `${base}.jpg`))
+  console.log(`${base}.jpg ${statSync(path.join(dir, `${base}.jpg`)).size} B`)
 }
 await browser.close()

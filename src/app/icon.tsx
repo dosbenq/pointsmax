@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og'
-import { OG, ogFonts } from './og-fonts'
+import { BRAND, ogFonts } from '@/lib/seo/og'
 
 export const size = { width: 64, height: 64 }
 export const contentType = 'image/png'
@@ -15,8 +15,8 @@ export default async function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: OG.ink,
-          color: OG.paper,
+          background: BRAND.ink,
+          color: BRAND.paper,
           borderRadius: 14,
           fontFamily: 'Fraunces',
           fontStyle: 'italic',

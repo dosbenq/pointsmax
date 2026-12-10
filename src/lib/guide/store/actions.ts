@@ -24,10 +24,3 @@ export function removeCardWithUndo(card: string, name: string): void {
   store.removeCard(card)
   showToast({ text: `${name} removed from your wallet.`, action: { label: 'Undo', onClick: () => store.set(before) } })
 }
-
-export function addGoalWithUndo(programme: string, target: number, label: string): void {
-  const store = getWalletStore()
-  const before = store.getState()
-  store.addGoal({ programme, target })
-  showToast({ text: `Goal set: ${label}.`, action: { label: 'Undo', onClick: () => store.set(before) }, link: { label: 'Open wallet', href: '/wallet' } })
-}

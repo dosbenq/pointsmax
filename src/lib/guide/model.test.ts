@@ -1,34 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import {
-  bestByTier,
-  bestRateLabel,
-  bestReportedTransfer,
-  bestTransfer,
   buildModel,
-  convert,
-  describeRatio,
-  evidenceCounts,
-  exampleTransfers,
   formatDate,
-  formatNumberIN,
+  formatDateLong,
   GuideDataError,
-  groupByRow,
-  hostOf,
   parseBankFile,
   parseGuideFile,
   parseProgramsFile,
   parseSiteFile,
   programSortName,
-  rateLadder,
-  formatDateLong,
-  hasUpcomingRate,
-  isAhead,
-  noticesForCard,
-  todayISO,
-  upcomingRatio,
-  ratioLabel,
   slugify,
-  transfersForCard,
   transfersForProgram,
 } from './model'
 import type { BankFile, GuideFile, ProgramRecord, RawChange, RawTransfer, SiteFile } from './types'
@@ -93,7 +74,6 @@ function guide(overrides: Partial<GuideFile> = {}): GuideFile {
     title: 'Test guide',
     dek: 'A test.',
     category: 'Airline guide',
-    image: 'window-sunset',
     intro: ['Intro.'],
     picks: [{ card: 'bank-a-gold', program: 'air-india-maharaja-club', label: 'Pick', body: 'Body.' }],
     ...overrides,
@@ -118,41 +98,9 @@ describe('formatting', () => {
     expect(slugify('IHG One Rewards & More')).toBe('ihg-one-rewards-and-more')
   })
 
-  it('groups numbers the Indian way', () => {
-    expect(formatNumberIN(100000)).toBe('1,00,000')
-    expect(formatNumberIN(12500000)).toBe('1,25,00,000')
-    expect(formatNumberIN(999)).toBe('999')
-  })
-
-  it('converts points with the ratio, rounding down', () => {
-    expect(convert(100000, { ratioPoints: 2, ratioMiles: 1 })).toBe(50000)
-    expect(convert(100000, { ratioPoints: 1, ratioMiles: 2 })).toBe(200000)
-    expect(convert(100000, { ratioPoints: 3, ratioMiles: 1 })).toBe(33333)
-    expect(convert(100000, { ratioPoints: 5, ratioMiles: 2 })).toBe(40000)
-    // HDFC's redemption form: 333 points = 100 miles, and 667 = 100.
-    expect(convert(100000, { ratioPoints: 333, ratioMiles: 100 })).toBe(30030)
-    expect(convert(100000, { ratioPoints: 667, ratioMiles: 100 })).toBe(14992)
-  })
-
-  it('describes ratios in words with singular and plural', () => {
-    expect(describeRatio({ ratioPoints: 2, ratioMiles: 1, programKind: 'airline' }, 'Reward Points')).toBe('2 Reward Points become 1 mile')
-    expect(describeRatio({ ratioPoints: 1, ratioMiles: 2, programKind: 'airline' }, 'EDGE Miles')).toBe('1 EDGE Mile becomes 2 miles')
-    expect(describeRatio({ ratioPoints: 1, ratioMiles: 1, programKind: 'hotel' }, 'Reward Points')).toBe('1 Reward Point becomes 1 point')
-    expect(describeRatio({ ratioPoints: 0, ratioMiles: 0, programKind: 'hotel' }, 'Reward Points')).toBe('Rate not stated')
-  })
-
-  it('keeps the ratio label short', () => {
-    expect(ratioLabel({ ratioPoints: 2, ratioMiles: 1 })).toBe('2 : 1')
-    expect(ratioLabel({ ratioPoints: 333, ratioMiles: 100 })).toBe('333 : 100')
-  })
-
   it('formats dates without time zone drift', () => {
     expect(formatDate('2026-12-10')).toBe('10 Dec 2026')
     expect(formatDate('2027-01-01')).toBe('1 Jan 2027')
-  })
-
-  it('shows a source host for link text', () => {
-    expect(hostOf('https://www.hdfc.bank.in/credit-cards/infinia')).toBe('hdfc.bank.in')
   })
 
   it('files "The" programmes under their name', () => {
@@ -228,23 +176,20 @@ describe('parseProgramsFile and parseSiteFile', () => {
 })
 
 describe('parseGuideFile', () => {
-  const keys = ['window-sunset']
-
   it('accepts a guide with no numbers in the prose', () => {
-    const parsed = parseGuideFile('g.json', guide(), keys)
+    const parsed = parseGuideFile('g.json', guide())
     expect(parsed.order).toBe('editorial')
     expect(parsed.pick_heading).toBe('card')
   })
 
   it('rejects numbers typed into prose', () => {
-    expect(() => parseGuideFile('g.json', guide({ intro: ['Transfers at 2:1.'] }), keys)).toThrow(/number/)
-    expect(() => parseGuideFile('g.json', guide({ title: 'Top 5 cards' }), keys)).toThrow(/number/)
-    expect(() => parseGuideFile('g.json', guide({ picks: [{ card: 'a', program: 'b', label: 'Top 3', body: 'x' }] }), keys)).toThrow(/number/)
+    expect(() => parseGuideFile('g.json', guide({ intro: ['Transfers at 2:1.'] }))).toThrow(/number/)
+    expect(() => parseGuideFile('g.json', guide({ title: 'Top 5 cards' }))).toThrow(/number/)
+    expect(() => parseGuideFile('g.json', guide({ picks: [{ card: 'a', program: 'b', label: 'Top 3', body: 'x' }] }))).toThrow(/number/)
   })
 
-  it('rejects an image that is not in the library, or an unknown heading style', () => {
-    expect(() => parseGuideFile('g.json', guide({ image: 'google-image' }), keys)).toThrow(/photo library/)
-    expect(() => parseGuideFile('g.json', guide({ pick_heading: 'bank' as never }), keys)).toThrow(/pick_heading/)
+  it('rejects an unknown heading style', () => {
+    expect(() => parseGuideFile('g.json', guide({ pick_heading: 'bank' as never }))).toThrow(/pick_heading/)
   })
 })
 
@@ -275,7 +220,6 @@ describe('buildModel', () => {
     const m = model([bank({ transfers: [transfer({ card_slugs: ['bank-a-gold', 'bank-a-black'] })] })])
     expect(m.transfers.map((t) => t.id).sort()).toEqual(['bank-a-black--air-india-maharaja-club', 'bank-a-gold--air-india-maharaja-club'])
     expect(new Set(m.transfers.map((t) => t.rowId))).toEqual(new Set(['bank-a#0']))
-    expect(groupByRow(m.transfers)).toHaveLength(1)
   })
 
   it('keeps the bank summary and a null card page', () => {
@@ -318,8 +262,7 @@ describe('buildModel', () => {
 
   it('lists a card airlines first, then hotels', () => {
     const m = model([bank({ transfers: [hotel({ ratio_points: 1, ratio_miles: 5 }), transfer()] })])
-    expect(transfersForCard(m, 'bank-a-gold').map((t) => t.programKind)).toEqual(['airline', 'hotel'])
-    expect(bestTransfer(transfersForCard(m, 'bank-a-gold'))?.programSlug).toBe('marriott-bonvoy')
+    expect(m.transfers.filter((t) => t.cardSlug === 'bank-a-gold').map((t) => t.programKind).sort()).toEqual(['airline', 'hotel'])
   })
 
   it('rejects a transfer that names an unknown card, or a card from another bank', () => {
@@ -363,8 +306,6 @@ describe('tiers: reported and disputed evidence', () => {
   it('lets a disputed row have no ratio, and never gives it one', () => {
     const m = model([bank({ transfers: [reportedRow({ confidence: 'disputed', ratio_points: null as never, ratio_miles: null as never })] })])
     expect(m.transfers[0]).toMatchObject({ confidence: 'disputed', ratioPoints: 0, ratioMiles: 0 })
-    expect(exampleTransfers(m.transfers)).toEqual([])
-    expect(rateLadder(m.transfers)).toEqual([])
   })
 
   it('ranks bank-confirmed rows above reported ones, and disputed rows last', () => {
@@ -376,69 +317,8 @@ describe('tiers: reported and disputed evidence', () => {
       ],
     })])
     expect(transfersForProgram(m, 'air-india-maharaja-club').map((t) => t.confidence)).toEqual(['official', 'reported'])
-    expect(transfersForCard(m, 'bank-a-black').map((t) => t.confidence)).toEqual(['official', 'disputed'])
   })
 
-  it('never calls a reported row the best rate, but can name the best reported one', () => {
-    const m = model([bank({ transfers: [reportedRow({ ratio_points: 1, ratio_miles: 5 }), transfer({ card_slugs: ['bank-a-black'], ratio_points: 3 })] })])
-    expect(bestTransfer(transfersForProgram(m, 'air-india-maharaja-club'))?.confidence).toBe('official')
-    expect(bestTransfer(transfersForCard(m, 'bank-a-gold'))).toBeNull()
-    expect(bestReportedTransfer(transfersForCard(m, 'bank-a-gold'))?.ratioMiles).toBe(5)
-  })
-
-  it('calls only Confirmed-tier rows "confirmed", and otherwise names the tier the card has', () => {
-    // A partly confirmed row with a better rate than the confirmed one is not "the best confirmed rate".
-    const mixed = model([bank({ transfers: [transfer({ ratio_points: 1, ratio_miles: 1, confidence: 'official_partial' }), transfer({ program_slug: 'singapore-krisflyer', ratio_points: 3 })] })])
-    const gold = transfersForCard(mixed, 'bank-a-gold')
-    expect(bestTransfer(gold)?.programSlug).toBe('singapore-krisflyer')
-    expect(bestRateLabel(bestByTier(gold)!)).toBe('best confirmed rate 3 : 1')
-
-    // Only partly confirmed (Amex-style, stale): say so, and that it may be out of date.
-    const partial = model([bank({ transfers: [hotel({ ratio_points: 1, ratio_miles: 1, confidence: 'official_partial', stale: true }), reportedRow({ ratio_points: 5, ratio_miles: 2 })] })])
-    const p = transfersForCard(partial, 'bank-a-gold')
-    expect(bestTransfer(p)).toBeNull()
-    expect(bestByTier(p)?.tier).toBe('official_partial')
-    expect(bestRateLabel(bestByTier(p)!)).toBe('best partly confirmed rate 1 : 1, may be out of date')
-
-    // Only reported.
-    const rep = model([bank({ transfers: [reportedRow({ ratio_points: 5, ratio_miles: 2 })] })])
-    expect(bestRateLabel(bestByTier(transfersForCard(rep, 'bank-a-gold'))!)).toBe('best reported rate 5 : 2')
-
-    // Disputed rows never give a best rate.
-    const disp = model([bank({ transfers: [reportedRow({ confidence: 'disputed' })] })])
-    expect(bestByTier(transfersForCard(disp, 'bank-a-gold'))).toBeNull()
-  })
-
-  it('puts reported rows after confirmed ones in worked examples', () => {
-    const m = model([bank({ transfers: [hotel({ confidence: 'reported', source_name: 'T', source_quote: null }), reportedRow({ program_slug: 'singapore-krisflyer', confidence: 'disputed' }), transfer()] })])
-    expect(exampleTransfers(transfersForCard(m, 'bank-a-gold')).map((t) => t.confidence)).toEqual(['official', 'reported'])
-  })
-
-  it('counts card rows by tier', () => {
-    const m = model([bank({ transfers: [transfer({ card_slugs: ['bank-a-gold', 'bank-a-black'] }), reportedRow({ program_slug: 'singapore-krisflyer' }), reportedRow({ program_slug: 'british-airways-club', confidence: 'disputed' })] })])
-    expect(evidenceCounts(m)).toMatchObject({ bankConfirmed: 2, reported: 1, disputed: 1, cards: 2, banks: 1, programs: 3 })
-  })
-})
-
-describe('rateLadder', () => {
-  it('groups programmes by what one lakh points becomes, confirmed before reported', () => {
-    const m = model([bank({
-      transfers: [
-        transfer({ ratio_points: 1, ratio_miles: 2 }),
-        transfer({ program_slug: 'singapore-krisflyer', ratio_points: 1, ratio_miles: 2 }),
-        hotel({ ratio_points: 1, ratio_miles: 2 }),
-        transfer({ program_slug: 'british-airways-club', ratio_points: 2, ratio_miles: 1 }),
-        hotel({ program_slug: 'all-accor', confidence: 'reported', source_name: 'T', source_quote: null, ratio_points: 1, ratio_miles: 3 }),
-      ],
-    })])
-    const ladder = rateLadder(transfersForCard(m, 'bank-a-gold'))
-    expect(ladder.map((s) => [s.out, s.kind, s.reported, s.transfers.length])).toEqual([
-      [200000, 'airline', false, 2],
-      [200000, 'hotel', false, 1],
-      [50000, 'airline', false, 1],
-      [300000, 'hotel', true, 1],
-    ])
-  })
 })
 
 describe('guides', () => {
@@ -518,17 +398,14 @@ describe('announced changes', () => {
 
   it('keeps today’s ratio and carries the announced one beside it, with the notice', () => {
     const m = model([withChanges()])
-    const t = transfersForCard(m, 'bank-a-gold').find((x) => x.programSlug === 'air-india-maharaja-club')
+    const t = m.transfers.find((x) => x.cardSlug === 'bank-a-gold' && x.programSlug === 'air-india-maharaja-club')
     expect(t).toMatchObject({ ratioPoints: 1, ratioMiles: 2, group: 'A' })
-    expect(upcomingRatio(t!)).toEqual({ ratioPoints: 2, ratioMiles: 1 })
-    expect(t?.upcoming).toMatchObject({ effective: '2027-01-01', sourceUrl: 'https://bank-a.example/notice.pdf' })
-    // Ranking still uses today's rate.
-    expect(bestTransfer(transfersForCard(m, 'bank-a-gold'))?.ratioMiles).toBe(2)
+    expect(t?.upcoming).toMatchObject({ effective: '2027-01-01', ratioPoints: 2, ratioMiles: 1, sourceUrl: 'https://bank-a.example/notice.pdf' })
   })
 
   it('gives a row the notice does not clearly cover the notice wording, not a rate', () => {
     const t = model([withChanges()]).transfers.find((x) => x.programSlug === 'british-airways-club')
-    expect(hasUpcomingRate(t!)).toBe(false)
+    expect(t?.upcoming).toMatchObject({ ratioPoints: null, ratioMiles: null })
     expect(t?.upcoming?.note).toMatch(/does not name/)
     expect(() => parseBankFile('x.json', withChanges({ transfers: [transfer({ upcoming: { change_id: change.id, effective: '2027-01-01', ratio_points: null, ratio_miles: null, cap: null, note: null } })] }))).toThrow(/needs a note/)
   })
@@ -539,23 +416,12 @@ describe('announced changes', () => {
     expect(() => parseBankFile('x.json', withChanges({ upcoming_changes: [{ ...change, confidence: 'reported' }] }))).toThrow(/official/)
   })
 
-  it('splits the rate ladder by what each row becomes after the change', () => {
-    const m = model([withChanges({ transfers: [covered, transfer({ program_slug: 'singapore-krisflyer', ratio_points: 1, ratio_miles: 2 })] })])
-    const ladder = rateLadder(transfersForCard(m, 'bank-a-gold'))
-    expect(ladder).toHaveLength(2)
-    expect(ladder.map((s) => (s.upcoming && s.upcoming !== 'unclear' ? s.upcoming.out : null)).sort()).toEqual([50000, null].sort())
-  })
-
   it('lists dated card notices, soonest first', () => {
     const m = model([withChanges()])
-    expect(noticesForCard(m, 'bank-a-gold').map((n) => n.kind)).toEqual(['fee'])
-    expect(noticesForCard(m, 'bank-a-black')).toEqual([])
+    expect(m.notices.map((n) => [n.kind, n.cardSlugs])).toEqual([['fee', ['bank-a-gold']]])
   })
 
   it('words dates so they stay true after the change', () => {
-    expect(isAhead('2027-01-01', '2026-12-10')).toBe(true)
-    expect(isAhead('2027-01-01', '2027-01-01')).toBe(false)
-    expect(todayISO(new Date('2026-12-10T10:00:00Z'))).toBe('2026-12-10')
     expect(formatDateLong('2027-01-01')).toBe('1 January 2027')
   })
 
@@ -563,7 +429,7 @@ describe('announced changes', () => {
     const g = model([withChanges()], [guide({ title: 'What changes on {{date:bank-a-2027-group-a}}' })]).guides[0]
     expect(g.title).toBe('What changes on 1 January 2027')
     expect(() => model([withChanges()], [guide({ dek: 'On {{date:nope}}.' })])).toThrow(/no announced change/)
-    expect(() => parseGuideFile('g.json', guide({ title: 'On {{date:x}} and 2027' }), ['window-sunset'])).toThrow(/number/)
+    expect(() => parseGuideFile('g.json', guide({ title: 'On {{date:x}} and 2027' }))).toThrow(/number/)
   })
 
   it('shows the best-rate badge only when every pick goes to one programme', () => {

@@ -2,6 +2,11 @@
   "name": "pointsmax",
   "version": "0.1.0",
   "private": true,
+  "sideEffects": [
+    "*.css",
+    "./instrumentation-client.ts",
+    "./instrumentation.ts"
+  ],
   "engines": {
     "node": "26.x"
   },
@@ -9,10 +14,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
     "test": "vitest",
     "data:build": "python3 -I research/build_guide_data.py",
+    "data:check": "npm run data:build && git diff --exit-code -- src/data",
     "smoke:http": "node scripts/smoke-http.mjs",
+    "e2e": "node scripts/e2e/journey.mjs",
+    "perf": "node scripts/perf/measure.mjs",
+    "a11y": "node scripts/a11y/audit.mjs",
     "quality:no-new-any": "node scripts/quality/check-no-new-any.mjs",
     "quality:no-hardcoded": "node scripts/quality/check-no-hardcoded-prod-urls.mjs",
     "quality:gates": "npm run quality:no-new-any && npm run quality:no-hardcoded",
@@ -26,6 +36,7 @@
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",
     "@fontsource-variable/inter": "^5.3.1",
+    "@sentry/browser": "^11.25.0",
     "@sentry/nextjs": "^11.25.0",
     "clsx": "^2.1.1",
     "next": "^16.5.1",
@@ -43,6 +54,7 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10",
+    "axe-core": "^4.11.1",
     "eslint": "^9",
     "eslint-config-next": "^16.5.1",
     "jsdom": "^28.1.0",

@@ -4,6 +4,7 @@
 Reads  research/evidence/*.json  (evidence, never modified)
 Writes src/data/guide/banks/<bank-slug>.json, src/data/guide/programs.json and
        src/data/guide/client.json (the slim bundle the browser gets: no evidence)
+       and src/data/guide/client-keys.json (its card and programme slugs alone)
 
 All judgement calls live in the tables in this file (programme aliases, card
 display names and notes, per-row short-field rewrites, drops).  The script ends
@@ -644,7 +645,7 @@ def add_cap_terms(bank_outputs, errors):
                         errors.append(f"{bank} row {i} upcoming: {err}")
                     u["cap_terms"] = uterms
                 else:
-                    # The notice keeps today's caps (checked in add_axis_changes).
+                    # The notice keeps today's caps (checked in add_announced_changes).
                     u["cap_terms"] = terms
 
 
@@ -720,6 +721,9 @@ def parse_min(value):
 # The calculation engine (src/lib/guide/calc/) works on this file alone.
 
 CLIENT_FILE = os.path.join(OUT_DIR, "client.json")
+# Just the card and programme slugs, so code that only checks a saved wallet
+# (the wallet store on every page with "Add to wallet") need not load the bundle.
+CLIENT_KEYS_FILE = os.path.join(OUT_DIR, "client-keys.json")
 SITE_FILE = os.path.join(OUT_DIR, "site.json")
 CLIENT_SCHEMA = 1
 CLIENT_ROUTE_KEYS = {"id", "bank", "cards", "programme", "kind", "tier", "ratio", "offer", "group", "caps",
@@ -865,16 +869,13 @@ def build_client(bank_outputs, programs_out, errors):
     cards = []
     for d in bank_outputs.values():
         for c in d["cards"]:
-            st = c.get("status")
-            status = None
-            if st:
-                text = re.sub(r"^reported\s+", "", st["short"]).strip()
-                status = {"text": text[:1].upper() + text[1:],
-                          "tier": "reported" if st["confidence"] == "reported" else "unconfirmed"}
+            # A card's status (e.g. reported closed to new applicants) reaches the
+            # browser only as the structured availability and its tier.
+            availability, availability_tier = card_availability(c)
             cards.append({"slug": c["slug"], "name": c["name"], "shortName": card_short_name(c), "bank": d["bank_slug"], "pointsName": c["points_name"],
                           "art": os.path.exists(os.path.join(art_dir, c["slug"] + ".svg")),
-                          "featured": c["slug"] in featured, "status": status,
-                          "availability": card_availability(c)[0], "availabilityTier": card_availability(c)[1]})
+                          "featured": c["slug"] in featured,
+                          "availability": availability, "availabilityTier": availability_tier})
     check_short_names(cards, errors)
     cards = _by_order(cards, lambda c: c["slug"], site.get("featured_cards"))
     cards = [c for _, _, c in sorted(((bank_rank.get(c["bank"], 0), i, c) for i, c in enumerate(cards)),
@@ -957,9 +958,16 @@ def build_client(bank_outputs, programs_out, errors):
             "cards": cards, "programmes": programmes, "capTerms": terms, "routes": routes, "notices": notices}
 
 
+def client_keys(client):
+    return {"cards": [c["slug"] for c in client["cards"]], "programmes": [p["slug"] for p in client["programmes"]]}
+
+
 def write_client(client):
     with open(CLIENT_FILE, "w", encoding="utf-8") as fh:
         json.dump(client, fh, ensure_ascii=False, separators=(",", ":"))
+        fh.write("\n")
+    with open(CLIENT_KEYS_FILE, "w", encoding="utf-8") as fh:
+        json.dump(client_keys(client), fh, ensure_ascii=False, separators=(",", ":"))
         fh.write("\n")
 
 
@@ -1620,97 +1628,135 @@ def report(bank_outputs, programs_out, dropped):
 
 
 # ---------------------------------------------------------------------------
-# Axis: partner groups and announced changes (effective dates in the future)
+# Announced changes (effective dates in the future), for any bank
 # ---------------------------------------------------------------------------
-# Evidence: research/evidence/axis-upcoming-changes.json, read on Axis's own notice
-# PDFs. Today's rows keep today's ratios; an announced change is attached to the
-# rows it clearly covers, with its effective date. A row is "clearly covered"
-# only when its card and group match and its current ratio is the old ratio the
-# notice replaces ("1:2 for most Group A partners"). Other rows in the same group
-# get the notice's own wording and no computed rate.
+# Evidence: research/evidence/<bank>-upcoming-changes.json (today only Axis), read
+# on the bank's own notices: {"checked_on", "changes": [{"effective", "card_slugs",
+# "scope", "old_ratio", "new_ratio", "other", "confidence", "source_name",
+# "source_url", "source_quote"}, ...]}. Today's rows keep today's ratios; an
+# announced change is attached to the rows it clearly covers, with its effective
+# date. A row is "clearly covered" only when its card (and group, where the bank
+# has partner groups) match and its current ratio is the old ratio the notice
+# replaces ("1:2 for most Group A partners"). Other rows of those cards (in that
+# group) get the notice's own wording and no computed rate, so the site shows no
+# number for them after the date.
+#
+# To add an announced change: add the notice to the bank's evidence file, then one
+# entry here. `index` is the change's position in that file's "changes"; `group`
+# is None for a bank without partner groups; `issuer` is how the note names the bank; `new_cap` is the new yearly cap text
+# (parsed by CAP_RULES) or None when the notice keeps today's caps (the evidence's
+# "other" must then say "limits not changed"). Rows a change covers must not mix
+# affected and unaffected cards (split the row in the evidence if they do).
 
-UPCOMING_FILE = "axis-upcoming-changes.json"
-# (evidence index, change id, group, old ratio, new ratio, new yearly cap or None)
-UPCOMING = [
-    (0, "axis-atlas-2027-group-a", "A", (1, 2), (2, 1), None),
-    (1, "axis-atlas-2027-group-b", "B", (1, 2), (1, 1), None),
-    (2, "axis-magnus-for-burgundy-2027-group-a", "A", (5, 4), (5, 2), "1,50,000 EDGE Reward Points a year (Group A)"),
-    (3, "axis-magnus-for-burgundy-2027-group-b", "B", (5, 4), (5, 3), "6,00,000 EDGE Reward Points a year (Group B)"),
+ANNOUNCED_CHANGES = [
+    {"bank": "axis", "evidence": "axis-upcoming-changes.json", "index": 0, "id": "axis-atlas-2027-group-a",
+     "issuer": "Axis", "group": "A", "old": (1, 2), "new": (2, 1), "new_cap": None},
+    {"bank": "axis", "evidence": "axis-upcoming-changes.json", "index": 1, "id": "axis-atlas-2027-group-b",
+     "issuer": "Axis", "group": "B", "old": (1, 2), "new": (1, 1), "new_cap": None},
+    {"bank": "axis", "evidence": "axis-upcoming-changes.json", "index": 2, "id": "axis-magnus-for-burgundy-2027-group-a",
+     "issuer": "Axis", "group": "A", "old": (5, 4), "new": (5, 2), "new_cap": "1,50,000 EDGE Reward Points a year (Group A)"},
+    {"bank": "axis", "evidence": "axis-upcoming-changes.json", "index": 3, "id": "axis-magnus-for-burgundy-2027-group-b",
+     "issuer": "Axis", "group": "B", "old": (5, 4), "new": (5, 3), "new_cap": "6,00,000 EDGE Reward Points a year (Group B)"},
 ]
-# Card-level dated changes that are not transfer rates. Each must be backed by
-# text in the evidence (`backed_by`, checked below). Wording only, no new facts.
+# Card-level dated changes that are not transfer rates (fees, pooling) or that word
+# a rate change for the reader. Each must be backed by text in the bank's changes
+# evidence (`backed_by`, checked below). Wording only, no new facts.
 NOTICE_ATLAS = "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-axis-atlas-credit-card.pdf"
 NOTICE_MFB = "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-magnus-burgundy-credit-card.pdf"
 CARD_NOTICES = [
-    {"card_slugs": ["axis-atlas"], "effective": "2027-01-01", "kind": "transfer",
+    {"bank": "axis", "evidence": "axis-upcoming-changes.json",
+     "card_slugs": ["axis-atlas"], "effective": "2027-01-01", "kind": "transfer",
      "text": "Transfer ratios change: 2 EDGE Miles = 1 partner mile or point for Group A, 1 EDGE Mile = 1 for Group B. Axis's notice does not change the yearly transfer caps.",
      "source_name": "Axis Bank notice: Important updates to your ATLAS Credit Card", "source_url": NOTICE_ATLAS,
      "backed_by": ["For Group A: 2 EDGE Miles = 1 Partner Mile/ Point", "Annual transfer limits not changed by this notice"]},
-    {"card_slugs": ["axis-atlas"], "effective": "2027-07-01", "kind": "fee",
+    {"bank": "axis", "evidence": "axis-upcoming-changes.json",
+     "card_slugs": ["axis-atlas"], "effective": "2027-07-01", "kind": "fee",
      "text": "Annual fee rises from Rs 5,000 to Rs 10,000 plus taxes, for renewals on or after this date.",
      "source_name": "Axis Bank notice: Important updates to your ATLAS Credit Card", "source_url": NOTICE_ATLAS,
      "backed_by": ["annual fee INR 5,000 -> INR 10,000 + taxes effective 2027-07-01"]},
-    {"card_slugs": ["axis-magnus-for-burgundy"], "effective": "2027-01-01", "kind": "transfer",
+    {"bank": "axis", "evidence": "axis-upcoming-changes.json",
+     "card_slugs": ["axis-magnus-for-burgundy"], "effective": "2027-01-01", "kind": "transfer",
      "text": "Transfer ratios change to 5 EDGE Reward Points = 2 partner miles or points for Group A and 5 = 3 for Group B, with yearly caps of 1,50,000 points (Group A) and 6,00,000 points (Group B).",
      "source_name": "Axis Bank notice: Important updates to your MAGNUS for BURGUNDY Credit Card", "source_url": NOTICE_MFB,
      "backed_by": ["Group A | 1.5 Lakh EDGE REWARD Points | 5 EDGE REWARD Points= 2 Partner Miles/ Points",
                    "B | 6 Lakh EDGE REWARD Points | 5 EDGE REWARD Points= 3 Partner Miles/ Points"]},
-    {"card_slugs": ["axis-magnus-for-burgundy"], "effective": "2027-04-01", "kind": "pooling",
+    {"bank": "axis", "evidence": "axis-upcoming-changes.json",
+     "card_slugs": ["axis-magnus-for-burgundy"], "effective": "2027-04-01", "kind": "pooling",
      "text": "Points can no longer be combined with points from other Axis cards for redemption or miles transfer.",
      "source_name": "Axis Bank notice: Important updates to your MAGNUS for BURGUNDY Credit Card", "source_url": NOTICE_MFB,
      "backed_by": ["From 2027-04-01 Magnus for Burgundy points cannot be clubbed with points from other Axis cards/products for redemption or miles transfer"]},
-    {"card_slugs": ["axis-magnus-for-burgundy"], "effective": "2027-07-01", "kind": "fee",
+    {"bank": "axis", "evidence": "axis-upcoming-changes.json",
+     "card_slugs": ["axis-magnus-for-burgundy"], "effective": "2027-07-01", "kind": "fee",
      "text": "Annual fee becomes Rs 40,000 plus taxes, with a spend-based waiver set out in the notice.",
      "source_name": "Axis Bank notice: Important updates to your MAGNUS for BURGUNDY Credit Card", "source_url": NOTICE_MFB,
      "backed_by": ["From 2027-07-01 annual fee INR 40,000 + taxes"]},
-    {"card_slugs": ["axis-magnus"], "effective": "2027-04-01", "kind": "pooling",
+    {"bank": "axis", "evidence": "axis-upcoming-changes.json",
+     "card_slugs": ["axis-magnus"], "effective": "2027-04-01", "kind": "pooling",
      "text": "Axis's Magnus notice restricts combining Magnus points with other Axis cards' points. It does not change Magnus transfer ratios or caps.",
      "source_name": "Axis Magnus card page (links Axis's notice)", "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
      "backed_by": ["Regular Magnus notice (same date) changes rewards, fee and pooling but NOT transfer ratios or limits",
                    "Regular Magnus has no transfer-ratio change (only rewards, a 1 Apr 2027 pooling restriction and a 1 Jul 2027 fee change)"]},
-    {"card_slugs": ["axis-magnus"], "effective": "2027-07-01", "kind": "fee",
+    {"bank": "axis", "evidence": "axis-upcoming-changes.json",
+     "card_slugs": ["axis-magnus"], "effective": "2027-07-01", "kind": "fee",
      "text": "Axis's Magnus notice changes the annual fee from this date; the new amount is not stated on the card page.",
      "source_name": "Axis Magnus card page (links Axis's notice)", "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
      "backed_by": ["a 1 Jul 2027 fee change"]},
 ]
 GROUP_RE = re.compile(r"^Group ([AB]) partner\.")
+NOTICE_KEYS = ("card_slugs", "effective", "kind", "text", "source_name", "source_url")
 
 
-def add_axis_changes(bank_outputs, errors):
-    """Adds `group` to every Axis row, `upcoming` to the rows a notice covers, and the notices to the bank file."""
-    ev = load(UPCOMING_FILE)
-    ev_text = json.dumps(ev, ensure_ascii=False)
-    axis = bank_outputs["axis"]
-    cards = {c["slug"] for c in axis["cards"]}
-    for i, r in enumerate(axis["transfers"]):
+def add_axis_groups(bank_outputs, errors):
+    """Axis splits its partners into Group A and Group B (each with its own caps): read it from each row's conditions."""
+    for i, r in enumerate(bank_outputs["axis"]["transfers"]):
         m = GROUP_RE.match(r.get("conditions") or "")
         if not m:
             errors.append(f"axis row {i}: no 'Group A/B partner.' in conditions")
             continue
         r["group"] = m.group(1)
 
-    changes = []
-    for idx, cid, group, old, new, new_cap in UPCOMING:
-        c = ev["changes"][idx]
+
+def add_announced_changes(bank_outputs, errors):
+    """Adds `upcoming` to the rows each announced change covers, and the changes and card notices to the bank files."""
+    evidence = {}
+
+    def ev_for(name):
+        if name not in evidence:
+            evidence[name] = load(name)
+        return evidence[name]
+
+    per_bank = {}
+    for spec in ANNOUNCED_CHANGES:
+        cid, group, old, new, new_cap = spec["id"], spec["group"], spec["old"], spec["new"], spec["new_cap"]
+        data = bank_outputs.get(spec["bank"])
+        if data is None:
+            errors.append(f"{cid}: unknown bank {spec['bank']}")
+            continue
+        ev = ev_for(spec["evidence"])
+        c = ev["changes"][spec["index"]]
+        cards = {x["slug"] for x in data["cards"]}
         if not c["new_ratio"].startswith(f"{new[0]}:{new[1]} ") or not c["old_ratio"].startswith(f"{old[0]}:{old[1]} "):
-            errors.append(f"{cid}: ratios do not match evidence change #{idx}")
-        if c["scope"] != f"Group {group} partners":
+            errors.append(f"{cid}: ratios do not match evidence change #{spec['index']}")
+        if group is not None and c["scope"] != f"Group {group} partners":
             errors.append(f"{cid}: scope {c['scope']!r} is not Group {group}")
-        for s in c["card_slugs"]:
-            if s not in cards:
-                errors.append(f"{cid}: unknown card {s}")
+        for slug in c["card_slugs"]:
+            if slug not in cards:
+                errors.append(f"{cid}: unknown card {slug}")
         # A change with no new cap keeps today's caps; the notice must say so.
         if new_cap is None and not re.search(r"limits? not changed|no limit change", c.get("other") or ""):
             errors.append(f"{cid}: no new cap given, but the evidence does not say the caps are unchanged")
-        changes.append({
+        per_bank.setdefault(spec["bank"], {"changes": [], "checked_on": set()})
+        per_bank[spec["bank"]]["changes"].append({
             "id": cid, "effective": c["effective"], "card_slugs": c["card_slugs"], "group": group,
             "old_ratio_points": old[0], "old_ratio_miles": old[1],
             "new_ratio_points": new[0], "new_ratio_miles": new[1], "new_cap": new_cap,
             "confidence": c["confidence"], "source_name": c["source_name"], "source_url": c["source_url"],
             "source_quote": c["source_quote"],
         })
-        for r in axis["transfers"]:
-            if r.get("group") != group or not set(r["card_slugs"]) & set(c["card_slugs"]):
+        per_bank[spec["bank"]]["checked_on"].add(ev["checked_on"])
+        scope = f"Group {group} partners" if group else "partners"
+        for r in data["transfers"]:
+            if (group is not None and r.get("group") != group) or not set(r["card_slugs"]) & set(c["card_slugs"]):
                 continue
             if set(r["card_slugs"]) - set(c["card_slugs"]):
                 errors.append(f"{cid}: row for {r['program_slug']} mixes affected and unaffected cards")
@@ -1722,39 +1768,55 @@ def add_axis_changes(bank_outputs, errors):
                 "ratio_points": new[0] if covered else None, "ratio_miles": new[1] if covered else None,
                 "cap": new_cap,
                 "note": None if covered else (
-                    f"Axis's notice sets one rate for Group {group} partners from this date but does not list them by "
+                    f"{spec['issuer']}'s notice sets one rate for {scope} from this date but does not list them by "
                     f"name. This partner is not at the rate the notice replaces ({old[0]}:{old[1]}), so we show the "
                     f"notice's wording, not a new rate: \"{c['source_quote']}\""),
             }
 
+    notices = {}
     for n in CARD_NOTICES:
+        data = bank_outputs.get(n["bank"])
+        if data is None:
+            errors.append(f"card notice {n['effective']}: unknown bank {n['bank']}")
+            continue
+        ev_text = json.dumps(ev_for(n["evidence"]), ensure_ascii=False)
         for b in n["backed_by"]:
             if b not in ev_text:
                 errors.append(f"card notice {n['effective']} {n['card_slugs']}: {b!r} not in evidence")
-        for s in n["card_slugs"]:
-            if s not in cards:
-                errors.append(f"card notice: unknown card {s}")
-    axis["upcoming_changes"] = changes
-    axis["card_notices"] = [{k: v for k, v in n.items() if k != "backed_by"} for n in CARD_NOTICES]
-    axis["changes_checked_on"] = ev["checked_on"]
+        cards = {x["slug"] for x in data["cards"]}
+        for slug in n["card_slugs"]:
+            if slug not in cards:
+                errors.append(f"card notice: unknown card {slug}")
+        notices.setdefault(n["bank"], []).append({k: n[k] for k in NOTICE_KEYS})
+        per_bank.setdefault(n["bank"], {"changes": [], "checked_on": set()})["checked_on"].add(ev_for(n["evidence"])["checked_on"])
+
+    for bank, got in per_bank.items():
+        data = bank_outputs[bank]
+        data["upcoming_changes"] = got["changes"]
+        data["card_notices"] = notices.get(bank, [])
+        if len(got["checked_on"]) != 1:
+            errors.append(f"{bank}: announced changes come from evidence checked on different dates {sorted(got['checked_on'])}")
+        data["changes_checked_on"] = max(got["checked_on"])
 
 
 def main():
     research, all_quotes, bank_outputs, programs_out, dropped, errors = build()
     apply_conflicts(bank_outputs, all_quotes, errors)
-    add_axis_changes(bank_outputs, errors)
+    add_axis_groups(bank_outputs, errors)
+    add_announced_changes(bank_outputs, errors)
     add_cap_terms(bank_outputs, errors)
     add_min_terms(bank_outputs, errors)
     client = build_client(bank_outputs, programs_out, errors)
-    write_outputs(bank_outputs, programs_out)
-    write_client(client)
     errors = validate(research, all_quotes, bank_outputs, programs_out, dropped, errors)
     report(bank_outputs, programs_out, dropped)
     if errors:
-        print("\nVALIDATION FAILED:")
+        # Nothing is written: src/data keeps the last valid build.
+        print("\nVALIDATION FAILED (nothing written):")
         for e in errors:
             print("  - " + e)
         sys.exit(1)
+    write_outputs(bank_outputs, programs_out)
+    write_client(client)
     print("\nValidation passed.")
 
 
