@@ -1,16 +1,16 @@
 import Link from 'next/link'
-import { bestReportedTransfer, bestTransfer, formatDate, isAhead, noticesForCard, ratioLabel, transfersForCard, transfersForProgram } from '@/lib/guide/model'
+import { bestByTier, bestRateLabel, formatDate, isAhead, noticesForCard, transfersForCard, transfersForProgram } from '@/lib/guide/model'
 import { programImage } from '@/lib/guide/images'
 import type { Card, GuideModel, Program } from '@/lib/guide/types'
 import { CardArt } from './CardArt'
+import { TierTag } from './TierTag'
 import type { BankEntry, CardEntry } from './CardFinder'
 import { Photo } from './Photo'
 import type { ProgramEntry } from './ProgramFinder'
 
 function cardEntry(model: GuideModel, card: Card): CardEntry {
   const transfers = transfersForCard(model, card.slug)
-  const best = bestTransfer(transfers)
-  const reported = best ? null : bestReportedTransfer(transfers)
+  const best = bestByTier(transfers)
   return {
     slug: card.slug,
     name: card.name,
@@ -19,8 +19,10 @@ function cardEntry(model: GuideModel, card: Card): CardEntry {
     art: card.art,
     featured: card.featured,
     programmes: new Set(transfers.map((t) => t.programSlug)).size,
-    best: best ? `best confirmed rate ${ratioLabel(best)}` : reported ? `reported only, best ${ratioLabel(reported)}` : null,
+    best: best ? bestRateLabel(best) : null,
+    bestTier: best?.tier ?? null,
     none: transfers.length === 0 ? card.notes : null,
+    status: card.status?.short ?? null,
     change: (() => {
       const next = noticesForCard(model, card.slug).find((n) => n.kind === 'transfer')
       return next ? `rates ${isAhead(next.effective) ? 'change' : 'changed'} ${formatDate(next.effective)}` : null
@@ -41,8 +43,7 @@ export function bankEntries(model: GuideModel): BankEntry[] {
 
 export function programEntry(model: GuideModel, program: Program): ProgramEntry {
   const transfers = transfersForProgram(model, program.slug)
-  const best = bestTransfer(transfers)
-  const confirmed = transfers.some((t) => t.confidence !== 'reported')
+  const best = bestByTier(transfers)
   return {
     slug: program.slug,
     name: program.name,
@@ -52,7 +53,8 @@ export function programEntry(model: GuideModel, program: Program): ProgramEntry 
     aliases: program.aliases,
     cards: new Set(transfers.map((t) => t.cardSlug)).size,
     banks: new Set(transfers.map((t) => t.bankSlug)).size,
-    best: best ? `best confirmed rate ${ratioLabel(best)}` : confirmed ? 'no single confirmed rate' : 'reported only',
+    best: best ? bestRateLabel(best) : 'sources disagree on the rate',
+    bestTier: best?.tier ?? null,
     image: programImage(program),
   }
 }
@@ -70,7 +72,9 @@ export function FeaturedCards({ model, limit = 9 }: { model: GuideModel; limit?:
               <span className="block font-display text-[1.1875rem] leading-snug text-g-ink group-hover:text-g-accent-deep">{card.name}</span>
               <span className="mt-1 block font-text text-[0.8125rem] text-g-ink-muted">
                 {card.programmes} {card.programmes === 1 ? 'programme' : 'programmes'}{card.best ? <> · {card.best}</> : null}
+                {card.bestTier ? <TierTag tier={card.bestTier} /> : null}
                 {card.change ? <span className="text-g-accent-deep"> · {card.change}</span> : null}
+                {card.status ? <span> · {card.status}</span> : null}
               </span>
             </span>
             <span aria-hidden className="font-text text-g-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-g-accent">→</span>
@@ -95,6 +99,7 @@ export function TopPrograms({ model, limit = 8 }: { model: GuideModel; limit?: n
             <span className="mt-3 block font-display text-[1.125rem] leading-snug text-g-ink group-hover:text-g-accent-deep">{p.name}</span>
             <span className="mt-1 block font-text text-[0.8125rem] text-g-ink-muted">
               {p.cards} cards · {p.best}
+              {p.bestTier ? <TierTag tier={p.bestTier} /> : null}
             </span>
           </Link>
         </li>

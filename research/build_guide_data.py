@@ -232,7 +232,9 @@ CARDS = {
     ],
     "kotak": [
         ("kotak-air", "Kotak Air", "Air Miles", "Air Miles expire 3 years after they are earned."),
-        ("kotak-air-plus", "Kotak Air+", "Air Miles", "Air India is not on this card's partner list."),
+        ("kotak-air-plus", "Kotak Air+", "Air Miles",
+         "Kotak's ratio document for this card does not list Air India, but other sources say it transfers there; "
+         "see the Air India row."),
         ("kotak-air-plus-prime", "Kotak Air+ Prime", "Air Miles", ""),
         ("kotak-solitaire", "Kotak Solitaire", "Air Miles",
          "Invite only. Etihad Airways was named in a Jul-Sep 2026 bonus campaign for this card but is not in its "
@@ -344,6 +346,10 @@ PRIORITY = {("amex-india.json", 0): 0, ("amex-india.json", 1): 1}
 # Confidence overrides (file, idx) -> new confidence, with reason recorded in the notes
 CONFIDENCE_OVERRIDE = {
     ("sbi-card.json", 20): "disputed",  # Orchid Rewards '1B:1'
+}
+# What a reader is told about each override (shown in the row's notes).
+CONFIDENCE_REASON = {
+    ("sbi-card.json", 20): "Shown as Sources disagree because SBI's printed ratio cannot be read.",
 }
 
 # ---------------------------------------------------------------------------
@@ -527,6 +533,120 @@ CURATORS = {
     "reported-amex-india.json": amex_reported_curate, "reported-icici.json": icici_reported_curate,
 }
 
+# ---------------------------------------------------------------------------
+# 4b. Caps in structured form
+# ---------------------------------------------------------------------------
+# The short `cap` text above is what a reader sees. Worked examples need the same
+# cap as numbers: how much, counted in what, over what period, and whether other
+# partners (or other uses) draw on the same allowance. Each rule below turns one
+# exact phrasing into that form. A cap with a digit in it that no rule matches
+# fails the build, so a new phrasing can never be shown as "no cap" by accident.
+#
+# term = {amount, unit, counts, period, per, shared, shared_with, group}
+#   counts:  "card_points" (the amount is the card's own points) or
+#            "programme_units" (the amount is the partner's miles or points)
+#   period:  "year" | "month" | "transaction" | "transaction_or_year"
+#            ("transaction_or_year": the source says "per transaction or calendar year"
+#            without saying which; worked examples treat it as a yearly limit)
+#   shared:  True when the same allowance covers other partners or other uses
+
+CAP_NONE = {"No maximum"}
+
+
+def _amount(s):
+    return int(s.replace(",", ""))
+
+
+def _axis_group_cap(m):
+    g = m.group("group")
+    return {"amount": _amount(m.group("amount")), "unit": m.group("unit"), "counts": "card_points",
+            "period": "year", "per": "customer ID, calendar year", "shared": True,
+            "shared_with": f"all Group {g} partners", "group": g}
+
+
+def _mm_cap(m):
+    return {"amount": _amount(m.group("amount")), "unit": "miles", "counts": "programme_units",
+            "period": "year", "per": None, "shared": False, "shared_with": None, "group": None}
+
+
+def _kotak_cap(m):
+    return {"amount": _amount(m.group("amount")), "unit": "Air Miles", "counts": "card_points",
+            "period": "year", "per": "card account, calendar year", "shared": True,
+            "shared_with": "all partners on the card account", "group": None}
+
+
+def _infinia_cap(m):
+    return {"amount": _amount(m.group("amount")), "unit": "points", "counts": "card_points",
+            "period": "month", "per": None, "shared": True,
+            "shared_with": "all SmartBuy airline and hotel partners, and SmartBuy flight and hotel bookings",
+            "group": None}
+
+
+def _rg_cap(m):
+    return {"amount": _amount(m.group("amount")), "unit": "points", "counts": "card_points",
+            "period": "month", "per": None, "shared": True,
+            "shared_with": "all SmartBuy airline and hotel partners", "group": None}
+
+
+def _per_txn_cap(period):
+    def f(m):
+        return {"amount": _amount(m.group("amount")), "unit": "points", "counts": "card_points",
+                "period": period, "per": None, "shared": False, "shared_with": None, "group": None}
+    return f
+
+
+NUM = r"(?P<amount>\d{1,3}(?:,\d{2,3})*)"
+CAP_RULES = [
+    (re.compile(NUM + r" (?P<unit>EDGE Miles|EDGE Reward Points) a year \(Group (?P<group>[AB])\)"), _axis_group_cap),
+    (re.compile(r"Miles & More max " + NUM + r" miles a year"), _mm_cap),
+    (re.compile(NUM + r" Air Miles a calendar year per card account"), _kotak_cap),
+    (re.compile(NUM + r" points a month, shared with SmartBuy flights and hotels"), _infinia_cap),
+    (re.compile(NUM + r" points a month on SmartBuy miles transfers"), _rg_cap),
+    (re.compile(NUM + r" points per transaction or calendar year"), _per_txn_cap("transaction_or_year")),
+    (re.compile(NUM + r" points per transaction"), _per_txn_cap("transaction")),
+]
+
+
+def parse_cap(text):
+    """Cap text -> (terms, error). terms is None when no cap is stated, [] for 'No maximum'."""
+    if text is None:
+        return None, None
+    if text in CAP_NONE:
+        return [], None
+    terms = []
+    for seg in text.split("; "):
+        for rx, fn in CAP_RULES:
+            m = rx.fullmatch(seg)
+            if m:
+                terms.append(fn(m))
+                break
+        else:
+            if re.search(r"\d", seg):
+                return None, f"cap text {text!r}: segment {seg!r} has a number but no rule parses it"
+            return None, None
+    return terms, None
+
+
+def add_cap_terms(bank_outputs, errors):
+    """Adds `cap_terms` to every row (and to announced changes) from the cap text."""
+    for bank, data in bank_outputs.items():
+        for i, r in enumerate(data["transfers"]):
+            terms, err = parse_cap(r.get("cap"))
+            if err:
+                errors.append(f"{bank} row {i} ({r['program_slug']}): {err}")
+            r["cap_terms"] = terms
+            u = r.get("upcoming")
+            if u is not None:
+                if u.get("cap"):
+                    uterms, err = parse_cap(u["cap"])
+                    if err:
+                        errors.append(f"{bank} row {i} upcoming: {err}")
+                    u["cap_terms"] = uterms
+                else:
+                    # The notice keeps today's caps (checked in add_axis_changes).
+                    u["cap_terms"] = terms
+
+
 # Stale flags for official evidence (reported rows carry their own flag)
 STALE_OFFICIAL = {("amex-india.json", 0), ("amex-india.json", 1), ("hdfc.json", 8)}
 
@@ -550,19 +670,40 @@ def reduce_ratio(p, m):
     return f.numerator, f.denominator
 
 
-def details_for(row, short):
+def details_for(row, short, source_name=None):
+    """Reader-facing notes for a row: the conditions, the full wording of terms that
+    were shortened, and what we know about the source."""
     parts = []
     if row.get("conditions"):
         parts.append(clean(row["conditions"]))
-    labels = (("min_transfer", "Minimum (research note)"), ("cap", "Cap (research note)"),
-              ("fee", "Fee (research note)"), ("transfer_time", "Transfer time (research note)"))
+    labels = (("min_transfer", "Minimum, in the source's words"), ("cap", "Cap, in the source's words"),
+              ("fee", "Fee, in the source's words"), ("transfer_time", "Transfer time, in the source's words"))
     for k, label in labels:
         v = clean(row.get(k))
         if v and v != short.get(k):
             parts.append(f"{label}: {v}")
     if row.get("source_notes"):
-        parts.append("About the source: " + clean(row["source_notes"]))
+        name = source_name or row.get("source_name") or "the source"
+        parts.append(f"About {name}: " + clean(row["source_notes"]))
     return [light_clean(p) for p in parts if light_clean(p)]
+
+
+def sentences(text):
+    return [x.strip() for x in re.split(r"(?<=[.;])\s+", text) if x.strip()]
+
+
+def new_sentences(parts, already):
+    """Only the sentences of `parts` that `already` does not contain (for merged notes)."""
+    seen = set()
+    for a in already:
+        seen.update(sentences(a))
+    out = []
+    for p in parts:
+        keep = [x for x in sentences(p) if x not in seen]
+        seen.update(keep)
+        if keep:
+            out.append(" ".join(keep))
+    return out
 
 
 # Light cleaning of research notes for the 'details' field: drop references to the
@@ -591,6 +732,28 @@ DETAIL_SUBS = [
     ("Agrees with round one's official_partial rows", "Agrees with Amex's offer-terms PDFs"),
     ("LFAL", "Live From A Lounge"),
     ("Not tidied: ", ""),
+    # Notes written for ourselves, reworded for a reader (wording only, no facts changed).
+    ("(two days before this check)", "(two days before we checked)"),
+    ("which have no slug here", "which this site does not list"),
+    (" Brand new: check again before publishing.", " It is brand new, so check your transfer screen first."),
+    ("Ask HDFC before publishing.", "Check with HDFC before transferring."),
+    ("An earlier 'minimum 2,000 points' came only from a search summary and was NOT found on any page read.",
+     "A 'minimum 2,000 points' figure seen elsewhere was not found on any page we read."),
+    ("from an earlier search summary were also not found on any page read",
+     "mentioned elsewhere were also not found on any page we read"),
+    ("is recorded here as", "is shown here as"),
+    ("Ratio column header on page:", "Column in Axis's table:"),
+    ("STANDARD ratio from main table;", "Standard ratio from Axis's main table;"),
+    ("LIMITED-PERIOD INTRODUCTORY OFFER ratio", "Limited-period introductory offer ratio"),
+    ("From an EXPIRED promotional offer", "From an expired promotional offer"),
+    ("DIRECTION:", "Direction:"),
+    ("was NOT found", "was not found"),
+    ("The sites DISAGREE", "The sites disagree"),
+    (" (see conditions)", ""),
+    ("CONFLICT: ", "Conflict: "),
+    ("Marked official_partial only because the ratio direction is not stated on the page.",
+     "Partly confirmed only because the page does not say which way the ratio runs."),
+    ("Single source for this row.", "Only one source reports this."),
 ]
 
 
@@ -599,7 +762,7 @@ def light_clean(s):
     for a, b in DETAIL_SUBS:
         s = s.replace(a, b)
     s = s.strip()
-    if s.endswith("About the source:"):
+    if re.fullmatch(r"About [^:]+:", s):
         return ""
     if s and s[-1] not in ".!?)'\"":
         s += "."
@@ -693,24 +856,24 @@ def build():
             wrow = win["row"]
             short = CURATORS[win["fname"]](wrow, card, win["idx"])
             rp, rm = reduce_ratio(wrow["ratio_points"], wrow["ratio_miles"])
-            details = details_for(wrow, short)
+            details = details_for(wrow, short, wrow.get("source_name") or bank_source)
             corr = list(wrow.get("corroborating_sources") or [])
             covered = [(win["fname"], win["idx"])]
             conflicts = []
             for other in main[1:]:
                 orow = other["row"]
                 op, om = reduce_ratio(orow["ratio_points"], orow["ratio_miles"])
-                tag = f"{other['conf']} evidence ({orow.get('source_name') or bank_source})"
+                oname = orow.get("source_name") or OFFICIAL_CORR_NAME.get((other["fname"], other["idx"]), bank_source)
                 if (op, om) == (rp, rm):
                     corr.extend(corr_entries(orow, other["fname"], other["idx"], bank_source))
                     covered.append((other["fname"], other["idx"]))
-                    extra = details_for(orow, {})
+                    extra = new_sentences(details_for(orow, {}, oname), details)
                     if extra:
-                        details.append(f"Merged {tag}, same ratio: " + " ".join(extra))
+                        details.append(f"{oname} gives the same ratio. " + " ".join(extra))
                 else:
                     conflicts.append((other, op, om))
-                    details.append(f"CONFLICT: {tag} gives {op}:{om}; the higher-tier ratio {rp}:{rm} is kept. "
-                                   + " ".join(details_for(orow, {})))
+                    details.append(f"Sources differ: {oname} gives {op}:{om}; the better-evidenced {rp}:{rm} is shown. "
+                                   + " ".join(details_for(orow, {}, oname)))
             out = {
                 "card_slugs": [card],
                 "program": PROGRAMS[slug][0],
@@ -730,8 +893,11 @@ def build():
                 "stale": bool(wrow.get("stale")) or (win["fname"], win["idx"]) in STALE_OFFICIAL,
             }
             if win["conf"] != wrow["confidence"]:
-                details.append(f"Confidence changed from {wrow['confidence']} to {win['conf']} during curation "
-                               "(see CURATION_NOTES.md).")
+                reason = CONFIDENCE_REASON.get((win["fname"], win["idx"]))
+                if not reason:
+                    errors.append(f"{win['fname']}#{win['idx']}: confidence override without a reader-facing reason")
+                else:
+                    details.append(reason)
             if offers:
                 if len(offers) != 1:
                     errors.append(f"{bank}: more than one offer row for {card}/{slug}")
@@ -745,7 +911,9 @@ def build():
                     offer_txt = (f"Introductory offer: {op}:{om} (no end date published); the standard ratio applies "
                                  "after it ends.")
                 out["conditions"] = (out["conditions"] + " " + offer_txt).strip()
-                details.append("Introductory-offer row merged here: " + " ".join(details_for(o["row"], {})))
+                offer_extra = new_sentences(details_for(o["row"], {}, bank_source), details)
+                if offer_extra:
+                    details.append("About the introductory offer: " + " ".join(offer_extra))
                 covered.append((o["fname"], o["idx"]))
             out["details"] = " ".join(details) if details else None
             out["_covered"] = covered
@@ -803,6 +971,144 @@ def build():
                              "alliance": alliance, "aliases": aliases})
     programs_out.sort(key=lambda p: (p["kind"], p["name"].lower()))
     return research, all_quotes, bank_outputs, programs_out, dropped, errors
+
+
+# ---------------------------------------------------------------------------
+# Conflicts between sources (research/evidence/conflicts.json)
+# ---------------------------------------------------------------------------
+CONFLICTS_FILE = "conflicts.json"
+MAX_CLAIM_WORDS = 30
+CONFLICT_ACTIONS = ("mark_disputed", "add_disputed_row", "add_condition")
+ISO = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def _words(text):
+    return len((text or "").split())
+
+
+def check_claims(c, errors):
+    """Every claim names its source, links it, dates it and says what it says, briefly."""
+    for side in c.get("sides", []):
+        if not side.get("label"):
+            errors.append(f"conflict {c['id']}: a side has no label")
+        if not side.get("claims"):
+            errors.append(f"conflict {c['id']}: side {side.get('label')!r} has no claims")
+        for cl in side.get("claims", []):
+            where = f"conflict {c['id']} / {cl.get('source_name')}"
+            if not cl.get("source_name"):
+                errors.append(f"{where}: claim without source_name")
+            if not str(cl.get("url", "")).startswith("https://"):
+                errors.append(f"{where}: url must be https")
+            if not (cl.get("date") and ISO.fullmatch(cl["date"])):
+                errors.append(f"{where}: date must be YYYY-MM-DD")
+            if cl.get("date_is") not in ("published", "checked"):
+                errors.append(f"{where}: date_is must be 'published' or 'checked'")
+            if not cl.get("quote") and not cl.get("note"):
+                errors.append(f"{where}: needs a quote or a note")
+            for k in ("quote", "note"):
+                if _words(cl.get(k)) > MAX_CLAIM_WORDS:
+                    errors.append(f"{where}: {k} is longer than {MAX_CLAIM_WORDS} words")
+
+
+def _dispute(c):
+    return {"id": c["id"], "question": c.get("question"),
+            "sides": [{"label": sd["label"],
+                       "claims": [{k: cl.get(k) for k in ("source_name", "url", "date", "date_is", "quote", "note")}
+                                  for cl in sd["claims"]]} for sd in c["sides"]]}
+
+
+def apply_conflicts(bank_outputs, all_quotes, errors):
+    """Applies research/evidence/conflicts.json to the built rows. Changes tiers and
+    wording, never a number: a disputed row keeps the ratio its source gave (the site
+    shows no ratio for that tier), and a new row the bank does not list has none."""
+    ev = load(CONFLICTS_FILE)
+    for c in ev["conflicts"]:
+        cid = c.get("id")
+        if c.get("action") not in CONFLICT_ACTIONS:
+            errors.append(f"conflict {cid}: unknown action {c.get('action')!r}")
+            continue
+        check_claims(c, errors)
+        for sd in c["sides"]:
+            for cl in sd["claims"]:
+                if cl.get("quote"):
+                    all_quotes.add(cl["quote"])
+        data = bank_outputs.get(c["bank"])
+        if data is None:
+            errors.append(f"conflict {cid}: unknown bank {c['bank']}")
+            continue
+        cards = {x["slug"] for x in data["cards"]}
+        target = set(c["card_slugs"])
+        if target - cards:
+            errors.append(f"conflict {cid}: unknown cards {sorted(target - cards)}")
+        prog = c["program_slug"]
+        if prog != "*" and prog not in PROGRAMS:
+            errors.append(f"conflict {cid}: unknown programme {prog}")
+            continue
+
+        def matches(r):
+            return (prog == "*" or r["program_slug"] == prog) and set(r["card_slugs"]) & target
+
+        rows = [r for r in data["transfers"] if matches(r)]
+        for r in rows:
+            if set(r["card_slugs"]) - target:
+                errors.append(f"conflict {cid}: row {r['program_slug']} also covers {sorted(set(r['card_slugs']) - target)}")
+
+        if c["action"] == "mark_disputed":
+            covered = set().union(*[set(r["card_slugs"]) for r in rows]) if rows else set()
+            if covered != target:
+                errors.append(f"conflict {cid}: no row for {sorted(target - covered)}")
+            for r in rows:
+                r["confidence"] = "disputed"
+                r["conditions"] = c["conditions"]
+                r["dispute"] = _dispute(c)
+        elif c["action"] == "add_disputed_row":
+            if rows:
+                errors.append(f"conflict {cid}: a row already exists for {prog}; use mark_disputed")
+                continue
+            src = c["row_source"]
+            name, short, operator, kind, alliance, extra = PROGRAMS[prog]
+            data["transfers"].append({
+                "card_slugs": sorted(target, key=lambda s: [x["slug"] for x in data["cards"]].index(s)),
+                "program": name, "program_slug": prog, "program_kind": kind,
+                "program_name_in_source": c.get("program_name_in_source"),
+                "ratio_points": None, "ratio_miles": None,
+                "min_transfer": None, "cap": None, "fee": None, "transfer_time": None,
+                "conditions": c["conditions"], "confidence": "disputed",
+                "source_name": src["source_name"], "source_url": src["url"], "source_date": src["date"],
+                "source_quote": src.get("quote"),
+                "corroborating_sources": [], "stale": False, "details": None,
+                "dispute": _dispute(c),
+                "_covered": [], "_conflicts": [],
+            })
+            data["transfers"].sort(key=lambda r: (PROGRAMS[r["program_slug"]][3], r["program"]))
+        else:  # add_condition
+            if not rows:
+                errors.append(f"conflict {cid}: no rows to add the condition to")
+            for r in rows:
+                if c["condition"] not in (r.get("conditions") or ""):
+                    r["conditions"] = ((r.get("conditions") or "") + " " + c["condition"]).strip()
+                r["dispute"] = _dispute(c)
+
+    # Card availability that sources report and the bank has not announced.
+    for st in ev.get("card_status", []):
+        sid = st.get("id")
+        check_claims(st, errors)
+        if st.get("confidence") not in ("reported", "disputed"):
+            errors.append(f"card status {sid}: only a reported or disputed status comes from this file")
+        data = bank_outputs.get(st.get("bank"))
+        card = next((x for x in (data or {}).get("cards", []) if x["slug"] == st.get("card_slug")), None)
+        if card is None:
+            errors.append(f"card status {sid}: unknown card {st.get('card_slug')}")
+            continue
+        if not st.get("text") or not st.get("short"):
+            errors.append(f"card status {sid}: needs text and a short form")
+        for sd in st["sides"]:
+            for cl in sd["claims"]:
+                if cl.get("quote"):
+                    all_quotes.add(cl["quote"])
+        card["status"] = {"text": st["text"], "short": st.get("short"), "confidence": st["confidence"],
+                          "sources": _dispute(st)["sides"]}
+    return ev
 
 
 def write_outputs(bank_outputs, programs_out):
@@ -874,10 +1180,28 @@ def validate(research, all_quotes, bank_outputs, programs_out, dropped, errors):
             for c in r["corroborating_sources"]:
                 if c["quote"] not in all_quotes:
                     errors.append(f"{where}: corroborating quote not in research ({c['name']})")
-            if r.get("details") and re.search(r"round one", r["details"], re.I):
-                errors.append(f"{where}: research-process jargon left in details")
+            for k in READER_FIELDS:
+                hit = process_word(r.get(k))
+                if hit:
+                    errors.append(f"{where}: {k} reads like an internal note ({hit!r})")
+            if r.get("upcoming"):
+                hit = process_word(r["upcoming"].get("note"))
+                if hit:
+                    errors.append(f"{where}: upcoming note reads like an internal note ({hit!r})")
+            if r.get("cap") and re.search(r"\d", r["cap"]) and not r.get("cap_terms"):
+                errors.append(f"{where}: cap {r['cap']!r} has a number but no structured cap_terms")
             if r["source_date"] is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["source_date"]):
                 errors.append(f"{where}: bad source_date")
+
+    for bank, data in bank_outputs.items():
+        for text, where in ([(data["summary"], f"{bank} summary")]
+                            + [(c["notes"], f"{bank} card {c['slug']} notes") for c in data["cards"]]
+                            + [(n["text"], f"{bank} card notice") for n in data.get("card_notices", [])]
+                            + [(c["status"]["text"], f"{bank} card {c['slug']} status") for c in data["cards"] if c.get("status")]):
+            hit = process_word(text)
+            if hit:
+                errors.append(f"{where}: reads like an internal note ({hit!r})")
+    errors.extend(check_guides_prose())
 
     # round trip: every kept research row is covered card by card with an equivalent ratio
     dropped_keys = {(f, i) for _, f, i, _, _ in dropped}
@@ -902,6 +1226,48 @@ def validate(research, all_quotes, bank_outputs, programs_out, dropped, errors):
                     if not ok:
                         errors.append(f"round-trip: {fname}#{idx} {row['program']} / {card} ratio {rr} not covered")
     return errors
+
+
+# Words that belong to our working notes, not to a page a reader sees. Any reader-facing
+# field (row notes, conditions, short terms, card notes, bank summaries, notices, guide
+# prose) containing one fails the build.
+PROCESS_WORDS = [
+    r"\bresearch(?:ed|er|ers)?\b", r"\bround (?:one|two)\b", r"\b(?:sub)?agents?\b", r"\bcurat(?:ion|ed|or)\b",
+    r"CURATION_NOTES", r"\.json\b", r"\.py\b", r"\bslugs?\b", r"\bthis check\b", r"\bbefore publishing\b",
+    r"\bsearch[- ](?:summary|tool)\b", r"\bmerged\b", r"\bevidence file\b", r"\bscratchpad\b", r"\bTODO\b",
+    r"\bofficial_partial\b", r"\bunverified\b",
+]
+READER_FIELDS = ("details", "conditions", "cap", "min_transfer", "fee", "transfer_time")
+_PROCESS_RE = re.compile("|".join(PROCESS_WORDS), re.I)
+
+
+def process_word(text):
+    """The first process word in `text`, or None."""
+    if not text:
+        return None
+    m = _PROCESS_RE.search(text)
+    return m.group(0) if m else None
+
+
+def check_guides_prose():
+    """Guides are written by hand, outside this build, but they are reader-facing too."""
+    errs = []
+    gdir = os.path.join(OUT_DIR, "guides")
+    if not os.path.isdir(gdir):
+        return errs
+    for f in sorted(os.listdir(gdir)):
+        if not f.endswith(".json"):
+            continue
+        with open(os.path.join(gdir, f), encoding="utf-8") as fh:
+            g = json.load(fh)
+        texts = [g.get("title"), g.get("dek")] + list(g.get("intro", [])) + list(g.get("outro", []))
+        for pk in g.get("picks", []):
+            texts += [pk.get("label"), pk.get("body")]
+        for t in texts:
+            hit = process_word(t)
+            if hit:
+                errs.append(f"guide {f}: reads like an internal note ({hit!r})")
+    return errs
 
 
 def report(bank_outputs, programs_out, dropped):
@@ -1008,6 +1374,9 @@ def add_axis_changes(bank_outputs, errors):
         for s in c["card_slugs"]:
             if s not in cards:
                 errors.append(f"{cid}: unknown card {s}")
+        # A change with no new cap keeps today's caps; the notice must say so.
+        if new_cap is None and not re.search(r"limits? not changed|no limit change", c.get("other") or ""):
+            errors.append(f"{cid}: no new cap given, but the evidence does not say the caps are unchanged")
         changes.append({
             "id": cid, "effective": c["effective"], "card_slugs": c["card_slugs"], "group": group,
             "old_ratio_points": old[0], "old_ratio_miles": old[1],
@@ -1047,7 +1416,9 @@ def add_axis_changes(bank_outputs, errors):
 
 def main():
     research, all_quotes, bank_outputs, programs_out, dropped, errors = build()
+    apply_conflicts(bank_outputs, all_quotes, errors)
     add_axis_changes(bank_outputs, errors)
+    add_cap_terms(bank_outputs, errors)
     write_outputs(bank_outputs, programs_out)
     errors = validate(research, all_quotes, bank_outputs, programs_out, dropped, errors)
     report(bank_outputs, programs_out, dropped)

@@ -25,3 +25,6 @@ next-env.d.ts
 # Claude Code local state and agent worktrees
 .claude/
 .vercel
+
+# Python
+__pycache__/

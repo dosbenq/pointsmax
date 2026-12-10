@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  bestByTier,
+  bestRateLabel,
   bestReportedTransfer,
   bestTransfer,
   buildModel,
@@ -382,6 +384,29 @@ describe('tiers: reported and disputed evidence', () => {
     expect(bestTransfer(transfersForProgram(m, 'air-india-maharaja-club'))?.confidence).toBe('official')
     expect(bestTransfer(transfersForCard(m, 'bank-a-gold'))).toBeNull()
     expect(bestReportedTransfer(transfersForCard(m, 'bank-a-gold'))?.ratioMiles).toBe(5)
+  })
+
+  it('calls only Confirmed-tier rows "confirmed", and otherwise names the tier the card has', () => {
+    // A partly confirmed row with a better rate than the confirmed one is not "the best confirmed rate".
+    const mixed = model([bank({ transfers: [transfer({ ratio_points: 1, ratio_miles: 1, confidence: 'official_partial' }), transfer({ program_slug: 'singapore-krisflyer', ratio_points: 3 })] })])
+    const gold = transfersForCard(mixed, 'bank-a-gold')
+    expect(bestTransfer(gold)?.programSlug).toBe('singapore-krisflyer')
+    expect(bestRateLabel(bestByTier(gold)!)).toBe('best confirmed rate 3 : 1')
+
+    // Only partly confirmed (Amex-style, stale): say so, and that it may be out of date.
+    const partial = model([bank({ transfers: [hotel({ ratio_points: 1, ratio_miles: 1, confidence: 'official_partial', stale: true }), reportedRow({ ratio_points: 5, ratio_miles: 2 })] })])
+    const p = transfersForCard(partial, 'bank-a-gold')
+    expect(bestTransfer(p)).toBeNull()
+    expect(bestByTier(p)?.tier).toBe('official_partial')
+    expect(bestRateLabel(bestByTier(p)!)).toBe('best partly confirmed rate 1 : 1, may be out of date')
+
+    // Only reported.
+    const rep = model([bank({ transfers: [reportedRow({ ratio_points: 5, ratio_miles: 2 })] })])
+    expect(bestRateLabel(bestByTier(transfersForCard(rep, 'bank-a-gold'))!)).toBe('best reported rate 5 : 2')
+
+    // Disputed rows never give a best rate.
+    const disp = model([bank({ transfers: [reportedRow({ confidence: 'disputed' })] })])
+    expect(bestByTier(transfersForCard(disp, 'bank-a-gold'))).toBeNull()
   })
 
   it('puts reported rows after confirmed ones in worked examples', () => {

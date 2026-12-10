@@ -64,7 +64,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point.",
+      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official_partial",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -91,7 +91,27 @@
         }
       ],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Marked official_partial only because the ratio direction is not stated on the page. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days. Merged reported evidence (Magnify), same ratio: DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum (research note): 1,000 Travel Credits (Magnify) Transfer time (research note): up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About the source: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Partly confirmed only because the page does not say which way the ratio runs. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days. Magnify gives the same ratio. Direction: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum, in the source's words: 1,000 Travel Credits (Magnify) Transfer time, in the source's words: up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About Magnify: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -109,7 +129,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final.",
+      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -117,7 +137,27 @@
       "source_quote": "3. Airline Partners and Conversion Ratios ... 3 Air Canada Aeroplan 1:1 ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -135,7 +175,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table still uses Air India's old programme name, Flying Returns. Only the primary cardholder can transfer, to their own account; transfers are final.",
+      "conditions": "SBI's table still uses Air India's old programme name, Flying Returns. Only the primary cardholder can transfer, to their own account; transfers are final. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -143,7 +183,27 @@
       "source_quote": "3. Airline Partners and Conversion Ratios ... 4 Air India Flying Returns 1:1 ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Programme is listed as 'Flying Returns' (Air India's older programme name); not cross-checked on airindia.com. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Programme is listed as 'Flying Returns' (Air India's older programme name); not cross-checked on airindia.com. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -180,7 +240,8 @@
         }
       ],
       "stale": false,
-      "details": "Direction stated in words by Live From A Lounge ('5 Reward Points = 1 AI Point') and Magnify ('0.2 Maharaja Club points per Aurum point'). Magnify minimum 500. Minimum (research note): 500 Aurum points (Magnify)"
+      "details": "Direction stated in words by Live From A Lounge ('5 Reward Points = 1 AI Point') and Magnify ('0.2 Maharaja Club points per Aurum point'). Magnify minimum 500. Minimum, in the source's words: 500 Aurum points (Magnify)",
+      "cap_terms": null
     },
     {
       "card_slugs": [
@@ -198,7 +259,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final.",
+      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -206,7 +267,27 @@
       "source_quote": "3. Airline Partners and Conversion Ratios ... 2 Air Asia 1:1 ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -224,7 +305,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final.",
+      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -232,7 +313,27 @@
       "source_quote": "3. Airline Partners and Conversion Ratios ... 6 Cathay Pacific Cathay 1:1 ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -250,7 +351,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point.",
+      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official_partial",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -277,7 +378,27 @@
         }
       ],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Marked official_partial only because the ratio direction is not stated on the page. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days. Merged reported evidence (Magnify), same ratio: DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum (research note): 1,000 Travel Credits (Magnify) Transfer time (research note): up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About the source: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Partly confirmed only because the page does not say which way the ratio runs. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days. Magnify gives the same ratio. Direction: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum, in the source's words: 1,000 Travel Credits (Magnify) Transfer time, in the source's words: up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About Magnify: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -295,7 +416,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point.",
+      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official_partial",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -322,7 +443,27 @@
         }
       ],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Marked official_partial only because the ratio direction is not stated on the page. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days. Merged reported evidence (Magnify), same ratio: DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum (research note): 1,000 Travel Credits (Magnify) Transfer time (research note): up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About the source: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Partly confirmed only because the page does not say which way the ratio runs. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days. Magnify gives the same ratio. Direction: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum, in the source's words: 1,000 Travel Credits (Magnify) Transfer time, in the source's words: up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About Magnify: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -340,7 +481,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point.",
+      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official_partial",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -367,7 +508,27 @@
         }
       ],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Marked official_partial only because the ratio direction is not stated on the page. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days. Merged reported evidence (Magnify), same ratio: DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum (research note): 1,000 Travel Credits (Magnify) Transfer time (research note): up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About the source: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Partly confirmed only because the page does not say which way the ratio runs. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days. Magnify gives the same ratio. Direction: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum, in the source's words: 1,000 Travel Credits (Magnify) Transfer time, in the source's words: up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About Magnify: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -385,7 +546,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final.",
+      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -393,7 +554,27 @@
       "source_quote": "3. Airline Partners and Conversion Ratios ... 15 Qantas Airways 1:1 ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -411,7 +592,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point.",
+      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official_partial",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -438,7 +619,27 @@
         }
       ],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Marked official_partial only because the ratio direction is not stated on the page. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days. Merged reported evidence (Magnify), same ratio: DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum (research note): 1,000 Travel Credits (Magnify) Transfer time (research note): up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About the source: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Partly confirmed only because the page does not say which way the ratio runs. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days. Magnify gives the same ratio. Direction: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum, in the source's words: 1,000 Travel Credits (Magnify) Transfer time, in the source's words: up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About Magnify: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -456,7 +657,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final.",
+      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -464,7 +665,27 @@
       "source_quote": "3. Airline Partners and Conversion Ratios ... 11 Spice Jet SpiceClub 1:1 ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -482,7 +703,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final.",
+      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -490,7 +711,27 @@
       "source_quote": "3. Airline Partners and Conversion Ratios ... 12 Thai Airways 1:1 ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -508,7 +749,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final.",
+      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -516,7 +757,27 @@
       "source_quote": "3. Airline Partners and Conversion Ratios ... 5 British Airways Airways Club 1:1 ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -534,7 +795,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point.",
+      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official_partial",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -561,7 +822,27 @@
         }
       ],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Marked official_partial only because the ratio direction is not stated on the page. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days. Merged reported evidence (Magnify), same ratio: DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum (research note): 1,000 Travel Credits (Magnify) Transfer time (research note): up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About the source: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Partly confirmed only because the page does not say which way the ratio runs. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days. Magnify gives the same ratio. Direction: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum, in the source's words: 1,000 Travel Credits (Magnify) Transfer time, in the source's words: up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About Magnify: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -579,7 +860,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point.",
+      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official_partial",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -606,7 +887,27 @@
         }
       ],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Marked official_partial only because the ratio direction is not stated on the page. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days. Merged reported evidence (Magnify), same ratio: DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum (research note): 1,000 Travel Credits (Magnify) Transfer time (research note): up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About the source: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Partly confirmed only because the page does not say which way the ratio runs. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days. Magnify gives the same ratio. Direction: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum, in the source's words: 1,000 Travel Credits (Magnify) Transfer time, in the source's words: up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About Magnify: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -624,7 +925,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final.",
+      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -632,7 +933,27 @@
       "source_quote": "3. Airline Partners and Conversion Ratios ... 16 Vietnam Airlines Lotusmiles 1:1 ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time (research note): up to 21 days."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause); accrual capped at 5,000 Travel Credits per month on base SBI Card MILES per its T&C. Transfer time, in the source's words: up to 21 days.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -650,7 +971,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point.",
+      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official_partial",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -683,7 +1004,27 @@
         }
       ],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Marked official_partial only because the ratio direction is not stated on the page. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause) Transfer time (research note): up to 21 days. Merged reported evidence (Magnify), same ratio: DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum (research note): 1,000 Travel Credits (Magnify) Transfer time (research note): up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About the source: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Partly confirmed only because the page does not say which way the ratio runs. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause) Transfer time, in the source's words: up to 21 days. Magnify gives the same ratio. Direction: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum, in the source's words: 1,000 Travel Credits (Magnify) Transfer time, in the source's words: up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About Magnify: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -701,7 +1042,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point.",
+      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official_partial",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -728,7 +1069,27 @@
         }
       ],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Marked official_partial only because the ratio direction is not stated on the page. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause) Transfer time (research note): up to 21 days. Merged reported evidence (Magnify), same ratio: DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum (research note): 1,000 Travel Credits (Magnify) Transfer time (research note): up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About the source: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Partly confirmed only because the page does not say which way the ratio runs. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause) Transfer time, in the source's words: up to 21 days. Magnify gives the same ratio. Direction: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum, in the source's words: 1,000 Travel Credits (Magnify) Transfer time, in the source's words: up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About Magnify: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -746,7 +1107,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final.",
+      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -754,7 +1115,27 @@
       "source_quote": "4. Hotel Partners and Conversion Ratios ... IHG® Hotels & IHG One 2 1:1 Resorts Rewards ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause) Transfer time (research note): up to 21 days."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause) Transfer time, in the source's words: up to 21 days.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -772,7 +1153,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point.",
+      "conditions": "SBI's table gives 2:1 but not which way; Magnify, PointsMath and CardInsider read it as 2 Travel Credits for 1 partner point. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official_partial",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -799,7 +1180,27 @@
         }
       ],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Marked official_partial only because the ratio direction is not stated on the page. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause) Transfer time (research note): up to 21 days. Merged reported evidence (Magnify), same ratio: DIRECTION: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum (research note): 1,000 Travel Credits (Magnify) Transfer time (research note): up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About the source: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'"
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Partly confirmed only because the page does not say which way the ratio runs. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause) Transfer time, in the source's words: up to 21 days. Magnify gives the same ratio. Direction: Magnify states it in words: the 2:1 partners mean 'you lose half your credits in the transfer', i.e. 2 Travel Credits -> 1 partner point. PointsMath and CardInsider agree on the 2:1 figure but do not say which way it runs. Minimum disagrees: Magnify 1,000 per partner; CardInsider (9 Oct 2026) 'a minimum of 2,000 Travel Credits for redemption'; Live From A Lounge (12 Dec 2025, Cathay) 'Minimum transfer of 2000 points'. SBI's T&C: transfers processed within up to 21 days (CardInsider repeats this). Minimum, in the source's words: 1,000 Travel Credits (Magnify) Transfer time, in the source's words: up to 21 days (CardInsider, repeating SBI T&C; matches SBI's T&C) About Magnify: Magnify (a gift-card app with its own points currency) says all three MILES cards share the same partners and ratios: 'All three SBI Miles cards (MILES, MILES PRIME, and Miles ELITE) share the same 25 transfer partners and ratios.'",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -817,7 +1218,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table (undated, read 10 Dec 2026) prints this ratio as '1B:1', which is unclear; Magnify (1 Apr 2026) and PointsMath (29 Nov 2025) list 1:1.",
+      "conditions": "SBI's table (undated, read 10 Dec 2026) prints this ratio as '1B:1', which is unclear; Magnify (1 Apr 2026) and PointsMath (29 Nov 2025) list 1:1. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "disputed",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -825,7 +1226,27 @@
       "source_quote": "4. Hotel Partners and Conversion Ratios ... Orchid 5 Orchid Hotels 1B:1 Rewards ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Orchid Hotels ratio is printed as '1B:1' (meaning of 'B' unclear), so ratio fields are null. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause) Transfer time (research note): up to 21 days. Confidence changed from official_partial to disputed during curation (see CURATION_NOTES.md)."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Orchid Hotels ratio is printed as '1B:1' (meaning of 'B' unclear), so ratio fields are null. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause) Transfer time, in the source's words: up to 21 days. Shown as Sources disagree because SBI's printed ratio cannot be read.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -843,7 +1264,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final.",
+      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -851,7 +1272,27 @@
       "source_quote": "4. Hotel Partners and Conversion Ratios ... Radisson Hotel Radisson 8 1:1 Group Rewards ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause) Transfer time (research note): up to 21 days."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause) Transfer time, in the source's words: up to 21 days.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -869,7 +1310,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "SBI's table gives 6:1 but not which way; PointsMath's value figures only work as 6 Travel Credits for 1 Shangri-La point.",
+      "conditions": "SBI's table gives 6:1 but not which way; PointsMath's value figures only work as 6 Travel Credits for 1 Shangri-La point. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official_partial",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -890,7 +1331,27 @@
         }
       ],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Marked official_partial only because the ratio direction is not stated on the page. Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause) Transfer time (research note): up to 21 days. Merged reported evidence (PointsMath), same ratio: DIRECTION by arithmetic, not words: at 15 Shangri-La points = 1 USD, a Shangri-La point is worth about 0.067 USD; PointsMath's 'Rs 0.95 per SBI Mile' only works if 6 Travel Credits give 1 Shangri-La point (reverse reading would make each Travel Credit worth ~Rs 34). Magnify's minimum is 1,200 Travel Credits (a multiple of 6, consistent with 6 credits per point). Minimum (research note): 1,200 Travel Credits (Magnify) Transfer time (research note): up to 21 days (SBI's T&C) About the source: PointsMath dated 29 Nov 2025: just under 12 months old today."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Partly confirmed only because the page does not say which way the ratio runs. Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause) Transfer time, in the source's words: up to 21 days. PointsMath gives the same ratio. DIRECTION by arithmetic, not words: at 15 Shangri-La points = 1 USD, a Shangri-La point is worth about 0.067 USD; PointsMath's 'Rs 0.95 per SBI Mile' only works if 6 Travel Credits give 1 Shangri-La point (reverse reading would make each Travel Credit worth ~Rs 34). Magnify's minimum is 1,200 Travel Credits (a multiple of 6, consistent with 6 credits per point). Minimum, in the source's words: 1,200 Travel Credits (Magnify) Transfer time, in the source's words: up to 21 days (SBI's T&C) About PointsMath: PointsMath dated 29 Nov 2025: just under 12 months old today.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -908,7 +1369,7 @@
       "cap": "No maximum",
       "fee": null,
       "transfer_time": "Up to 21 days",
-      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final.",
+      "conditions": "Only the primary cardholder can transfer, to their own account; transfers are final. Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
       "confidence": "official",
       "source_name": "SBI Card",
       "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
@@ -916,7 +1377,27 @@
       "source_quote": "4. Hotel Partners and Conversion Ratios ... Wyndham Wyndham 6 Hotels & 1:1 Rewards Resorts ... Travel Credits transfer requests will be processed within a period of up to 21 days",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum (research note): 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap (research note): No maximum capping on redemption (general clause) Transfer time (research note): up to 21 days."
+      "details": "Applies to SBI Card MILES, MILES PRIME and MILES ELITE (the rewards-programme T&C names all three). The T&C table heading is only 'Conversion ratio'; it does not state the direction (Travel Credits : partner points is the natural reading and is assumed here). T&C also says 'The conversion ratio of Travel Credits into Air MILES and Hotel Points will vary across airline and hotel partners' and 'Participating travel loyalty programs are subject to change without notice, and SBI Card may suspend or terminate the Travel Credits transfer feature at any time without notice'. Only the primary cardholder can transfer, only to the cardholder's own programme account; transfers are final. The PDF carries an 'SBI Card Internal' footer and no issue date. Redemption minimum per each card's own T&C (11.4(l)): 'the minimum Travel Credits that can be redeemed are 2000. Also, Travel Credits can be redeemed in the multiples of 2000 only' (read in sbi-card-miles-prime-tnc.pdf, sbi-card-miles-elite-tnc.pdf and tnc-base-eit.pdf; this sits in the general 11.4 redemption clause, not the partner-transfer table). Minimum, in the source's words: 2,000 Travel Credits, in multiples of 2,000 (general redemption clause) Cap, in the source's words: No maximum capping on redemption (general clause) Transfer time, in the source's words: up to 21 days.",
+      "dispute": {
+        "id": "sbi-miles-minimum",
+        "question": null,
+        "sides": [
+          {
+            "label": "Trackers",
+            "claims": [
+              {
+                "source_name": "Magnify",
+                "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/",
+                "date": "2026-04-01",
+                "date_is": "published",
+                "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000",
+                "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": []
     }
   ]
 }

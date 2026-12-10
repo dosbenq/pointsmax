@@ -6,13 +6,14 @@ import { GuideCard } from '@/components/guide/GuideCard'
 import { GuideShell } from '@/components/guide/GuideShell'
 import { guideMetadata } from '@/components/guide/meta'
 import { Photo } from '@/components/guide/Photo'
+import { TierTag } from '@/components/guide/TierTag'
 import { REPORTED_EXPLANATION } from '@/components/guide/TransferFacts'
-import { TransferRow } from '@/components/guide/TransferRow'
+import { JumpList, TransferRow } from '@/components/guide/TransferRow'
 import { Eyebrow, joinNames, plural, SectionHeading, Wrap } from '@/components/guide/ui'
 import { programImage } from '@/lib/guide/images'
 import { getGuideModel } from '@/lib/guide/load'
 import {
-  bestTransfer,
+  bestByTier,
   formatDate,
   groupByRow,
   guidesForProgram,
@@ -47,9 +48,9 @@ export async function generateMetadata({ params }: Props) {
 }
 
 const TIERS = [
-  { tier: 0, title: 'Confirmed on the bank’s own site', intro: 'Best rate first. Partly confirmed rows are on the bank’s site with a condition we could not settle; the row says which.' },
+  { tier: 0, title: 'On the bank’s own site', intro: 'Best rate first. Rows tagged Confirmed are settled on the bank’s site; Partly confirmed rows are there with a condition we could not settle; open the row to see which.' },
   { tier: 1, title: 'Reported by trackers', intro: REPORTED_EXPLANATION },
-  { tier: 2, title: 'Sources disagree', intro: 'We show these so you know the route exists, but with no rate, because our sources do not agree on one.' },
+  { tier: 2, title: 'Sources disagree', intro: 'Each row says what each side reports, with dates and links, and shows no rate, because the sources do not agree on one (in some cases, on whether the route exists at all).' },
 ] as const
 
 /** "Axis Magnus and Axis Reserve", "Amex Platinum, Gold and 5 more". */
@@ -75,14 +76,21 @@ export default async function ProgramPage({ params }: Props) {
   const transfers = transfersForProgram(model, program.slug)
   const cardsBySlug = new Map(model.cards.map((c) => [c.slug, c]))
   const banks = new Set(transfers.map((t) => t.bankSlug))
-  const best = bestTransfer(transfers)
-  const bestCards = best ? transfers.filter((t) => isBankConfirmed(t) && t.ratioPoints === best.ratioPoints && t.ratioMiles === best.ratioMiles) : []
+  // "Confirmed" means the Confirmed tier only; otherwise the line names the tier it has.
+  const bestTier = bestByTier(transfers)
+  const best = bestTier?.transfer ?? null
+  const bestCards = best && bestTier ? transfers.filter((t) => t.confidence === bestTier.tier && t.ratioPoints === best.ratioPoints && t.ratioMiles === best.ratioMiles) : []
   const cardCount = new Set(transfers.map((t) => t.cardSlug)).size
   const confirmedCount = new Set(transfers.filter(isBankConfirmed).map((t) => t.cardSlug)).size
   const lastChecked = latestDate(transfers.map((t) => t.checkedOn))
   const guides = guidesForProgram(model, program.slug)
   // Cards that share every term share one row.
   const rows = groupByRow(transfers)
+  const tierAnchors = ['confirmed', 'reported', 'disputed'] as const
+  const jumps = TIERS.flatMap(({ tier, title }) => {
+    const n = rows.filter((r) => tierOf(r[0]) === tier).length
+    return n > 0 ? [{ href: `#${tierAnchors[tier]}`, text: tier === 0 ? 'Bank’s own site' : title, count: n }] : []
+  })
 
   return (
     <GuideShell sample={model.hasSample} current="/programs">
@@ -103,11 +111,13 @@ export default async function ProgramPage({ params }: Props) {
           <div className="font-text text-g-lead text-g-ink-soft md:pb-2">
             <p>
               {cardCount} {cardCount === 1 ? 'card' : 'cards'} from {banks.size} {banks.size === 1 ? 'bank' : 'banks'} transfer here
-              {confirmedCount === cardCount ? <>, all confirmed on the bank&apos;s own site.</> : confirmedCount === 0 ? <>, all reported by trackers rather than the bank.</> : <>; {confirmedCount} confirmed on the bank&apos;s own site.</>}
+              {confirmedCount === cardCount ? <>, all with the rate on the bank&apos;s own site.</> : confirmedCount === 0 ? <>, none with the rate on the bank&apos;s own site.</> : <>; {confirmedCount} with the rate on the bank&apos;s own site.</>}
             </p>
-            {best ? (
+            {best && bestTier ? (
               <p className="mt-3">
-                Best confirmed rate: <span className="font-semibold text-g-ink">{ratioLabel(best)}</span>, from{' '}
+                Best {bestTier.tier === 'official' ? 'confirmed' : bestTier.tier === 'official_partial' ? 'partly confirmed' : 'reported'} rate: <span className="font-semibold text-g-ink">{ratioLabel(best)}</span>
+                <TierTag tier={bestTier.tier} className="mx-2 align-[0.2em]" />
+                {best.stale ? <>(may be out of date) </> : null}from{' '}
                 {joinNames(bestCards.map((t) => cardsBySlug.get(t.cardSlug)?.name ?? t.cardSlug), 3)}.
                 {bestCards.filter((t) => t.upcoming).map((t) => (
                   <span key={t.id} className="mt-2 block font-text text-g-small text-g-accent-deep">
@@ -123,12 +133,16 @@ export default async function ProgramPage({ params }: Props) {
         <Photo image={programImage(program)} priority sizes="(min-width: 1280px) 1200px, 100vw" className="aspect-[16/9] md:aspect-[21/8]" />
       </Wrap>
 
-      <div id="cards" className="mt-14 md:mt-20">
+      <Wrap className="mt-10 md:mt-12">
+        <JumpList items={jumps} label="Routes" />
+      </Wrap>
+
+      <div id="cards" className="mt-10 md:mt-14">
         {TIERS.map(({ tier, title, intro }) => {
           const group = rows.filter((r) => tierOf(r[0]) === tier)
           if (group.length === 0) return null
           return (
-            <section key={tier} aria-label={title} className="mt-14 first:mt-0 md:mt-16">
+            <section key={tier} id={tierAnchors[tier]} aria-label={title} className="mt-14 scroll-mt-24 first:mt-0 md:mt-16">
               <Wrap>
                 <SectionHeading
                   eyebrow={plural(new Set(group.flat().map((t) => t.cardSlug)).size, 'card', 'cards')}
@@ -153,7 +167,7 @@ export default async function ProgramPage({ params }: Props) {
                         cardSlugs={cards.map((c) => c.slug)}
                         title={<CardNames cards={cards} />}
                         subtitle={<>{lead.bank}{cards.length > 1 ? <> · same terms on all {cards.length} cards</> : null}</>}
-                        lead={<CardArt card={lead} size="sm" className="mt-1 hidden self-start sm:block" />}
+                        lead={<CardArt card={lead} size="sm" className="hidden shrink-0 sm:block" />}
                       />
                     )
                   })}

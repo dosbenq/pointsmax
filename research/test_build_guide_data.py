@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Unit tests for the rules in build_guide_data.py.
+
+Run:  python3 -I research/test_build_guide_data.py
+(also run by `npm run test`, through src/lib/guide/build-script.test.ts)
+"""
+import os
+import sys
+import unittest
+
+sys.dont_write_bytecode = True
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import build_guide_data as b  # noqa: E402
+
+
+class CapParsing(unittest.TestCase):
+    def test_axis_group_cap(self):
+        terms, err = b.parse_cap("30,000 EDGE Miles a year (Group A)")
+        self.assertIsNone(err)
+        self.assertEqual(terms, [{"amount": 30000, "unit": "EDGE Miles", "counts": "card_points", "period": "year",
+                                  "per": "customer ID, calendar year", "shared": True,
+                                  "shared_with": "all Group A partners", "group": "A"}])
+
+    def test_axis_cap_with_miles_and_more_limit(self):
+        terms, err = b.parse_cap("12,00,000 EDGE Reward Points a year (Group B); Miles & More max 2,00,000 miles a year")
+        self.assertIsNone(err)
+        self.assertEqual([(t["amount"], t["counts"], t["group"]) for t in terms],
+                         [(1200000, "card_points", "B"), (200000, "programme_units", None)])
+
+    def test_monthly_and_shared_hdfc_caps(self):
+        terms, _ = b.parse_cap("1,50,000 points a month, shared with SmartBuy flights and hotels")
+        self.assertEqual((terms[0]["amount"], terms[0]["period"], terms[0]["shared"]), (150000, "month", True))
+        self.assertIn("flight and hotel bookings", terms[0]["shared_with"])
+        terms, _ = b.parse_cap("50,000 points a month on SmartBuy miles transfers")
+        self.assertEqual((terms[0]["amount"], terms[0]["period"], terms[0]["shared"]), (50000, "month", True))
+
+    def test_kotak_and_amex(self):
+        terms, _ = b.parse_cap("1,00,000 Air Miles a calendar year per card account")
+        self.assertEqual((terms[0]["amount"], terms[0]["period"]), (100000, "year"))
+        terms, _ = b.parse_cap("900,000 points per transaction")
+        self.assertEqual((terms[0]["amount"], terms[0]["period"]), (900000, "transaction"))
+        terms, _ = b.parse_cap("900,000 points per transaction or calendar year")
+        self.assertEqual(terms[0]["period"], "transaction_or_year")
+
+    def test_none_and_no_maximum(self):
+        self.assertEqual(b.parse_cap(None), (None, None))
+        self.assertEqual(b.parse_cap("No maximum"), ([], None))
+
+    def test_numeric_cap_without_a_rule_fails(self):
+        terms, err = b.parse_cap("25,000 points a week")
+        self.assertIsNone(terms)
+        self.assertIn("no rule parses it", err)
+        # One parsed segment does not excuse an unparsed one.
+        terms, err = b.parse_cap("30,000 EDGE Miles a year (Group A); 5,000 a day")
+        self.assertIsNotNone(err)
+
+    def test_wording_without_numbers_is_left_as_text(self):
+        self.assertEqual(b.parse_cap("Issuer limit may apply"), (None, None))
+
+
+class ReaderText(unittest.TestCase):
+    def test_process_words_are_caught(self):
+        for text in ["Cap (research note): 30,000", "About the source: per round one", "Our agent found this",
+                     "See CURATION_NOTES.md", "slug is new", "Brand new: check again before publishing.",
+                     "came from a search summary", "Merged reported evidence", "Marked official_partial"]:
+            self.assertIsNotNone(b.process_word(text), text)
+
+    def test_plain_reader_text_passes(self):
+        for text in ["Partner Group A in Axis's terms.", "Only one source reports this.",
+                     "Treat as evidence the partnership existed, not as current terms.", None]:
+            self.assertIsNone(b.process_word(text), text)
+
+    def test_details_labels_and_source_notes_read_plainly(self):
+        parts = b.details_for({"conditions": "Group A partner.", "cap": "Group A cap: 30,000 per year",
+                               "source_notes": "One-author blog."}, {"cap": "30,000 a year"}, "PointsMath")
+        joined = " ".join(parts)
+        self.assertIn("Cap, in the source's words: Group A cap: 30,000 per year.", joined)
+        self.assertIn("About PointsMath: One-author blog.", joined)
+        self.assertIsNone(b.process_word(joined))
+
+    def test_merged_notes_drop_repeated_sentences(self):
+        already = ["Group B partner. Transfers are final."]
+        self.assertEqual(b.new_sentences(["Group B partner. Offer has no end date."], already), ["Offer has no end date."])
+        self.assertEqual(b.new_sentences(["Transfers are final."], already), [])
+
+    def test_built_data_has_no_process_words(self):
+        research, quotes, banks, programs, dropped, errors = b.build()
+        b.apply_conflicts(banks, quotes, errors)
+        b.add_axis_changes(banks, errors)
+        b.add_cap_terms(banks, errors)
+        errors = b.validate(research, quotes, banks, programs, dropped, errors)
+        self.assertEqual([e for e in errors if "internal note" in e], [])
+        self.assertEqual(errors, [])
+
+
+def _built():
+    research, quotes, banks, programs, dropped, errors = b.build()
+    b.apply_conflicts(banks, quotes, errors)
+    b.add_axis_changes(banks, errors)
+    b.add_cap_terms(banks, errors)
+    return banks, errors
+
+
+class Conflicts(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.banks, cls.errors = _built()
+
+    def rows(self, bank, prog, card):
+        return [r for r in self.banks[bank]["transfers"] if r["program_slug"] == prog and card in r["card_slugs"]]
+
+    def test_hdfc_marriott_rows_are_disputed_with_both_sides(self):
+        for card in ("hdfc-infinia", "hdfc-diners-club-black", "hdfc-diners-club-black-metal", "hdfc-regalia-gold", "hdfc-bizpower"):
+            (r,) = self.rows("hdfc", "marriott-bonvoy", card)
+            self.assertEqual(r["confidence"], "disputed")
+            self.assertIn("PickMyCard", r["conditions"])
+            self.assertIn("own transfer", r["conditions"])
+            labels = [s["label"] for s in r["dispute"]["sides"]]
+            self.assertEqual(labels, ["A direct route was reported", "No direct route"])
+            # The number the tracker gave is kept in the data (never shown for this tier).
+            self.assertIsNotNone(r["ratio_points"])
+
+    def test_kotak_air_plus_gets_a_disputed_air_india_row_without_a_ratio(self):
+        (r,) = self.rows("kotak", "air-india-maharaja-club", "kotak-air-plus")
+        self.assertEqual(r["card_slugs"], ["kotak-air-plus"])
+        self.assertEqual(r["confidence"], "disputed")
+        self.assertIsNone(r["ratio_points"])
+        self.assertIn("does not list Air India", r["conditions"])
+        self.assertIn("Book1A", r["conditions"])
+        sides = r["dispute"]["sides"]
+        self.assertEqual(sides[0]["claims"][0]["source_name"], "Kotak Mahindra Bank")
+
+    def test_atlas_accor_keeps_axis_rate_and_notes_accor_page(self):
+        (r,) = self.rows("axis", "all-accor", "axis-atlas")
+        self.assertEqual((r["confidence"], r["ratio_points"], r["ratio_miles"]), ("official", 2, 1))
+        self.assertTrue(r["conditions"].startswith("Group A partner."))
+        self.assertIn("Accor's own Axis partner page still shows 1:2", r["conditions"])
+
+    def test_sbi_miles_rows_note_the_tracker_minimum(self):
+        rows = [r for r in self.banks["sbi-card"]["transfers"] if "sbi-card-miles" in r["card_slugs"]]
+        self.assertTrue(rows)
+        for r in rows:
+            self.assertIn("1,000 minimum", r["conditions"])
+            self.assertTrue(r["min_transfer"].startswith("2,000"))
+
+    def test_atlas_status_is_reported_with_sources_and_axis_side(self):
+        atlas = next(c for c in self.banks["axis"]["cards"] if c["slug"] == "axis-atlas")
+        st = atlas["status"]
+        self.assertEqual(st["confidence"], "reported")
+        self.assertEqual(st["text"], "Reported closed to new applicants (CardExpress, CardInsider and Live From A Lounge, "
+                                     "Dec 2026); Axis has not said so on the pages we read.")
+        self.assertEqual([s["label"] for s in st["sources"]], ["Reported closed to new applicants", "Axis"])
+        others = [c for c in self.banks["axis"]["cards"] if c["slug"] != "axis-atlas"]
+        self.assertFalse(any(c.get("status") for c in others))
+
+    def test_no_errors(self):
+        self.assertEqual(self.errors, [])
+
+    def test_claims_are_checked(self):
+        errs = []
+        b.check_claims({"id": "x", "sides": [{"label": "a", "claims": [
+            {"source_name": "S", "url": "http://x", "date": "2026", "date_is": "maybe", "quote": " ".join(["w"] * 31)}]}]}, errs)
+        text = " ".join(errs)
+        for part in ("https", "YYYY-MM-DD", "date_is", "longer than 30 words"):
+            self.assertIn(part, text)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

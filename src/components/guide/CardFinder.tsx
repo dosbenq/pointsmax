@@ -4,7 +4,9 @@ import Link from 'next/link'
 import { useId, useMemo, useState } from 'react'
 import { CardArt } from './CardArt'
 import { cn } from './cn'
+import { TierTag } from './TierTag'
 import { Eyebrow } from './ui'
+import type { RateTier } from '@/lib/guide/model'
 
 export interface CardEntry {
   slug: string
@@ -15,12 +17,16 @@ export interface CardEntry {
   art: string | null
   featured: boolean
   programmes: number
-  /** "Best confirmed rate 1 : 2", "Best reported rate 1 : 1" or null. */
+  /** "best confirmed rate 1 : 2", "best partly confirmed rate 1 : 1", "best reported rate 5 : 2" or null. */
   best: string | null
+  /** The tier of that best rate, shown as a tag beside it. */
+  bestTier: RateTier | null
   /** Short reason for cards with no programmes. */
   none: string | null
   /** "rates change 1 Jan 2027" when the bank has announced a change. */
   change: string | null
+  /** Availability reported by sources, not the bank: "reported closed to new applicants". */
+  status: string | null
 }
 
 export interface BankEntry {
@@ -45,7 +51,9 @@ function CardLine({ card, big }: { card: CardEntry; big: boolean }) {
         <span className="mt-0.5 block font-text text-[0.8125rem] text-g-ink-muted">
           {card.programmes > 0 ? `${card.programmes} ${card.programmes === 1 ? 'programme' : 'programmes'}` : 'No transfers found'}
           {card.best ? <> · {card.best}</> : null}
+          {card.bestTier ? <TierTag tier={card.bestTier} /> : null}
           {card.change ? <span className="text-g-accent-deep"> · {card.change}</span> : null}
+          {card.status ? <span> · {card.status}</span> : null}
         </span>
       </span>
       <span aria-hidden className="font-text text-g-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-g-accent">→</span>

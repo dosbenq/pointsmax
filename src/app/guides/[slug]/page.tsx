@@ -7,11 +7,11 @@ import { HOW_WE_CHECK } from '@/components/guide/HowWeCheck'
 import { guideMetadata } from '@/components/guide/meta'
 import { Photo } from '@/components/guide/Photo'
 import { PickBlock, RankBadge } from '@/components/guide/PickBlock'
-import { changeWord } from '@/components/guide/TransferFacts'
+import { CardStatusNote, changeWord } from '@/components/guide/TransferFacts'
 import { ArrowLink, Eyebrow, Wrap } from '@/components/guide/ui'
 import { guideImage } from '@/lib/guide/images'
 import { getGuideModel } from '@/lib/guide/load'
-import { convert, EXAMPLE_POINTS, formatDate, formatNumberIN, hasRatio, ratioLabel, unitWord } from '@/lib/guide/model'
+import { capPeriodWord, exampleFor, formatDate, formatNumberIN, hasRatio, ratioLabel, unitWord } from '@/lib/guide/model'
 import { cn } from '@/components/guide/cn'
 
 export const dynamicParams = false
@@ -72,13 +72,16 @@ export default async function GuidePage({ params }: Props) {
           <div className="space-y-5 font-text text-g-body text-g-ink-soft">
             {guide.intro.map((p, i) => <p key={p} className={i === 0 ? 'text-g-lead text-g-ink' : undefined}>{p}</p>)}
           </div>
+          {/* A guide about one card states the card's reported status once, here, not on every pick. */}
+          {!showCards ? <CardStatusNote card={guide.picks[0].card} className="mt-8" /> : null}
 
           <section aria-labelledby="quick-picks" className="mt-14 border border-g-rule bg-g-raised px-5 py-7 sm:px-8">
             <h2 id="quick-picks" className="font-text text-g-eyebrow font-semibold uppercase text-g-ink-muted">The picks at a glance</h2>
             <ol className="mt-5 divide-y divide-g-rule">
               {quick.map((p) => {
                 const rated = hasRatio(p.transfer)
-                const out = rated ? convert(EXAMPLE_POINTS, p.transfer) : 0
+                // Within the row's cap: what a reader can actually move in that year or month.
+                const ex = exampleFor(p.transfer)
                 const reported = p.transfer.confidence === 'reported'
                 return (
                   <li key={p.rank}>
@@ -89,7 +92,7 @@ export default async function GuidePage({ params }: Props) {
                         <span className="mt-1 block font-display text-[1.1875rem] leading-snug text-g-ink group-hover:text-g-accent-deep">{guide.pickHeading === 'program' ? p.transfer.program : p.card.name}</span>
                         <span className="mt-0.5 block font-text text-[0.8125rem] text-g-ink-muted">
                           {rated
-                            ? <>{reported ? 'Reported: ' : ''}{formatNumberIN(EXAMPLE_POINTS)} {p.card.pointsName} → {formatNumberIN(out)} {unitWord(p.transfer.programKind, out)}</>
+                            ? <>{reported ? 'Reported: ' : ''}{ex.cap ? `Up to ${formatNumberIN(ex.points)} ${p.card.pointsName} ${capPeriodWord(ex.cap.period)}` : `${formatNumberIN(ex.points)} ${p.card.pointsName}`} → {formatNumberIN(ex.out)} {unitWord(p.transfer.programKind, ex.out)}</>
                             : 'Sources disagree'}
                           {p.transfer.upcoming ? <span className="text-g-accent-deep"> · {changeWord(p.transfer.upcoming.effective, p.transfer.upcoming.ratioPoints !== null)}</span> : null}
                         </span>
@@ -108,7 +111,7 @@ export default async function GuidePage({ params }: Props) {
           </section>
 
           <div className="mt-16 space-y-16 md:mt-20 md:space-y-20">
-            {guide.picks.map((pick) => <PickBlock key={pick.rank} pick={pick} heading={guide.pickHeading} />)}
+            {guide.picks.map((pick) => <PickBlock key={pick.rank} pick={pick} heading={guide.pickHeading} showStatus={showCards} />)}
           </div>
 
           {guide.outro.length > 0 ? (

@@ -17,13 +17,57 @@ describe('guide data in src/data/guide', () => {
     expect(model.guides.length).toBeGreaterThanOrEqual(8)
   })
 
-  it('carries every data row for every card it lists (412 rows, 596 card rows)', () => {
+  it('carries every data row for every card it lists (413 rows, including the added Kotak Air+ Air India row)', () => {
     const files = ['axis', 'kotak', 'sbi-card', 'hdfc', 'amex-india', 'icici']
       .map((b) => JSON.parse(readFileSync(path.join(DATA, 'banks', `${b}.json`), 'utf8')) as { transfers: { card_slugs: string[] }[] })
     const rows = files.flatMap((f) => f.transfers)
-    expect(rows).toHaveLength(412)
+    expect(rows).toHaveLength(413)
     expect(model.transfers).toHaveLength(rows.reduce((n, r) => n + r.card_slugs.length, 0))
-    expect(new Set(model.transfers.map((t) => t.rowId)).size).toBe(412)
+    expect(new Set(model.transfers.map((t) => t.rowId)).size).toBe(413)
+  })
+
+  it('shows the three data conflicts as disagreements, not clean answers', () => {
+    const hdfcMarriott = model.transfers.filter((t) => t.bankSlug === 'hdfc' && t.programSlug === 'marriott-bonvoy' && t.cardSlug !== 'hdfc-marriott-bonvoy')
+    expect(hdfcMarriott.map((t) => t.cardSlug).sort()).toEqual(['hdfc-bizpower', 'hdfc-diners-club-black', 'hdfc-diners-club-black-metal', 'hdfc-infinia', 'hdfc-regalia-gold'])
+    for (const t of hdfcMarriott) {
+      expect(t.confidence).toBe('disputed')
+      expect(t.dispute?.sides.map((s) => s.label)).toEqual(['A direct route was reported', 'No direct route'])
+    }
+    const airPlus = model.transfers.find((t) => t.cardSlug === 'kotak-air-plus' && t.programSlug === 'air-india-maharaja-club')
+    expect(airPlus).toMatchObject({ confidence: 'disputed', ratioPoints: 0, ratioMiles: 0 })
+    expect(airPlus?.conditions).toMatch(/does not list Air India/)
+    const atlasAccor = model.transfers.find((t) => t.cardSlug === 'axis-atlas' && t.programSlug === 'all-accor')
+    expect(atlasAccor).toMatchObject({ confidence: 'official', ratioPoints: 2, ratioMiles: 1 })
+    expect(atlasAccor?.conditions).toMatch(/Accor's own Axis partner page still shows 1:2/)
+    for (const t of model.transfers.filter((x) => x.cardSlug === 'sbi-card-miles')) expect(t.conditions).toMatch(/1,000 minimum/)
+  })
+
+  it('has no guide pick that presents HDFC to Marriott as a settled rate', () => {
+    for (const g of model.guides) {
+      for (const p of g.picks) {
+        if (p.card.bankSlug === 'hdfc' && p.transfer.programSlug === 'marriott-bonvoy') {
+          expect(p.transfer.confidence).toBe('disputed')
+          expect(p.bestRatio).toBe(false)
+          expect(`${p.label} ${p.body}`).toMatch(/disagree|dispute/i)
+        }
+      }
+      for (const text of [...g.intro, ...g.outro, ...g.picks.map((p) => p.body)]) {
+        if (/Marriott/.test(text) && /Infinia|HDFC/.test(text)) expect(text).not.toMatch(/reported Marriott|report Marriott/)
+      }
+    }
+  })
+
+  it('notes Atlas as reported closed to new applicants, and no guide recommends getting it', () => {
+    const atlas = model.cards.find((c) => c.slug === 'axis-atlas')
+    expect(atlas?.status).toMatchObject({ confidence: 'reported', short: 'reported closed to new applicants' })
+    expect(atlas?.status?.text).toBe('Reported closed to new applicants (CardExpress, CardInsider and Live From A Lounge, Dec 2026); Axis has not said so on the pages we read.')
+    expect(model.cards.filter((c) => c.status).map((c) => c.slug)).toEqual(['axis-atlas'])
+    const recommend = /\b(apply|applying|application|sign up|get (?:the|an|this) (?:card|Atlas)|worth getting|should get)\b/i
+    for (const g of model.guides) {
+      for (const text of [g.title, g.dek, ...g.intro, ...g.outro, ...g.picks.flatMap((p) => [p.label, p.body])]) {
+        if (/Atlas/.test(text)) expect(text).not.toMatch(recommend)
+      }
+    }
   })
 
   it('has no sample data left, so the preview ribbon is off', () => {

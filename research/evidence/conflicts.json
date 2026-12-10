@@ -1,0 +1,119 @@
+{
+  "checked_on": "2026-12-10",
+  "about": "Places where named sources disagree with each other or with our row, from the 10 Dec 2026 comparison of competitor sites and trackers. Each claim names its source, URL and date. `quote` is the source's own words where we have them (30 words or fewer); `note` is what we read on the page, in our words, where the point is an absence or a table entry rather than a sentence. `date_is` says whether `date` is the source's own date or the day it was checked. The build applies these: `mark_disputed` turns existing rows into Sources disagree rows, `add_disputed_row` adds a Sources disagree row the bank's own document does not have, and `add_condition` adds a sentence to the rows' conditions without changing their tier or values. `card_status` records what sources say about a card's availability that the bank has not said; it becomes a card status note at the stated tier.",
+  "conflicts": [
+    {
+      "id": "hdfc-marriott-direct",
+      "action": "mark_disputed",
+      "bank": "hdfc",
+      "program_slug": "marriott-bonvoy",
+      "card_slugs": ["hdfc-infinia", "hdfc-diners-club-black", "hdfc-diners-club-black-metal", "hdfc-regalia-gold", "hdfc-bizpower"],
+      "question": "Does HDFC transfer points directly to Marriott Bonvoy?",
+      "conditions": "Sources disagree on whether HDFC transfers to Marriott Bonvoy directly. PointsMath (30 Sep 2025, from the author's own transfer) and CardInsider (1 Oct 2025) reported a direct route at 2:1, or 3:1 on Regalia Gold, and Live From A Lounge lists it for BizPower (Jul 2026). PickMyCard (26 Jul 2026) says HDFC does not carry Marriott Bonvoy, and CardExpress (9 Dec 2026) and Book1A (5 Oct 2026) list no direct route. HDFC's own partner list is behind the SmartBuy login, so check it there.",
+      "sides": [
+        {
+          "label": "A direct route was reported",
+          "claims": [
+            {"source_name": "PointsMath", "url": "https://pointsmath.com/hdfc-adds-marriott-bonvoy-as-transfer-partner/", "date": "2025-09-30", "date_is": "published", "quote": "HDFC Adds Marriott Bonvoy as Transfer Partner", "note": "Reports the launch at 2:1 (Regalia Gold 3:1), from the author's own transfer, which arrived instantly."},
+            {"source_name": "CardInsider", "url": "https://cardinsider.com/blog/hdfc-credit-cardholders-can-now-transfer-points-marriott-bonvoy/", "date": "2025-10-01", "date_is": "published", "quote": "HDFC Credit Cardholders Can Now Transfer Points to Marriott Bonvoy", "note": null},
+            {"source_name": "PointsMath", "url": "https://pointsmath.com/hdfc-bank-points-transfer-partners/", "date": "2026-08-15", "date_is": "published", "quote": null, "note": "Partner table lists Marriott Bonvoy at 2:1 for Infinia and Diners Club Black and 3:1 for Regalia Gold."},
+            {"source_name": "Live From A Lounge", "url": "https://livefromalounge.com/more-positive-news-for-hdfc-bank-bizpower-customers-22-transfer-partners-added/", "date": "2026-07-26", "date_is": "published", "quote": "Now, Transfer Partners for BizPower Customers", "note": "Lists Marriott at 3:1 for BizPower, from a reader's screenshot."}
+          ]
+        },
+        {
+          "label": "No direct route",
+          "claims": [
+            {"source_name": "PickMyCard", "url": "https://www.pickmycard.in/blog/club-itc-marriott-bonvoy-transfer-guide-2026", "date": "2026-07-26", "date_is": "published", "quote": "HDFC does not carry Marriott Bonvoy as a transfer partner", "note": "Works out a route to Marriott through Club ITC instead."},
+            {"source_name": "CardExpress", "url": "https://cardexpress.in/points-and-miles-calculator", "date": "2026-12-09", "date_is": "published", "quote": null, "note": "Its calculator lists no direct HDFC to Marriott route; Marriott appears only through Club ITC."},
+            {"source_name": "Book1A", "url": "https://book1a.com/tools/transfers/partners/marriott-bonvoy", "date": "2026-10-05", "date_is": "published", "quote": null, "note": "Its Marriott partner page lists HSBC, Kotak and Amex only. Book1A carries few HDFC routes in general."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kotak-air-plus-air-india",
+      "action": "add_disputed_row",
+      "bank": "kotak",
+      "program_slug": "air-india-maharaja-club",
+      "card_slugs": ["kotak-air-plus"],
+      "program_name_in_source": "Maharaja Club",
+      "question": "Can Kotak Air+ Air Miles go to Air India Maharaja Club?",
+      "conditions": "Kotak's own Air Miles ratio document for Air+ does not list Air India. Book1A cites Air India's own Kotak partner page (checked 21 Jun 2026) for 2 Air Miles = 1 Maharaja Point, and CardExpress (9 Dec 2026) and CardInsider (Oct 2025) also list the route. Check the Kotak app before you move miles.",
+      "row_source": {"source_name": "Book1A", "url": "https://book1a.com/tools/transfers/kotak/kotak-air-plus/maharaja-club", "date": "2026-10-05", "quote": "Official Air India Maharaja Club partner ratio (checked 2026-06-21)."},
+      "sides": [
+        {
+          "label": "Kotak's document: not listed",
+          "claims": [
+            {"source_name": "Kotak Mahindra Bank", "url": "https://images.kotak.bank.in/bank/mailers/2025/files/Air%20Miles%20Transfer%20Ratio.pdf", "date": "2026-12-10", "date_is": "checked", "quote": null, "note": "The Air+ ratio table lists Kotak's partners for this card; Air India is not among them."}
+          ]
+        },
+        {
+          "label": "Listed at 2 Air Miles = 1 Maharaja Point",
+          "claims": [
+            {"source_name": "Book1A", "url": "https://book1a.com/tools/transfers/kotak/kotak-air-plus/maharaja-club", "date": "2026-10-05", "date_is": "published", "quote": "Official Air India Maharaja Club partner ratio (checked 2026-06-21).", "note": "Gives 2:1, a 1,000 Air Miles minimum and up to 3 working days, citing Air India's Kotak partner page."},
+            {"source_name": "CardExpress", "url": "https://cardexpress.in/points-and-miles-calculator", "date": "2026-12-09", "date_is": "published", "quote": null, "note": "Its calculator lists Kotak Air+ to Air India at 2:1."},
+            {"source_name": "CardInsider", "url": "https://cardinsider.com/blog/kotak-credit-card-airmiles-converted-air-india-maharaja-club-points/", "date": "2025-10-13", "date_is": "published", "quote": "However, Kotak has now extended this benefit to Kotak Air+ Credit Cardholders as well, allowing them to convert their earned Air Miles into Maharaja Club Points.", "note": null}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "axis-atlas-accor-partner-page",
+      "action": "add_condition",
+      "bank": "axis",
+      "program_slug": "all-accor",
+      "card_slugs": ["axis-atlas"],
+      "condition": "Book1A (checked 5 Oct 2026) reports that Accor's own Axis partner page still shows 1:2; Axis's own terms give 2:1, which is the rate shown here.",
+      "sides": [
+        {
+          "label": "Accor's partner page, as reported",
+          "claims": [
+            {"source_name": "Book1A", "url": "https://book1a.com/tools/transfers/axis/atlas/accor-all", "date": "2026-10-05", "date_is": "checked", "quote": "Accor's own Axis partner page still shows 1:2; confirm the ratio on the Travel EDGE transfer screen before moving points.", "note": null}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sbi-miles-minimum",
+      "action": "add_condition",
+      "bank": "sbi-card",
+      "program_slug": "*",
+      "card_slugs": ["sbi-card-miles", "sbi-card-miles-prime", "sbi-card-miles-elite"],
+      "condition": "Trackers report a 1,000 minimum where SBI's terms say 2,000; we show SBI's.",
+      "sides": [
+        {
+          "label": "Trackers",
+          "claims": [
+            {"source_name": "Magnify", "url": "https://magnify.club/guides/sbi-miles-vs-prime-vs-elite/", "date": "2026-04-01", "date_is": "published", "quote": "Flying Blue (Air France-KLM) | 1:1 | 1,000", "note": "Its partner table gives a 1,000 minimum for most partners (1,200 for Shangri-La)."}
+          ]
+        }
+      ]
+    }
+  ],
+  "card_status": [
+    {
+      "id": "axis-atlas-closed-to-new-applicants",
+      "bank": "axis",
+      "card_slug": "axis-atlas",
+      "confidence": "reported",
+      "short": "reported closed to new applicants",
+      "text": "Reported closed to new applicants (CardExpress, CardInsider and Live From A Lounge, Dec 2026); Axis has not said so on the pages we read.",
+      "sides": [
+        {
+          "label": "Reported closed to new applicants",
+          "claims": [
+            {"source_name": "CardExpress", "url": "https://cardexpress.in/reviews/axis-atlas", "date": "2026-12-02", "date_is": "published", "quote": "Axis is no longer accepting new applications for the Atlas, as widely reported since early 2026", "note": "Also says Axis has not announced it and existing cards keep working."},
+            {"source_name": "CardInsider", "url": "https://cardinsider.com/axis-bank/axis-bank-atlas-credit-card/", "date": "2026-12-02", "date_is": "published", "quote": null, "note": "Its Atlas card page carries a Discontinued status badge."},
+            {"source_name": "Live From A Lounge", "url": "https://livefromalounge.com/axis-bank-atlas-devalued-miles-transfer-ratios-slashed-and-annual-fee-doubles-to-%e2%82%b910000-from-july-2027/", "date": "2026-12-02", "date_is": "published", "quote": "That the product was a cost centre when Axis Bank cut new applications for the card.", "note": null}
+          ]
+        },
+        {
+          "label": "Axis",
+          "claims": [
+            {"source_name": "Axis Bank", "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card", "date": "2026-12-10", "date_is": "checked", "quote": null, "note": "No announcement found; the card page is still live and carries the notice about the 2027 changes."}
+          ]
+        }
+      ]
+    }
+  ]
+}

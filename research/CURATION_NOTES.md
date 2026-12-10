@@ -6,7 +6,7 @@ Built by `build_guide_data.py` from `../research/*.json`. The research files wer
 - Each research row is split into one row per (card, programme) and given a confidence rank: official > official_partial > reported > disputed. The highest-ranked row wins. A lower-ranked row with the **same** reduced ratio is merged in: its source and quote go into `corroborating_sources` and its notes go into `details`. A lower-ranked row with a **different** ratio would be kept out and logged as a conflict in `details`. This build found no conflicts.
 - After that, cards whose rows are identical in every field are grouped back into one row.
 - Ratios are reduced by GCD only (exact fractions, no rounding): 100:100 -> 1:1, 200:100 -> 2:1, 400:100 -> 4:1, 1000:100 -> 10:1, 333:100 and 667:100 stay as they are, 1 : 0.5 -> 2:1, 1 : 1.5 -> 2:3.
-- `min_transfer`, `cap`, `fee` and `transfer_time` were rewritten as short phrases. The full research text for these fields is kept in `details` under "(research note)". `details` is the research `conditions` and `source_notes`, lightly cleaned: mentions of the research process ("round one") were removed and "LFAL" was spelled out.
+- `min_transfer`, `cap`, `fee` and `transfer_time` were rewritten as short phrases. The full source wording for these fields is kept in `details` under "Minimum (Cap, Fee, Transfer time), in the source's words". `details` is the evidence `conditions` and `source_notes` (as "About <source>: ..."), cleaned by `DETAIL_SUBS` so it reads as plain explanation; the build fails if a reader-facing field contains a word from `PROCESS_WORDS`. Notes from a merged lower-tier row or an introductory offer add only sentences not already present.
 - Extra fields: `program_name_in_source` (the raw spelling) on every row; `offer_ratio_points`, `offer_ratio_miles` and `offer_source_quote` on Axis IndiGo rows.
 
 ## Programme identity
@@ -56,3 +56,15 @@ Built by `build_guide_data.py` from `../research/*.json`. The research files wer
 6. **HDFC BizBlack**: PointsMath's hotel column is headed "Biz Black & Regalia Gold", but the research did not attach BizBlack to those hotel rows, so I did not either. Should it be added once confirmed?
 7. **Amex**: these rows predate the 15 Nov 2026 per-card change: Marriott (offer PDFs), Hilton, Virgin Atlantic, KrisFlyer, Asia Miles, British Airways and Qatar. They need re-checking against a cardholder's live transfer page.
 8. **HDFC fee "None for this card"** on Infinia rows comes from the redemption form's fee waiver. Confirm it also covers SmartBuy transfers.
+
+## Structured caps (added 10 Dec 2026)
+- `cap_terms` is derived from the short `cap` text by `parse_cap` (`CAP_RULES` in the script). Axis group caps are per customer ID per calendar year and shared by every partner in the group; the Miles & More limit (2,00,000 miles a year) is counted in programme miles. Kotak Air's 1,00,000 Air Miles is per card account per calendar year, shared by all partners. Infinia's 1,50,000 a month is shared with SmartBuy flight and hotel bookings; Regalia Gold's 50,000 a month covers all SmartBuy miles transfers.
+- Amex's "900,000 points per transaction or calendar year" does not say which; it is stored as `transaction_or_year` and worked examples read it as yearly (it never binds at 1,00,000).
+- Announced changes with no new cap (Atlas, 1 Jan 2027) keep today's `cap_terms`; the build checks that the evidence says the limits are unchanged.
+
+## Source conflicts (evidence/conflicts.json, added 10 Dec 2026)
+- **HDFC -> Marriott Bonvoy** (Infinia, Diners Club Black and Black Metal, Regalia Gold, BizPower): now `disputed`. For: PointsMath (30 Sep 2025, author's own transfer), CardInsider (1 Oct 2025), PointsMath's table (15 Aug 2026), Live From A Lounge for BizPower (26 Jul 2026). Against: PickMyCard (26 Jul 2026: "HDFC does not carry Marriott Bonvoy as a transfer partner"), CardExpress (9 Dec 2026) and Book1A (5 Oct 2026) list no direct route. The trackers' ratios stay in the data but the site shows no ratio or worked example for this tier.
+- **Kotak Air+ -> Air India Maharaja Club**: new `disputed` row with no ratio. Kotak's own Air+ ratio document omits Air India; Book1A cites Air India's own Kotak partner page (checked 21 Jun 2026) for 2:1, and CardExpress and CardInsider agree. The card note now points to the row.
+- **Axis Atlas -> ALL Accor**: stays `official` at 2:1; `conditions` notes that Book1A reports Accor's own Axis partner page still shows 1:2.
+- **SBI Card MILES family**: every row notes that trackers report a 1,000 minimum where SBI's terms say 2,000; SBI's value is shown.
+- **Axis Atlas availability**: `card_status` in conflicts.json gives Atlas a Reported card note: "Reported closed to new applicants (CardExpress, CardInsider and Live From A Lounge, Dec 2026); Axis has not said so on the pages we read." Its sources and Axis's side (card page still live, no announcement, checked 10 Dec 2026) are listed under the note.

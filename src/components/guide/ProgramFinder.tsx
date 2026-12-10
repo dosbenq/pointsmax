@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { useId, useMemo, useState } from 'react'
 import type { GuideImage } from '@/lib/guide/images'
 import { Photo } from './Photo'
+import { TierTag } from './TierTag'
+import type { RateTier } from '@/lib/guide/model'
 
 export interface ProgramEntry {
   slug: string
@@ -14,8 +16,9 @@ export interface ProgramEntry {
   aliases: string[]
   cards: number
   banks: number
-  /** "Best confirmed rate 1 : 4", "Reported only" or similar. */
+  /** "best confirmed rate 1 : 4", "best reported rate 2 : 1" or "sources disagree on the rate". */
   best: string
+  bestTier: RateTier | null
   image: GuideImage
 }
 
@@ -32,6 +35,7 @@ function ProgramLine({ program }: { program: ProgramEntry }) {
         <span className="block font-display text-[1.1875rem] leading-snug text-g-ink group-hover:text-g-accent-deep">{program.name}</span>
         <span className="mt-0.5 block font-text text-[0.8125rem] text-g-ink-muted">
           {program.cards} {program.cards === 1 ? 'card' : 'cards'} from {program.banks} {program.banks === 1 ? 'bank' : 'banks'} · {program.best}
+          {program.bestTier ? <TierTag tier={program.bestTier} /> : null}
         </span>
       </span>
       <span aria-hidden className="font-text text-g-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-g-accent">→</span>

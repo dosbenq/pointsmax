@@ -16,7 +16,7 @@
       "name": "Kotak Air+",
       "points_name": "Air Miles",
       "card_page_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card/air-miles-redemption.html",
-      "notes": "Air India is not on this card's partner list."
+      "notes": "Kotak's ratio document for this card does not list Air India, but other sources say it transfers there; see the Air India row."
     },
     {
       "slug": "kotak-air-plus-prime",
@@ -56,7 +56,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Credit Card ... Air Canada 2:1 ... Minimum 1,000 Kotak Air+ Credit Card Air Miles are required for transferring into respective Hotel and Airline Partners ... No max capping on transferring Air Miles to partner Hotels & Airlines",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -80,7 +81,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Prime Credit Card ... Air Canada Aeroplan 2:1 ... A minimum of 1,000 Air Miles are required to transfer to partner hotels or airlines ... No max capping on transferring Air Miles to partner Hotel & Airline Partners",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum (research note): 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -104,7 +106,19 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air Credit Card ... Air France Flying Blue 2:1 ... A minimum of 1,000 Air Miles is required to transfer to partner hotels or airlines ... Transfer of Air Miles per card account is capped at 1,00,000 Air Miles in a calendar year",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap (research note): 1,00,000 Air Miles per card account per calendar year."
+      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap, in the source's words: 1,00,000 Air Miles per card account per calendar year.",
+      "cap_terms": [
+        {
+          "amount": 100000,
+          "unit": "Air Miles",
+          "counts": "card_points",
+          "period": "year",
+          "per": "card account, calendar year",
+          "shared": true,
+          "shared_with": "all partners on the card account",
+          "group": null
+        }
+      ]
     },
     {
       "card_slugs": [
@@ -128,7 +142,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Credit Card ... Air France 2:1 ... Minimum 1,000 Kotak Air+ Credit Card Air Miles are required for transferring into respective Hotel and Airline Partners ... No max capping on transferring Air Miles to partner Hotels & Airlines",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -152,7 +167,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Prime Credit Card ... Air France Flying Blue 2:1 ... A minimum of 1,000 Air Miles are required to transfer to partner hotels or airlines ... No max capping on transferring Air Miles to partner Hotel & Airline Partners",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum (research note): 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -176,7 +192,8 @@
       "source_quote": "Airline/Hotel Partner Air Miles : Partner Miles ... Air France - KLM Flying Blue 2:1 ... Minimum 2,000 Solitaire credit card Air Miles are required for transferring into respective Hotel and Airline Partners. No max capping on transferring Air Miles to partner Hotels & Airlines.",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -200,7 +217,19 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air Credit Card ... Air India Maharaja Club 3:1 ... A minimum of 1,000 Air Miles is required to transfer to partner hotels or airlines ... Transfer of Air Miles per card account is capped at 1,00,000 Air Miles in a calendar year",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap (research note): 1,00,000 Air Miles per card account per calendar year."
+      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap, in the source's words: 1,00,000 Air Miles per card account per calendar year.",
+      "cap_terms": [
+        {
+          "amount": 100000,
+          "unit": "Air Miles",
+          "counts": "card_points",
+          "period": "year",
+          "per": "card account, calendar year",
+          "shared": true,
+          "shared_with": "all partners on the card account",
+          "group": null
+        }
+      ]
     },
     {
       "card_slugs": [
@@ -224,7 +253,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Prime Credit Card ... Air India Maharaja Club 2:1 ... A minimum of 1,000 Air Miles are required to transfer to partner hotels or airlines ... No max capping on transferring Air Miles to partner Hotel & Airline Partners",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum (research note): 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -248,7 +278,81 @@
       "source_quote": "Airline/Hotel Partner Air Miles : Partner Miles ... Air India 1:1 ... Minimum 2,000 Solitaire credit card Air Miles are required for transferring into respective Hotel and Airline Partners. No max capping on transferring Air Miles to partner Hotels & Airlines.",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
+    },
+    {
+      "card_slugs": [
+        "kotak-air-plus"
+      ],
+      "program": "Air India Maharaja Club",
+      "program_slug": "air-india-maharaja-club",
+      "program_kind": "airline",
+      "program_name_in_source": "Maharaja Club",
+      "ratio_points": null,
+      "ratio_miles": null,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "Kotak's own Air Miles ratio document for Air+ does not list Air India. Book1A cites Air India's own Kotak partner page (checked 21 Jun 2026) for 2 Air Miles = 1 Maharaja Point, and CardExpress (9 Dec 2026) and CardInsider (Oct 2025) also list the route. Check the Kotak app before you move miles.",
+      "confidence": "disputed",
+      "source_name": "Book1A",
+      "source_url": "https://book1a.com/tools/transfers/kotak/kotak-air-plus/maharaja-club",
+      "source_date": "2026-10-05",
+      "source_quote": "Official Air India Maharaja Club partner ratio (checked 2026-06-21).",
+      "corroborating_sources": [],
+      "stale": false,
+      "details": null,
+      "dispute": {
+        "id": "kotak-air-plus-air-india",
+        "question": "Can Kotak Air+ Air Miles go to Air India Maharaja Club?",
+        "sides": [
+          {
+            "label": "Kotak's document: not listed",
+            "claims": [
+              {
+                "source_name": "Kotak Mahindra Bank",
+                "url": "https://images.kotak.bank.in/bank/mailers/2025/files/Air%20Miles%20Transfer%20Ratio.pdf",
+                "date": "2026-12-10",
+                "date_is": "checked",
+                "quote": null,
+                "note": "The Air+ ratio table lists Kotak's partners for this card; Air India is not among them."
+              }
+            ]
+          },
+          {
+            "label": "Listed at 2 Air Miles = 1 Maharaja Point",
+            "claims": [
+              {
+                "source_name": "Book1A",
+                "url": "https://book1a.com/tools/transfers/kotak/kotak-air-plus/maharaja-club",
+                "date": "2026-10-05",
+                "date_is": "published",
+                "quote": "Official Air India Maharaja Club partner ratio (checked 2026-06-21).",
+                "note": "Gives 2:1, a 1,000 Air Miles minimum and up to 3 working days, citing Air India's Kotak partner page."
+              },
+              {
+                "source_name": "CardExpress",
+                "url": "https://cardexpress.in/points-and-miles-calculator",
+                "date": "2026-12-09",
+                "date_is": "published",
+                "quote": null,
+                "note": "Its calculator lists Kotak Air+ to Air India at 2:1."
+              },
+              {
+                "source_name": "CardInsider",
+                "url": "https://cardinsider.com/blog/kotak-credit-card-airmiles-converted-air-india-maharaja-club-points/",
+                "date": "2025-10-13",
+                "date_is": "published",
+                "quote": "However, Kotak has now extended this benefit to Kotak Air+ Credit Cardholders as well, allowing them to convert their earned Air Miles into Maharaja Club Points.",
+                "note": null
+              }
+            ]
+          }
+        ]
+      },
+      "cap_terms": null
     },
     {
       "card_slugs": [
@@ -272,7 +376,19 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air Credit Card ... Cathay Pacific Asia Miles 2:1 ... A minimum of 1,000 Air Miles is required to transfer to partner hotels or airlines ... Transfer of Air Miles per card account is capped at 1,00,000 Air Miles in a calendar year",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap (research note): 1,00,000 Air Miles per card account per calendar year."
+      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap, in the source's words: 1,00,000 Air Miles per card account per calendar year.",
+      "cap_terms": [
+        {
+          "amount": 100000,
+          "unit": "Air Miles",
+          "counts": "card_points",
+          "period": "year",
+          "per": "card account, calendar year",
+          "shared": true,
+          "shared_with": "all partners on the card account",
+          "group": null
+        }
+      ]
     },
     {
       "card_slugs": [
@@ -296,7 +412,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Credit Card ... Cathay Pacific 2:1 ... Minimum 1,000 Kotak Air+ Credit Card Air Miles are required for transferring into respective Hotel and Airline Partners ... No max capping on transferring Air Miles to partner Hotels & Airlines",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -320,7 +437,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Prime Credit Card ... Cathay Pacific Asia Miles 2:1 ... A minimum of 1,000 Air Miles are required to transfer to partner hotels or airlines ... No max capping on transferring Air Miles to partner Hotel & Airline Partners",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum (research note): 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -344,7 +462,8 @@
       "source_quote": "Airline/Hotel Partner Air Miles : Partner Miles ... Cathay Pacific 2:1 ... Minimum 2,000 Solitaire credit card Air Miles are required for transferring into respective Hotel and Airline Partners. No max capping on transferring Air Miles to partner Hotels & Airlines.",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -368,7 +487,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Credit Card ... Etihad Airways 2:1 ... Minimum 1,000 Kotak Air+ Credit Card Air Miles are required for transferring into respective Hotel and Airline Partners ... No max capping on transferring Air Miles to partner Hotels & Airlines",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -392,7 +512,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Prime Credit Card ... Etihad Airways Etihad Guest 2:1 ... A minimum of 1,000 Air Miles are required to transfer to partner hotels or airlines ... No max capping on transferring Air Miles to partner Hotel & Airline Partners",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum (research note): 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -416,7 +537,19 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air Credit Card ... Qatar Airlines Privilege Club 2:1 ... A minimum of 1,000 Air Miles is required to transfer to partner hotels or airlines ... Transfer of Air Miles per card account is capped at 1,00,000 Air Miles in a calendar year",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap (research note): 1,00,000 Air Miles per card account per calendar year."
+      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap, in the source's words: 1,00,000 Air Miles per card account per calendar year.",
+      "cap_terms": [
+        {
+          "amount": 100000,
+          "unit": "Air Miles",
+          "counts": "card_points",
+          "period": "year",
+          "per": "card account, calendar year",
+          "shared": true,
+          "shared_with": "all partners on the card account",
+          "group": null
+        }
+      ]
     },
     {
       "card_slugs": [
@@ -440,7 +573,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Credit Card ... Qatar Airlines 2:1 ... Minimum 1,000 Kotak Air+ Credit Card Air Miles are required for transferring into respective Hotel and Airline Partners ... No max capping on transferring Air Miles to partner Hotels & Airlines",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -464,7 +598,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Prime Credit Card ... Qatar Airlines Privilege Club 2:1 ... A minimum of 1,000 Air Miles are required to transfer to partner hotels or airlines ... No max capping on transferring Air Miles to partner Hotel & Airline Partners",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum (research note): 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -488,7 +623,8 @@
       "source_quote": "Airline/Hotel Partner Air Miles : Partner Miles ... Qatar Airlines 2:1 ... Minimum 2,000 Solitaire credit card Air Miles are required for transferring into respective Hotel and Airline Partners. No max capping on transferring Air Miles to partner Hotels & Airlines.",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -512,7 +648,19 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air Credit Card ... British Airways Executive Club 2:1 ... A minimum of 1,000 Air Miles is required to transfer to partner hotels or airlines ... Transfer of Air Miles per card account is capped at 1,00,000 Air Miles in a calendar year",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap (research note): 1,00,000 Air Miles per card account per calendar year."
+      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap, in the source's words: 1,00,000 Air Miles per card account per calendar year.",
+      "cap_terms": [
+        {
+          "amount": 100000,
+          "unit": "Air Miles",
+          "counts": "card_points",
+          "period": "year",
+          "per": "card account, calendar year",
+          "shared": true,
+          "shared_with": "all partners on the card account",
+          "group": null
+        }
+      ]
     },
     {
       "card_slugs": [
@@ -536,7 +684,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Credit Card ... British Airways 2:1 ... Minimum 1,000 Kotak Air+ Credit Card Air Miles are required for transferring into respective Hotel and Airline Partners ... No max capping on transferring Air Miles to partner Hotels & Airlines",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -560,7 +709,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Prime Credit Card ... British Airways Executive Club 2:1 ... A minimum of 1,000 Air Miles are required to transfer to partner hotels or airlines ... No max capping on transferring Air Miles to partner Hotel & Airline Partners",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum (research note): 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -584,7 +734,8 @@
       "source_quote": "Airline/Hotel Partner Air Miles : Partner Miles ... British Airways 2:1 ... Minimum 2,000 Solitaire credit card Air Miles are required for transferring into respective Hotel and Airline Partners. No max capping on transferring Air Miles to partner Hotels & Airlines.",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -608,7 +759,19 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air Credit Card ... United Airlines Mileage Plus 2:1 ... A minimum of 1,000 Air Miles is required to transfer to partner hotels or airlines ... Transfer of Air Miles per card account is capped at 1,00,000 Air Miles in a calendar year",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap (research note): 1,00,000 Air Miles per card account per calendar year."
+      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap, in the source's words: 1,00,000 Air Miles per card account per calendar year.",
+      "cap_terms": [
+        {
+          "amount": 100000,
+          "unit": "Air Miles",
+          "counts": "card_points",
+          "period": "year",
+          "per": "card account, calendar year",
+          "shared": true,
+          "shared_with": "all partners on the card account",
+          "group": null
+        }
+      ]
     },
     {
       "card_slugs": [
@@ -632,7 +795,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Credit Card ... United Airlines 2:1 ... Minimum 1,000 Kotak Air+ Credit Card Air Miles are required for transferring into respective Hotel and Airline Partners ... No max capping on transferring Air Miles to partner Hotels & Airlines",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -656,7 +820,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Prime Credit Card ... United Airlines Mileage Plus 2:1 ... A minimum of 1,000 Air Miles are required to transfer to partner hotels or airlines ... No max capping on transferring Air Miles to partner Hotel & Airline Partners",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum (research note): 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -680,7 +845,8 @@
       "source_quote": "Airline/Hotel Partner Air Miles : Partner Miles ... United MileagePlus 2:1 ... Minimum 2,000 Solitaire credit card Air Miles are required for transferring into respective Hotel and Airline Partners. No max capping on transferring Air Miles to partner Hotels & Airlines.",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -704,7 +870,19 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air Credit Card ... Accor ALL- Accor Live Limitless 2:1 ... A minimum of 1,000 Air Miles is required to transfer to partner hotels or airlines ... Transfer of Air Miles per card account is capped at 1,00,000 Air Miles in a calendar year",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap (research note): 1,00,000 Air Miles per card account per calendar year."
+      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap, in the source's words: 1,00,000 Air Miles per card account per calendar year.",
+      "cap_terms": [
+        {
+          "amount": 100000,
+          "unit": "Air Miles",
+          "counts": "card_points",
+          "period": "year",
+          "per": "card account, calendar year",
+          "shared": true,
+          "shared_with": "all partners on the card account",
+          "group": null
+        }
+      ]
     },
     {
       "card_slugs": [
@@ -728,7 +906,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Credit Card ... Accor 2:1 ... Minimum 1,000 Kotak Air+ Credit Card Air Miles are required for transferring into respective Hotel and Airline Partners ... No max capping on transferring Air Miles to partner Hotels & Airlines",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -752,7 +931,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Prime Credit Card ... Accor ALL- Accor Live Limitless 2:1 ... A minimum of 1,000 Air Miles are required to transfer to partner hotels or airlines ... No max capping on transferring Air Miles to partner Hotel & Airline Partners",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum (research note): 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -776,7 +956,8 @@
       "source_quote": "Airline/Hotel Partner Air Miles : Partner Miles ... Accor Live Limitless Loyalty 2:1 ... Minimum 2,000 Solitaire credit card Air Miles are required for transferring into respective Hotel and Airline Partners. No max capping on transferring Air Miles to partner Hotels & Airlines.",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -800,7 +981,19 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air Credit Card ... Marriot Marriot Bonvoy 3:1 ... A minimum of 1,000 Air Miles is required to transfer to partner hotels or airlines ... Transfer of Air Miles per card account is capped at 1,00,000 Air Miles in a calendar year",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap (research note): 1,00,000 Air Miles per card account per calendar year."
+      "details": "Ratio is Air Miles : partner miles/points. Same ratio, minimum and cap repeated in the card's detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/Detailed%20T&C_Kotak%20Air%20Credit%20Card.pdf). Partner names are spelled as in the document (e.g. 'Marriot', 'Qatar Airlines'). Cap, in the source's words: 1,00,000 Air Miles per card account per calendar year.",
+      "cap_terms": [
+        {
+          "amount": 100000,
+          "unit": "Air Miles",
+          "counts": "card_points",
+          "period": "year",
+          "per": "card account, calendar year",
+          "shared": true,
+          "shared_with": "all partners on the card account",
+          "group": null
+        }
+      ]
     },
     {
       "card_slugs": [
@@ -824,7 +1017,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Credit Card ... Marriot 3:1 ... Minimum 1,000 Kotak Air+ Credit Card Air Miles are required for transferring into respective Hotel and Airline Partners ... No max capping on transferring Air Miles to partner Hotels & Airlines",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Loyalty programme names are not stated in this card's document. Air India is not listed for this card. Card page (Air Miles Redemption) links this PDF via images.kotak.com; read here on images.kotak.bank.in at the same path. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf). Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -848,7 +1042,8 @@
       "source_quote": "Air Miles Transfer Ratio for Kotak Air+ Prime Credit Card ... Marriot Marriot Bonvoy 3:1 ... A minimum of 1,000 Air Miles are required to transfer to partner hotels or airlines ... No max capping on transferring Air Miles to partner Hotel & Airline Partners",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum (research note): 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Same table in detailed T&C (https://images.kotak.bank.in/bank/mailers/2026/files/Detailed%20T&C_Kotak%20Air+%20Prime%20Credit%20Card-Clean%20copy.pdf). Minimum, in the source's words: 1,000 Air Miles (applicable for each transfer every time, per detailed T&C) Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     },
     {
       "card_slugs": [
@@ -872,7 +1067,8 @@
       "source_quote": "Airline/Hotel Partner Air Miles : Partner Miles ... Marriott Bonvoy® 3:1 ... Minimum 2,000 Solitaire credit card Air Miles are required for transferring into respective Hotel and Airline Partners. No max capping on transferring Air Miles to partner Hotels & Airlines.",
       "corroborating_sources": [],
       "stale": false,
-      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap (research note): No maximum cap stated ('No max capping')"
+      "details": "Ratio is Air Miles : partner miles/points. Solitaire's Rewards page (https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html) says 'Minimum 2,000 Air Miles are required for partner miles transfer' and links to this T&C. Time-limited 30% bonus-miles campaign (1 Jul-30 Sep 2026) is a separate document and has ended as of the check date. Cap, in the source's words: No maximum cap stated ('No max capping')",
+      "cap_terms": []
     }
   ]
 }

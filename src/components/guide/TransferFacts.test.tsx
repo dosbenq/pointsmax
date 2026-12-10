@@ -16,6 +16,7 @@ const base: Transfer = {
   ratioMiles: 2,
   minTransfer: '500 EDGE Miles',
   cap: null,
+  capTerms: null,
   fee: null,
   transferTime: 'Up to 10 working days',
   conditions: 'Group A partner.',
@@ -44,7 +45,7 @@ const reported: Transfer = {
   corroborating: [{ name: 'Card Insider', url: 'https://other.example/post', date: null, quote: null }],
 }
 
-const upcoming = { effective: '2099-01-01', ratioPoints: 2, ratioMiles: 1, cap: null, note: null, sourceName: 'Notice', sourceUrl: 'https://bank.example/notice.pdf', sourceQuote: 'For Group A: 2 = 1' }
+const upcoming = { effective: '2099-01-01', ratioPoints: 2, ratioMiles: 1, cap: null, capTerms: null, note: null, sourceName: 'Notice', sourceUrl: 'https://bank.example/notice.pdf', sourceQuote: 'For Group A: 2 = 1' }
 
 describe('transfer facts', () => {
   it('says plainly when a term is not stated', () => {
@@ -104,6 +105,23 @@ describe('transfer facts', () => {
     expect(screen.getByText('Changes 1 Jan 2099')).toBeInTheDocument()
     rerender(<UpcomingNote transfer={t} pointsName="EDGE Miles" compact />)
     expect(screen.getByRole('link', { name: "The bank's notice" })).toHaveAttribute('href', 'https://bank.example/notice.pdf')
+  })
+
+  it('shows what a yearly cap allows, not one lakh, when the cap is smaller', () => {
+    const groupA = { amount: 30000, unit: 'EDGE Miles', counts: 'card_points' as const, period: 'year' as const, per: null, shared: true, sharedWith: 'all Group A partners', group: 'A' as const }
+    const t = { ...base, cap: '30,000 EDGE Miles a year (Group A)', capTerms: [groupA], upcoming: { ...upcoming, capTerms: [groupA] } }
+    const { rerender, container } = render(<ExampleLine transfer={t} />)
+    expect(container.textContent).toMatch(/Up to 30,000 a year → 60,000 miles/)
+    expect(container.textContent).toMatch(/Group A cap, shared by all Group A partners/)
+    expect(container.textContent).toMatch(/From 1 Jan 2099: 15,000/)
+    expect(container.textContent).not.toMatch(/1,00,000/)
+    rerender(<UpcomingNote transfer={t} pointsName="EDGE Miles" />)
+    expect(container.textContent).toMatch(/up to 30,000 EDGE Miles a year become 15,000 miles \(Group A cap, shared by all Group A partners\)/)
+  })
+
+  it('keeps one lakh as the example when the row states no cap', () => {
+    const { container } = render(<ExampleLine transfer={base} />)
+    expect(container.textContent).toMatch(/1,00,000 → 2,00,000 miles/)
   })
 
   it('quotes the notice, with no rate, where it does not clearly cover the row', () => {

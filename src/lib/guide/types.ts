@@ -53,6 +53,16 @@ export interface RawCard {
   /** Null when no bank page for the card was found (tracker-only cards). */
   card_page_url: string | null
   notes?: string
+  /** Availability that sources report and the bank has not announced (Atlas: closed to new applicants). */
+  status?: RawCardStatus | null
+}
+
+export interface RawCardStatus {
+  text: string
+  /** For card lists: "reported closed to new applicants". */
+  short: string
+  confidence: 'reported' | 'disputed'
+  sources: Dispute['sides']
 }
 
 export interface RawTransfer {
@@ -88,6 +98,47 @@ export interface RawTransfer {
   group?: 'A' | 'B' | null
   /** An announced change that covers this row, from `upcoming_changes` in the same file. */
   upcoming?: RawUpcoming | null
+  /**
+   * `cap` as numbers, written by the build from the cap text: null when no cap
+   * is stated, [] when the source says there is no maximum.
+   */
+  cap_terms?: RawCapTerm[] | null
+  /** Where named sources disagree about this row: each side and who says what. */
+  dispute?: Dispute | null
+}
+
+export interface DisputeClaim {
+  source_name: string
+  url: string
+  date: string
+  /** "published": the source's own date; "checked": the day the page was read. */
+  date_is: 'published' | 'checked'
+  /** The source's own words, 30 words or fewer. */
+  quote: string | null
+  /** What the page shows, in our words, where the point is an absence or a table entry. */
+  note: string | null
+}
+
+export interface Dispute {
+  id: string
+  question: string | null
+  sides: { label: string; claims: DisputeClaim[] }[]
+}
+
+/** One limit on a transfer, in structured form. */
+export interface RawCapTerm {
+  amount: number
+  /** "EDGE Miles", "points", "miles": what `amount` counts. */
+  unit: string
+  /** The card's own points, or the programme's miles or points. */
+  counts: 'card_points' | 'programme_units'
+  /** "transaction_or_year": the source says "per transaction or calendar year" without saying which. */
+  period: 'year' | 'month' | 'transaction' | 'transaction_or_year'
+  per: string | null
+  /** True when other partners (or other uses) draw on the same allowance. */
+  shared: boolean
+  shared_with: string | null
+  group: 'A' | 'B' | null
 }
 
 export interface RawUpcoming {
@@ -98,6 +149,8 @@ export interface RawUpcoming {
   ratio_miles: number | null
   cap: string | null
   note: string | null
+  /** The caps that apply from the change date: the new cap, or today's when the notice keeps it. */
+  cap_terms?: RawCapTerm[] | null
 }
 
 /** A bank's announced change to transfer rates, effective on a future date. */
@@ -157,7 +210,20 @@ export interface Card {
   art: string | null
   /** Listed in site.json as one of the cards people actually hold. */
   featured: boolean
+  /** Availability reported by sources, not announced by the bank. */
+  status: RawCardStatus | null
   sample: boolean
+}
+
+export interface CapTerm {
+  amount: number
+  unit: string
+  counts: 'card_points' | 'programme_units'
+  period: 'year' | 'month' | 'transaction' | 'transaction_or_year'
+  per: string | null
+  shared: boolean
+  sharedWith: string | null
+  group: 'A' | 'B' | null
 }
 
 export interface Upcoming {
@@ -165,6 +231,8 @@ export interface Upcoming {
   ratioPoints: number | null
   ratioMiles: number | null
   cap: string | null
+  /** Caps from the change date (today's when the notice keeps them). */
+  capTerms: CapTerm[] | null
   note: string | null
   sourceName: string
   sourceUrl: string
@@ -202,6 +270,10 @@ export interface Transfer {
   ratioMiles: number
   minTransfer: number | string | null
   cap: string | null
+  /** The cap as numbers: null when none is stated, [] when the source says there is no maximum. */
+  capTerms: CapTerm[] | null
+  /** Each side of a disagreement between sources, with who says what. */
+  dispute: Dispute | null
   fee: string | null
   transferTime: string | null
   conditions: string | null

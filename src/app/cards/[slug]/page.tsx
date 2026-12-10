@@ -7,13 +7,13 @@ import { GuideShell } from '@/components/guide/GuideShell'
 import { guideMetadata } from '@/components/guide/meta'
 import { Photo } from '@/components/guide/Photo'
 import { RateLadder } from '@/components/guide/RateLadder'
-import { sharedTerms } from '@/components/guide/TransferFacts'
-import { TransferRow } from '@/components/guide/TransferRow'
+import { CardStatusNote, sharedTerms } from '@/components/guide/TransferFacts'
+import { JumpList, TransferRow } from '@/components/guide/TransferRow'
 import { ArrowLink, Eyebrow, SectionHeading, Wrap } from '@/components/guide/ui'
 import { GUIDE_IMAGES } from '@/lib/guide/images'
 import { getGuideModel } from '@/lib/guide/load'
-import { formatDate, guidesForCard, hasRatio, isBankConfirmed, noticesForCard, transfersForCard } from '@/lib/guide/model'
-import type { Program, Transfer } from '@/lib/guide/types'
+import { capAmountText, capScopeText, formatDate, guidesForCard, hasRatio, isBankConfirmed, noticesForCard, transfersForCard } from '@/lib/guide/model'
+import type { CapTerm, Program, Transfer } from '@/lib/guide/types'
 
 export const dynamicParams = false
 
@@ -43,23 +43,90 @@ function count(n: number, one: string, many: string) {
   return `${n} ${n === 1 ? one : many}`
 }
 
-function programLine(p: Program | undefined, t: Transfer) {
+/** Operator and alliance. The partner group is the section the row sits in, so it is not repeated. */
+function programLine(p: Program | undefined) {
   if (!p) return null
-  return [p.operator, p.kind === 'airline' ? p.alliance : null, t.group ? `Group ${t.group}` : null].filter(Boolean).join(' · ')
+  return [p.operator, p.kind === 'airline' ? p.alliance : null].filter(Boolean).join(' · ')
 }
 
-/** "All 27 confirmed on Axis Bank's own site" or "3 confirmed by the bank, 19 reported by trackers". */
+/**
+ * "All 27 confirmed on Axis Bank's own site", or by tier: "3 confirmed on the
+ * bank's own site, 19 partly confirmed there, 2 reported by named trackers".
+ * "Confirmed" means the Confirmed tier only.
+ */
 function evidenceLine(transfers: Transfer[], bank: string) {
-  const confirmed = transfers.filter(isBankConfirmed).length
+  const confirmed = transfers.filter((t) => t.confidence === 'official').length
+  const partial = transfers.filter((t) => t.confidence === 'official_partial').length
   const reported = transfers.filter((t) => t.confidence === 'reported').length
   const disputed = transfers.filter((t) => t.confidence === 'disputed').length
   if (confirmed === transfers.length) return `${confirmed === 1 ? 'Confirmed' : `All ${confirmed} confirmed`} on ${bank}'s own site`
   if (reported === transfers.length) return `${reported === 1 ? 'Reported' : `All ${reported} reported`} by named trackers; ${bank} does not publish them where we can read them`
   return [
     confirmed > 0 ? `${confirmed} confirmed on ${bank}'s own site` : null,
+    partial > 0 ? `${partial} partly confirmed (on ${bank}'s site, with a condition we could not settle)` : null,
     reported > 0 ? `${reported} reported by named trackers` : null,
     disputed > 0 ? `${disputed} where sources disagree` : null,
   ].filter(Boolean).join(', ')
+}
+
+interface RowList {
+  id: string
+  label: string
+  transfers: Transfer[]
+}
+
+interface Section {
+  id: string
+  title: string
+  eyebrow: string
+  /** The cap every row in the section shares, stated once in the heading. */
+  cap: CapTerm | null
+  lists: RowList[]
+}
+
+function kindCount(n: number, kind: 'airline' | 'hotel') {
+  return kind === 'airline' ? count(n, 'airline', 'airlines') : count(n, 'hotel group', 'hotel groups')
+}
+
+/** The one shared yearly or monthly cap on every row, if there is one. */
+function sharedSectionCap(list: Transfer[]): CapTerm | null {
+  const caps = list.map((t) => (t.capTerms ?? []).find((c) => c.shared && c.period !== 'transaction') ?? null)
+  const first = caps[0]
+  if (!first) return null
+  const same = caps.every((c) => c && c.amount === first.amount && c.period === first.period && c.group === first.group && c.sharedWith === first.sharedWith)
+  return same ? first : null
+}
+
+/**
+ * The card's partners as sections. Axis partners are split into Group A and
+ * Group B first, because each group has its own yearly cap; then airlines and hotels.
+ */
+function sectionsFor(transfers: Transfer[]): Section[] {
+  const byKind = (list: Transfer[], prefix: string, labelPrefix: string): RowList[] => (['airline', 'hotel'] as const)
+    .map((kind) => ({ kind, rows: list.filter((t) => t.programKind === kind) }))
+    .filter((x) => x.rows.length > 0)
+    .map((x) => ({ id: `${prefix}${x.kind === 'airline' ? 'airlines' : 'hotels'}`, label: `${labelPrefix}${x.kind === 'airline' ? 'Airlines' : 'Hotels'}`, transfers: x.rows }))
+  if (transfers.length > 0 && transfers.every((t) => t.group)) {
+    return (['A', 'B'] as const).flatMap((g) => {
+      const list = transfers.filter((t) => t.group === g)
+      if (list.length === 0) return []
+      const lists = byKind(list, `group-${g.toLowerCase()}-`, '')
+      return [{
+        id: `group-${g.toLowerCase()}`,
+        title: `Group ${g}`,
+        eyebrow: lists.map((l) => kindCount(l.transfers.length, l.transfers[0].programKind)).join(' and ') + ', best rate first',
+        cap: sharedSectionCap(list),
+        lists,
+      }]
+    })
+  }
+  return byKind(transfers, '', '').map((l) => ({
+    id: l.id,
+    title: l.label,
+    eyebrow: `${kindCount(l.transfers.length, l.transfers[0].programKind)}, best rate first`,
+    cap: sharedSectionCap(l.transfers),
+    lists: [{ ...l, label: '' }],
+  }))
 }
 
 export default async function CardPage({ params }: Props) {
@@ -78,7 +145,14 @@ export default async function CardPage({ params }: Props) {
   const siblingCounts = new Map(siblings.map((c) => [c.slug, new Set(transfersForCard(model, c.slug).map((t) => t.programSlug)).size]))
   const none = transfers.length === 0
   // Terms identical on every row (Atlas's minimum and fee) are stated once, above the lists.
-  const shared = sharedTerms(transfers)
+  const sections = sectionsFor(transfers)
+  // A cap every section heading already states, with its period and who shares it, is not repeated above the lists.
+  const shared = sharedTerms(transfers).filter((x) => !(x.key === 'cap' && sections.length > 0 && sections.every((sec) => sec.cap)))
+  const jumps = sections.flatMap((sec) => sec.lists.map((l) => ({
+    href: `#${l.id}`,
+    text: l.label ? `${sec.title} · ${l.label}` : sec.title,
+    count: l.transfers.length,
+  })))
 
   return (
     <GuideShell sample={model.hasSample} current="/cards">
@@ -102,6 +176,7 @@ export default async function CardPage({ params }: Props) {
             )}
           </p>
           {!none ? <p className="mt-3 max-w-[34rem] font-text text-g-small text-g-ink-muted">{evidenceLine(transfers, card.bank)}.</p> : null}
+          <CardStatusNote card={card} className="mt-6 max-w-[34rem]" />
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-g-rule pt-3 font-text text-[0.8125rem] text-g-ink-muted">
             <span>Checked <time dateTime={card.checkedOn}>{formatDate(card.checkedOn)}</time></span>
             {card.cardPageUrl ? (
@@ -146,9 +221,15 @@ export default async function CardPage({ params }: Props) {
         </section>
       ) : null}
 
+      {!none ? (
+        <Wrap className="mt-10 md:mt-12">
+          <JumpList items={jumps} label="Partners" />
+        </Wrap>
+      ) : null}
+
       {shared.length > 0 ? (
-        <Wrap className="mt-14 md:mt-16">
-          <div className="flex flex-wrap gap-x-10 gap-y-3 border-y border-g-rule py-4">
+        <Wrap className="mt-8 md:mt-10">
+          <div className="flex flex-wrap gap-x-10 gap-y-3 border-b border-g-rule pb-4">
             <p className="w-full font-text text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-g-ink-muted md:w-auto md:self-center">On every transfer below</p>
             {shared.map((x) => (
               <div key={x.key} className="font-text text-g-small text-g-ink">
@@ -159,37 +240,47 @@ export default async function CardPage({ params }: Props) {
         </Wrap>
       ) : null}
 
-      {/* Every transfer, grouped by kind, best rate first within each */}
-      {[{ title: 'Airlines', list: airlines }, { title: 'Hotels', list: hotels }].map(({ title, list }) =>
-        list.length === 0 ? null : (
-          <section key={title} aria-label={title} className="mt-16 md:mt-20">
-            <Wrap>
-              <SectionHeading
-                eyebrow={`${list.length} ${title === 'Airlines' ? (list.length === 1 ? 'airline' : 'airlines') : (list.length === 1 ? 'hotel group' : 'hotel groups')}, best rate first`}
-                title={title}
-                intro={list.some((t) => !isBankConfirmed(t)) ? 'Bank-confirmed rates come first; rates only trackers report follow, whatever their size.' : undefined}
-              />
-              <ul className="mt-6">
-                {list.map((t) => {
-                  const p = programs.get(t.programSlug)
-                  return (
-                    <TransferRow
-                      key={t.id}
-                      id={`t-${t.programSlug}`}
-                      transfer={t}
-                      pointsName={card.pointsName}
-                      cardSlugs={[card.slug]}
-                      title={<Link href={`/programs/${t.programSlug}`} className="hover:text-g-accent-deep">{t.program}</Link>}
-                      subtitle={programLine(p, t)}
-                      skip={shared.map((x) => x.key)}
-                    />
-                  )
-                })}
-              </ul>
-            </Wrap>
-          </section>
-        ),
-      )}
+      {/* Every transfer, grouped (Axis: by partner group, which sets the cap), best rate first within each list */}
+      {sections.map((sec) => (
+        <section key={sec.id} id={sec.id} aria-label={sec.title} className="mt-14 scroll-mt-24 md:mt-16">
+          <Wrap>
+            <SectionHeading
+              eyebrow={sec.eyebrow}
+              title={sec.title}
+              intro={
+                <>
+                  {sec.cap ? <><span className="font-semibold text-g-ink">{capAmountText(sec.cap, card.pointsName)}</span>: {capScopeText(sec.cap).replace(/^Group [AB] cap, /, '').replace(/^(?!Group )./, (c) => c.toLowerCase())}. Every partner in this {sec.cap.group ? 'group' : 'list'} draws on it. </> : null}
+                  {sec.lists.some((l) => l.transfers.some((t) => !isBankConfirmed(t))) ? 'Bank-confirmed rates come first; rates only trackers report follow, whatever their size. ' : null}
+                  Open a row for its cap, minimum, arrival time, conditions and source.
+                </>
+              }
+            />
+            {sec.lists.map((l) => (
+              <div key={l.id} id={l.id} className="mt-6 scroll-mt-24">
+                {l.label ? <p className="border-b border-g-ink/70 pb-2 font-text text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-g-ink-muted">{l.label} <span className="font-normal tabular-nums">{l.transfers.length}</span></p> : null}
+                <ul>
+                  {l.transfers.map((t) => {
+                    const p = programs.get(t.programSlug)
+                    return (
+                      <TransferRow
+                        key={t.id}
+                        id={`t-${t.programSlug}`}
+                        transfer={t}
+                        pointsName={card.pointsName}
+                        cardSlugs={[card.slug]}
+                        title={<Link href={`/programs/${t.programSlug}`} className="hover:text-g-accent-deep">{t.program}</Link>}
+                        subtitle={programLine(p)}
+                        skip={shared.map((x) => x.key)}
+                        capScope={!sec.cap}
+                      />
+                    )
+                  })}
+                </ul>
+              </div>
+            ))}
+          </Wrap>
+        </section>
+      ))}
 
       {/* How this bank's transfers work */}
       {bank?.summary ? (

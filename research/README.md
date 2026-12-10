@@ -9,6 +9,8 @@ research/
                         rows read on each bank's own pages and documents
     reported-*.json     rows from named third-party trackers, for banks that hide their
                         partner table behind a login or publish nothing readable
+    conflicts.json      where named sources disagree (each side: source, URL, date, short quote);
+                        the build marks rows disputed, adds disputed rows or adds a condition
     other-banks-survey.json
                         banks we looked at but have not researched yet (HSBC, IndusInd, ...)
   build_guide_data.py   turns the evidence into the site's data, with validation
@@ -34,6 +36,18 @@ Every transfer row carries one of these, and the site labels it accordingly.
 
 `stale: true` adds "May be out of date" (for example, Amex's Marriott rows come from
 expired offer terms). Rows marked `unverified` in the evidence are never published.
+
+## Caps as numbers
+
+Every row's short `cap` text also gets a structured `cap_terms` list (and so does an
+announced change's `upcoming`), written by `parse_cap` in the build from explicit
+per-phrasing rules (`CAP_RULES`). Each term has `amount`, `unit`, `counts`
+(`card_points` or `programme_units`), `period` (`year`, `month`, `transaction`, or
+`transaction_or_year` when the source says "per transaction or calendar year"),
+`per`, `shared`, `shared_with` and `group`. `null` means no cap is stated; `[]` means
+the source says "No maximum". A cap text with a digit that no rule parses fails the
+build. The site uses these for worked examples: when a yearly or monthly cap allows
+less than the example amount, the example shows what the cap allows.
 
 ## Re-running the build
 

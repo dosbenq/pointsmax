@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from './cn'
-import { convert, describeRatio, EXAMPLE_POINTS, formatDate, formatNumberIN, hasRatio, hostOf, isAhead, ratioLabel, unitWord, upcomingRatio } from '@/lib/guide/model'
-import type { Transfer } from '@/lib/guide/types'
+import { capAmountText, capPeriodWord, capScopeText, capUnit, describeRatio, exampleFor, formatDate, formatNumberIN, hasRatio, hostOf, isAhead, ratioLabel, unitWord, upcomingExample, upcomingRatio, workedExample, type WorkedExample } from '@/lib/guide/model'
+import type { Card, Dispute, ProgramKind, Transfer } from '@/lib/guide/types'
 import { Detail, LongText, Tag } from './ui'
 
 /** The one-line reason reported rows exist, shown wherever one appears. */
@@ -31,14 +31,27 @@ function minimumText(min: number | string): string {
 export function OfferNote({ transfer, pointsName, className }: { transfer: Transfer; pointsName: string; className?: string }) {
   const offer = transfer.offer
   if (!offer) return null
-  const out = convert(EXAMPLE_POINTS, offer)
+  const ex = workedExample(offer, transfer.capTerms)
   return (
     <p className={cn('rounded-sm bg-g-accent-soft px-3 py-2 font-text text-[0.8125rem] leading-snug text-g-accent-deep', className)}>
       <span className="font-semibold">Introductory offer: {ratioLabel(offer)}</span>
-      {' '}({describeRatio({ ...offer, programKind: transfer.programKind }, pointsName)}; {formatNumberIN(EXAMPLE_POINTS)} become {formatNumberIN(out)} {unitWord(transfer.programKind, out)}).
+      {' '}({describeRatio({ ...offer, programKind: transfer.programKind }, pointsName)}; {exampleSentence(ex, transfer.programKind, pointsName)}).
       {' '}No end date published; the standard rate shown applies after it ends.
     </p>
   )
+}
+
+/**
+ * "1,00,000 become 2,00,000 miles", or, when a cap allows less,
+ * "up to 30,000 EDGE Miles a year become 60,000 miles (Group A cap, shared by all Group A partners)".
+ */
+export function exampleSentence(ex: WorkedExample, kind: ProgramKind, pointsName: string): string {
+  const unit = unitWord(kind, ex.out)
+  if (!ex.cap) return `${formatNumberIN(ex.points)} become ${formatNumberIN(ex.out)} ${unit}`
+  const amount = ex.cap.counts === 'card_points'
+    ? capAmountText(ex.cap, pointsName).replace(/^Up to/, 'up to')
+    : `up to ${formatNumberIN(ex.points)} ${pointsName} ${capPeriodWord(ex.cap.period)} (the programme takes at most ${formatNumberIN(ex.cap.amount)} ${capUnit(ex.cap, pointsName)} ${capPeriodWord(ex.cap.period)})`
+  return `${amount} become ${formatNumberIN(ex.out)} ${unit} (${capScopeText(ex.cap).replace(/^(?!Group )./, (c) => c.toLowerCase())})`
 }
 
 /** The terms a reader needs before transferring, as thin-ruled rows. */
@@ -74,6 +87,58 @@ function Term({ label, children, wide = false }: { label: string; children: Reac
   )
 }
 
+/** Each side of a disagreement with its sources, dates and their own words (or what their page shows). */
+export function SourceSides({ sides, heading, className }: { sides: Dispute['sides']; heading?: string; className?: string }) {
+  return (
+    <div className={cn('space-y-4', className)}>
+      {heading ? <p className="font-text text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-g-ink-muted">{heading}</p> : null}
+      {sides.map((side) => (
+        <div key={side.label}>
+          <p className="font-text text-[0.8125rem] font-semibold text-g-ink">{side.label}</p>
+          <ul className="mt-1.5 space-y-2 font-text text-[0.8125rem] text-g-ink-soft">
+            {side.claims.map((c) => (
+              <li key={`${c.url}-${c.date}`} className="[overflow-wrap:anywhere]">
+                <a href={c.url} rel="noopener" className="underline decoration-g-rule-strong underline-offset-4 hover:text-g-accent">{c.source_name}</a>
+                <span className="text-g-ink-muted">, {c.date_is === 'checked' ? 'checked ' : ''}{formatDate(c.date)}</span>
+                {c.quote ? <span className="block italic text-g-ink-soft">“{c.quote}”</span> : null}
+                {c.note ? <span className="block text-g-ink-muted">{c.note}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** Who says what about this row, when sources disagree or a source adds a caveat. */
+export function DisputeSides({ transfer, className }: { transfer: Transfer; className?: string }) {
+  if (!transfer.dispute) return null
+  return <SourceSides sides={transfer.dispute.sides} heading={transfer.confidence === 'disputed' ? 'What each side says' : 'Other sources'} className={className} />
+}
+
+/** A card's availability as sources report it, with the tier tag and who says so. */
+export function CardStatusNote({ card, className }: { card: Card; className?: string }) {
+  const st = card.status
+  if (!st) return null
+  return (
+    <div className={cn('border-l-2 border-g-rule-strong bg-g-paper-deep/60 px-4 py-3', className)}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Tag tone={st.confidence === 'reported' ? 'reported' : 'disputed'}>{st.confidence === 'reported' ? 'Reported' : 'Sources disagree'}</Tag>
+        <span className="font-text text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-g-ink-muted">Card availability</span>
+      </div>
+      <p className="mt-2 font-text text-g-small text-g-ink">{st.text}</p>
+      <details className="group/st mt-1">
+        <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 font-text text-[0.8125rem] font-semibold text-g-accent-deep [&::-webkit-details-marker]:hidden">
+          <span aria-hidden className="inline-block transition-transform group-open/st:rotate-90">›</span>
+          <span className="underline decoration-g-rule-strong underline-offset-4">Who says so</span>
+        </summary>
+        <SourceSides sides={st.sources} className="mt-2 pb-1" />
+      </details>
+    </div>
+  )
+}
+
 /** The terms as a tight two-column grid, for rows in long lists. Terms in `skip` are stated once above the list. */
 export function TransferTerms({ transfer, skip = [] }: { transfer: Transfer; skip?: TermKey[] }) {
   const notStated = <span className="text-g-ink-muted">Not stated</span>
@@ -81,7 +146,7 @@ export function TransferTerms({ transfer, skip = [] }: { transfer: Transfer; ski
   if (transfer.confidence === 'disputed') {
     return (
       <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-        <Term label="What we found" wide><LongText text={transfer.conditions ?? 'Our sources give different terms for this transfer.'} limit={160} /></Term>
+        <Term label="What we found" wide><LongText text={transfer.conditions ?? 'Our sources give different terms for this transfer.'} limit={transfer.dispute ? 700 : 160} /></Term>
         {transfer.cap && !skip.includes('cap') ? <Term label="Cap"><LongText text={transfer.cap} /></Term> : null}
       </dl>
     )
@@ -214,12 +279,56 @@ export function QuoteBlock({ quote, cardSlugs, label }: { quote: string; cardSlu
   )
 }
 
+/** The quote, the other sources and the notes behind a row, laid out open. */
+export function EvidenceBody({ transfer, cardSlugs, className }: { transfer: Transfer; cardSlugs: string[]; className?: string }) {
+  const thirdParty = isThirdParty(transfer)
+  const disputed = transfer.confidence === 'disputed' && transfer.dispute !== null
+  return (
+    <div className={cn('space-y-5', className)}>
+      {/* Where sources disagree, both sides come first; the row's own source is one of them. */}
+      {disputed ? <DisputeSides transfer={transfer} /> : null}
+      {transfer.sourceQuote && !(disputed && transfer.dispute?.sides.some((sd) => sd.claims.some((c) => c.quote === transfer.sourceQuote))) ? (
+        <QuoteBlock quote={transfer.sourceQuote} cardSlugs={cardSlugs} label={disputed ? `From ${transfer.sourceName ?? 'the source'}, one side` : thirdParty ? `From ${transfer.sourceName ?? 'the tracker'}` : `${transfer.sourceName ?? 'The bank'}, as published`} />
+      ) : null}
+      {transfer.offer?.sourceQuote ? (
+        <QuoteBlock quote={transfer.offer.sourceQuote} cardSlugs={cardSlugs} label="The introductory offer, as published" />
+      ) : null}
+      {transfer.corroborating.length > 0 ? (
+        <div>
+          <p className="font-text text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-g-ink-muted">{disputed ? 'Also reported by, on the same side' : thirdParty ? 'Also reported by' : 'Trackers that agree'}</p>
+          <ul className="mt-2 space-y-1.5 font-text text-[0.8125rem] text-g-ink-soft">
+            {transfer.corroborating.map((s, i) => (
+              <li key={`${s.url}-${i}`} className="[overflow-wrap:anywhere]">
+                <a href={s.url} rel="noopener" className="underline decoration-g-rule-strong underline-offset-4 hover:text-g-accent">{s.name}</a>
+                {s.date ? <span className="text-g-ink-muted">, {formatDate(s.date)}</span> : null}
+                {s.quote ? <span className="block text-g-ink-muted"><LongText text={`“${s.quote}”`} limit={140} /></span> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {transfer.details ? (
+        <div>
+          <p className="font-text text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-g-ink-muted">More detail</p>
+          <div className="mt-2 font-text text-[0.8125rem] leading-relaxed text-g-ink-soft [overflow-wrap:anywhere]">
+            <LongText text={transfer.details} limit={420} />
+          </div>
+        </div>
+      ) : null}
+      {!disputed ? <DisputeSides transfer={transfer} /> : null}
+      {transfer.programNameInSource && transfer.programNameInSource !== transfer.program ? (
+        <p className="font-text text-[0.8125rem] text-g-ink-muted">The source calls this programme “{transfer.programNameInSource}”.</p>
+      ) : null}
+      {thirdParty && !disputed ? <p className="font-text text-[0.8125rem] text-g-ink-muted">{REPORTED_EXPLANATION}</p> : null}
+    </div>
+  )
+}
+
 /**
- * Everything behind a row: the quote, the research notes and the other sources.
+ * Everything behind a row: the quote, the notes and the other sources.
  * Folded by default (a native disclosure: works without JavaScript).
  */
-export function Evidence({ transfer, cardSlugs, summary = 'Quote, sources and research notes' }: { transfer: Transfer; cardSlugs: string[]; summary?: string }) {
-  const thirdParty = isThirdParty(transfer)
+export function Evidence({ transfer, cardSlugs, summary = 'Quote, sources and notes' }: { transfer: Transfer; cardSlugs: string[]; summary?: string }) {
   return (
     <details className="group/ev">
       <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-text text-[0.8125rem] font-semibold text-g-accent-deep [&::-webkit-details-marker]:hidden">
@@ -227,40 +336,7 @@ export function Evidence({ transfer, cardSlugs, summary = 'Quote, sources and re
         <span className="underline decoration-g-rule-strong underline-offset-4 group-open/ev:hidden">{summary}</span>
         <span className="hidden underline decoration-g-rule-strong underline-offset-4 group-open/ev:inline">Hide the evidence</span>
       </summary>
-      <div className="mt-3 space-y-5 border-l border-g-rule pb-2 pl-4">
-        {transfer.sourceQuote ? (
-          <QuoteBlock quote={transfer.sourceQuote} cardSlugs={cardSlugs} label={thirdParty ? `From ${transfer.sourceName ?? 'the tracker'}` : `${transfer.sourceName ?? 'The bank'}, as published`} />
-        ) : null}
-        {transfer.offer?.sourceQuote ? (
-          <QuoteBlock quote={transfer.offer.sourceQuote} cardSlugs={cardSlugs} label="The introductory offer, as published" />
-        ) : null}
-        {transfer.corroborating.length > 0 ? (
-          <div>
-            <p className="font-text text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-g-ink-muted">{thirdParty ? 'Also reported by' : 'Trackers that agree'}</p>
-            <ul className="mt-2 space-y-1.5 font-text text-[0.8125rem] text-g-ink-soft">
-              {transfer.corroborating.map((s, i) => (
-                <li key={`${s.url}-${i}`} className="[overflow-wrap:anywhere]">
-                  <a href={s.url} rel="noopener" className="underline decoration-g-rule-strong underline-offset-4 hover:text-g-accent">{s.name}</a>
-                  {s.date ? <span className="text-g-ink-muted">, {formatDate(s.date)}</span> : null}
-                  {s.quote ? <span className="block text-g-ink-muted"><LongText text={`“${s.quote}”`} limit={140} /></span> : null}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-        {transfer.details ? (
-          <div>
-            <p className="font-text text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-g-ink-muted">Research notes</p>
-            <div className="mt-2 font-text text-[0.8125rem] leading-relaxed text-g-ink-soft [overflow-wrap:anywhere]">
-              <LongText text={transfer.details} limit={420} />
-            </div>
-          </div>
-        ) : null}
-        {transfer.programNameInSource && transfer.programNameInSource !== transfer.program ? (
-          <p className="font-text text-[0.8125rem] text-g-ink-muted">The source calls this programme “{transfer.programNameInSource}”.</p>
-        ) : null}
-        {thirdParty ? <p className="font-text text-[0.8125rem] text-g-ink-muted">{REPORTED_EXPLANATION}</p> : null}
-      </div>
+      <EvidenceBody transfer={transfer} cardSlugs={cardSlugs} className="mt-3 border-l border-g-rule pb-2 pl-4" />
     </details>
   )
 }
@@ -303,20 +379,27 @@ export function RatioFigure({ transfer, pointsName, compact = false }: { transfe
   )
 }
 
-/** "1,00,000 → 2,00,000 miles", for compact rows, with the announced figure beneath when there is one. */
-export function ExampleLine({ transfer, className }: { transfer: Transfer; className?: string }) {
+/**
+ * "1,00,000 → 2,00,000 miles", for compact rows. When the row's cap allows
+ * less in a year or month, the figure is what the cap allows instead:
+ * "Up to 30,000 a year → 60,000 miles", with the cap's scope beneath. The
+ * announced figure, if any, follows.
+ */
+export function ExampleLine({ transfer, className, scope = true }: { transfer: Transfer; className?: string; /** Say which cap limits the figure (off when the section heading already does). */ scope?: boolean }) {
   if (!hasRatio(transfer)) return null
-  const out = convert(EXAMPLE_POINTS, transfer)
-  const next = upcomingRatio(transfer)
-  const nextOut = next ? convert(EXAMPLE_POINTS, next) : null
+  const ex = exampleFor(transfer)
+  const next = upcomingExample(transfer)
   return (
     <div className={cn('font-text text-[0.8125rem] tabular-nums text-g-ink-muted', className)}>
       <p>
-        {formatNumberIN(EXAMPLE_POINTS)} <span aria-label="become">→</span> <span className="font-semibold text-g-ink">{formatNumberIN(out)}</span> {unitWord(transfer.programKind, out)}
+        {ex.cap ? <>Up to {formatNumberIN(ex.points)} {capPeriodWord(ex.cap.period)}</> : formatNumberIN(ex.points)}
+        {' '}<span aria-label="become">→</span> <span className="font-semibold text-g-ink">{formatNumberIN(ex.out)}</span> {unitWord(transfer.programKind, ex.out)}
       </p>
-      {next && nextOut !== null && transfer.upcoming ? (
+      {ex.cap && scope ? <p className="mt-0.5 text-[0.75rem] leading-snug">{capScopeText(ex.cap)}</p> : null}
+      {next && transfer.upcoming ? (
         <p className="mt-0.5 text-g-accent-deep">
-          From {formatDate(transfer.upcoming.effective)}: <span className="font-semibold">{formatNumberIN(nextOut)}</span>
+          From {formatDate(transfer.upcoming.effective)}: <span className="font-semibold">{formatNumberIN(next.out)}</span>
+          {next.cap && !ex.cap ? <> (up to {formatNumberIN(next.points)} {capPeriodWord(next.cap.period)})</> : null}
         </p>
       ) : null}
     </div>
@@ -339,7 +422,7 @@ export function UpcomingNote({ transfer, pointsName, className, compact = false 
   if (!u) return null
   const next = upcomingRatio(transfer)
   const ahead = isAhead(u.effective)
-  const out = next ? convert(EXAMPLE_POINTS, next) : null
+  const nextEx = upcomingExample(transfer)
   const notice = <a href={u.sourceUrl} rel="noopener" className="font-semibold text-g-ink underline decoration-g-rule-strong underline-offset-4 hover:text-g-accent">The bank&apos;s notice</a>
   if (compact) {
     return (
@@ -361,10 +444,10 @@ export function UpcomingNote({ transfer, pointsName, className, compact = false 
   }
   return (
     <div className={cn('border-l-2 border-g-accent bg-g-accent-soft/60 px-3 py-2.5 font-text text-[0.8125rem] leading-snug text-g-ink', className)}>
-      {next && out !== null ? (
+      {next && nextEx ? (
         <p>
           <span className="font-semibold">{ahead ? 'From' : 'Since'} {formatDate(u.effective)}: {ratioLabel(next)}</span>
-          {' '}({describeRatio({ ...next, programKind: transfer.programKind }, pointsName)}; {formatNumberIN(EXAMPLE_POINTS)} become {formatNumberIN(out)} {unitWord(transfer.programKind, out)}).
+          {' '}({describeRatio({ ...next, programKind: transfer.programKind }, pointsName)}; {exampleSentence(nextEx, transfer.programKind, pointsName)}).
           {u.cap ? <> Yearly cap from then: {u.cap}.</> : null}
         </p>
       ) : (
