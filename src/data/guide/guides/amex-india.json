@@ -1,0 +1,54 @@
+{
+  "slug": "amex-india-membership-rewards-partners",
+  "title": "Amex India Membership Rewards: where the points go now",
+  "dek": "Amex now keeps points per card, and its newest partner, Air India, pays a different rate on different cards. What we can confirm, and what only trackers report.",
+  "category": "Card guide",
+  "image": "airport-lounge",
+  "order": "best_rate",
+  "pick_heading": "program",
+  "intro": [
+    "Two changes shape Amex India transfers right now. First, Amex keeps Membership Rewards points per card, so points on one card can no longer be combined with another, and trackers say rates read before the change may now differ by card. Second, trackers report that Amex has just added Air India Maharaja Club, with a better rate on the Platinum Card and Centurion than on the other cards.",
+    "We could not read Amex's own partner pages. The one rate here with Amex's own wording behind it, Marriott Bonvoy, comes from expired offer terms. Everything else is reported by named trackers, so most picks below are marked Reported. Trackers also report that Etihad Guest has left the programme and that Emirates Skywards transfers are suspended, so neither appears here."
+  ],
+  "picks": [
+    {
+      "card": "amex-india-platinum-travel",
+      "program": "marriott-bonvoy",
+      "label": "The only rate in Amex's own words",
+      "body": "Amex's offer terms state this Marriott rate, and trackers reported the same rate in August. The terms belong to an expired promotion, and the rate predates points being kept per card, so it is marked Partly confirmed and May be out of date. It is still the strongest Marriott rate we found from any bank."
+    },
+    {
+      "card": "amex-india-platinum-travel",
+      "program": "hilton-honors",
+      "label": "Reported: the best rate on paper",
+      "body": "Trackers reported an improved Hilton rate on every Amex card, the best Amex rate in our data. They disagree on whether the improvement is permanent, and the report predates the per-card change, so check the rate on your own transfer screen before relying on it."
+    },
+    {
+      "card": "amex-india-platinum-travel",
+      "program": "virgin-atlantic-flying-club",
+      "label": "Reported: improved, perhaps temporarily",
+      "body": "Virgin Atlantic was improved at the same time as Hilton, with the same doubt over whether it lasts. Among the banks we cover, only Amex reaches Virgin Atlantic Flying Club."
+    },
+    {
+      "card": "amex-india-platinum-travel",
+      "program": "singapore-krisflyer",
+      "label": "Reported: a middling airline rate",
+      "body": "KrisFlyer, British Airways, Qatar and Cathay were all reported at the same rate on every card. Several trackers agree, but all of them before the per-card change. Other banks reach all four at bank-confirmed rates at least this good, so Amex is rarely the only way in."
+    },
+    {
+      "card": "amex-india-platinum-charge",
+      "program": "air-india-maharaja-club",
+      "label": "Air India on the Platinum Card and Centurion",
+      "body": "Two trackers reported the new Air India route on the same day, with per-card rates. The Platinum Card and Centurion get the better of the two. Air India's own page could not be read, so this is Reported until Amex or Air India confirms it."
+    },
+    {
+      "card": "amex-india-platinum-travel",
+      "program": "air-india-maharaja-club",
+      "label": "Air India on the other Amex cards",
+      "body": "Platinum Travel, Platinum Reserve, Gold, the Membership Rewards Credit Card and SmartEarn get the lower Air India rate. Several bank-confirmed routes from Axis, Kotak and SBI Card give more Maharaja Club points per card point than this."
+    }
+  ],
+  "outro": [
+    "Because Amex now keeps points per card, the card you earn on decides your rate. Check the transfer screen for that card, not another one you hold, before you move points."
+  ]
+}

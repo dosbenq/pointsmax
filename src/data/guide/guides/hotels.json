@@ -1,0 +1,66 @@
+{
+  "slug": "hotel-transfers-marriott-accor-hilton-ihg",
+  "title": "Card points to hotel programmes: Marriott, Accor, Hilton and IHG",
+  "dek": "Which Indian cards reach the four big hotel programmes, and at what rate. Axis is strongest on Hilton and IHG; Marriott is the hardest to reach well.",
+  "category": "Hotel guide",
+  "image": "cliff-resort-pool",
+  "order": "best_rate",
+  "pick_heading": "program",
+  "intro": [
+    "Hotel transfers are where Indian cards differ most. Axis publishes rates to Hilton, IHG and ALL Accor for every card in its table. Kotak and SBI Card publish shorter hotel lists. HDFC's hotel partners sit behind the SmartBuy login, and American Express's come from expired offer terms or trackers.",
+    "This guide picks the strongest route into each programme, with a second route where the best one has a catch."
+  ],
+  "picks": [
+    {
+      "card": "axis-olympus",
+      "program": "hilton-honors",
+      "label": "Hilton: highest rate on a bank page",
+      "body": "Olympus converts to Hilton Honors at the best hotel rate any bank publishes, and Hilton is a Group B partner, where Axis's caps are much larger. Axis lists Olympus in its table and terms, but we found no web page for the card, so confirm it is still eligible first. IHG gets the same rate."
+    },
+    {
+      "card": "axis-atlas",
+      "program": "hilton-honors",
+      "label": "Hilton: best on a card with its own page, until {{date:axis-atlas-2027-group-a}}",
+      "body": "Atlas gets a strong Hilton rate, and because Hilton is in Group B it draws on Atlas's larger Group B cap, not the small Group A one that its airline partners share. That makes Hilton and IHG easier to use in volume than Atlas's airline partners in Group A. Each transfer carries the Atlas fee. Axis has announced that from {{date:axis-atlas-2027-group-a}} its new Group B ratio halves this rate, to the same as Axis Horizon gets today."
+    },
+    {
+      "card": "axis-atlas",
+      "program": "ihg-one-rewards",
+      "label": "IHG: same strength, same cap",
+      "body": "IHG One Rewards gets the same rate and the same Group B cap as Hilton on Atlas, and the two share that cap. SBI Card's MILES cards also reach IHG at a lower rate with no maximum stated, and trackers report HDFC Infinia at the same rate as SBI. From {{date:axis-atlas-2027-group-a}}, Axis's announced Group B ratio brings Atlas's IHG rate level with SBI's."
+    },
+    {
+      "card": "amex-india-platinum-travel",
+      "program": "marriott-bonvoy",
+      "label": "Marriott: the best rate, on old evidence",
+      "body": "Amex's own offer terms give Marriott Bonvoy the best Marriott rate we found, and trackers reported the same rate in August. But those terms come from an expired promotion, and the reports predate Amex keeping points per card, so this is marked Partly confirmed and May be out of date. Check your transfer screen first."
+    },
+    {
+      "card": "hdfc-infinia",
+      "program": "all-accor",
+      "label": "Accor: confirmed in HDFC's own terms",
+      "body": "HDFC's terms set this Accor rate for Infinia, one of the few HDFC rates confirmed on a bank page. Kotak and Atlas reach ALL Accor at the same rate, and Infinia's transfers count against its shared monthly SmartBuy cap."
+    },
+    {
+      "card": "kotak-air-plus",
+      "program": "all-accor",
+      "label": "Accor: the same rate with no maximum",
+      "body": "Kotak Air+ matches Infinia's Accor rate and states no maximum, which makes it the simplest route here if you hold it. Kotak's table names only the hotel group, and the app's list may differ from the table, so check the app first."
+    },
+    {
+      "card": "kotak-air-plus",
+      "program": "marriott-bonvoy",
+      "label": "Marriott: confirmed, but a weak rate",
+      "body": "Every Kotak card reaches Marriott Bonvoy at the same rate, the only Marriott route confirmed on a current bank page. The rate is low, so it is better for topping up a Marriott balance than for building one."
+    },
+    {
+      "card": "amex-india-platinum-travel",
+      "program": "hilton-honors",
+      "label": "Hilton: a reported Amex improvement",
+      "body": "Trackers reported an improved Hilton rate on every Amex card, but they disagree on whether it is permanent, and the report predates Amex keeping points per card. It ranks after the confirmed picks for that reason, even though the reported rate is good."
+    }
+  ],
+  "outro": [
+    "Axis lists no Marriott route today: Marriott Bonvoy and Club ITC appear in older Axis documents but not in the current partner table. We do not show those older rates."
+  ]
+}

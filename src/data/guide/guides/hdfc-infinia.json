@@ -1,0 +1,66 @@
+{
+  "slug": "hdfc-infinia-transfer-partners",
+  "title": "Where HDFC Infinia points can go",
+  "dek": "Infinia reaches a long list of programmes through SmartBuy, but HDFC shows that list only after you log in. Here is what HDFC confirms itself, and what trackers report.",
+  "category": "Card guide",
+  "image": "card-and-laptop",
+  "order": "best_rate",
+  "pick_heading": "program",
+  "intro": [
+    "Start with what we cannot see. HDFC lists Infinia's airline and hotel partners on SmartBuy, behind a cardholder login, so most of the rates on this page come from named trackers such as PointsMath, Magnify and Live From A Lounge. We mark those Reported and rank them after anything HDFC confirms itself.",
+    "HDFC's own pages confirm only KrisFlyer, through its redemption form, and Turkish Airlines, ALL Accor and Avianca LifeMiles, in its terms. The card page gives a ceiling for airmiles per point rather than a partner list, and caps SmartBuy flights, hotels and airmiles together each month. Everything you transfer comes out of that same monthly cap."
+  ],
+  "picks": [
+    {
+      "card": "hdfc-infinia",
+      "program": "singapore-krisflyer",
+      "label": "The best rate HDFC confirms",
+      "body": "HDFC's redemption form gives Infinia its best confirmed rate here, and waives the redemption fee for Infinia. It is Partly confirmed because the form's table says only AirMiles and KrisFlyer is the one airline it names. Trackers report the same rate on SmartBuy. Transfers through the form cannot be cancelled."
+    },
+    {
+      "card": "hdfc-infinia",
+      "program": "turkish-miles-smiles",
+      "label": "Confirmed in HDFC's terms",
+      "body": "HDFC's terms set this Turkish Airlines rate for Infinia. It is lower than the KrisFlyer rate, but it is one of only a handful of Infinia rates confirmed on a bank page."
+    },
+    {
+      "card": "hdfc-infinia",
+      "program": "all-accor",
+      "label": "The one confirmed hotel route",
+      "body": "ALL Accor is the only hotel programme HDFC confirms for Infinia, at the same rate as Turkish. Kotak and Axis Atlas reach Accor at the same rate."
+    },
+    {
+      "card": "hdfc-infinia",
+      "program": "avianca-lifemiles",
+      "label": "Confirmed, and rare elsewhere",
+      "body": "Avianca LifeMiles appears in HDFC's terms at the same rate as Turkish and Accor. Among the banks we cover, only HDFC cards reach LifeMiles at all."
+    },
+    {
+      "card": "hdfc-infinia",
+      "program": "flying-blue",
+      "label": "Reported at the best rate",
+      "body": "Trackers report Flying Blue at Infinia's best rate, as they do Finnair Plus, IHG, Wyndham, Radisson, Vietnam Airlines, SpiceJet and AirAsia. If the reports hold, these beat the confirmed Turkish rate, but HDFC does not publish them, so check SmartBuy before you plan around one."
+    },
+    {
+      "card": "hdfc-infinia",
+      "program": "ihg-one-rewards",
+      "label": "Reported: the stronger hotel rate",
+      "body": "IHG is the hotel programme trackers report at Infinia's best rate, ahead of the reported Marriott and Club ITC rates. It is not confirmed by HDFC, so it ranks below the confirmed Accor route."
+    },
+    {
+      "card": "hdfc-infinia",
+      "program": "air-india-maharaja-club",
+      "label": "Reported, and widely agreed",
+      "body": "Every tracker we read agrees on Infinia's Air India rate. It is the same lower rate as most of Infinia's reported airline partners. Trackers report transfers arriving in anything from a few hours to a few days."
+    },
+    {
+      "card": "hdfc-infinia",
+      "program": "marriott-bonvoy",
+      "label": "Reported, at the lower rate",
+      "body": "Trackers report Marriott Bonvoy at Infinia's lower rate. Kotak's confirmed Marriott rate is weaker; Amex's older offer terms show a better one."
+    }
+  ],
+  "outro": [
+    "Infinia's partner list on SmartBuy can change without HDFC updating its public pages. If a partner here is missing from your SmartBuy screen, or shows a different rate, trust the screen. Diners Club Black is reported at the same rates, and we found no airmiles cap for it on HDFC's pages."
+  ]
+}

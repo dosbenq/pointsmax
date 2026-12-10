@@ -1,0 +1,59 @@
+{
+  "slug": "avios-british-airways-qatar-finnair",
+  "title": "Avios three ways: British Airways, Qatar Airways and Finnair",
+  "dek": "Three programmes that use Avios, and the Indian cards that reach each one. The bank decides which of the three you can use at all.",
+  "category": "Airline guide",
+  "image": "wing-above-clouds",
+  "order": "best_rate",
+  "intro": [
+    "The British Airways Club, Qatar Airways Privilege Club and Finnair Plus all use Avios, but banks list them as three separate partners with their own rates. We do the same, and this guide ranks the best route into each.",
+    "Coverage differs by bank. Axis reaches all three. Kotak reaches British Airways and Qatar. SBI Card reaches British Airways only, and at a better rate than most. HDFC and American Express are reported by trackers to reach some of them, and those picks come last."
+  ],
+  "picks": [
+    {
+      "card": "axis-olympus",
+      "program": "qatar-privilege-club",
+      "label": "Qatar: the highest rate on a bank page",
+      "body": "Olympus gets the same strong rate to all three Avios programmes, well ahead of every other bank-confirmed route. Axis lists the card in its table and terms, but we found no web page for it, so confirm it is still eligible before relying on it."
+    },
+    {
+      "card": "sbi-card-miles-elite",
+      "program": "british-airways-club",
+      "label": "British Airways: the best route most people can use",
+      "body": "SBI Card's MILES cards convert to the British Airways Club at a better rate than any Axis card except Olympus, with no maximum stated. The trade-offs are SBI's large transfer multiples, a wait of up to several weeks, and the rule that only the primary cardholder can transfer. SBI does not list Qatar or Finnair."
+    },
+    {
+      "card": "axis-atlas",
+      "program": "british-airways-club",
+      "label": "Atlas: confirmed, but a weak rate here",
+      "body": "Until {{date:axis-atlas-2027-group-a}}, Atlas does far better with its other Group A airlines than with the Avios programmes, which convert at a fraction of the KrisFlyer or Air India rate. The Group A cap is shared across all of them, so spending it on Avios is rarely the best use of Atlas. The rate is the same for Qatar and Finnair. Axis's notice sets a new Group A ratio from {{date:axis-atlas-2027-group-a}} without naming partners; these rows show its wording rather than a computed rate."
+    },
+    {
+      "card": "kotak-air-plus",
+      "program": "qatar-privilege-club",
+      "label": "Qatar: no maximum on Kotak Air+",
+      "body": "Every Kotak card in our data reaches Qatar and British Airways at the same rate, and only Kotak Air has a yearly cap. Kotak's table for Air+ names only the airline, not the programme, and Kotak says the app's list may differ from the table, so check in the app first."
+    },
+    {
+      "card": "axis-atlas",
+      "program": "finnair-plus",
+      "label": "Finnair: Axis is the only bank-confirmed route",
+      "body": "Among the banks we cover, only Axis publishes a Finnair Plus rate. Atlas gets the same rate as it does for British Airways and Qatar, inside the same shared Group A cap. Axis's notice for {{date:axis-atlas-2027-group-a}} sets a new Group A ratio without naming partners, so this row shows the notice's wording."
+    },
+    {
+      "card": "hdfc-infinia",
+      "program": "finnair-plus",
+      "label": "Finnair: a better rate, if the reports hold",
+      "body": "Trackers report a better Finnair rate on Infinia than on Atlas, but HDFC shows its SmartBuy table only after login, so it stays Reported and ranks after the confirmed picks. Infinia's reported rate for British Airways and Qatar is lower than for Finnair. All of it counts against Infinia's shared monthly SmartBuy cap."
+    },
+    {
+      "card": "amex-india-platinum-travel",
+      "program": "british-airways-club",
+      "label": "British Airways: reported for Amex",
+      "body": "Trackers reported this rate for British Airways and Qatar on every Amex card before Amex began keeping points per card. It may now differ by card. Check the rate on your own transfer screen before you move points."
+    }
+  ],
+  "outro": [
+    "We do not say which of the three programmes is the better place for your Avios. That depends on the flight, and this guide only covers what your card points become."
+  ]
+}

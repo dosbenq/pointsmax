@@ -1,0 +1,65 @@
+{
+  "slug": "cards-that-transfer-to-krisflyer",
+  "title": "Which Indian cards transfer to Singapore Airlines KrisFlyer",
+  "dek": "KrisFlyer is reachable from more Indian cards than any other programme we track. The rates range from excellent to poor, and the route matters as much as the card.",
+  "category": "Airline guide",
+  "image": "jewel-changi",
+  "order": "best_rate",
+  "intro": [
+    "More of the cards we cover reach KrisFlyer than any other airline or hotel programme. Much of that comes from HDFC, whose redemption form lists KrisFlyer as its only airline. That form is on HDFC's own site, but it does not settle every condition, so those rows are marked Partly confirmed.",
+    "Axis publishes a KrisFlyer rate for every card in its table, and its EDGE Miles cards lead this list. American Express and several HDFC cards rely on tracker reports and come last."
+  ],
+  "picks": [
+    {
+      "card": "axis-olympus",
+      "program": "singapore-krisflyer",
+      "label": "Highest rate on a bank page",
+      "body": "No other card we cover converts to KrisFlyer at a better rate, and Olympus has the largest Group A cap among the Axis EDGE Miles cards. Axis lists the card in its table and terms, but we found no web page for it, so confirm it is still eligible before you rely on it. Axis allows longer for KrisFlyer transfers to arrive than for most of its partners."
+    },
+    {
+      "card": "axis-atlas",
+      "program": "singapore-krisflyer",
+      "label": "Best rate on a card with its own page, until {{date:axis-atlas-2027-group-a}}",
+      "body": "Atlas has the second-best confirmed rate. KrisFlyer is a Group A partner, and Atlas's Group A cap is the smallest in Axis's table and shared with Air India, United and the other Group A airlines, so it fills quickly. Each Atlas transfer also carries a fee. Axis has announced that from {{date:axis-atlas-2027-group-a}} Atlas's Group A ratio falls to a quarter of today's rate, which puts Atlas below Infinia's confirmed KrisFlyer rate."
+    },
+    {
+      "card": "hdfc-infinia",
+      "program": "singapore-krisflyer",
+      "label": "HDFC's best confirmed route",
+      "body": "HDFC's redemption form gives Infinia this rate and waives the redemption fee for it, and trackers report the same rate on SmartBuy. It is Partly confirmed because the form's table says only AirMiles; KrisFlyer is the one airline the form names. Diners Club Black has the same rate and fee waiver. Transfers through the form cannot be cancelled."
+    },
+    {
+      "card": "axis-burgundy-private",
+      "program": "singapore-krisflyer",
+      "label": "Lower rate, very large cap",
+      "body": "Burgundy Private converts at a lower rate than Infinia but has the largest Group A cap in Axis's table, and Axis does not make it wait after linking a new KrisFlyer number. Magnus for Burgundy shares the rate with a smaller cap."
+    },
+    {
+      "card": "axis-magnus",
+      "program": "singapore-krisflyer",
+      "label": "Confirmed, but a weak rate",
+      "body": "Magnus and Reserve share this rate. It is bank-confirmed and the cap is larger than Atlas's, but the rate is well below the EDGE Miles cards, so KrisFlyer is rarely the strongest use of Magnus points."
+    },
+    {
+      "card": "hdfc-millennia",
+      "program": "singapore-krisflyer",
+      "label": "Possible, but costly",
+      "body": "Millennia can reach KrisFlyer through HDFC's redemption form, at the low rate the form sets for Millennia, Regalia First and Diners Club Rewardz, with a redemption fee on top. The card pages quote a slightly different figure from the form. This is a way to use a small balance, not a reason to collect Millennia points."
+    },
+    {
+      "card": "hdfc-regalia-gold",
+      "program": "singapore-krisflyer",
+      "label": "Reported by one tracker",
+      "body": "Only PointsMath reports this Regalia Gold rate, and HDFC shows its SmartBuy table only after login, so treat it with care. If it holds, it sits inside Regalia Gold's monthly cap on SmartBuy miles transfers."
+    },
+    {
+      "card": "amex-india-platinum-travel",
+      "program": "singapore-krisflyer",
+      "label": "Reported, and possibly out of date",
+      "body": "Trackers reported the same KrisFlyer rate for every Amex card before Amex began keeping points per card. Rates can now differ by card, so this one may have changed. Check your own Amex transfer screen before you move points."
+    }
+  ],
+  "outro": [
+    "The HDFC form rates on this page come from one HDFC document. HDFC's own card pages quote different figures for Superia and for the Millennia group of cards, and we show the form's figure while noting the conflict. If the two disagree for your card, ask HDFC which one applies before you transfer."
+  ]
+}

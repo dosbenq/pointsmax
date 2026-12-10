@@ -1,0 +1,60 @@
+{
+  "slug": "sbi-card-miles-and-kotak-air-cards",
+  "title": "SBI Card MILES and Kotak Air: the quieter transfer cards",
+  "dek": "Two banks that publish their whole partner tables, with rates that hold up well against the bigger names. What each one reaches, and the rules that come with it.",
+  "category": "Card guide",
+  "image": "cabin-aisle",
+  "order": "best_rate",
+  "intro": [
+    "SBI Card and Kotak get less attention than Axis and HDFC, but both do something HDFC and Amex do not: they publish their partner tables on their own sites. Every pick below is confirmed on a bank page.",
+    "SBI Card's MILES, MILES PRIME and MILES ELITE all use one table of Travel Credits, with no maximum stated. Transfers go in fixed multiples, only to the primary cardholder's own account, and can take weeks. For some partners SBI prints a ratio without saying which way it runs; trackers read those as Travel Credits first, and we mark them Partly confirmed.",
+    "Kotak's Air, Air+, Air+ Prime and Solitaire cards each have their own table of Air Miles, moved in the Kotak app. Only Kotak Air has a yearly cap. Kotak publishes no transfer time or fee, and says the app's list can differ from its tables."
+  ],
+  "picks": [
+    {
+      "card": "sbi-card-miles-elite",
+      "program": "air-india-maharaja-club",
+      "label": "Air India at SBI's top rate",
+      "body": "All three MILES cards convert to Air India at SBI's best rate, which matches Kotak Solitaire and Axis Horizon and beats every HDFC and Amex route we track. SBI's table still calls the programme Flying Returns."
+    },
+    {
+      "card": "kotak-solitaire",
+      "program": "air-india-maharaja-club",
+      "label": "Kotak's best Air India rate",
+      "body": "Solitaire matches SBI's Air India rate with no maximum. It is invitation only and has a higher minimum than other Kotak cards. Kotak Air+ Prime reaches Air India at a lower rate, and Kotak Air+ does not list Air India at all."
+    },
+    {
+      "card": "sbi-card-miles-prime",
+      "program": "british-airways-club",
+      "label": "British Airways at a rate few match",
+      "body": "SBI's British Airways rate, the same on all three MILES cards, is better than any bank-confirmed route except Axis Olympus. Cathay, Air Canada Aeroplan, Qantas, Thai Airways and Vietnam Airlines are in SBI's table at the same rate."
+    },
+    {
+      "card": "sbi-card-miles",
+      "program": "ihg-one-rewards",
+      "label": "Hotels: IHG, Radisson and Wyndham",
+      "body": "SBI's strongest hotel rates go to IHG One Rewards, Radisson Rewards and Wyndham Rewards, all confirmed on SBI's page. Axis Atlas gets a better IHG rate inside its Group B cap until {{date:axis-atlas-2027-group-a}}, when Axis's announced Group B ratio brings it level with SBI's; SBI states no maximum."
+    },
+    {
+      "card": "kotak-air-plus",
+      "program": "qatar-privilege-club",
+      "label": "Kotak Air+: one rate for its airlines, no maximum",
+      "body": "Air+ reaches Qatar, British Airways, Cathay, Etihad, United, Air Canada Aeroplan and Flying Blue at one shared rate, with no maximum. Kotak's Air+ table names only the airline, not the programme, so check the app shows the programme you expect."
+    },
+    {
+      "card": "sbi-card-miles-elite",
+      "program": "turkish-miles-smiles",
+      "label": "Partly confirmed: which way does it run?",
+      "body": "For Turkish, United, Emirates, JAL and several others, SBI's table gives a ratio without saying which side is the Travel Credits. Trackers read it as Travel Credits first, which makes these weaker than SBI's other airline rates. We show the trackers' reading, marked Partly confirmed, until SBI says otherwise."
+    },
+    {
+      "card": "kotak-air",
+      "program": "marriott-bonvoy",
+      "label": "Kotak's hotel route, at a low rate",
+      "body": "Every Kotak card reaches Marriott Bonvoy and ALL Accor. Marriott comes at a low rate on all of them, but it is the only Marriott route confirmed on a current bank page. On Kotak Air it also counts towards that card's yearly cap."
+    }
+  ],
+  "outro": [
+    "SBI also lists Orchid Rewards, but prints the ratio in a form we cannot read, so we show that route as Sources disagree, with no rate. The older Air India SBI cards, no longer issued, convert to Maharaja Points by phone at a rate SBI does not state."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "slug": "cards-that-transfer-to-air-india-maharaja-club",
+  "title": "Which Indian cards transfer to Air India Maharaja Club",
+  "dek": "Every bank we cover has a card that reaches Air India. Here they are ranked by rate, bank-confirmed routes first, tracker-reported ones after.",
+  "category": "Airline guide",
+  "image": "taj-mahal",
+  "order": "best_rate",
+  "intro": [
+    "Air India Maharaja Club is the one programme that every bank in this guide reaches. That does not make the routes equal. The rate depends on the card far more than on the bank: Axis alone publishes both the best rate here and some of the weakest.",
+    "Axis, Kotak and SBI Card print their Air India rates on their own pages, so those picks come first. HDFC, American Express and ICICI do not show a table we can read without logging in, so their routes come from named trackers. They are marked Reported and ranked after every bank-confirmed pick, whatever their rate."
+  ],
+  "picks": [
+    {
+      "card": "axis-olympus",
+      "program": "air-india-maharaja-club",
+      "label": "Highest rate on a bank page",
+      "body": "Olympus gets the best Air India rate any bank publishes, and its Group A cap is the largest of the Axis EDGE Miles cards here. The caution is the card itself: Axis lists Olympus in its transfer table and card terms, but we found no web page for it, so confirm your card is still on Axis's eligible list before you count on this route. Axis has announced rate cuts for Atlas, but we found no such notice for Olympus."
+    },
+    {
+      "card": "axis-atlas",
+      "program": "air-india-maharaja-club",
+      "label": "Strong rate until {{date:axis-atlas-2027-group-a}}, small cap",
+      "body": "Atlas has the second-best confirmed rate, on a card with its own page and a clear partner table. The limit is the cap. Air India is a Group A partner, and Atlas has the smallest Group A cap in Axis's table, shared with KrisFlyer, United and every other Group A programme. Axis also charges a fee on each Atlas transfer. And Axis has announced that from {{date:axis-atlas-2027-group-a}} Atlas's Group A ratio falls to a quarter of today's rate for Air India, which puts it below SBI Card and Kotak Solitaire."
+    },
+    {
+      "card": "sbi-card-miles-elite",
+      "program": "air-india-maharaja-club",
+      "label": "No cap on the bank side",
+      "body": "SBI Card's table gives the MILES cards the same Air India rate as Kotak Solitaire and Axis Horizon, and SBI states no maximum. SBI still calls the programme Flying Returns. Transfers go in fixed multiples, only to the primary cardholder's own account, and SBI allows weeks for them to arrive, so this suits a planned top-up rather than a last-minute booking. MILES and MILES PRIME convert at the same rate."
+    },
+    {
+      "card": "kotak-solitaire",
+      "program": "air-india-maharaja-club",
+      "label": "Best of the Kotak tables",
+      "body": "Solitaire is the only Kotak card that matches SBI's Air India rate, with no maximum stated. It is invitation only and has a higher minimum than the other Kotak cards. Kotak publishes no transfer time or fee, and says the in-app list can differ from its tables, so check the app before you move points."
+    },
+    {
+      "card": "axis-horizon",
+      "program": "air-india-maharaja-club",
+      "label": "Same rate, more headroom than Atlas",
+      "body": "Horizon converts at the same rate as SBI and Kotak Solitaire. Next to Atlas it trades a lower rate for a much larger Group A cap and no stated transfer fee, which matters if you move points to Air India and KrisFlyer in the same year. We found no notice of change for Horizon, so from {{date:axis-atlas-2027-group-a}} it also beats Atlas's announced Air India rate."
+    },
+    {
+      "card": "axis-magnus",
+      "program": "air-india-maharaja-club",
+      "label": "Workable, not the best use of Magnus",
+      "body": "Magnus and Reserve share a column in Axis's table, so this rate applies to both. It is a confirmed route with a larger cap than Atlas, but the rate is lower than the EDGE Miles cards above. Burgundy Private and Magnus for Burgundy get a better Air India rate than standard Magnus."
+    },
+    {
+      "card": "icici-emeralde-private-metal",
+      "program": "air-india-maharaja-club",
+      "label": "Reported only, but well corroborated",
+      "body": "Several trackers agree on this rate for Emeralde Private Metal, but ICICI's own card pages do not mention any airline transfer and Air India's ICICI page could not be loaded. Treat it as likely, not confirmed. Times Black is reported at the same rate by fewer sources. For other ICICI cards the sources disagree, so we show no rate."
+    },
+    {
+      "card": "hdfc-infinia",
+      "program": "air-india-maharaja-club",
+      "label": "Reported, inside a shared monthly cap",
+      "body": "Every tracker we read agrees on Infinia's Air India rate, but HDFC shows its SmartBuy partner table only after login, so this stays Reported. The monthly SmartBuy cap is shared with flight and hotel bookings, so a big Air India transfer uses up room you might want for other redemptions. Diners Club Black is reported at the same rate."
+    },
+    {
+      "card": "amex-india-platinum-charge",
+      "program": "air-india-maharaja-club",
+      "label": "Newest route, rate depends on the card",
+      "body": "Trackers report that Amex added Air India very recently, with a different rate for each card now that Amex keeps points per card. The Platinum Card and Centurion get the better of the two reported rates; Platinum Travel, Gold, the Membership Rewards Credit Card, Platinum Reserve and SmartEarn get the lower one. Air India's own page could not be read, so check the rate on your Amex transfer screen before you move points."
+    }
+  ],
+  "outro": [
+    "Rates and caps change without much notice, and the tracker-reported routes can change faster than we can recheck them. Before a large transfer, open the bank's own transfer screen and compare it with the rate shown here. Axis and SBI Card both say a transfer cannot be reversed once made."
+  ]
+}
