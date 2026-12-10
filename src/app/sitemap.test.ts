@@ -27,6 +27,11 @@ describe('sitemap', () => {
     for (const p of model.programs) expect(urls).toContain(`${ORIGIN}/programs/${p.slug}`)
   })
 
+  it('lists the banks index and every bank page', () => {
+    expect(urls).toContain(`${ORIGIN}/banks`)
+    for (const b of model.banks) expect(urls).toContain(`${ORIGIN}/banks/${b.slug}`)
+  })
+
   it('has no duplicates and no legacy region paths', () => {
     expect(new Set(urls).size).toBe(urls.length)
     expect(urls.filter((url) => /\/(in|us|profile|pricing)(\/|$)/.test(url.slice(ORIGIN.length)))).toEqual([])

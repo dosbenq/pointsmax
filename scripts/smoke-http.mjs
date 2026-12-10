@@ -19,6 +19,7 @@ const PAGES = {
   '/': { title: 'PointsMax', h1: /points/i },
   '/guides': { title: 'Guides', h1: /./ },
   '/cards': { title: 'Cards', h1: /./ },
+  '/banks': { title: 'Banks', h1: /^Banks$/ },
   '/programs': { title: 'programmes', h1: /./ },
   '/privacy': { title: 'Privacy', h1: /^Privacy$/ },
   '/terms': { title: 'Terms', h1: /^Terms$/ },
@@ -49,7 +50,7 @@ const REDIRECTS = {
   '/guides/': '/guides',
 }
 
-const MUST_404 = ['/not-a-real-page', '/cards/not-a-real-card', '/guides/not-a-real-guide', '/programs/not-a-real-programme']
+const MUST_404 = ['/not-a-real-page', '/cards/not-a-real-card', '/banks/not-a-real-bank', '/guides/not-a-real-guide', '/programs/not-a-real-programme']
 
 const failures = []
 function check(ok, message) {
@@ -107,7 +108,7 @@ async function sitemapPaths() {
   const xml = await res.text()
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
   for (const path of Object.keys(PAGES)) check(paths.includes(path), `/sitemap.xml: missing ${path}`)
-  for (const kind of ['guides', 'cards', 'programs']) {
+  for (const kind of ['guides', 'cards', 'banks', 'programs']) {
     check(paths.some((p) => p.startsWith(`/${kind}/`)), `/sitemap.xml: no /${kind}/<slug> page listed`)
   }
   return paths
