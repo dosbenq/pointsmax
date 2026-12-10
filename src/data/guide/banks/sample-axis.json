@@ -1,0 +1,121 @@
+{
+  "bank": "Axis Bank",
+  "checked_on": "2026-12-09",
+  "sample": true,
+  "cards": [
+    {
+      "slug": "axis-atlas",
+      "name": "Axis Bank Atlas",
+      "points_name": "EDGE Miles",
+      "card_page_url": "https://example.com/sample-card-page",
+      "notes": "",
+      "sample": true
+    },
+    {
+      "slug": "axis-magnus",
+      "name": "Axis Bank Magnus",
+      "points_name": "EDGE Reward Points",
+      "card_page_url": "https://example.com/sample-card-page",
+      "notes": "",
+      "sample": true
+    }
+  ],
+  "transfers": [
+    {
+      "card_slugs": ["axis-atlas"],
+      "program": "Air India Maharaja Club",
+      "program_kind": "airline",
+      "ratio_points": 1,
+      "ratio_miles": 2,
+      "min_transfer": null,
+      "cap": "Sample: annual cap shared by partners in the same group",
+      "fee": null,
+      "transfer_time": "Sample: up to 3 working days",
+      "conditions": "Sample: transfers are made through Travel EDGE",
+      "source_url": "https://example.com/sample-source",
+      "source_quote": "Sample text for layout. Not taken from any bank page.",
+      "confidence": "official",
+      "sample": true
+    },
+    {
+      "card_slugs": ["axis-atlas"],
+      "program": "Singapore Airlines KrisFlyer",
+      "program_kind": "airline",
+      "ratio_points": 1,
+      "ratio_miles": 2,
+      "min_transfer": null,
+      "cap": "Sample: annual cap shared by partners in the same group",
+      "fee": null,
+      "transfer_time": "Sample: up to 3 working days",
+      "conditions": null,
+      "source_url": "https://example.com/sample-source",
+      "source_quote": "Sample text for layout. Not taken from any bank page.",
+      "confidence": "official",
+      "sample": true
+    },
+    {
+      "card_slugs": ["axis-atlas"],
+      "program": "Marriott Bonvoy",
+      "program_kind": "hotel",
+      "ratio_points": 1,
+      "ratio_miles": 2,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": null,
+      "source_url": "https://example.com/sample-source",
+      "source_quote": "Sample text for layout. Not taken from any bank page.",
+      "confidence": "official",
+      "sample": true
+    },
+    {
+      "card_slugs": ["axis-atlas"],
+      "program": "Accor Live Limitless",
+      "program_kind": "hotel",
+      "ratio_points": 1,
+      "ratio_miles": 2,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": null,
+      "source_url": "https://example.com/sample-source",
+      "source_quote": "Sample text for layout. Not taken from any bank page.",
+      "confidence": "official_partial",
+      "sample": true
+    },
+    {
+      "card_slugs": ["axis-magnus"],
+      "program": "Air India Maharaja Club",
+      "program_kind": "airline",
+      "ratio_points": 5,
+      "ratio_miles": 2,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": "Sample: a better ratio may apply to a higher tier",
+      "source_url": "https://example.com/sample-source",
+      "source_quote": "Sample text for layout. Not taken from any bank page.",
+      "confidence": "official_partial",
+      "sample": true
+    },
+    {
+      "card_slugs": ["axis-magnus"],
+      "program": "Accor Live Limitless",
+      "program_kind": "hotel",
+      "ratio_points": 5,
+      "ratio_miles": 2,
+      "min_transfer": null,
+      "cap": null,
+      "fee": null,
+      "transfer_time": null,
+      "conditions": null,
+      "source_url": "https://example.com/sample-source",
+      "source_quote": "Sample text for layout. Not taken from any bank page.",
+      "confidence": "official",
+      "sample": true
+    }
+  ]
+}

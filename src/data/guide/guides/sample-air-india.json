@@ -1,0 +1,54 @@
+{
+  "slug": "cards-that-transfer-to-air-india-maharaja-club",
+  "title": "Which Indian credit cards transfer to Air India Maharaja Club?",
+  "dek": "Every card we could tie to a Maharaja Club transfer on the bank's own page, ranked by how many miles your points become.",
+  "category": "Airline guide",
+  "image": "window-sunset",
+  "sample": true,
+  "order": "best_rate",
+  "intro": [
+    "Air India is the airline most Indian cardholders want to fly on points, and the rules for getting there change from card to card, not just bank to bank. Two cards from the same bank can move points at different rates, through different portals, under different caps.",
+    "This guide lists only transfers we found on the bank's own pages. Each pick shows the rate, what one lakh points becomes, the cap and the conditions, with a link to the page we read and the date we read it."
+  ],
+  "picks": [
+    {
+      "card": "axis-atlas",
+      "program": "air-india-maharaja-club",
+      "label": "The travel card",
+      "body": "Atlas earns EDGE Miles, and those move to Maharaja Club through Travel EDGE. The rate is the headline, but read the cap before you plan a big redemption: it is shared with the other partners in the same group."
+    },
+    {
+      "card": "hdfc-infinia",
+      "program": "air-india-maharaja-club",
+      "label": "The HDFC flagship",
+      "body": "Infinia points move to Maharaja Club through SmartBuy. The monthly cap covers flights, hotels and airmiles together, so a large transfer can use up room you wanted for a SmartBuy booking."
+    },
+    {
+      "card": "hdfc-diners-black",
+      "program": "air-india-maharaja-club",
+      "label": "Same rules, Diners network",
+      "body": "Diners Club Black shares the Infinia transfer terms. The difference is acceptance, not the transfer, so choose between them on where you spend."
+    },
+    {
+      "card": "axis-magnus",
+      "program": "air-india-maharaja-club",
+      "label": "Partly confirmed",
+      "body": "Magnus points do reach Maharaja Club, but the bank page we read did not settle every condition. We show the rate we could confirm and say which part is still open."
+    },
+    {
+      "card": "hdfc-regalia-gold",
+      "program": "air-india-maharaja-club",
+      "label": "The mid-tier HDFC card",
+      "body": "Regalia Gold transfers at a lower rate than the metal cards. It works for topping up an account, less well as the main way to earn an award seat."
+    },
+    {
+      "card": "kotak-solitaire",
+      "program": "air-india-maharaja-club",
+      "label": "The Kotak option",
+      "body": "Solitaire moves points across at a flat rate with a minimum per transfer and a fee. Check both before you move a small balance."
+    }
+  ],
+  "outro": [
+    "Transfers cannot be reversed. Search for the seat on the airline's own site first, then move only the points you need."
+  ]
+}

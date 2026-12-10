@@ -90,17 +90,12 @@ export async function middleware(request: NextRequest) {
 
   // Sign-in sessions are cookies checked by the API routes themselves
   // (Better Auth), so pages need no per-request session refresh here.
+  // `/` is the India guide home (src/app/page.tsx), so it is no longer
+  // redirected to a region.
   const response = NextResponse.next({ request: { headers: forwardedHeaders } })
   response.headers.set('x-request-id', requestId)
 
-  // ── Regional Redirection Logic ────────────────────────────────
-  // India only for now: the US edition is hidden, not deleted. Temporary
-  // (307) redirects, so the US pages can come back.
-  if (pathname === '/') {
-    const url = request.nextUrl.clone()
-    url.pathname = '/in'
-    return applySecurityHeaders(NextResponse.redirect(url, 307))
-  }
+  // India only for now: the US edition is hidden. `/` is the guide home.
   if (pathname === '/us' || pathname.startsWith('/us/')) {
     const url = request.nextUrl.clone()
     url.pathname = `/in${pathname.slice('/us'.length)}`

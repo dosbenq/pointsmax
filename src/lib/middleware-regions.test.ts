@@ -9,11 +9,11 @@ async function visit(path: string, headers: Record<string, string> = {}) {
 }
 
 describe('US edition is hidden', () => {
-  it('sends the root to /in, whatever the visitor country', async () => {
+  it('serves the guide home at the root, whatever the visitor country', async () => {
     for (const country of [undefined, 'US', 'IN']) {
       const res = await visit('/', country ? { 'x-vercel-ip-country': country } : {})
-      expect(res.status).toBe(307)
-      expect(new URL(res.location ?? '').pathname).toBe('/in')
+      expect(res.status).toBe(200)
+      expect(res.location).toBeNull()
     }
   })
 

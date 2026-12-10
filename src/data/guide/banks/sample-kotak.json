@@ -1,0 +1,49 @@
+{
+  "bank": "Kotak Mahindra Bank",
+  "checked_on": "2026-12-10",
+  "sample": true,
+  "cards": [
+    {
+      "slug": "kotak-solitaire",
+      "name": "Kotak Solitaire",
+      "points_name": "Reward Points",
+      "card_page_url": "https://example.com/sample-card-page",
+      "notes": "",
+      "sample": true
+    }
+  ],
+  "transfers": [
+    {
+      "card_slugs": ["kotak-solitaire"],
+      "program": "Air India Maharaja Club",
+      "program_kind": "airline",
+      "ratio_points": 1,
+      "ratio_miles": 1,
+      "min_transfer": 1000,
+      "cap": null,
+      "fee": "Sample: a small fee per transfer",
+      "transfer_time": null,
+      "conditions": null,
+      "source_url": "https://example.com/sample-source",
+      "source_quote": "Sample text for layout. Not taken from any bank page.",
+      "confidence": "official_partial",
+      "sample": true
+    },
+    {
+      "card_slugs": ["kotak-solitaire"],
+      "program": "Singapore Airlines KrisFlyer",
+      "program_kind": "airline",
+      "ratio_points": 1,
+      "ratio_miles": 1,
+      "min_transfer": 1000,
+      "cap": null,
+      "fee": "Sample: a small fee per transfer",
+      "transfer_time": null,
+      "conditions": null,
+      "source_url": "https://example.com/sample-source",
+      "source_quote": "Sample text for layout. Not taken from any bank page.",
+      "confidence": "official",
+      "sample": true
+    }
+  ]
+}

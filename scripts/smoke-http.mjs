@@ -7,6 +7,11 @@ const START_TIMEOUT_MS = 90_000
 
 const ROUTES = [
   '/',
+  '/guides',
+  '/cards',
+  '/cards/hdfc-infinia',
+  '/programs',
+  '/programs/air-india-maharaja-club',
   '/in',
   '/profile',
   '/in/profile',
@@ -17,6 +22,13 @@ const ROUTES = [
 // Reference data ships with the build, so these must show real content even
 // though CI points the app at an unreachable database.
 const REQUIRED_CONTENT = {
+  // India guide (src/app/page.tsx and friends), built from src/data/guide.
+  '/': ['What your card points can', 'How we check', 'Browse by card', 'Browse by programme'],
+  '/guides': ['One question, one answer'],
+  '/cards': ['Find your card', 'HDFC Infinia'],
+  '/cards/hdfc-infinia': ['Worked example', 'Air India Maharaja Club', 'Checked on'],
+  '/programs': ['Where your points can land', 'Air India Maharaja Club'],
+  '/programs/air-india-maharaja-club': ['Best rate first', 'Checked on'],
   '/in': ['What can your points book?', 're-checking every transfer rate'],
   '/sitemap.xml': ['/in/terms'],
 }
@@ -115,8 +127,8 @@ const REDIRECTS = {
 // Paused pages redirect temporarily (they will come back).
 const PAUSED = { '/us/pricing': '/us' }
 // The US edition is hidden: it redirects temporarily to the India equivalent.
-const HIDDEN_US = { '/': '/in', '/us': '/in', '/us/profile': '/in/profile', '/us/trips/abc': '/in/trips/abc' }
-const MUST_404 = ['/in/not-a-real-page']
+const HIDDEN_US = { '/us': '/in', '/us/profile': '/in/profile', '/us/trips/abc': '/in/trips/abc' }
+const MUST_404 = ['/in/not-a-real-page', '/cards/not-a-real-card', '/guides/not-a-real-guide']
 
 async function verifyRedirectsAndNotFound() {
   for (const [route, target] of Object.entries(REDIRECTS)) {

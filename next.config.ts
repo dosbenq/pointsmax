@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
     // No remote images: card art is self-hosted. (Allowing every host made
     // /_next/image an open proxy for anyone's images, billed to this project.)
     minimumCacheTTL: 86400,
+    formats: ['image/avif', 'image/webp'],
+    qualities: [75, 78],
   },
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
@@ -38,11 +40,14 @@ const nextConfig: NextConfig = {
       'cards', 'programs', 'card-recommender', 'earning-calculator', 'hotel-search', 'how-it-works',
       'calculator', 'award-search', 'onboarding',
     ]
+    // /cards and /programs (no region) are the India guide pages now, so only
+    // the region-prefixed versions redirect.
+    const guideRoutes = new Set(['cards', 'programs'])
     return [
       ...removed.flatMap((page) => [
         { source: `/:region(us|in)/${page}`, destination: '/:region', permanent: true },
         { source: `/:region(us|in)/${page}/:path*`, destination: '/:region', permanent: true },
-        { source: `/${page}`, destination: '/', permanent: true },
+        ...(guideRoutes.has(page) ? [] : [{ source: `/${page}`, destination: '/', permanent: true }]),
       ]),
       // Paused until watches and alerts work (temporary, it will return).
       { source: '/:region(us|in)/pricing', destination: '/:region', permanent: false },

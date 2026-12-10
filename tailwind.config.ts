@@ -23,7 +23,10 @@ const config: Config = {
   				'var(--font-geist-mono)',
   				'system-ui',
   				'sans-serif'
-  			]
+  			],
+  			// India guide (src/components/guide): one serif for display, one sans for text.
+  			display: ['var(--font-g-display)', 'Georgia', 'serif'],
+  			text: ['var(--font-g-text)', 'system-ui', 'sans-serif'],
   		},
       fontSize: {
         display: ['3rem', { lineHeight: '1.1', fontWeight: '650' }],
@@ -31,6 +34,16 @@ const config: Config = {
         heading: ['1.125rem', { lineHeight: '1.4', fontWeight: '600' }],
         body: ['1rem', { lineHeight: '1.6', fontWeight: '400' }],
         caption: ['0.875rem', { lineHeight: '1.5', fontWeight: '500' }],
+        // India guide type scale (fluid display sizes, fixed text sizes).
+        'g-display': ['clamp(2.75rem, 1.5rem + 4.6vw, 5.25rem)', { lineHeight: '1.02', letterSpacing: '-0.02em' }],
+        'g-h1': ['clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem)', { lineHeight: '1.05', letterSpacing: '-0.015em' }],
+        'g-h2': ['clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem)', { lineHeight: '1.1', letterSpacing: '-0.01em' }],
+        'g-h3': ['clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem)', { lineHeight: '1.2', letterSpacing: '-0.005em' }],
+        'g-figure': ['clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem)', { lineHeight: '1', letterSpacing: '-0.02em' }],
+        'g-lead': ['1.1875rem', { lineHeight: '1.6' }],
+        'g-body': ['1.0625rem', { lineHeight: '1.7' }],
+        'g-small': ['0.875rem', { lineHeight: '1.55' }],
+        'g-eyebrow': ['0.75rem', { lineHeight: '1.2', letterSpacing: '0.14em' }],
       },
   		borderRadius: {
   			lg: 'var(--radius)',
@@ -106,6 +119,22 @@ const config: Config = {
   			'pm-danger': 'var(--pm-danger)',
   			'pm-danger-soft': 'var(--pm-danger-soft)',
   			'pm-danger-border': 'var(--pm-danger-border)',
+  			// India guide palette: warm paper, ink, one terracotta accent.
+  			g: {
+  				paper: '#F7F2EA',
+  				'paper-deep': '#EEE6D8',
+  				raised: '#FCFAF6',
+  				ink: '#1E1A16',
+  				'ink-soft': '#463F37',
+  				'ink-muted': '#6B6256',
+  				rule: '#DDD3C4',
+  				'rule-strong': '#C9BCA8',
+  				accent: '#A13F1D',
+  				'accent-deep': '#80301A',
+  				'accent-soft': '#F3E2D6',
+  				partial: '#7A5200',
+  				'partial-soft': '#F5E6C4',
+  			},
   		},
   		boxShadow: {
   			'glow': 'var(--pm-shadow-glow)',
