@@ -6,6 +6,7 @@ import { formatDate } from '@/lib/guide/calc/format'
 import { cn } from '../guide/cn'
 import { ABOUT_NAV, MAIN_NAV, sectionOf } from './nav'
 import { MenuCloser, WalletLink } from './WalletLink'
+import { SiteSearch } from '../search/SiteSearch'
 import './shell.css'
 
 export function Wordmark({ className }: { className?: string }) {
@@ -43,6 +44,7 @@ export function SiteHeader({ current, surface = 'paper' }: { current?: string; s
           </ul>
         </nav>
         <div className="pm-header__actions">
+          <SiteSearch />
           <WalletLink current={section === '/wallet'} />
           <details className="pm-menu" id="pm-menu">
             <summary className="pm-menu__button">

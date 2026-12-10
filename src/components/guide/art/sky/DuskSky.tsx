@@ -37,7 +37,9 @@ function stars(count: number, seed: number): [number, number, number, number][] 
   }
   return Array.from({ length: count }, () => {
     const y = Math.pow(rnd(), 1.6) * 100
-    return [rnd() * 100, y, 0.35 + Math.pow(rnd(), 3) * 1.1, Math.floor(rnd() * 3)]
+    // Rounded: Math.pow can differ in the last bit between the server and the browser (hydration mismatch).
+    const r4 = (n: number) => Math.round(n * 1e4) / 1e4
+    return [r4(rnd() * 100), r4(y), r4(0.35 + Math.pow(rnd(), 3) * 1.1), Math.floor(rnd() * 3)]
   })
 }
 const STARS = stars(90, 1879)
