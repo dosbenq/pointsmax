@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="605" viewBox="0 0 960 605">
+<defs><clipPath id="card"><rect width="960" height="605" rx="35.5" ry="35.5"/></clipPath><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151433" stop-opacity="1"/><stop offset="0.55" stop-color="#23265f" stop-opacity="1"/><stop offset="1" stop-color="#2e3380" stop-opacity="1"/></linearGradient><radialGradient id="gl" cx="0.25" cy="0.1" r="0.8"><stop offset="0" stop-color="#8d96ff" stop-opacity="0.22"/><stop offset="1" stop-color="#8d96ff" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#card)"><rect width="960" height="605" fill="url(#bg)"/><rect width="960" height="605" fill="url(#gl)"/>
+<defs><linearGradient id="loop528339" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c1a0"/><stop offset="0.5" stop-color="#b8734f"/><stop offset="1" stop-color="#e6a47f"/></linearGradient></defs>
+<path d="M528 338.8C571.2 211.8 700.8 211.8 700.8 338.8S571.2 465.9 528 338.8S355.2 211.8 355.2 338.8S484.8 465.9 528 338.8Z" fill="none" stroke="url(#loop528339)" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="57.6" y="78.7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="0" fill="#fff" fill-opacity="1" text-anchor="start">kotak</text>
+<text x="192" y="78.7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="400" letter-spacing="1.1" fill="#e8c7b0" fill-opacity="1" text-anchor="start">|  Solitaire</text>
+<defs><linearGradient id="chip67218" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f1f3"/><stop offset=".55" stop-color="#9c9ea4"/><stop offset="1" stop-color="#d9dadd"/></linearGradient></defs>
+<g><rect x="67.2" y="217.8" width="96" height="90.8" rx="14.5" fill="url(#chip67218)"/>
+<g fill="none" stroke="rgb(60 45 20 / 0.45)" stroke-width="2">
+<rect x="96" y="245" width="38.4" height="36.3" rx="8.7"/>
+<path d="M67.2 245H96M67.2 281.3H96M134.4 245H163.2M134.4 281.3H163.2M115.2 217.8V245M115.2 281.3V308.5"/></g></g></g>
+<rect x=".5" y=".5" width="959" height="604" rx="35.5" ry="35.5" fill="none" stroke="#fff" stroke-opacity=".12"/>
+</svg>

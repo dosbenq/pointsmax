@@ -1,0 +1,242 @@
+{
+  "amex-india-centurion": {
+    "src": "/cards/amex-india-centurion.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
+  "amex-india-gold-charge": {
+    "src": "/cards/amex-india-gold-charge.webp",
+    "w": 960,
+    "h": 607,
+    "portrait": false
+  },
+  "amex-india-membership-rewards-credit-card": {
+    "src": "/cards/amex-india-membership-rewards-credit-card.webp",
+    "w": 960,
+    "h": 608,
+    "portrait": false
+  },
+  "amex-india-platinum-charge": {
+    "src": "/cards/amex-india-platinum-charge.webp",
+    "w": 960,
+    "h": 608,
+    "portrait": false
+  },
+  "amex-india-platinum-reserve": {
+    "src": "/cards/amex-india-platinum-reserve.webp",
+    "w": 960,
+    "h": 608,
+    "portrait": false
+  },
+  "amex-india-platinum-travel": {
+    "src": "/cards/amex-india-platinum-travel.webp",
+    "w": 960,
+    "h": 608,
+    "portrait": false
+  },
+  "amex-india-smartearn": {
+    "src": "/cards/amex-india-smartearn.webp",
+    "w": 480,
+    "h": 304,
+    "portrait": false
+  },
+  "axis-atlas": {
+    "src": "/cards/axis-atlas.webp",
+    "w": 244,
+    "h": 154,
+    "portrait": false
+  },
+  "axis-burgundy-private": {
+    "src": "/cards/axis-burgundy-private.webp",
+    "w": 348,
+    "h": 560,
+    "portrait": true
+  },
+  "axis-horizon": {
+    "src": "/cards/axis-horizon.webp",
+    "w": 236,
+    "h": 154,
+    "portrait": false
+  },
+  "axis-indianoil-premium": {
+    "src": "/cards/axis-indianoil-premium.webp",
+    "w": 244,
+    "h": 154,
+    "portrait": false
+  },
+  "axis-magnus": {
+    "src": "/cards/axis-magnus.webp",
+    "w": 305,
+    "h": 478,
+    "portrait": true
+  },
+  "axis-privilege": {
+    "src": "/cards/axis-privilege.webp",
+    "w": 244,
+    "h": 154,
+    "portrait": false
+  },
+  "axis-reserve": {
+    "src": "/cards/axis-reserve.webp",
+    "w": 249,
+    "h": 380,
+    "portrait": true
+  },
+  "axis-rewards": {
+    "src": "/cards/axis-rewards.webp",
+    "w": 244,
+    "h": 154,
+    "portrait": false
+  },
+  "axis-select": {
+    "src": "/cards/axis-select.webp",
+    "w": 244,
+    "h": 153,
+    "portrait": false
+  },
+  "hdfc-bizblack": {
+    "src": "/cards/hdfc-bizblack.webp",
+    "w": 266,
+    "h": 167,
+    "portrait": false
+  },
+  "hdfc-bizpower": {
+    "src": "/cards/hdfc-bizpower.webp",
+    "w": 254,
+    "h": 161,
+    "portrait": false
+  },
+  "hdfc-diners-club-black": {
+    "src": "/cards/hdfc-diners-club-black.webp",
+    "w": 505,
+    "h": 319,
+    "portrait": false
+  },
+  "hdfc-diners-club-black-metal": {
+    "src": "/cards/hdfc-diners-club-black-metal.webp",
+    "w": 278,
+    "h": 175,
+    "portrait": false
+  },
+  "hdfc-diners-privilege": {
+    "src": "/cards/hdfc-diners-privilege.webp",
+    "w": 505,
+    "h": 319,
+    "portrait": false
+  },
+  "hdfc-infinia": {
+    "src": "/cards/hdfc-infinia.webp",
+    "w": 502,
+    "h": 319,
+    "portrait": false
+  },
+  "hdfc-marriott-bonvoy": {
+    "src": "/cards/hdfc-marriott-bonvoy.webp",
+    "w": 638,
+    "h": 402,
+    "portrait": false
+  },
+  "hdfc-millennia": {
+    "src": "/cards/hdfc-millennia.webp",
+    "w": 638,
+    "h": 402,
+    "portrait": false
+  },
+  "hdfc-regalia-first": {
+    "src": "/cards/hdfc-regalia-first.webp",
+    "w": 638,
+    "h": 402,
+    "portrait": false
+  },
+  "hdfc-regalia-gold": {
+    "src": "/cards/hdfc-regalia-gold.webp",
+    "w": 502,
+    "h": 319,
+    "portrait": false
+  },
+  "hdfc-shoppers-stop-black": {
+    "src": "/cards/hdfc-shoppers-stop-black.webp",
+    "w": 638,
+    "h": 402,
+    "portrait": false
+  },
+  "hdfc-tata-neu-infinity": {
+    "src": "/cards/hdfc-tata-neu-infinity.webp",
+    "w": 605,
+    "h": 960,
+    "portrait": true
+  },
+  "hdfc-tata-neu-plus": {
+    "src": "/cards/hdfc-tata-neu-plus.webp",
+    "w": 605,
+    "h": 960,
+    "portrait": true
+  },
+  "icici-emeralde-private-metal": {
+    "src": "/cards/icici-emeralde-private-metal.webp",
+    "w": 613,
+    "h": 387,
+    "portrait": false
+  },
+  "icici-times-black": {
+    "src": "/cards/icici-times-black.webp",
+    "w": 613,
+    "h": 387,
+    "portrait": false
+  },
+  "kotak-air": {
+    "src": "/cards/kotak-air.webp",
+    "w": 282,
+    "h": 176,
+    "portrait": false
+  },
+  "kotak-air-plus": {
+    "src": "/cards/kotak-air-plus.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
+  "kotak-air-plus-prime": {
+    "src": "/cards/kotak-air-plus-prime.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
+  "kotak-solitaire": {
+    "src": "/cards/kotak-solitaire.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
+  "sbi-air-india-platinum": {
+    "src": "/cards/sbi-air-india-platinum.webp",
+    "w": 298,
+    "h": 189,
+    "portrait": false
+  },
+  "sbi-air-india-signature": {
+    "src": "/cards/sbi-air-india-signature.webp",
+    "w": 300,
+    "h": 189,
+    "portrait": false
+  },
+  "sbi-card-miles": {
+    "src": "/cards/sbi-card-miles.webp",
+    "w": 300,
+    "h": 477,
+    "portrait": true
+  },
+  "sbi-card-miles-elite": {
+    "src": "/cards/sbi-card-miles-elite.webp",
+    "w": 300,
+    "h": 477,
+    "portrait": true
+  },
+  "sbi-card-miles-prime": {
+    "src": "/cards/sbi-card-miles-prime.webp",
+    "w": 300,
+    "h": 477,
+    "portrait": true
+  }
+}

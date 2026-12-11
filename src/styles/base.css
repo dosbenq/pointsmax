@@ -117,6 +117,12 @@ html, body { overflow-x: clip; }
 }
 .pm-grow:focus-visible .pm-cardpic,
 .pm-grow:focus-within .pm-cardpic { transform: scale(1.04); box-shadow: var(--pm-shadow); }
+/* A real card image carries its own shape (some are portrait), so the box shows nothing of its own. */
+.pm-cardpic:has(> .pm-card__photo),
+.pm-grow:hover .pm-cardpic:has(> .pm-card__photo),
+.pm-grow:focus-visible .pm-cardpic:has(> .pm-card__photo),
+.pm-grow:focus-within .pm-cardpic:has(> .pm-card__photo) { background: transparent; box-shadow: none; overflow: visible; }
+.pm-cardpic > .pm-card__photo { filter: drop-shadow(0 1px 2px rgb(40 25 12 / 0.2)); }
 
 /* ---- Visually hidden, but read ---- */
 .pm-sr {
@@ -214,17 +220,27 @@ html[data-wallet='shared'] .pm-empty-only:not([data-hydrated]) { display: none; 
 .pm-table .pm-table__big { font-size: 1.125rem; }
 .pm-table__sub { display: block; font-size: 0.8125rem; font-weight: 400; color: rgb(var(--pm-fg-muted)); }
 .pm-table tr[data-mine] td { background: rgb(var(--pm-accent-soft) / 0.45); }
+/* Phones: each row is three short lines. Name and the figure; rate and arrival; the limit. */
 @media (max-width: 47.99rem) {
-  .pm-table, .pm-table tbody, .pm-table tr, .pm-table td { display: block; }
+  .pm-table, .pm-table tbody { display: block; }
   .pm-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
-  .pm-table tr { padding: 0.75rem 0; border-bottom: 1px solid rgb(var(--pm-rule)); }
+  .pm-table tr { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; row-gap: 0.25rem; padding: 0.85rem 0; border-bottom: 1px solid rgb(var(--pm-rule)); }
   .pm-table tr[data-mine] { background: rgb(var(--pm-accent-soft) / 0.45); padding-inline: 0.5rem; }
   .pm-table tr[data-mine] td { background: none; }
-  .pm-table td { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.15rem 0; border: 0; }
-  .pm-table td::before { content: attr(data-label); font-size: 0.8125rem; font-weight: 400; color: rgb(var(--pm-fg-muted)); }
-  .pm-table td[data-head] { display: flex; padding-bottom: 0.4rem; }
+  .pm-table td { display: block; padding: 0; border: 0; font-size: 0.8125rem; line-height: 1.45; color: rgb(var(--pm-fg-soft)); }
+  .pm-table td::before { content: attr(data-label) '\00a0'; color: rgb(var(--pm-fg-muted)); }
+  .pm-table td[data-head] { order: 0; flex: 1 1 0; min-width: 55%; font-size: 0.9375rem; color: rgb(var(--pm-fg)); }
   .pm-table td[data-head]::before { content: none; }
-  .pm-table .pm-table__num { text-align: left; }
+  .pm-table td.pm-table__num { order: 1; margin-left: auto; text-align: right; font-size: 1.0625rem; color: rgb(var(--pm-fg)); white-space: normal; max-width: 45%; }
+  .pm-table td.pm-table__num::before { content: none; }
+  .pm-table td.pm-table__num:has(> .pm-muted:only-child) { display: none; }
+  .pm-table tr:has(td.pm-table__num > .pm-muted:only-child) td[data-head] { flex-basis: 100%; }
+  .pm-table td[data-label='Rate'] { order: 2; }
+  .pm-table td[data-label='Arrives'] { order: 3; }
+  .pm-table td[data-label='Arrives']::before { content: none; }
+  .pm-table td[data-label='Limit'] { order: 4; flex-basis: 100%; }
+  .pm-table td[colspan] { flex-basis: 100%; }
+  .pm-table td[colspan]::before { content: none; }
 }
 
 /* ---- Short text pages (LegalPage) ---- */

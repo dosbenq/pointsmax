@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="605" height="960" viewBox="0 0 605 960">
+<defs><clipPath id="card"><rect width="605" height="960" rx="22.4" ry="22.4"/></clipPath><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#24c0e0" stop-opacity="1"/><stop offset="0.45" stop-color="#3d7bd9" stop-opacity="1"/><stop offset="1" stop-color="#6a3fc0" stop-opacity="1"/></linearGradient><linearGradient id="n" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.1"/><stop offset="1" stop-color="#fff" stop-opacity="0.38"/></linearGradient></defs>
+<g clip-path="url(#card)"><rect width="605" height="960" fill="url(#bg)"/>
+<path d="M60.5 902.4L133.1 345.59999999999997L254.1 345.59999999999997L363 633.6L387.2 345.59999999999997L520.3 345.59999999999997L447.7 902.4L326.70000000000005 902.4L217.79999999999998 614.4L193.6 902.4Z" fill="url(#n)"/>
+<text x="54.4" y="81.6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#fff" fill-opacity="1" text-anchor="start">TATA</text>
+<text x="54.4" y="110.4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="0.6" fill="#fff" fill-opacity="1" text-anchor="start">NEUCARD+</text>
+<defs><linearGradient id="chip242144" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e2a8"/><stop offset=".55" stop-color="#c39c4f"/><stop offset="1" stop-color="#ecd493"/></linearGradient></defs>
+<g><rect x="242" y="144" width="84.7" height="72" rx="11.5" fill="url(#chip242144)"/>
+<g fill="none" stroke="rgb(60 45 20 / 0.45)" stroke-width="1.6">
+<rect x="267.4" y="165.6" width="33.9" height="28.8" rx="6.9"/>
+<path d="M242 165.6H267.4M242 194.4H267.4M301.3 165.6H326.7M301.3 194.4H326.7M284.4 144V165.6M284.4 194.4V216"/></g></g>
+<path d="M528.6 186.1A10.2 10.2 0 0 1 528.6 197.9M535.8 180.9A19 19 0 0 1 535.8 203.1M543 175.8A27.9 27.9 0 0 1 543 208.2M550.2 170.7A36.7 36.7 0 0 1 550.2 213.3" fill="none" stroke="#fff" stroke-opacity="0.9" stroke-width="4.1" stroke-linecap="round"/>
+<text x="54.4" y="864" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="3.5" fill="#fff" fill-opacity="1" text-anchor="start">HDFC BANK</text></g>
+<rect x=".5" y=".5" width="604" height="959" rx="22.4" ry="22.4" fill="none" stroke="#fff" stroke-opacity=".12"/>
+</svg>

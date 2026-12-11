@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="605" height="960" viewBox="0 0 605 960">
+<defs><clipPath id="card"><rect width="605" height="960" rx="22.4" ry="22.4"/></clipPath><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1560" stop-opacity="1"/><stop offset="1" stop-color="#3a1f7e" stop-opacity="1"/></linearGradient><linearGradient id="n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b58cff" stop-opacity="1"/><stop offset="1" stop-color="#8f5cf0" stop-opacity="1"/></linearGradient></defs>
+<g clip-path="url(#card)"><rect width="605" height="960" fill="url(#bg)"/>
+<path d="M181.5 633.6L229.9 403.2Q242 355.2 278.3 355.2Q314.6 355.2 326.70000000000005 422.4L350.9 537.6L387.2 384L435.59999999999997 422.4L363 633.6Q350.9 681.5999999999999 314.6 672Q284.34999999999997 662.4 272.25 604.8L254.1 528L229.9 633.6Z" fill="url(#n)"/>
+<text x="54.4" y="81.6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#fff" fill-opacity="1" text-anchor="start">TATA</text>
+<text x="54.4" y="110.4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="0.6" fill="#fff" fill-opacity="1" text-anchor="start">NEUCARD</text>
+<rect x="260.1" y="144" width="84.7" height="72" rx="8" fill="#f3efc2"/>
+<path d="M528.6 186.1A10.2 10.2 0 0 1 528.6 197.9M535.8 180.9A19 19 0 0 1 535.8 203.1M543 175.8A27.9 27.9 0 0 1 543 208.2M550.2 170.7A36.7 36.7 0 0 1 550.2 213.3" fill="none" stroke="#fff" stroke-opacity="0.9" stroke-width="4.1" stroke-linecap="round"/>
+<text x="54.4" y="864" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="3.5" fill="#fff" fill-opacity="1" text-anchor="start">HDFC BANK</text></g>
+<rect x=".5" y=".5" width="604" height="959" rx="22.4" ry="22.4" fill="none" stroke="#fff" stroke-opacity=".12"/>
+</svg>

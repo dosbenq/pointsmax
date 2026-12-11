@@ -196,6 +196,7 @@ export function WalletHome() {
             <p className="wl-hint">Type the points on {view.cards.length === 1 ? 'the card' : 'a card'} to see the miles they become in every airline and hotel programme it reaches.</p>
           ) : (
             <>
+              <p className="wl-hint">Each figure is what you get by sending all {readOnly ? 'the' : 'your'} points to that one programme.</p>
               <ChangeNotice cards={held} today={today} chosen={view.when} onChoose={choose} />
               <Results holdings={holdings} when={when} today={today} />
               {readOnly ? null : <CopyLink state={state} />}

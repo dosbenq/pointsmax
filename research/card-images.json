@@ -1,0 +1,450 @@
+[
+  {
+    "slug": "amex-india-centurion",
+    "page_url": "https://cardinsider.com/american-express/american-express-centurion-card/",
+    "image_url": "https://cardinsider.com/wp-content/uploads/2026/03/AmEx-Centurion-Card.webp",
+    "fetched_on": "2026-12-10",
+    "kind": "redrawn",
+    "notes": "Redrawn as a flat SVG (scripts/card-images/redraw/generate.mjs). Reference picture only: third-party listing image (CardInsider); American Express India shows no Centurion image on its public pages. The centurion head is reduced to an oval; no hologram."
+  },
+  {
+    "slug": "amex-india-gold-charge",
+    "page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+    "image_url": "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/Gold_Card.png",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Front face from the American Express India card pages. Sample cardholder name."
+  },
+  {
+    "slug": "amex-india-membership-rewards-credit-card",
+    "page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+    "image_url": "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/Membership_Rewards_Card.png",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Front face from the American Express India card pages. Sample cardholder name."
+  },
+  {
+    "slug": "amex-india-platinum-charge",
+    "page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+    "image_url": "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/platinumCarddec.png",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Front face from the American Express India card pages. Shows a sample cardholder name."
+  },
+  {
+    "slug": "amex-india-platinum-reserve",
+    "page_url": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/",
+    "image_url": "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/bold_reserve_in_960x608.png",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Front face from the American Express India card pages. Sample cardholder name."
+  },
+  {
+    "slug": "amex-india-platinum-travel",
+    "page_url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+    "image_url": "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/bold_plat_travel_in.jpg",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Front face (a PNG despite the .jpg name). Sample cardholder name."
+  },
+  {
+    "slug": "amex-india-smartearn",
+    "page_url": "https://www.americanexpress.com/in/credit-cards/all-cards/",
+    "image_url": "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/en_in-smart-earn-credit-card.png",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Front face. The bank only serves 480 px wide, so it is not scaled up."
+  },
+  {
+    "slug": "axis-atlas",
+    "page_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+    "image_url": "https://www.axis.bank.in/images/default-source/creditcard/webp/atlas.webp",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Flat front from the bank card-listing thumbnails (244 px wide, so soft at large sizes). The product page also has two angled renders, not used."
+  },
+  {
+    "slug": "axis-burgundy-private",
+    "page_url": "https://www.axis.bank.in/burgundy-private/the-one-card",
+    "image_url": "https://www.axis.bank.in/images/default-source/burgundy-private/onecard-banner.jpg",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Portrait design. The only picture of the card the bank publishes is the page hero (a dark studio shot, flat and front-on); cropped to the card, corners re-rounded. Very dark by design."
+  },
+  {
+    "slug": "axis-horizon",
+    "page_url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+    "image_url": "https://www.axis.bank.in/images/default-source/creditcard/webp/horizon.webp",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Flat front from the bank listing thumbnails (244 px wide)."
+  },
+  {
+    "slug": "axis-indianoil-premium",
+    "page_url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
+    "image_url": "https://www.axis.bank.in/images/default-source/creditcard/webp/indianoil-premium.webp",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Flat front from the bank listing thumbnails (244 px wide). Co-branded IndianOil design; thumbnail file is named indianoil-premium."
+  },
+  {
+    "slug": "axis-magnus",
+    "page_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+    "image_url": "https://www.axis.bank.in/images/default-source/magnus/jpg/card-front-lg.jpg",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Portrait design. Cropped from the product page diagram (the card sits among callout labels on a grey ground); corners re-rounded. About 305 px wide at source."
+  },
+  {
+    "slug": "axis-magnus-for-burgundy",
+    "page_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "No page of its own on the Axis site (the Magnus page shows the standard Magnus) and no image of the Burgundy variant was found. Keeps the illustration."
+  },
+  {
+    "slug": "axis-olympus",
+    "page_url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-olympus-credit-card.pdf",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "Only a terms PDF on the Axis site; no card page or image. Keeps the illustration."
+  },
+  {
+    "slug": "axis-other-eligible-cards",
+    "page_url": "https://www.axis.bank.in/docs/default-source/default-document-library/miles-transfer/pdf/list-of-eligible-cards.pdf?sfvrsn=1813c33d_1",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "Not a single card (a list of eligible Axis cards), so there is no face to show. Keeps the illustration."
+  },
+  {
+    "slug": "axis-privilege",
+    "page_url": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
+    "image_url": "https://www.axis.bank.in/images/default-source/creditcard/webp/privilege.webp",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Flat front from the bank listing thumbnails (244 px wide). Visa-network design; Axis Privilege page is for the Privilege card."
+  },
+  {
+    "slug": "axis-reserve",
+    "page_url": "https://www.axis.bank.in/cards/credit-card/reserve-credit-card",
+    "image_url": "https://www.axis.bank.in/images/default-source/reserve-cc/png/card-front.png",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Portrait design, from the Reserve product page (252 px wide at source)."
+  },
+  {
+    "slug": "axis-rewards",
+    "page_url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+    "image_url": "https://www.axis.bank.in/images/default-source/creditcard/webp/rewards.webp",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Flat front from the bank listing thumbnails (244 px wide)."
+  },
+  {
+    "slug": "axis-select",
+    "page_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+    "image_url": "https://www.axis.bank.in/images/default-source/creditcard/webp/select.webp",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Flat front from the bank listing thumbnails (244 px wide)."
+  },
+  {
+    "slug": "hdfc-all-miles",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/all-miles-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "HDFC serves this card's image only from s7ap1.scene7.com, which is not reachable from here, and no reliable reference picture was found. Keeps the illustration."
+  },
+  {
+    "slug": "hdfc-bizblack",
+    "page_url": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card",
+    "image_url": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/facia-biz-black?fmt=png-alpha&scl=1",
+    "fetched_on": "2026-12-11",
+    "kind": "official",
+    "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages. Soft shadow cropped off."
+  },
+  {
+    "slug": "hdfc-bizpower",
+    "page_url": "https://www.hdfc.bank.in/business-credit-cards/biz-power-credit-card",
+    "image_url": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/facia-biz-power?fmt=png-alpha&scl=1",
+    "fetched_on": "2026-12-11",
+    "kind": "official",
+    "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages. Soft shadow cropped off."
+  },
+  {
+    "slug": "hdfc-diners-club-black",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+    "image_url": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/diners-club-black?fmt=png-alpha&scl=1",
+    "fetched_on": "2026-12-11",
+    "kind": "official",
+    "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages."
+  },
+  {
+    "slug": "hdfc-diners-club-black-metal",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+    "image_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/calculators/diners-black-metal-credit-card-calculator/diner_black_metal_fascia.png",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "From the bank calculator widget on the card page (low resolution, 280 px wide); soft shadow cropped off."
+  },
+  {
+    "slug": "hdfc-diners-clubmiles",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-miles-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "HDFC serves this card's image only from s7ap1.scene7.com, which is not reachable from here, and no reliable reference picture was found. Keeps the illustration."
+  },
+  {
+    "slug": "hdfc-diners-premium",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-premium-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "HDFC serves this card's image only from s7ap1.scene7.com, which is not reachable from here, and no reliable reference picture was found. Keeps the illustration."
+  },
+  {
+    "slug": "hdfc-diners-privilege",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+    "image_url": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/diners-club-privilege?fmt=png-alpha&scl=1",
+    "fetched_on": "2026-12-11",
+    "kind": "official",
+    "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages."
+  },
+  {
+    "slug": "hdfc-diners-rewardz",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-rewardz-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "HDFC serves this card's image only from s7ap1.scene7.com, which is not reachable from here, and no reliable reference picture was found. Keeps the illustration."
+  },
+  {
+    "slug": "hdfc-doctors-regalia",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "HDFC serves this card's image only from s7ap1.scene7.com, which is not reachable from here, and no reliable reference picture was found. Keeps the illustration."
+  },
+  {
+    "slug": "hdfc-infinia",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+    "image_url": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/infinia-credit-card?fmt=png-alpha&scl=1",
+    "fetched_on": "2026-12-11",
+    "kind": "official",
+    "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages."
+  },
+  {
+    "slug": "hdfc-marriott-bonvoy",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+    "image_url": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/Card-Facia-Marriott-Bonvoy?fmt=png-alpha&scl=1",
+    "fetched_on": "2026-12-11",
+    "kind": "official",
+    "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages."
+  },
+  {
+    "slug": "hdfc-millennia",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+    "image_url": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/millennia-credit-card?fmt=png-alpha&scl=1",
+    "fetched_on": "2026-12-11",
+    "kind": "official",
+    "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages."
+  },
+  {
+    "slug": "hdfc-moneyback",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "HDFC serves this card's image only from s7ap1.scene7.com, which is not reachable from here, and no reliable reference picture was found. Keeps the illustration."
+  },
+  {
+    "slug": "hdfc-platinum-edge",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/platinum-edge-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "HDFC serves this card's image only from s7ap1.scene7.com, which is not reachable from here, and no reliable reference picture was found. Keeps the illustration."
+  },
+  {
+    "slug": "hdfc-regalia",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "HDFC serves this card's image only from s7ap1.scene7.com, which is not reachable from here, and no reliable reference picture was found. Keeps the illustration."
+  },
+  {
+    "slug": "hdfc-regalia-activ",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "HDFC serves this card's image only from s7ap1.scene7.com, which is not reachable from here, and no reliable reference picture was found. Keeps the illustration."
+  },
+  {
+    "slug": "hdfc-regalia-first",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+    "image_url": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/regalia-first-credit-card?fmt=png-alpha&scl=1",
+    "fetched_on": "2026-12-11",
+    "kind": "official",
+    "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages."
+  },
+  {
+    "slug": "hdfc-regalia-gold",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+    "image_url": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/regalia-gold-credit-card?fmt=png-alpha&scl=1",
+    "fetched_on": "2026-12-11",
+    "kind": "official",
+    "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages."
+  },
+  {
+    "slug": "hdfc-shoppers-stop-black",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+    "image_url": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/Card-Facia-Shoppers-Stop-Black?fmt=png-alpha&scl=1",
+    "fetched_on": "2026-12-11",
+    "kind": "official",
+    "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages."
+  },
+  {
+    "slug": "hdfc-solitaire",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/solitaire-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "HDFC serves this card's image only from s7ap1.scene7.com, which is not reachable from here, and no reliable reference picture was found. Keeps the illustration."
+  },
+  {
+    "slug": "hdfc-superia",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/superia-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "HDFC serves this card's image only from s7ap1.scene7.com, which is not reachable from here, and no reliable reference picture was found. Keeps the illustration."
+  },
+  {
+    "slug": "hdfc-tata-neu-infinity",
+    "page_url": "https://cardinsider.com/hdfc-bank/",
+    "image_url": "https://cardinsider.com/wp-content/uploads/2022/08/Tata-Neu-Infinity-HDFC-Bank-Credit-Card.webp",
+    "fetched_on": "2026-12-10",
+    "kind": "redrawn",
+    "notes": "Redrawn as a flat SVG (scripts/card-images/redraw/generate.mjs). Reference picture only: third-party listing image (CardInsider). Portrait design. RuPay mark left out; the N is simplified. HDFC card art host s7ap1.scene7.com not reachable."
+  },
+  {
+    "slug": "hdfc-tata-neu-plus",
+    "page_url": "https://cardinsider.com/hdfc-bank/",
+    "image_url": "https://cardinsider.com/wp-content/uploads/2022/08/Tata-Neu-Plus-HDFC-Bank-Credit-Card.webp",
+    "fetched_on": "2026-12-10",
+    "kind": "redrawn",
+    "notes": "Redrawn as a flat SVG (scripts/card-images/redraw/generate.mjs). Reference picture only: third-party listing image (CardInsider). Portrait design. RuPay mark left out; the N is simplified. HDFC card art host s7ap1.scene7.com not reachable."
+  },
+  {
+    "slug": "hdfc-titanium-edge",
+    "page_url": "https://www.hdfc.bank.in/credit-cards/titanium-edge-credit-card",
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "HDFC serves this card's image only from s7ap1.scene7.com, which is not reachable from here, and no reliable reference picture was found. Keeps the illustration."
+  },
+  {
+    "slug": "icici-emeralde-private-metal",
+    "page_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+    "image_url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/emeralde/emeralde-pdp-final.webp",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Flat front from the card page (Emeralde design with emerald gem). Not the Emirates co-brand also shown on ICICI pages."
+  },
+  {
+    "slug": "icici-times-black",
+    "page_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+    "image_url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/cards/credit-card/times-black-banner.webp",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Flat front from the card page hero (card on a transparent ground)."
+  },
+  {
+    "slug": "kotak-air",
+    "page_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html",
+    "image_url": "https://www.kotak.bank.in/content/dam/Kotak/mobile_images/kotak-air-credit-card-t.jpg",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Flat front from the bank site (mobile card image, 358 px wide, on white); cropped and corners re-rounded. Sample cardholder name."
+  },
+  {
+    "slug": "kotak-air-plus",
+    "page_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card/air-miles-redemption.html",
+    "image_url": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/Thumbnail-Banners-for-air-t.jpg",
+    "fetched_on": "2026-12-10",
+    "kind": "redrawn",
+    "notes": "Redrawn as a flat SVG (scripts/card-images/redraw/generate.mjs). Reference picture only: the bank's own listing image (a tilted card). Visa mark left out; the loop is simplified."
+  },
+  {
+    "slug": "kotak-air-plus-prime",
+    "page_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-prime-credit-card/air-miles-redemption.html",
+    "image_url": "https://www.kotak.bank.in/content/dam/Kotak/mobile_images/kotak-air-plus-prime-credit-card-m.jpg",
+    "fetched_on": "2026-12-10",
+    "kind": "redrawn",
+    "notes": "Redrawn as a flat SVG (scripts/card-images/redraw/generate.mjs). Reference picture only: the bank's own mobile hero (the card is small, on a pedestal). The loop is simplified."
+  },
+  {
+    "slug": "kotak-solitaire",
+    "page_url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html",
+    "image_url": "https://www.kotak.bank.in/content/dam/Kotak/herosliderbanner/solitaire-cc-website-banner-1440-x-400.jpg",
+    "fetched_on": "2026-12-10",
+    "kind": "redrawn",
+    "notes": "Redrawn as a flat SVG (scripts/card-images/redraw/generate.mjs). Reference picture only: the bank's own promotional hero (a tilted card on a dark ground, so it cannot be cropped flat). The copper loop is simplified."
+  },
+  {
+    "slug": "sbi-air-india-platinum",
+    "page_url": "https://www.sbicard.com/en/personal/credit-cards/air-india-sbi-platinum-card.html",
+    "image_url": "https://www.sbicard.com/static-resources/img/card-face/front/horizontal/air-india-platinum.png",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Flat front (303 px wide at source)."
+  },
+  {
+    "slug": "sbi-air-india-signature",
+    "page_url": "https://www.sbicard.com/en/personal/credit-cards/travel/air-india-sbi-signature-card.page",
+    "image_url": "https://www.sbicard.com/static-resources/img/card/card-face-assets/for-website/front/horizontal/air-india-signature.png",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Flat front (303 px wide at source)."
+  },
+  {
+    "slug": "sbi-card-aurum",
+    "page_url": null,
+    "image_url": null,
+    "fetched_on": "2026-12-10",
+    "kind": "missing",
+    "notes": "Not on the sbicard.com card pages or sitemap; no image found. Keeps the illustration."
+  },
+  {
+    "slug": "sbi-card-miles",
+    "page_url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles.html",
+    "image_url": "https://www.sbicard.com/static-resources/img/card/card-face-assets/for-website/front/vertical/miles-new-card-face-min.png",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Portrait design as the bank shows it (300 px wide at source)."
+  },
+  {
+    "slug": "sbi-card-miles-elite",
+    "page_url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-elite.html",
+    "image_url": "https://www.sbicard.com/static-resources/img/card/card-face-assets/for-website/front/vertical/miles-elite-card-face-min.png",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Portrait design as the bank shows it (300 px wide at source)."
+  },
+  {
+    "slug": "sbi-card-miles-prime",
+    "page_url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-prime.html",
+    "image_url": "https://www.sbicard.com/static-resources/img/card/card-face-assets/for-website/front/vertical/miles-prime-card-face-min.png",
+    "fetched_on": "2026-12-10",
+    "kind": "official",
+    "notes": "Portrait design as the bank shows it (300 px wide at source)."
+  }
+]

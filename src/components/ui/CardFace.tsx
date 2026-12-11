@@ -1,11 +1,16 @@
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import cardArt from '../guide/cardArt.json'
+import cardImages from '@/data/guide/card-images.json'
 import '../guide/styles/card-face.css'
 
 type BankKey = keyof typeof cardArt.banks
 type CardSpec = { bank: string; label: string; ink: 'light' | 'dark' }
 const SPECS = cardArt.cards as Record<string, CardSpec>
+
+/** The bank's own card image, processed by scripts/card-images/process.mjs. */
+type CardImage = { src: string; w: number; h: number; portrait: boolean }
+const IMAGES = cardImages as Record<string, CardImage>
 
 const BANK_PATTERNS: [RegExp, BankKey][] = [
   [/hdfc/, 'hdfc'],
@@ -66,11 +71,31 @@ export function bankTint(card: Pick<CardFaceData, 'bankSlug' | 'slug'>): readonl
 }
 
 /**
- * The front of a card: our illustration (or a tinted stand-in) with the bank
- * and name set in the site's type. Fills its parent (which sets the size and
- * the card's aspect). Decorative: the card's name is always in nearby text.
+ * The front of a card. When we hold the bank's own image of it, that image
+ * alone (no lettering, no light on top). Otherwise our illustration (or a
+ * tinted stand-in) with the bank and name set in the site's type. Fills its
+ * parent, which sets the size and the card's landscape aspect; a portrait
+ * design sits centred at full height.
  */
 export function CardFace({ card, priority = false }: { card: CardFaceData; priority?: boolean }) {
+  const photo = IMAGES[card.slug]
+  if (photo) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed at build time
+      <img
+        src={photo.src}
+        width={photo.w}
+        height={photo.h}
+        alt={card.name}
+        decoding="async"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
+        draggable={false}
+        className="pm-card__photo"
+        data-portrait={photo.portrait ? 'true' : undefined}
+      />
+    )
+  }
   const bank = cardArt.banks[bankKeyFor(card)]
   const ink = SPECS[card.slug]?.ink ?? 'light'
   const tint = { '--pm-t0': bank.tint[0], '--pm-t1': bank.tint[1], '--pm-t2': bank.tint[2] } as CSSProperties

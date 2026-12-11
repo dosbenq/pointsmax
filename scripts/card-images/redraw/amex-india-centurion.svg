@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="605" viewBox="0 0 960 605">
+<defs><clipPath id="card"><rect width="960" height="605" rx="35.5" ry="35.5"/></clipPath><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0a0a" stop-opacity="1"/><stop offset="1" stop-color="#1a1a1a" stop-opacity="1"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c28c" stop-opacity="1"/><stop offset="1" stop-color="#9c8450" stop-opacity="1"/></linearGradient></defs>
+<g clip-path="url(#card)"><rect width="960" height="605" fill="url(#bg)"/>
+<rect x="14" y="14" width="932" height="577" rx="24" fill="none" stroke="url(#gold)" stroke-opacity=".5" stroke-width="2"/>
+<text x="480" y="96.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="2.9" fill="#cdb784" fill-opacity="1" text-anchor="middle">AMERICAN EXPRESS</text>
+<defs><linearGradient id="chip86206" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f1f3"/><stop offset=".55" stop-color="#9c9ea4"/><stop offset="1" stop-color="#d9dadd"/></linearGradient></defs>
+<g><rect x="86.4" y="205.7" width="110.4" height="102.9" rx="16.5" fill="url(#chip86206)"/>
+<g fill="none" stroke="rgb(60 45 20 / 0.45)" stroke-width="2.3">
+<rect x="119.5" y="236.6" width="44.2" height="41.1" rx="9.9"/>
+<path d="M86.4 236.6H119.5M86.4 277.7H119.5M163.7 236.6H196.8M163.7 277.7H196.8M141.6 205.7V236.6M141.6 277.7V308.6"/></g></g>
+<clipPath id="oval"><ellipse cx="480" cy="314.6" rx="78.72" ry="106.47999999999999"/></clipPath>
+<ellipse cx="480" cy="314.6" rx="91.2" ry="121" fill="none" stroke="#cdb784" stroke-opacity=".8" stroke-width="3"/>
+<ellipse cx="480" cy="314.6" rx="78.72" ry="106.47999999999999" fill="#cdb784" fill-opacity=".1"/>
+<g clip-path="url(#oval)" stroke="#cdb784" stroke-opacity=".35" stroke-width="1.2"><path d="M358.5 181.5L439.5 447.7"/><path d="M367.5 181.5L442.5 447.7"/><path d="M376.5 181.5L445.5 447.7"/><path d="M385.5 181.5L448.5 447.7"/><path d="M394.5 181.5L451.5 447.7"/><path d="M403.5 181.5L454.5 447.7"/><path d="M412.5 181.5L457.5 447.7"/><path d="M421.5 181.5L460.5 447.7"/><path d="M430.5 181.5L463.5 447.7"/><path d="M439.5 181.5L466.5 447.7"/><path d="M448.5 181.5L469.5 447.7"/><path d="M457.5 181.5L472.5 447.7"/><path d="M466.5 181.5L475.5 447.7"/><path d="M475.5 181.5L478.5 447.7"/><path d="M484.5 181.5L481.5 447.7"/><path d="M493.5 181.5L484.5 447.7"/><path d="M502.5 181.5L487.5 447.7"/><path d="M511.5 181.5L490.5 447.7"/><path d="M520.5 181.5L493.5 447.7"/><path d="M529.5 181.5L496.5 447.7"/><path d="M538.5 181.5L499.5 447.7"/><path d="M547.5 181.5L502.5 447.7"/><path d="M556.5 181.5L505.5 447.7"/><path d="M565.5 181.5L508.5 447.7"/><path d="M574.5 181.5L511.5 447.7"/><path d="M583.5 181.5L514.5 447.7"/><path d="M592.5 181.5L517.5 447.7"/><path d="M601.5 181.5L520.5 447.7"/></g>
+<path d="M785.9 248.2A10.2 10.2 0 0 1 785.9 260M793.1 243A19 19 0 0 1 793.1 265.2M800.3 237.9A27.9 27.9 0 0 1 800.3 270.3M807.5 232.8A36.7 36.7 0 0 1 807.5 275.4" fill="none" stroke="#cdb784" stroke-opacity="1" stroke-width="4.1" stroke-linecap="round"/></g>
+<rect x=".5" y=".5" width="959" height="604" rx="35.5" ry="35.5" fill="none" stroke="#fff" stroke-opacity=".12"/>
+</svg>

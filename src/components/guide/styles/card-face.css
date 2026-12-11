@@ -86,3 +86,17 @@
 @container (max-width: 80px) {
   .pm-card__text { display: none; }
 }
+
+/* ---- The bank's own image of the card: shown alone ---- */
+.pm-card__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  /* Landscape images fill the box; a portrait design sits centred at full height. */
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+  pointer-events: none;
+}
