@@ -46,6 +46,10 @@ const ROUTES = [
   ['banks index', '/banks', {}],
   ['bank', '/banks/axis', {}],
   ['search dialog (open, typed)', '/cards', { search: 'axis' }],
+  // --- map (travel map lane) ---
+  ['map', '/map', { live: true }],
+  ['map (shared, a place open)', '/map?m=1~h:BOM~b:DXB.SIN.LON~w:TYO.DPS', { live: true, open: 'TYO' }],
+  // --- end map ---
   ['how we check', '/how-we-check', {}],
   ['privacy', '/privacy', {}],
   ['404', '/not-a-real-page', {}],
@@ -82,6 +86,12 @@ async function audit(browser, path, vp, opts) {
     await page.locator('#sr-q').fill(opts.search)
     await page.waitForTimeout(300)
   }
+  // --- map (travel map lane): open a place so the card is audited too ---
+  if (opts.open) {
+    await page.locator(`[data-open="${opts.open}"]`).click()
+    await page.waitForTimeout(300)
+  }
+  // --- end map ---
   await page.addScriptTag({ content: AXE })
   const axe = await page.evaluate(async () => {
     const r = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }, resultTypes: ['violations'] })

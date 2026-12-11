@@ -2,6 +2,7 @@ import { changeDates, type DataIndex } from '@/lib/guide/calc'
 import { formatDate, formatNumber } from '@/lib/guide/calc/format'
 import cardImages from '@/data/guide/card-images.json'
 import type { OgInput } from './og'
+import { HOMES, PLACES } from '@/lib/geo/places'
 
 /**
  * The words on each route type's Open Graph image, computed from the client
@@ -82,5 +83,6 @@ export const INDEX_OG = {
   },
   wallet: (index: DataIndex): OgInput => ({ kicker: 'Your wallet', title: 'Your cards on a shelf, and what their points become', line: siteFacts(index) }),
   banks: (index: DataIndex): OgInput => ({ kicker: 'Banks', title: 'How each bank’s points transfer', line: `${plural(index.banks.length, 'bank')}, ${plural(index.cards.length, 'card')}.` }),
+  map: (): OgInput => ({ kicker: 'Map', title: 'Where you have been, where you want to go', line: `${plural(PLACES.length, 'place')} in ${plural(new Set(PLACES.map((p) => p.iso2)).size, 'country', 'countries')}, from ${plural(HOMES.length, 'home city', 'home cities')} in India.` }),
   howWeCheck: (index: DataIndex): OgInput => ({ kicker: 'How we check', title: 'Confirmed, reported, unconfirmed', line: `Rates checked ${formatDate(index.data.checkedOn)}. Terms change; check your bank before you transfer.` }),
 }

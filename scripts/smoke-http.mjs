@@ -26,13 +26,19 @@ const PAGES = {
   '/compare': { title: 'Compare', h1: /^Compare cards$/ },
   '/news': { title: 'News', h1: /^News$/ },
   '/banks': { title: 'banks', h1: /^Banks$/ },
+  // --- map (travel map lane) ---
+  '/map': { title: 'travel map', h1: /^Your travel map$/ },
+  // --- end map ---
 }
 
 // Pages that exist but are not in the sitemap (none since /kit went).
 const UNLISTED = []
 
 // Query-string states of static pages: the same page, canonical to the bare path.
-const STATES = ['/wallet?w=1~hdfc-infinia.150000_axis-atlas', '/wallet?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand', '/wallet?card=axis-atlas&points=50000', '/cards?bank=hdfc', '/compare?cards=axis-atlas,hdfc-infinia']
+// --- map (travel map lane): a shared map is the same static page ---
+const MAP_STATES = ['/map?m=1~h:BOM~b:DXB.SIN.LON~w:TYO.DPS']
+// --- end map ---
+const STATES = [...MAP_STATES, '/wallet?w=1~hdfc-infinia.150000_axis-atlas', '/wallet?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand', '/wallet?card=axis-atlas&points=50000', '/cards?bank=hdfc', '/compare?cards=axis-atlas,hdfc-infinia']
 
 // Old app URLs: permanent redirect to the closest page of the guide.
 const REDIRECTS = {
@@ -219,6 +225,15 @@ async function main() {
     const res = await fetch(`${BASE_URL}${asset}`)
     check(res.status === 200 && /max-age=86400/.test(res.headers.get('cache-control') ?? ''), `${asset}: expected a day of caching, got ${res.status} ${res.headers.get('cache-control')}`)
   }
+
+  // --- map (travel map lane): the country shapes are our own, cached like the art, and India's border is the official one ---
+  {
+    const res = await fetch(`${BASE_URL}/geo/countries.json`)
+    const topo = res.ok ? await res.json() : null
+    check(res.status === 200 && /max-age=86400/.test(res.headers.get('cache-control') ?? ''), `/geo/countries.json: expected a day of caching, got ${res.status} ${res.headers.get('cache-control')}`)
+    check(Boolean(topo?.objects?.countries?.geometries?.some((g) => g.id === '356')), '/geo/countries.json: no India (356)')
+  }
+  // --- end map ---
 
   for (const path of ['/opengraph-image', '/icon', '/apple-icon']) {
     const res = await fetch(`${BASE_URL}${path}`)

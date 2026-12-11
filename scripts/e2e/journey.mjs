@@ -18,6 +18,7 @@
 //   search: "/" and the header control find a card, a programme, a bank, news
 //   banks: the explanation
 //   old URLs: /?w= forwards; /changes and /guides redirect; /kit is gone
+//   map: home, marks that persist, a place, the views, the share link read-only, Make it mine
 //
 // Every page is also watched for uncaught errors, console errors and
 // Content-Security-Policy violations. At a phone width and a desktop width.
@@ -314,6 +315,49 @@ async function journey(browser, { width, height, label }) {
   })
   bg.done()
   await fresh2.close()
+
+  // --- map (travel map lane): home, marks, reload, share link read-only, Make it mine, views ---
+  const mapPage = await watched(context, `${label} map`)
+  let mapLink = ''
+  await step('map: set home, mark places, they persist', async () => {
+    await mapPage.goto(`${BASE}/map`)
+    await hydrated(mapPage)
+    await mapPage.waitForSelector('[data-drawn]', { timeout: 15_000 })
+    await mapPage.getByLabel('Home city').selectOption('BOM')
+    for (const n of ['Dubai', 'Singapore', 'London']) await mapPage.getByRole('button', { name: `Been to ${n}` }).click()
+    for (const n of ['Tokyo', 'Bali']) await mapPage.getByRole('button', { name: `Want to go to ${n}` }).click()
+    await mapPage.reload()
+    await hydrated(mapPage)
+    const saved = await mapPage.evaluate(() => JSON.parse(localStorage.getItem('pm.map') ?? 'null'))
+    check(saved?.home === 'BOM' && saved.been.length === 3 && saved.want.length === 2, `${label}: map not saved ${JSON.stringify(saved)}`)
+    check((await mapPage.getByRole('button', { name: 'Been to Dubai' }).getAttribute('aria-pressed')) === 'true', `${label}: Dubai not marked after reload`)
+    check(/countries 3/i.test((await mapPage.locator('.mp-figs').textContent()).replace(/\s+/g, ' ').replace(/(\D)(\d)/g, '$1 $2')), `${label}: country count`)
+  })
+  await step('map: a place opens with its distance; the views switch', async () => {
+    await mapPage.locator('[data-open="TYO"]').click()
+    await mapPage.getByRole('dialog', { name: 'Tokyo' }).getByText('km from Mumbai').waitFor()
+    await mapPage.keyboard.press('Escape')
+    for (const v of ['From home', 'Globe', 'World']) await mapPage.getByRole('button', { name: v, exact: true }).click()
+    await mapPage.getByRole('button', { name: 'Copy a link to your map' }).click()
+    mapLink = await mapPage.evaluate(() => navigator.clipboard.readText()).catch(() => '')
+    if (!mapLink) mapLink = await mapPage.getByLabel('Share link').inputValue()
+    check(/\/map\?m=1~h:BOM~b:DXB\.SIN\.LON~w:TYO\.DPS$/.test(mapLink), `${label}: map link ${mapLink}`)
+  })
+  mapPage.done()
+  const mapFresh = await browser.newContext({ viewport: { width, height } })
+  const mapShared = await watched(mapFresh, `${label} shared map`)
+  await step('map: a shared link opens read-only, then Make it mine', async () => {
+    await mapShared.goto(mapLink.replace(/^https?:\/\/[^/]+/, BASE))
+    await hydrated(mapShared)
+    await mapShared.getByText('This is a map someone shared with you.').waitFor()
+    check(await mapShared.getByRole('button', { name: 'Been to Dubai' }).isDisabled(), `${label}: shared map is not read-only`)
+    await mapShared.getByRole('button', { name: 'Make it mine' }).click()
+    const mine = await mapShared.evaluate(() => JSON.parse(localStorage.getItem('pm.map') ?? 'null'))
+    check(mine?.been?.length === 3 && !mapShared.url().includes('m='), `${label}: Make it mine did not save the map`)
+  })
+  mapShared.done()
+  await mapFresh.close()
+  // --- end map ---
 
   // Old URLs.
   await step('old URLs redirect, pages answer', async () => {

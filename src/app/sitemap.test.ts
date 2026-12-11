@@ -45,7 +45,7 @@ describe('sitemap', () => {
     for (const c of data.cards) expect(urls).toContain(`${ORIGIN}/cards/${c.slug}`)
     for (const p of data.programmes) expect(urls).toContain(`${ORIGIN}/programs/${p.slug}`)
     for (const b of data.banks) expect(urls).toContain(`${ORIGIN}/banks/${b.slug}`)
-    expect(urls).toHaveLength(10 + data.cards.length + data.programmes.length + data.banks.length)
+    expect(urls).toHaveLength(11 + data.cards.length + data.programmes.length + data.banks.length)
   })
 
   it('has no duplicates and no legacy region paths', () => {

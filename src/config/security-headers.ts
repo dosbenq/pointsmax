@@ -63,4 +63,4 @@ export function securityHeaders({ dev }: { dev: boolean }): { key: string; value
  * page-to-page navigation reuse them, and a regenerated file shows within a day.
  */
 export const PUBLIC_ASSET_CACHE = 'public, max-age=86400, stale-while-revalidate=604800'
-export const PUBLIC_ASSET_PATHS = ['/art/:path*', '/card-art/:path*'] as const
+export const PUBLIC_ASSET_PATHS = ['/art/:path*', '/card-art/:path*', '/geo/:path*'] as const

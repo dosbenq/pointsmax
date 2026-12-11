@@ -2,6 +2,7 @@
 
 export const MAIN_NAV = [
   { href: '/wallet', label: 'Wallet' },
+  { href: '/map', label: 'Map' },
   { href: '/cards', label: 'Cards' },
   { href: '/programs', label: 'Programmes' },
   { href: '/compare', label: 'Compare' },

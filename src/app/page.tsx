@@ -78,9 +78,10 @@ export default function HomePage() {
   const latest = latestItems(buildFeed(data, NEWS), todayISO(), 3)
   const ways = [
     { href: '/wallet', title: 'Start your wallet', line: 'Put the cards you hold on the shelf, add their points, and see the flights and stays they can go towards.', main: true },
+    { href: '/map', title: 'Keep your travel map', line: 'Mark where you have been and where you want to go, from your home city. It stays in this browser.' },
     { href: '/cards', title: 'Find or rate a card', line: 'Which card earns the most for travel: our rating, what it earns, its fees and where its points go.' },
-    { href: '/programs', title: 'Explore airline and hotel programmes', line: `The ${formatNumber(programmes)} airlines and hotel groups your points can reach, and which cards get you there.` },
-    { href: '/compare', title: 'Compare two cards', line: 'Side by side, programme by programme, with a verdict.' },
+    { href: '/programs', title: 'Explore airline and hotel programmes', line: `The ${formatNumber(programmes)} airlines and hotel groups your points can reach: where each flies from India and what a ticket costs.` },
+    { href: '/compare', title: 'Compare two cards', line: 'Face to face at your monthly spend, with a verdict.' },
     { href: '/news', title: 'What’s new', line: 'Announced changes to rates, limits and fees, and other card news.' },
   ]
   return (
