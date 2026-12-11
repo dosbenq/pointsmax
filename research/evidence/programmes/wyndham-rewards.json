@@ -1,0 +1,71 @@
+{
+  "slug": "wyndham-rewards",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Wyndham Hotels & Resorts",
+    "country": "United States",
+    "brands": "Wyndham Hotels & Resorts, Wyndham Garden, Dolce Hotels and Resorts named on its page; full list not read",
+    "hotels_count": null,
+    "presence": "Wyndham says its free nights are available at thousands of Hotels by Wyndham worldwide. Presence in India, Dubai, the Maldives and Southeast Asia was not confirmed.",
+    "summary": "Wyndham is a large US hotel franchisor. Its Wyndham Rewards programme sells free nights at a handful of fixed point prices rather than varying them by date.",
+    "source_name": "Wyndham Rewards: redeem points",
+    "source_url": "https://www.wyndhamhotels.com/wyndham-rewards/redeem",
+    "source_date": "2026-12-11"
+  },
+  "in_india": null,
+  "awards": {
+    "pricing": "fixed_categories",
+    "how_it_works": "A free night costs one of four fixed amounts per bedroom: 5,000, 15,000, 30,000 or 45,000 points, depending on the hotel (the hotel locations page shows each hotel's tier). Points plus cash is also offered, from 500 points per discounted night at participating hotels. Free nights are standard room rate only.",
+    "chart": [
+      {
+        "category": "Free night tier 1",
+        "points_low": 5000,
+        "points_high": 5000,
+        "level": "fixed"
+      },
+      {
+        "category": "Free night tier 2",
+        "points_low": 15000,
+        "points_high": 15000,
+        "level": "fixed"
+      },
+      {
+        "category": "Free night tier 3",
+        "points_low": 30000,
+        "points_high": 30000,
+        "level": "fixed"
+      },
+      {
+        "category": "Free night tier 4",
+        "points_low": 45000,
+        "points_high": 45000,
+        "level": "fixed"
+      }
+    ],
+    "chart_source_url": "https://www.wyndhamhotels.com/wyndham-rewards/redeem",
+    "chart_source_quote": "Choose how you want to redeem your points with four simple free night tiers: 5,000, 15,000, 30,000, or 45,000 points per bedroom, available at thousands of Hotels by Wyndham worldwide.",
+    "fifth_night_rule": null,
+    "points_and_cash": {
+      "exists": true,
+      "note": "Discounted night starting at 500 points plus cash at participating hotels"
+    },
+    "confidence": "official",
+    "source_name": "Wyndham Rewards: redeem points",
+    "source_url": "https://www.wyndhamhotels.com/wyndham-rewards/redeem",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "points_expire": null,
+    "family_pooling": null,
+    "source_name": "not read",
+    "source_url": "https://www.wyndhamhotels.com/wyndham-rewards/redeem",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [
+    "Four published fixed tiers (5,000 to 45,000 points a night) make the cost knowable before you look."
+  ],
+  "watch_out": [
+    "Which hotel sits in which tier, and how many are in India, was not read."
+  ],
+  "notes": "Page also mentions redeeming for airline miles, gift cards and experiences; not recorded."
+}

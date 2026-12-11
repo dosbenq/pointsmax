@@ -1,0 +1,477 @@
+{
+  "slug": "vietnam-lotusmiles",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Vietnam Airlines",
+    "country": "Vietnam",
+    "hubs": [
+      "HAN",
+      "SGN"
+    ],
+    "alliance": "SkyTeam",
+    "summary": "Vietnam Airlines is the national airline of Vietnam, based at Hanoi and Ho Chi Minh City. It joined SkyTeam in 2010, the first Southeast Asian airline to do so. It is the airline for reaching Vietnam and the surrounding region from India.",
+    "source_name": "Wikipedia: Vietnam Airlines",
+    "source_url": "https://en.wikipedia.org/wiki/Vietnam_Airlines",
+    "source_date": "2026-12-11"
+  },
+  "from_india": {
+    "cities_served": [
+      "DEL",
+      "BOM",
+      "BLR",
+      "HYD"
+    ],
+    "note": "The airline's India site lists flights from Delhi and Mumbai to Hanoi and Ho Chi Minh City, from Bengaluru to Hanoi and from Hyderabad to Hanoi. Treat as the airline's own promoted routes, not a full schedule.",
+    "source_name": "Vietnam Airlines India home page",
+    "source_url": "https://www.vietnamairlines.com/in/en",
+    "source_date": "2026-12-11"
+  },
+  "network": null,
+  "awards": {
+    "pricing": "fixed_chart",
+    "how_it_works": "Vietnam Airlines publishes a one-way mileage table by route group, with a regular price and a higher peak-period price for each cabin. The table is effective from 1 June 2026. Prices are fixed per route group rather than varying by flight. The table covers Vietnam Airlines flights (an award-redemption page also mentions award tickets on other carriers, with no table recorded here).",
+    "chart": [
+      {
+        "from": "India",
+        "to": "Vietnam",
+        "cabin": "economy",
+        "miles_one_way": 25000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - India/Sri Lanka: Regular period Economy 25,000 / Premium Economy 40,000 / Business 60,000 (as published for the season)"
+      },
+      {
+        "from": "India",
+        "to": "Vietnam",
+        "cabin": "premium economy",
+        "miles_one_way": 40000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - India/Sri Lanka: Regular period Economy 25,000 / Premium Economy 40,000 / Business 60,000 (as published for the season)"
+      },
+      {
+        "from": "India",
+        "to": "Vietnam",
+        "cabin": "business",
+        "miles_one_way": 60000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - India/Sri Lanka: Regular period Economy 25,000 / Premium Economy 40,000 / Business 60,000 (as published for the season)"
+      },
+      {
+        "from": "India",
+        "to": "Vietnam",
+        "cabin": "economy",
+        "miles_one_way": 35000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - India/Sri Lanka: Peak period Economy 35,000 / Premium Economy 50,000 / Business 75,000 (as published for the season)"
+      },
+      {
+        "from": "India",
+        "to": "Vietnam",
+        "cabin": "premium economy",
+        "miles_one_way": 50000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - India/Sri Lanka: Peak period Economy 35,000 / Premium Economy 50,000 / Business 75,000 (as published for the season)"
+      },
+      {
+        "from": "India",
+        "to": "Vietnam",
+        "cabin": "business",
+        "miles_one_way": 75000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - India/Sri Lanka: Peak period Economy 35,000 / Premium Economy 50,000 / Business 75,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Singapore, Thailand, Malaysia, Indonesia, Myanmar, Philippines",
+        "cabin": "economy",
+        "miles_one_way": 11000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Indonesia/Malaysia/Myanmar/Philippines/Singapore/Thailand: Regular period Economy 11,000 / Premium Economy - / Business 35,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Singapore, Thailand, Malaysia, Indonesia, Myanmar, Philippines",
+        "cabin": "business",
+        "miles_one_way": 35000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Indonesia/Malaysia/Myanmar/Philippines/Singapore/Thailand: Regular period Economy 11,000 / Premium Economy - / Business 35,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Singapore, Thailand, Malaysia, Indonesia, Myanmar, Philippines",
+        "cabin": "economy",
+        "miles_one_way": 20000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Indonesia/Malaysia/Myanmar/Philippines/Singapore/Thailand: Peak period Economy 20,000 / Premium Economy - / Business 42,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Singapore, Thailand, Malaysia, Indonesia, Myanmar, Philippines",
+        "cabin": "business",
+        "miles_one_way": 42000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Indonesia/Malaysia/Myanmar/Philippines/Singapore/Thailand: Peak period Economy 20,000 / Premium Economy - / Business 42,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Hong Kong, China, Macao, Taipei",
+        "cabin": "economy",
+        "miles_one_way": 18000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - China/Hong Kong/Macao/Taipei: Regular period Economy 18,000 / Premium Economy - / Business 50,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Hong Kong, China, Macao, Taipei",
+        "cabin": "business",
+        "miles_one_way": 50000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - China/Hong Kong/Macao/Taipei: Regular period Economy 18,000 / Premium Economy - / Business 50,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Hong Kong, China, Macao, Taipei",
+        "cabin": "economy",
+        "miles_one_way": 24000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - China/Hong Kong/Macao/Taipei: Peak period Economy 24,000 / Premium Economy - / Business 60,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Hong Kong, China, Macao, Taipei",
+        "cabin": "business",
+        "miles_one_way": 60000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - China/Hong Kong/Macao/Taipei: Peak period Economy 24,000 / Premium Economy - / Business 60,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Japan",
+        "cabin": "economy",
+        "miles_one_way": 35000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Japan: Regular period Economy 35,000 / Premium Economy 65,000 / Business 90,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Japan",
+        "cabin": "premium economy",
+        "miles_one_way": 65000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Japan: Regular period Economy 35,000 / Premium Economy 65,000 / Business 90,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Japan",
+        "cabin": "business",
+        "miles_one_way": 90000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Japan: Regular period Economy 35,000 / Premium Economy 65,000 / Business 90,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Japan",
+        "cabin": "economy",
+        "miles_one_way": 50000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Japan: Peak period Economy 50,000 / Premium Economy 85,000 / Business 105,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Japan",
+        "cabin": "premium economy",
+        "miles_one_way": 85000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Japan: Peak period Economy 50,000 / Premium Economy 85,000 / Business 105,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Japan",
+        "cabin": "business",
+        "miles_one_way": 105000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Japan: Peak period Economy 50,000 / Premium Economy 85,000 / Business 105,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Australia",
+        "cabin": "economy",
+        "miles_one_way": 40000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Australia: Regular period Economy 40,000 / Premium Economy 80,000 / Business 150,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Australia",
+        "cabin": "premium economy",
+        "miles_one_way": 80000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Australia: Regular period Economy 40,000 / Premium Economy 80,000 / Business 150,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Australia",
+        "cabin": "business",
+        "miles_one_way": 150000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Australia: Regular period Economy 40,000 / Premium Economy 80,000 / Business 150,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Australia",
+        "cabin": "economy",
+        "miles_one_way": 55000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Australia: Peak period Economy 55,000 / Premium Economy 100,000 / Business 180,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Australia",
+        "cabin": "premium economy",
+        "miles_one_way": 100000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Australia: Peak period Economy 55,000 / Premium Economy 100,000 / Business 180,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "Australia",
+        "cabin": "business",
+        "miles_one_way": 180000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - Australia: Peak period Economy 55,000 / Premium Economy 100,000 / Business 180,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "UK, France, Germany, Italy, Denmark, Netherlands",
+        "cabin": "economy",
+        "miles_one_way": 45000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - UK/France/Germany/Italy/Denmark/Netherlands: Regular period Economy 45,000 / Premium Economy 85,000 / Business 160,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "UK, France, Germany, Italy, Denmark, Netherlands",
+        "cabin": "premium economy",
+        "miles_one_way": 85000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - UK/France/Germany/Italy/Denmark/Netherlands: Regular period Economy 45,000 / Premium Economy 85,000 / Business 160,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "UK, France, Germany, Italy, Denmark, Netherlands",
+        "cabin": "business",
+        "miles_one_way": 160000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - UK/France/Germany/Italy/Denmark/Netherlands: Regular period Economy 45,000 / Premium Economy 85,000 / Business 160,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "UK, France, Germany, Italy, Denmark, Netherlands",
+        "cabin": "economy",
+        "miles_one_way": 60000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - UK/France/Germany/Italy/Denmark/Netherlands: Peak period Economy 60,000 / Premium Economy 110,000 / Business 200,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "UK, France, Germany, Italy, Denmark, Netherlands",
+        "cabin": "premium economy",
+        "miles_one_way": 110000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - UK/France/Germany/Italy/Denmark/Netherlands: Peak period Economy 60,000 / Premium Economy 110,000 / Business 200,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "UK, France, Germany, Italy, Denmark, Netherlands",
+        "cabin": "business",
+        "miles_one_way": 200000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - UK/France/Germany/Italy/Denmark/Netherlands: Peak period Economy 60,000 / Premium Economy 110,000 / Business 200,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "USA",
+        "cabin": "economy",
+        "miles_one_way": 55000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - USA: Regular period Economy 55,000 / Premium Economy 110,000 / Business 250,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "USA",
+        "cabin": "premium economy",
+        "miles_one_way": 110000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - USA: Regular period Economy 55,000 / Premium Economy 110,000 / Business 250,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "USA",
+        "cabin": "business",
+        "miles_one_way": 250000,
+        "level": "regular",
+        "season": "regular",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - USA: Regular period Economy 55,000 / Premium Economy 110,000 / Business 250,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "USA",
+        "cabin": "economy",
+        "miles_one_way": 70000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - USA: Peak period Economy 70,000 / Premium Economy 150,000 / Business 300,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "USA",
+        "cabin": "premium economy",
+        "miles_one_way": 150000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - USA: Peak period Economy 70,000 / Premium Economy 150,000 / Business 300,000 (as published for the season)"
+      },
+      {
+        "from": "Vietnam",
+        "to": "USA",
+        "cabin": "business",
+        "miles_one_way": 300000,
+        "level": "peak",
+        "season": "peak",
+        "on": "Vietnam Airlines own flights",
+        "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+        "source_quote": "Vietnam - USA: Peak period Economy 70,000 / Premium Economy 150,000 / Business 300,000 (as published for the season)"
+      }
+    ],
+    "surcharges": null,
+    "confidence": "official",
+    "source_name": "Vietnam Airlines Lotusmiles: Mileage redemption table for air tickets (PDF, effective 1 June 2026)",
+    "source_url": "https://www.vietnamairlines.com/content/dam/vna/vna-assets/global/documents/lotusmiles/redeem/EN_AwardTicket.pdf",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "miles_expire": "Not read. The official site says bonus miles near expiry can be extended by up to 6 months of paid extension, and extended miles are valid 12 months from the original expiry date; the base validity period was not on the pages read.",
+    "family_pooling": "Not confirmed. The Lotusmiles menu lists a Family account, but its rules were not readable (login needed).",
+    "stopovers": null,
+    "change_fees": null,
+    "source_name": "Vietnam Airlines Lotusmiles: extend bonus miles",
+    "source_url": "https://www.vietnamairlines.com/in/en/lotusmiles/buy-transfer-miles/extend-bonus-miles",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [
+    "India to Vietnam is a published fixed price: 25,000 miles economy and 60,000 business one way in the regular period.",
+    "Within Southeast Asia from Vietnam, economy starts at 11,000 miles (to Singapore, Thailand, Malaysia and others)."
+  ],
+  "watch_out": [
+    "Peak-period pricing is 10,000 or more miles higher in economy for the India route (35,000).",
+    "Which dates count as peak was not in the table text; check before quoting a price."
+  ],
+  "notes": "The PDF leaves the premium economy column blank for some route groups; those rows are omitted, not guessed. Peak economy for Vietnam to Singapore/Thailand/Malaysia/Indonesia/Myanmar/Philippines reads 20,000 against 11,000 regular, as published."
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "club-itc",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "ITC Hotels",
+    "country": "India",
+    "brands": "ITC Hotels, Mementos, Welcomhotel, Storii, Epiq Collection, Fortune Hotels, WelcomHeritage Hotels (Wikipedia, 2026)",
+    "hotels_count": "150+ hotels across 90+ destinations (Wikipedia, 2026); the Club ITC page says 150+ hotels",
+    "presence": "Almost entirely India; one hotel in Colombo is listed on the reward-night page and Wikipedia mentions Sri Lanka. No Dubai, Maldives, Southeast Asia or Europe presence found.",
+    "summary": "ITC Hotels is an Indian hotel company that split from ITC Limited on 1 January 2025. It runs luxury hotels in major cities plus mid-market and heritage brands. Club ITC is its in-house loyalty programme.",
+    "source_name": "Wikipedia: ITC Hotels",
+    "source_url": "https://en.wikipedia.org/wiki/ITC_Hotels",
+    "source_date": "2026-12-11"
+  },
+  "in_india": {
+    "hotels_count": "150+ (Club ITC page, 2026)",
+    "cities": [
+      "New Delhi",
+      "Mumbai",
+      "Chennai",
+      "Bengaluru",
+      "Goa",
+      "Hyderabad",
+      "Kolkata",
+      "Jaipur",
+      "Agra",
+      "Ahmedabad",
+      "Udaipur",
+      "Amritsar",
+      "Shimla"
+    ],
+    "note": "City names are those on the Club ITC site menu and reward-night hotel list; the full participating-hotels page was fetched but not parsed into a list.",
+    "source_name": "Club ITC",
+    "source_url": "https://www.itchotels.com/in/en/clubitc",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "value_based",
+    "how_it_works": "Club ITC pays in Green Points, and 1 Green Point equals Re 1. Members earn 2% to 8% of eligible spend, depending on tier. Reward Nights are booked on itchotels.com paid wholly in Green Points and the page says they save up to 20% on the best available rate; there is no points-per-night chart.",
+    "chart": [],
+    "chart_source_url": null,
+    "chart_source_quote": null,
+    "fifth_night_rule": null,
+    "points_and_cash": {
+      "exists": false,
+      "note": "Reward Nights are Green Points only per the page; part-payment not seen"
+    },
+    "confidence": "official",
+    "source_name": "Club ITC Reward Nights",
+    "source_url": "https://www.itchotels.com/in/en/clubitc/rewards/reward-nights",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "points_expire": "Green Points expire if the member is inactive for 24 consecutive months, on all tiers.",
+    "family_pooling": null,
+    "source_name": "Club ITC FAQs",
+    "source_url": "https://www.itchotels.com/in/en/clubitc/faqs",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [
+    "Points have a plain rupee value (1 Green Point = Re 1), so the price of a night is the room rate less the discount.",
+    "Spread across 150+ hotels, from big-city luxury to Welcomhotel and heritage properties."
+  ],
+  "watch_out": [
+    "Reward Nights are for the member's own stays only and rooms allocated to them are limited.",
+    "Cancel under 24 hours before check-in and the points are kept by the hotel."
+  ],
+  "notes": "Reward-night rates may change at ITC discretion. Club ITC also lists Fortune and Welcomhotel properties in reward nights; not every hotel takes them (ITC Ratnadipa, Colombo does not)."
+}

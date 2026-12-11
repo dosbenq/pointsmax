@@ -1,0 +1,44 @@
+{
+  "slug": "postcard-sunshine-club",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "The Postcard Hotels",
+    "country": "India",
+    "brands": null,
+    "hotels_count": null,
+    "presence": "Indian boutique resort group (reported). Presence abroad not found.",
+    "summary": "The Postcard Hotels is an Indian boutique resort company. Its programme, the Postcard Sunshine Club, works like cashback in points.",
+    "source_name": "Postcard Sunshine Club page (via web search listing)",
+    "source_url": "https://postcardresorts.com/the-postcard-sunshine-club",
+    "source_date": "2026-12-11"
+  },
+  "in_india": null,
+  "awards": {
+    "pricing": "fixed_value",
+    "how_it_works": "Reported: Sunshine Points work like cashback. Gold members earn 5% of spend back as points with no minimum, and points can be redeemed only on stays booked directly with the hotel (website, phone or email). Three levels: Gold, Platinum, Black. No points-per-night chart.",
+    "chart": [],
+    "chart_source_url": "https://postcardresorts.com/the-postcard-sunshine-club",
+    "chart_source_quote": null,
+    "fifth_night_rule": null,
+    "points_and_cash": {
+      "exists": null,
+      "note": "not confirmed"
+    },
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own page could not be fetched)",
+    "source_url": "https://postcardresorts.com/the-postcard-sunshine-club",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "points_expire": null,
+    "family_pooling": null,
+    "source_name": "not read",
+    "source_url": "https://postcardresorts.com/the-postcard-sunshine-club",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [],
+  "watch_out": [
+    "Points are redeemable only on direct bookings."
+  ],
+  "notes": "The search also returned technofino.in pages; they were not used."
+}

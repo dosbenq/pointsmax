@@ -1,0 +1,65 @@
+{
+  "slug": "radisson-rewards",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Radisson Hotel Group",
+    "country": "Belgium",
+    "brands": "Radisson, Radisson Blu (from Radisson SAS), Park Inn, Country Inns, Regent historically (Wikipedia); full current list not read",
+    "hotels_count": null,
+    "presence": "Radisson says (reported) 142 operating hotels in India in mid-2026; Dubai, Maldives, Southeast Asia and Europe presence not itemised in the sources read, though Wikipedia traces the group to a Brussels-based hotel company strong in Europe, the Middle East and Africa.",
+    "summary": "Radisson Hotel Group is a Brussels-headquartered hotel company that came out of Carlson and the Scandinavian Rezidor group. It is strong in Europe and has been expanding in India.",
+    "source_name": "Wikipedia: Radisson Hotel Group",
+    "source_url": "https://en.wikipedia.org/wiki/Radisson_Hotel_Group",
+    "source_date": "2026-12-11"
+  },
+  "in_india": {
+    "hotels_count": "142 operating hotels, 15,500+ keys, 86 cities (Radisson H1 2026 update via web search); pipeline of about 100",
+    "cities": [],
+    "note": "Target of 160 hotels by end 2026 and 500 by 2030 is a company goal.",
+    "confidence": "reported",
+    "source_name": "Web search summary of Radisson and Outlook Business reports",
+    "source_url": "https://www.outlookbusiness.com/corporate/radisson-aims-160-hotels-19500-keys-in-india-by-end-2026-co-executive",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "fixed_categories",
+    "how_it_works": "Reported by NerdWallet via search: Radisson Rewards has five free-night categories from 15,000 to 75,000 points for standard rooms, with no peak pricing. Radisson Rewards split into an Americas and an international programme using the same chart. radissonhotels.com refused automated access, so this is unverified against the official chart.",
+    "chart": [
+      {
+        "category": "Category 1",
+        "points_low": 15000,
+        "points_high": 15000,
+        "level": "reported"
+      },
+      {
+        "category": "Category 5",
+        "points_low": 75000,
+        "points_high": 75000,
+        "level": "reported"
+      }
+    ],
+    "chart_source_url": "https://www.nerdwallet.com/article/travel/your-guide-to-the-radisson-rewards-award-chart",
+    "chart_source_quote": "Category 1 now costs 15,000 points and Category 5 costs 75,000 (search summary of NerdWallet)",
+    "fifth_night_rule": null,
+    "points_and_cash": {
+      "exists": null,
+      "note": "not confirmed"
+    },
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own page could not be fetched)",
+    "source_url": "https://www.radissonhotels.com/en-us/radisson-rewards",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "points_expire": null,
+    "family_pooling": null,
+    "source_name": "not read",
+    "source_url": "https://www.radissonhotels.com/en-us/radisson-rewards",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [],
+  "watch_out": [
+    "Category prices come from a third-party summary, not Radisson."
+  ],
+  "notes": "Categories 2 to 4 not recorded."
+}

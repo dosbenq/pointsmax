@@ -1,0 +1,44 @@
+{
+  "slug": "shangri-la-circle",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Shangri-La Group",
+    "country": "Hong Kong",
+    "brands": "Shangri-La, Kerry Hotels, Traders Hotels, Hotel Jen (Wikipedia, four brands)",
+    "hotels_count": "over 100 luxury hotels and resorts, 40,000+ rooms (Wikipedia)",
+    "presence": "Founded in Singapore in 1971 (Wikipedia). Presence in India, Dubai, the Maldives and Europe not itemised in the sources read.",
+    "summary": "Shangri-La is a luxury hotel group from Hong Kong, a subsidiary of Kerry Properties, started in Singapore in 1971. Its programme is Shangri-La Circle.",
+    "source_name": "Wikipedia: Shangri-La Hotels and Resorts",
+    "source_url": "https://en.wikipedia.org/wiki/Shangri-La_Hotels_and_Resorts",
+    "source_date": "2026-12-11"
+  },
+  "in_india": null,
+  "awards": {
+    "pricing": "fixed_value",
+    "how_it_works": "Reported by search summaries: since April 2022 Shangri-La Circle prices room bookings by points at a fixed rate of 15 points to 1 US dollar, with no award chart and no blackout dates; points can cover part of a stay. The programme's own pages could not be fetched.",
+    "chart": [],
+    "chart_source_url": "https://www.shangri-la.com/en/corporate/shangrilacircle/redeem-points/",
+    "chart_source_quote": null,
+    "fifth_night_rule": null,
+    "points_and_cash": {
+      "exists": true,
+      "note": "Partial redemption reported"
+    },
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own page could not be fetched)",
+    "source_url": "https://www.shangri-la.com/en/corporate/shangrilacircle/redeem-points/",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "points_expire": null,
+    "family_pooling": null,
+    "source_name": "not read",
+    "source_url": "https://www.shangri-la.com/en/corporate/shangrilacircle/redeem-points/",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [],
+  "watch_out": [
+    "Rate of 15 points per US dollar is unverified against the official page."
+  ],
+  "notes": "The legacy Golden Circle chart still appears on old pages; ignore it."
+}

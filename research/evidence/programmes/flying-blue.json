@@ -1,0 +1,53 @@
+{
+  "slug": "flying-blue",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Air France-KLM (Air France and KLM)",
+    "country": "France and Netherlands",
+    "hubs": [
+      "CDG",
+      "AMS"
+    ],
+    "alliance": "SkyTeam",
+    "summary": "Air France and KLM are the two airlines of the Air France-KLM group, based at Paris Charles de Gaulle and Amsterdam Schiphol. Both are founding or long-standing SkyTeam members. Flying Blue is the shared programme for both.",
+    "source_name": "Wikipedia: Air France",
+    "source_url": "https://en.wikipedia.org/wiki/Air_France",
+    "source_date": "2026-12-11"
+  },
+  "from_india": {
+    "cities_served": [
+      "DEL",
+      "BOM",
+      "BLR"
+    ],
+    "note": "Wikipedia lists Air France flights from Bengaluru, Delhi and Mumbai (Chennai and Kolkata ended) and KLM flights from Bengaluru, Delhi, Hyderabad and Mumbai; the KLM Hyderabad entry carries a news note about suspension, so it is not counted. Confirm on the live schedule.",
+    "source_name": "Wikipedia: List of Air France destinations; List of KLM destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Air_France_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": null,
+  "awards": {
+    "pricing": "dynamic",
+    "how_it_works": "Flying Blue prices award tickets dynamically: the miles for a flight move with demand and there is no published chart (reported by search summaries; the programme's own page could not be fetched). Flying Blue runs monthly Promo Rewards with discounted miles on selected routes. No fixed prices are recorded.",
+    "chart": [],
+    "surcharges": null,
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own award page could not be fetched)",
+    "source_url": "https://www.flyingblue.com/en/spend/flights",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "miles_expire": null,
+    "family_pooling": null,
+    "stopovers": null,
+    "change_fees": null,
+    "source_name": "not read",
+    "source_url": "https://www.flyingblue.com/en",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [],
+  "watch_out": [
+    "Prices are dynamic, so any published number for India routes is a snapshot."
+  ],
+  "notes": "flyingblue.com returned a gateway error to automated access. The search also returned livefromalounge.com pages with Indian promo figures; those were not used (excluded source)."
+}

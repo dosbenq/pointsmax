@@ -1,0 +1,54 @@
+{
+  "slug": "british-airways-club",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "British Airways",
+    "country": "United Kingdom",
+    "hubs": [
+      "LHR"
+    ],
+    "alliance": "oneworld",
+    "summary": "British Airways is the UK flag carrier, based at London Heathrow, and a founding member of oneworld. It is part of the International Airlines Group with Iberia. Its Executive Club pays in Avios, the same currency as Qatar Airways and Finnair.",
+    "source_name": "Wikipedia: British Airways",
+    "source_url": "https://en.wikipedia.org/wiki/British_Airways",
+    "source_date": "2026-12-11"
+  },
+  "from_india": {
+    "cities_served": [
+      "BLR",
+      "MAA",
+      "DEL",
+      "HYD",
+      "BOM"
+    ],
+    "note": "Wikipedia lists British Airways flights from Bengaluru, Chennai, Delhi, Hyderabad and Mumbai (Kolkata ended). Confirm against the live schedule.",
+    "source_name": "Wikipedia: List of British Airways destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_British_Airways_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": null,
+  "awards": {
+    "pricing": "distance_chart",
+    "how_it_works": "Reported: British Airways prices each flight in Avios by distance band, cabin and whether the date is peak or off-peak, and prices for award flights rose on 15 December 2025 according to the airline's own reward-flights page as shown in a search result. The airline's reward-flight calculator (the only place with Indian prices) could not be read, so no India prices are recorded here.",
+    "chart": [],
+    "surcharges": null,
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own award page could not be fetched)",
+    "source_url": "https://www.britishairways.com/en-gb/executive-club/spending-avios/reward-flights",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "miles_expire": null,
+    "family_pooling": null,
+    "stopovers": null,
+    "change_fees": null,
+    "source_name": "not read",
+    "source_url": "https://www.britishairways.com/en-gb/executive-club",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [],
+  "watch_out": [
+    "Official Avios prices could not be read; do not publish third-party figures without checking the calculator."
+  ],
+  "notes": "britishairways.com showed a high-demand holding page to automated access. A third-party guide quoted bands (for example 0-650 miles at 4,000 Avios economy off-peak) that may predate the December 2025 rise; not used."
+}

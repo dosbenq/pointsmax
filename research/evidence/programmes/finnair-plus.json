@@ -1,0 +1,270 @@
+{
+  "slug": "finnair-plus",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Finnair",
+    "country": "Finland",
+    "hubs": [
+      "HEL"
+    ],
+    "alliance": "oneworld",
+    "summary": "Finnair is Finland's flag carrier and the main airline at Helsinki airport, which it uses as a connecting hub between Europe and Asia and North America. It is a oneworld member. Its programme, Finnair Plus, pays in Avios, the same currency as British Airways and Qatar Airways.",
+    "source_name": "Wikipedia: Finnair",
+    "source_url": "https://en.wikipedia.org/wiki/Finnair",
+    "source_date": "2026-12-11"
+  },
+  "from_india": {
+    "cities_served": [
+      "DEL"
+    ],
+    "note": "Wikipedia lists Delhi as the only current Indian destination (Mumbai and Goa ended). Confirm against the live schedule before publishing.",
+    "source_name": "Wikipedia: List of Finnair destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Finnair_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "Northern Europe",
+      "Asia via Helsinki"
+    ],
+    "partners_bookable": [
+      "American Airlines",
+      "British Airways",
+      "Cathay Pacific",
+      "Fiji Airways",
+      "Iberia",
+      "Japan Airlines",
+      "LATAM Airlines",
+      "Malaysia Airlines",
+      "Oman Air",
+      "Qantas",
+      "Qatar Airways",
+      "Royal Air Maroc",
+      "Royal Jordanian",
+      "SriLankan Airlines",
+      "Alaska Airlines and Hawaiian Airlines"
+    ],
+    "source_name": "Finnair: Use Avios on award flights with partners",
+    "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-award-flights-with-partners",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "mixed",
+    "how_it_works": "On its own flights Finnair sells Classic award flights at a fixed price by zone, one way, measured from or to Helsinki; the price does not change with the date and seats are guaranteed (at least 8 on long-haul Finnair flights, 2 per premium cabin). When an award has a connection, Avios are charged separately for each flight, except within zone 1 (Nordic and Baltic). Finnair adds a cash surcharge. Partner flights are priced by origin and destination zone in airline-specific tables (not captured in readable text), and British Airways partner awards use distance.",
+    "chart": [
+      {
+        "from": "India (Delhi, Mumbai)",
+        "to": "Helsinki",
+        "cabin": "economy",
+        "miles_one_way": 28000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Doha, Dubai and India: Economy 28,000 Avios, Premium Economy 42,000 Avios, Business 55,000 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "India (Delhi, Mumbai)",
+        "to": "Helsinki",
+        "cabin": "premium economy",
+        "miles_one_way": 42000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Doha, Dubai and India: Economy 28,000 Avios, Premium Economy 42,000 Avios, Business 55,000 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "India (Delhi, Mumbai)",
+        "to": "Helsinki",
+        "cabin": "business",
+        "miles_one_way": 55000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Doha, Dubai and India: Economy 28,000 Avios, Premium Economy 42,000 Avios, Business 55,000 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Doha / Dubai",
+        "cabin": "economy",
+        "miles_one_way": 28000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Doha, Dubai and India: Economy 28,000 Avios, Premium Economy 42,000 Avios, Business 55,000 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Doha / Dubai",
+        "cabin": "premium economy",
+        "miles_one_way": 42000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Doha, Dubai and India: Economy 28,000 Avios, Premium Economy 42,000 Avios, Business 55,000 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Doha / Dubai",
+        "cabin": "business",
+        "miles_one_way": 55000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Doha, Dubai and India: Economy 28,000 Avios, Premium Economy 42,000 Avios, Business 55,000 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Bangkok, Hong Kong, Phuket, Seoul, Shanghai, Guangzhou, Chicago, Dallas, Miami, New York, Seattle, Toronto",
+        "cabin": "economy",
+        "miles_one_way": 30000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Most of Asia and North America: Economy 30,000 Avios, Premium Economy 43,500 Avios, Business 62,500 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Bangkok, Hong Kong, Phuket, Seoul, Shanghai, Guangzhou, Chicago, Dallas, Miami, New York, Seattle, Toronto",
+        "cabin": "premium economy",
+        "miles_one_way": 43500,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Most of Asia and North America: Economy 30,000 Avios, Premium Economy 43,500 Avios, Business 62,500 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Bangkok, Hong Kong, Phuket, Seoul, Shanghai, Guangzhou, Chicago, Dallas, Miami, New York, Seattle, Toronto",
+        "cabin": "business",
+        "miles_one_way": 62500,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Most of Asia and North America: Economy 30,000 Avios, Premium Economy 43,500 Avios, Business 62,500 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Singapore, Tokyo, Osaka, Nagoya, Los Angeles",
+        "cabin": "economy",
+        "miles_one_way": 30000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Japan, Singapore and Los Angeles: Economy 30,000 Avios, Premium Economy 43,500 Avios, Business 62,500 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Singapore, Tokyo, Osaka, Nagoya, Los Angeles",
+        "cabin": "premium economy",
+        "miles_one_way": 43500,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Japan, Singapore and Los Angeles: Economy 30,000 Avios, Premium Economy 43,500 Avios, Business 62,500 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Singapore, Tokyo, Osaka, Nagoya, Los Angeles",
+        "cabin": "business",
+        "miles_one_way": 62500,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Japan, Singapore and Los Angeles: Economy 30,000 Avios, Premium Economy 43,500 Avios, Business 62,500 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "London, Amsterdam, Frankfurt, Zurich, Berlin, Munich, Vienna, Prague, Edinburgh, Manchester",
+        "cabin": "economy",
+        "miles_one_way": 12000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Central Europe: Economy 12,000 Avios, Premium Economy -, Business 18,000 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "London, Amsterdam, Frankfurt, Zurich, Berlin, Munich, Vienna, Prague, Edinburgh, Manchester",
+        "cabin": "business",
+        "miles_one_way": 18000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Central Europe: Economy 12,000 Avios, Premium Economy -, Business 18,000 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Paris, Rome, Madrid, Barcelona, Milan, Lisbon, Dublin, Nice, Venice",
+        "cabin": "economy",
+        "miles_one_way": 13000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Western and Southern Europe: Economy 13,000 Avios, Premium Economy -, Business 20,000 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Paris, Rome, Madrid, Barcelona, Milan, Lisbon, Dublin, Nice, Venice",
+        "cabin": "business",
+        "miles_one_way": 20000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Western and Southern Europe: Economy 13,000 Avios, Premium Economy -, Business 20,000 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Melbourne",
+        "cabin": "economy",
+        "miles_one_way": 60000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Melbourne: Economy 60,000 Avios, Premium Economy 87,000 Avios, Business 125,000 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Melbourne",
+        "cabin": "premium economy",
+        "miles_one_way": 87000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Melbourne: Economy 60,000 Avios, Premium Economy 87,000 Avios, Business 125,000 Avios (one direction, from/to Helsinki)"
+      },
+      {
+        "from": "Helsinki",
+        "to": "Melbourne",
+        "cabin": "business",
+        "miles_one_way": 125000,
+        "level": "classic",
+        "on": "Finnair own flights (AY), Finnair Classic award",
+        "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+        "source_quote": "Melbourne: Economy 60,000 Avios, Premium Economy 87,000 Avios, Business 125,000 Avios (one direction, from/to Helsinki)"
+      }
+    ],
+    "surcharges": "Yes. Finnair adds a surcharge that cannot be paid in Avios: EUR 30 economy, 35 premium economy, 60 business for Doha, Dubai and India; EUR 45/65/100 for most of Asia and North America; EUR 15 in Europe (economy and business).",
+    "confidence": "official",
+    "source_name": "Finnair: Use Avios on Finnair award flights",
+    "source_url": "https://www.finnair.com/en/finnair-plus/collect-and-use-avios/use-avios-on-finnair-award-flights",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "miles_expire": "Avios do not expire if you collect or use Avios at least once every 18 months. Transferring Avios does not count as activity.",
+    "family_pooling": null,
+    "stopovers": null,
+    "change_fees": null,
+    "source_name": "Finnair FAQ: When do my Avios expire?",
+    "source_url": "https://www.finnair.com/en/frequently-asked-questions/finnair-plus/when-do-my-avios-expire--1890658",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [
+    "Delhi to Helsinki costs 28,000 Avios in economy and 55,000 in business, one way, a fixed price whatever the date.",
+    "Helsinki connects on to many European cities at 12,000 to 13,000 Avios in economy, so Delhi to London via Helsinki is priced as two flights (28,000 plus 12,000)."
+  ],
+  "watch_out": [
+    "Finnair now flies only from Delhi in India per Wikipedia, so Mumbai and Bengaluru travellers need another carrier or a positioning flight.",
+    "Connecting awards are charged flight by flight, not as one trip, outside the Nordic and Baltic zone."
+  ],
+  "notes": "Chart is Finnair's published Classic award table; rows from Helsinki list only a sample of cities in each zone (full lists are on the Finnair page). Finnair charges 500 Avios extra per one-way if booked through customer service."
+}

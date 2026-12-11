@@ -1,0 +1,60 @@
+{
+  "slug": "hilton-honors",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Hilton",
+    "country": "United States",
+    "brands": "Waldorf Astoria named in Wikipedia text; full brand list not read",
+    "hotels_count": "7,530 properties (incl. timeshare) in 118 countries and territories at 31 Dec 2023 (Wikipedia; out of date)",
+    "presence": "Wikipedia names a Waldorf Astoria Maldives. Dubai, Southeast Asia and Europe presence is not itemised in the sources read.",
+    "summary": "Hilton is an American hotel company that manages and franchises a broad portfolio of hotels, resorts and timeshare properties. Hilton Honors has about 195 million members according to Wikipedia.",
+    "source_name": "Wikipedia: Hilton Worldwide",
+    "source_url": "https://en.wikipedia.org/wiki/Hilton_Worldwide",
+    "source_date": "2026-12-11"
+  },
+  "in_india": {
+    "hotels_count": "38 open (Hilton Asia-Pacific president, Apr 2026, via web search)",
+    "cities": [],
+    "note": "Other 2026 reports give 94 including pipeline and 60 under construction; Hilton reported a goal of 400 hotels. City list not read.",
+    "confidence": "reported",
+    "source_name": "Web search summary of Business Today and ThePrint",
+    "source_url": "https://www.businesstoday.in/latest/corporate/story/indian-hospitality-is-going-to-go-10-times-what-it-is-today-hilton-apac-president-alan-watts-527070-2026-04-23",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "dynamic",
+    "how_it_works": "Hilton does not publish a chart; points per night vary by hotel and date. Wikipedia reports that in September 2025 Hilton raised redemption costs at luxury and peak-rate hotels. A standard-room reward stay with 100% points gets the fifth night free for all members (reported from Hilton's page), and elite members get it automatically for five consecutive nights.",
+    "chart": [
+      {
+        "category": "Waldorf Astoria Maldives, per night",
+        "points_low": 250000,
+        "points_high": 250000,
+        "level": "example",
+        "note": "Wikipedia: rose from 190,000 to 250,000 points per night after the September 2025 changes; a peak-rate example, not a typical price"
+      }
+    ],
+    "chart_source_url": "https://en.wikipedia.org/wiki/Hilton_Worldwide",
+    "chart_source_quote": "Waldorf Astoria Maldives rising from 190,000 to 250,000 points per night",
+    "fifth_night_rule": "Fifth night free on standard-room reward stays booked with 100% points (reported from Hilton's own rewards page via web search; not read directly)",
+    "points_and_cash": {
+      "exists": null,
+      "note": "not confirmed"
+    },
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own page could not be fetched)",
+    "source_url": "https://www.hilton.com/en/hilton-honors-rewards-program/",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "points_expire": null,
+    "family_pooling": null,
+    "source_name": "not read",
+    "source_url": "https://www.hilton.com/en/hilton-honors-rewards-program/",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [],
+  "watch_out": [
+    "Luxury properties now cost very large point amounts (Waldorf Astoria Maldives at 250,000 per night is the reported peak example)."
+  ],
+  "notes": "hilton.com returned 403 to automated access. Guides quoted 5,000 to 95,000 points for standard rooms before the 2025 changes; not recorded as a current range."
+}

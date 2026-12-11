@@ -1,0 +1,61 @@
+{
+  "slug": "marriott-bonvoy",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Marriott International",
+    "country": "United States",
+    "brands": "30+ brands (Marriott Bonvoy official page); Wikipedia counts over 37 hotel and timeshare brands (2023)",
+    "hotels_count": "10,000+ destinations (Marriott Bonvoy page); 9,000 locations and 1,597,380 rooms in 2023 (Wikipedia)",
+    "presence": "Wikipedia notes the JW Marriott Marquis Dubai among its hotels. Presence in the Maldives and Southeast Asia was not confirmed from the pages read.",
+    "summary": "Marriott is the largest hotel company in the world by rooms. Its Bonvoy programme covers its 30+ brands and lets members pay for nights with points at hotels worldwide.",
+    "source_name": "Marriott Bonvoy: Redeem points",
+    "source_url": "https://www.marriott.com/loyalty/redeem.mi",
+    "source_date": "2026-12-11"
+  },
+  "in_india": {
+    "hotels_count": null,
+    "cities": [],
+    "note": "Marriott's official pages read give no India count. News searches in 2026 describe a large pipeline (for example 50 Series by Marriott hotels open with Fern Hotels, May 2026) but no total. Not recorded as a number.",
+    "source_name": "Web search summaries of 2026 trade news",
+    "source_url": "https://www.hospitalitynet.org/news/4132583/marriott-international-and-the-fern-hotels-resorts-celebrate-75-signings-and-50-openings-for-series-by-marriott-in-india",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "awards": {
+    "pricing": "dynamic",
+    "how_it_works": "Marriott's redeem page says free night awards are redeemable at thousands of properties with varying point values, and that stays start at 12,000 points a night. No chart is published; the points per night vary by hotel and date. Cash plus points and PointSavers (up to 20% off with exclusive rates) are also offered.",
+    "chart": [
+      {
+        "category": "Free night, any participating hotel",
+        "points_low": 12000,
+        "points_high": null,
+        "level": "from"
+      }
+    ],
+    "chart_source_url": "https://www.marriott.com/loyalty/redeem.mi",
+    "chart_source_quote": "Redeem Points for Free Nights. Stays starting at 12,000 points / night",
+    "fifth_night_rule": null,
+    "points_and_cash": {
+      "exists": true,
+      "note": "Cash + Points and PointSavers (up to 20% off) offered at participating hotels"
+    },
+    "confidence": "official",
+    "source_name": "Marriott Bonvoy: Redeem points",
+    "source_url": "https://www.marriott.com/loyalty/redeem.mi",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "points_expire": "The Marriott Bonvoy page says points never expire (it says points that never expire and benefits you will receive forever); the full terms were not read.",
+    "family_pooling": null,
+    "source_name": "Marriott Bonvoy",
+    "source_url": "https://www.marriott.com/loyalty.mi",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [
+    "Free nights start at 12,000 points, published by Marriott itself."
+  ],
+  "watch_out": [
+    "No maximum is published; luxury and peak-night prices are not listed."
+  ],
+  "notes": "A fifth-night-free rule is not recorded: the page read did not state it."
+}

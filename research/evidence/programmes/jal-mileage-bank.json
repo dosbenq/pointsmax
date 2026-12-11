@@ -1,0 +1,52 @@
+{
+  "slug": "jal-mileage-bank",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Japan Airlines",
+    "country": "Japan",
+    "hubs": [
+      "HND",
+      "NRT",
+      "KIX",
+      "ITM"
+    ],
+    "alliance": "oneworld",
+    "summary": "Japan Airlines is one of Japan's two big full-service airlines, with hubs at Tokyo Haneda and Narita and secondary hubs at Osaka. It is a oneworld member. Its JMB programme sells awards on JAL and oneworld partners.",
+    "source_name": "Wikipedia: Japan Airlines",
+    "source_url": "https://en.wikipedia.org/wiki/Japan_Airlines",
+    "source_date": "2026-12-11"
+  },
+  "from_india": {
+    "cities_served": [
+      "DEL",
+      "BLR"
+    ],
+    "note": "Wikipedia lists JAL flights from Delhi and Bengaluru (Mumbai and Kolkata ended). Confirm against the live schedule.",
+    "source_name": "Wikipedia: List of Japan Airlines destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Japan_Airlines_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": null,
+  "awards": {
+    "pricing": "mixed",
+    "how_it_works": "Reported: JAL has its own international award chart for JAL flights (priced by route group and season) and a separate distance-based chart for oneworld partners. Its chart pages (jal.co.jp) refused automated access, so no prices are recorded.",
+    "chart": [],
+    "surcharges": null,
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own award page could not be fetched)",
+    "source_url": "https://www.jal.co.jp/en/jmb/award_renewal/routemiles.html",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "miles_expire": null,
+    "family_pooling": null,
+    "stopovers": null,
+    "change_fees": null,
+    "source_name": "not read",
+    "source_url": "https://www.jal.co.jp/en/jmb/",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [],
+  "watch_out": [],
+  "notes": "A June 2025 AwardWallet report quoted Delhi at 17,500 economy, 25,000 premium economy and 40,000 business on JAL flights; JAL revised its charts in 2026 so this is not recorded as a price. The official chart still needs to be read."
+}

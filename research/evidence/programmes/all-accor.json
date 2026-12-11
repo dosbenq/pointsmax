@@ -1,0 +1,54 @@
+{
+  "slug": "all-accor",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Accor",
+    "country": "France",
+    "brands": "40+ brands from ibis to Raffles, Fairmont and Sofitel (Wikipedia)",
+    "hotels_count": "5,836 locations in 110+ countries, about 881,000 rooms at end 2025 (Wikipedia)",
+    "presence": "Wikipedia notes a Raffles in Bali and Accor in Singapore since 1981; Dubai, Maldives and Europe presence not itemised in the sources read. In India, Accor and InterGlobe (IndiGo's parent) are building a joint platform.",
+    "summary": "Accor is a French group and the largest hotel company in Europe. It covers economy ibis hotels through to luxury Raffles and Fairmont. ALL is its loyalty programme.",
+    "source_name": "Wikipedia: Accor",
+    "source_url": "https://en.wikipedia.org/wiki/Accor",
+    "source_date": "2026-12-11"
+  },
+  "in_india": {
+    "hotels_count": "about 75 open (CoStar via web search, Aug 2026)",
+    "cities": [],
+    "note": "Wikipedia says Accor and InterGlobe agreed to grow from 70 to 300 hotels in India by 2030. Cities not read.",
+    "confidence": "reported",
+    "source_name": "Web search summary of CoStar and Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Accor",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "fixed_value",
+    "how_it_works": "Accor sells nights by value, not by category: the terms state a fixed rate of 2,000 reward points for EUR 40, applied against the booking total (tax included), so cost depends on the room price. Redemptions can start at 1,000 points and go up in 2,000-point steps (reported).",
+    "chart": [],
+    "chart_source_url": "https://all.accor.com/a/en/offers/meapac/save-with-reward-points.html",
+    "chart_source_quote": "the total amount (tax included) of your booking must be equal to or greater than the value of the points used (e.g., 2,000 points = EUR 40)",
+    "fifth_night_rule": null,
+    "points_and_cash": {
+      "exists": true,
+      "note": "Points are used as a discount against the paid room rate"
+    },
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own page could not be fetched)",
+    "source_url": "https://all.accor.com/a/en/offers/meapac/save-with-reward-points.html",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "points_expire": null,
+    "family_pooling": null,
+    "source_name": "not read",
+    "source_url": "https://all.accor.com/loyalty-program/index.en.shtml",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [
+    "One fixed rate (2,000 points = EUR 40) works out the same in a EUR 100 room or a EUR 400 room."
+  ],
+  "watch_out": [
+    "all.accor.com refused automated access, so the points rate and rules come from a search summary of the programme terms."
+  ],
+  "notes": "Search summaries disagreed or were silent on expiry; no expiry rule recorded."
+}

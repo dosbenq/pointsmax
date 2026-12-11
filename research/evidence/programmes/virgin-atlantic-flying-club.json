@@ -1,0 +1,68 @@
+{
+  "slug": "virgin-atlantic-flying-club",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Virgin Atlantic",
+    "country": "United Kingdom",
+    "hubs": [
+      "LHR",
+      "MAN"
+    ],
+    "alliance": "SkyTeam",
+    "summary": "Virgin Atlantic is a British long-haul airline based at London Heathrow, with a second base at Manchester. It joined SkyTeam in March 2023. Its Flying Club programme sells reward seats on its own flights and on SkyTeam partners.",
+    "source_name": "Wikipedia: Virgin Atlantic",
+    "source_url": "https://en.wikipedia.org/wiki/Virgin_Atlantic",
+    "source_date": "2026-12-11"
+  },
+  "from_india": {
+    "cities_served": [
+      "DEL",
+      "BOM",
+      "BLR"
+    ],
+    "note": "Wikipedia lists Delhi, Mumbai and Bengaluru; confirm Bengaluru, which is listed with a news reference about a new launch, against the live schedule.",
+    "source_name": "Wikipedia: List of Virgin Atlantic destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Virgin_Atlantic_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": null,
+  "awards": {
+    "pricing": "dynamic",
+    "how_it_works": "Virgin Atlantic says a reward seat is a seat bought with Virgin Points plus cash for taxes, fees and carrier charges, and that the price changes with demand, like a normal fare. If a seat can be bought for cash in a cabin, it can be booked with points. A lowest tier called Saver reward seats exists. No fixed chart is published, so no India prices are recorded.",
+    "chart": [
+      {
+        "from": "London",
+        "to": "New York (JFK)",
+        "cabin": "economy",
+        "miles_one_way": 6000,
+        "level": "from",
+        "on": "Virgin Atlantic own flights (Saver reward seat, one way)",
+        "source_url": "https://www.virginatlantic.com/en-IN/flying-club/spend-points/reward-seats",
+        "source_quote": "Saver reward seats: These are our lowest priced reward seats starting from only 6,000 points and GBP 243.49 in taxes, fees and charges one-way (based on one Economy seat travelling LHR-JFK)",
+        "route_note": "Not an India route; it is the only minimum Virgin publishes on this page."
+      }
+    ],
+    "surcharges": "Yes. Taxes, fees and carrier charges are paid in cash on top of points, shown at booking (the page example is GBP 243.49 on London to New York).",
+    "confidence": "official",
+    "source_name": "Virgin Atlantic: Reward seats",
+    "source_url": "https://www.virginatlantic.com/en-IN/flying-club/spend-points/reward-seats",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "miles_expire": null,
+    "family_pooling": null,
+    "stopovers": null,
+    "change_fees": null,
+    "source_name": "not read",
+    "source_url": "https://www.virginatlantic.com/en-IN/flying-club/spend-points/reward-seats",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [
+    "Reward seats are priced like fares, so quiet flights can cost fewer points; the Saver level starts at 6,000 points on the published example."
+  ],
+  "watch_out": [
+    "No fixed chart: the points for Delhi or Mumbai to London can only be read from a live search.",
+    "Cash taxes and carrier charges on a reward seat can be a large part of the cost (GBP 243.49 on the published economy example)."
+  ],
+  "notes": "Terms and conditions page rendered empty, so expiry, pooling and change rules are null. A search summary said Virgin quotes published points per round trip with one-way as half; that was not seen on the official page, so it is not recorded."
+}

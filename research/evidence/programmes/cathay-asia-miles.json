@@ -1,0 +1,54 @@
+{
+  "slug": "cathay-asia-miles",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Cathay Pacific",
+    "country": "Hong Kong",
+    "hubs": [
+      "HKG"
+    ],
+    "alliance": "oneworld",
+    "summary": "Cathay Pacific is the flag carrier of Hong Kong, based at Hong Kong International Airport, and a oneworld member. It serves more than 190 destinations including through codeshares. Its Asia Miles programme sells awards on Cathay and oneworld partners.",
+    "source_name": "Wikipedia: Cathay Pacific",
+    "source_url": "https://en.wikipedia.org/wiki/Cathay_Pacific",
+    "source_date": "2026-12-11"
+  },
+  "from_india": {
+    "cities_served": [
+      "BLR",
+      "MAA",
+      "DEL",
+      "HYD",
+      "BOM"
+    ],
+    "note": "Wikipedia lists Cathay Pacific flights from Bengaluru, Chennai, Delhi, Hyderabad and Mumbai (Kolkata ended). Confirm against the live schedule.",
+    "source_name": "Wikipedia: List of Cathay Pacific destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Cathay_Pacific_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": null,
+  "awards": {
+    "pricing": "distance_chart",
+    "how_it_works": "Reported by search summaries: Cathay no longer shows a full chart on its website; miles are shown in the award search, priced by itinerary distance, cabin and operating carrier, one way. Cathay changed its own award rates in May 2026 and was reported to cut its partner chart from January 2027. Cathay's pages returned a gateway error to automated access, so no prices are recorded.",
+    "chart": [],
+    "surcharges": null,
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own award page could not be fetched)",
+    "source_url": "https://www.cathaypacific.com/cx/en_IN/book-a-trip/redeem-flights/redeem-flight-awards.html",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "miles_expire": null,
+    "family_pooling": null,
+    "stopovers": null,
+    "change_fees": null,
+    "source_name": "not read",
+    "source_url": "https://www.cathaypacific.com/cx/en_IN/membership/asia-miles.html",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [],
+  "watch_out": [
+    "Award prices change often (May 2026 revision, another reported from January 2027)."
+  ],
+  "notes": "Search results had no India-origin prices. Not used: third-party figures from Hong Kong."
+}

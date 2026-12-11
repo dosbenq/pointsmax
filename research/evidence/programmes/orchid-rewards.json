@@ -1,0 +1,44 @@
+{
+  "slug": "orchid-rewards",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "The Orchid Hotels",
+    "country": "India",
+    "brands": null,
+    "hotels_count": null,
+    "presence": "Indian hotel company; its programme pages list destinations such as heritage and Lotus resorts (reported). Presence abroad not found.",
+    "summary": "The Orchid Hotels is an Indian hotel company. Its programme is Orchid Rewards, whose points are called Petals.",
+    "source_name": "Orchid Rewards site (via web search listing)",
+    "source_url": "https://www.orchidhotel.com/orchidrewards",
+    "source_date": "2026-12-11"
+  },
+  "in_india": null,
+  "awards": {
+    "pricing": null,
+    "how_it_works": "Reported: members earn Petals on stays, dining and events and use them for stays, upgrades or dining; Petals remain valid for 3 years. One Orchid blog says points tiers and redeemable gifts are future enhancements, so the redemption rules are unclear. No prices recorded.",
+    "chart": [],
+    "chart_source_url": "https://www.orchidhotel.com/orchidrewards",
+    "chart_source_quote": null,
+    "fifth_night_rule": null,
+    "points_and_cash": {
+      "exists": null,
+      "note": "not confirmed"
+    },
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own page could not be fetched)",
+    "source_url": "https://www.orchidhotel.com/orchidrewards",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "points_expire": "Petals valid for 3 years (reported from the Orchid Rewards site via search; not read directly)",
+    "family_pooling": null,
+    "source_name": "Web search summary (the programme's own page could not be fetched)",
+    "source_url": "https://www.orchidhotel.com/orchidrewards",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [],
+  "watch_out": [
+    "Whether points can actually be redeemed for stays today is unclear."
+  ],
+  "notes": "orchidhotel.com is not on the allowed host list for this container."
+}

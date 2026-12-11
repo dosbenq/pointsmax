@@ -1,0 +1,44 @@
+{
+  "slug": "jumeirah-one",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Jumeirah",
+    "country": "United Arab Emirates",
+    "brands": "Jumeirah Hotels & Resorts, Jumeirah Living (residences) (from search results)",
+    "hotels_count": null,
+    "presence": "Home is Dubai. Jumeirah offer pages show a Jumeirah Maldives Olhahali Island and a Jumeirah Carlton Tower in London (reported).",
+    "summary": "Jumeirah is a Dubai-based luxury hotel group. Jumeirah One is its loyalty programme.",
+    "source_name": "Web search results listing jumeirah.com offer pages",
+    "source_url": "https://www.jumeirah.com/en/loyalty/help-and-support/terms-and-conditions",
+    "source_date": "2026-12-11"
+  },
+  "in_india": null,
+  "awards": {
+    "pricing": "value_based",
+    "how_it_works": "Reported by search summaries: points are exchanged for stays at a value set by the offer or by the hotel and date rather than a category chart. Offers describe up to 30% savings when redeeming points for a stay. A free fifth redemption night is reported for higher tiers. jumeirah.com is not reachable from this environment.",
+    "chart": [],
+    "chart_source_url": "https://www.jumeirah.com/en/loyalty/help-and-support/terms-and-conditions",
+    "chart_source_quote": null,
+    "fifth_night_rule": "Complimentary 5th redemption night for higher tiers (reported, tier not read)",
+    "points_and_cash": {
+      "exists": null,
+      "note": "not confirmed"
+    },
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own page could not be fetched)",
+    "source_url": "https://www.jumeirah.com/en/loyalty/help-and-support/terms-and-conditions",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "points_expire": null,
+    "family_pooling": null,
+    "source_name": "not read",
+    "source_url": "https://www.jumeirah.com/en/loyalty/help-and-support/terms-and-conditions",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [],
+  "watch_out": [
+    "Almost nothing here was read from Jumeirah."
+  ],
+  "notes": "A 2021 blog quoted a London stay as about 30,604 points (1.6p a point); dated and not used."
+}

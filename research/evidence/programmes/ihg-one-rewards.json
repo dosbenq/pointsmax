@@ -1,0 +1,52 @@
+{
+  "slug": "ihg-one-rewards",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "IHG Hotels & Resorts",
+    "country": "United Kingdom",
+    "brands": null,
+    "hotels_count": "more than 6,800 hotels (September 2025, Wikipedia)",
+    "presence": "Regional offices in Atlanta, Singapore and Shanghai (Wikipedia). Dubai, Maldives, Southeast Asia and Europe presence not itemised.",
+    "summary": "IHG is a British multinational hotel group listed in London and New York. It sells, franchises and leases hotels mostly under an asset-light model.",
+    "source_name": "Wikipedia: IHG Hotels & Resorts",
+    "source_url": "https://en.wikipedia.org/wiki/IHG_Hotels_&_Resorts",
+    "source_date": "2026-12-11"
+  },
+  "in_india": {
+    "hotels_count": "more than 50 open and about 80 in development (IHG release, January 2026, via web search)",
+    "cities": [],
+    "note": "IHG targets over 400 open and development hotels in India within five years. Cities not read.",
+    "confidence": "reported",
+    "source_name": "Web search summary of IHG release 16 Jan 2026",
+    "source_url": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-to-scale-india-presence-to-over-400-open-and-in-development-hotels-within-five-years",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "dynamic",
+    "how_it_works": "Reported by search summaries: IHG publishes no award chart; points per night vary by hotel and date. Press guides put typical ranges from 10,000 points up, with luxury hotels higher. A fourth-night-free benefit applies to IHG credit-card holders in the sources seen, not to all members. ihg.com refused automated access.",
+    "chart": [],
+    "chart_source_url": null,
+    "chart_source_quote": null,
+    "fifth_night_rule": null,
+    "points_and_cash": {
+      "exists": null,
+      "note": "not confirmed"
+    },
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own page could not be fetched)",
+    "source_url": "https://www.ihg.com/rewardsclub/us/en/redeem-points/hotel-stays",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "points_expire": null,
+    "family_pooling": null,
+    "source_name": "not read",
+    "source_url": "https://www.ihg.com/rewardsclub/us/en/redeem-points/hotel-stays",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [],
+  "watch_out": [
+    "Points per night could not be read from IHG."
+  ],
+  "notes": "Search summaries gave conflicting top-of-range numbers (70,000 vs 100,000); neither is recorded."
+}

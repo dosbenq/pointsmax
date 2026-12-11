@@ -1,0 +1,60 @@
+{
+  "slug": "saudia-alfursan",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Saudia",
+    "country": "Saudi Arabia",
+    "hubs": [
+      "JED",
+      "RUH",
+      "MED",
+      "DMM"
+    ],
+    "alliance": "SkyTeam",
+    "summary": "Saudia is the flag carrier of Saudi Arabia, based in Jeddah with a hub in Riyadh and secondary hubs at Medina and Dammam. It joined SkyTeam in May 2012, the first Middle Eastern airline to do so.",
+    "source_name": "Wikipedia: Saudia",
+    "source_url": "https://en.wikipedia.org/wiki/Saudia",
+    "source_date": "2026-12-11"
+  },
+  "from_india": {
+    "cities_served": [
+      "BLR",
+      "MAA",
+      "DEL",
+      "HYD",
+      "COK",
+      "CCJ",
+      "LKO",
+      "BOM",
+      "AMD",
+      "CCU"
+    ],
+    "note": "Wikipedia lists eleven Indian entries for Saudia: Ahmedabad and Kolkata are marked seasonal, Thiruvananthapuram ended. Confirm against the live schedule.",
+    "source_name": "Wikipedia: List of Saudia destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Saudia_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": null,
+  "awards": {
+    "pricing": "fixed_chart",
+    "how_it_works": "Reported by search summaries: AlFursan uses a zone-based chart for Saudia flights with separate Reward and Reward+ tickets. The airline's own chart page loaded without values and www.saudia.com is not reachable from this environment, so no prices are recorded.",
+    "chart": [],
+    "surcharges": null,
+    "confidence": "reported",
+    "source_name": "Web search summary (the programme's own award page could not be fetched)",
+    "source_url": "https://www.saudia.com/alfursan",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "miles_expire": null,
+    "family_pooling": null,
+    "stopovers": null,
+    "change_fees": null,
+    "source_name": "not read",
+    "source_url": "https://www.saudia.com/alfursan",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [],
+  "watch_out": [],
+  "notes": "saudia.com is not on the allowed host list for this container. Third-party US-India figures conflicted and were not used."
+}

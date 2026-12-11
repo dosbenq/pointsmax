@@ -1,0 +1,64 @@
+{
+  "slug": "qatar-privilege-club",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Qatar Airways",
+    "country": "Qatar",
+    "hubs": [
+      "DOH"
+    ],
+    "alliance": "oneworld",
+    "summary": "Qatar Airways is the flag carrier of Qatar, state-owned and based at Hamad International Airport in Doha. It joined oneworld in October 2013 and links India to Europe, Africa and the Americas through Doha.",
+    "source_name": "Wikipedia: Qatar Airways",
+    "source_url": "https://en.wikipedia.org/wiki/Qatar_Airways",
+    "source_date": "2026-12-11"
+  },
+  "from_india": {
+    "cities_served": [
+      "AMD",
+      "ATQ",
+      "BLR",
+      "MAA",
+      "DEL",
+      "GOX",
+      "HYD",
+      "COK",
+      "CCU",
+      "CCJ",
+      "BOM",
+      "NAG",
+      "TRV"
+    ],
+    "note": "Wikipedia states Qatar Airways flies to 13 destinations in India and its destinations list shows the cities here. Confirm the live schedule.",
+    "source_name": "Wikipedia: Qatar Airways; List of Qatar Airways destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Qatar_Airways_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": null,
+  "awards": {
+    "pricing": null,
+    "how_it_works": "Not established. Search summaries disagreed on whether Qatar Airways uses a distance chart or route-specific pricing with peak and off-peak periods, and its own pages (fly with Avios, award calculator) blocked automated access. Qatar pays in Avios. No prices are recorded.",
+    "chart": [],
+    "surcharges": null,
+    "confidence": "unverified",
+    "source_name": "Web search summary (the programme's own award page could not be fetched)",
+    "source_url": "https://www.qatarairways.com/en/Privilege-Club/fly-with-avios.html",
+    "source_date": "2026-12-11"
+  },
+  "rules": {
+    "miles_expire": null,
+    "family_pooling": null,
+    "stopovers": null,
+    "change_fees": null,
+    "source_name": "not read",
+    "source_url": "https://www.qatarairways.com/en/Privilege-Club.html",
+    "source_date": "2026-12-11"
+  },
+  "good_for": [
+    "Qatar Airways flies from 13 Indian cities per Wikipedia, so its awards are reachable from almost anywhere in India (price unknown until the official calculator is read)."
+  ],
+  "watch_out": [
+    "Pricing model is unverified."
+  ],
+  "notes": "qatarairways.com returned 403 to curl and Playwright. Do not use the third-party Delhi figures seen in search (15,000 vs 27,500 economy) which disagree with each other."
+}
