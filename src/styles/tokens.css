@@ -1,52 +1,114 @@
 /*
- * PointsMax design tokens. One light Paper surface: warm paper, ink text,
- * terracotta as the only accent, hairline rules. Documented in
- * docs/FOUNDATION.md. Colours are stored as "R G B" so Tailwind and CSS can
- * add alpha: rgb(var(--pm-fg) / 0.5).
+ * PointsMax design tokens (identity v4). Crisp and light: a chalk canvas,
+ * white surfaces for the things you use, near-black ink with a green cast,
+ * one brand colour (jade) and its tints, a few semantic colours. Every text
+ * pair is 4.5 : 1 or better. Documented in docs/DESIGN.md.
+ *
+ * Colours are stored as "R G B" so Tailwind and CSS can add alpha:
+ * rgb(var(--pm-fg) / 0.5). The names from v3 (--pm-bg, --pm-fg-soft,
+ * --pm-accent, ...) are kept and now carry the new values.
  */
 
 :root {
   /* ---- Palette ---- */
-  --pm-c-paper: 247 242 234;        /* #F7F2EA */
-  --pm-c-ink: 30 26 22;             /* #1E1A16 */
-  --pm-c-chalk: 244 236 224;        /* text on ink (tooltips, toasts) */
+  --pm-c-paper: 246 246 242;        /* #F6F6F2 chalk: the canvas */
+  --pm-c-white: 255 255 255;
+  --pm-c-ink: 18 25 21;             /* #121915 */
+  --pm-c-chalk: 246 246 242;        /* text on ink (tooltips, toasts) */
 
-  --pm-bg: var(--pm-c-paper);
-  --pm-raised: 252 250 246;         /* #FCFAF6: inputs, the picker */
-  --pm-fg: var(--pm-c-ink);
-  --pm-fg-soft: 70 63 55;           /* #463F37 */
-  --pm-fg-muted: 107 98 86;         /* #6B6256: 5.6:1 on paper */
-  --pm-rule: 221 211 196;           /* hairlines */
-  --pm-rule-strong: 189 175 154;    /* input borders: 3:1 against paper is not required for borders, but kept visible */
-  --pm-accent: 161 63 29;           /* #A13F1D terracotta: 6.1:1 on paper */
-  --pm-accent-strong: 128 48 26;    /* #80301A */
-  --pm-accent-soft: 243 226 214;    /* #F3E2D6 */
-  --pm-focus: var(--pm-accent);
+  /* Surfaces */
+  --pm-bg: var(--pm-c-paper);       /* the page */
+  --pm-raised: var(--pm-c-white);   /* panels, tiles, fields, tables, the picker */
+  --pm-sunken: 237 238 232;         /* #EDEEE8: wells behind card images, table heads, idle chips */
+  --pm-overlay: 18 25 21;           /* scrims, with alpha */
 
-  /* ---- Type ---- */
-  --pm-font-display: var(--font-g-display), Georgia, serif;
-  --pm-font-text: var(--font-g-text), system-ui, sans-serif;
-  --pm-t-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
-  --pm-t-h2: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  /* Ink */
+  --pm-fg: var(--pm-c-ink);         /* 16.5 : 1 on chalk */
+  --pm-fg-soft: 59 69 64;           /* #3B4540  9.2 : 1 */
+  --pm-fg-muted: 93 104 98;         /* #5D6862  5.3 : 1 on chalk, 5.0 on sunken */
+
+  /* Lines */
+  --pm-rule: 225 227 221;           /* #E1E3DD hairlines */
+  --pm-rule-strong: 197 202 195;    /* #C5CAC3 panel and button outlines */
+  --pm-field: 140 149 143;          /* #8C958F field borders: 3 : 1 on white */
+
+  /* Brand: jade, and its tints */
+  --pm-brand: 10 106 78;            /* #0A6A4E  6.1 : 1 on chalk; white on it 6.6 : 1 */
+  --pm-brand-strong: 7 81 59;       /* #07513B hover, pressed; 8.6 : 1 */
+  --pm-brand-bright: 18 138 100;    /* #128A64 the mark at large sizes, focus glow (not for text) */
+  --pm-brand-soft: 226 241 234;     /* #E2F1EA selected rows, held state */
+  --pm-brand-wash: 240 247 243;     /* #F0F7F3 the lightest tint */
+  --pm-brand-mint: 111 221 175;     /* #6FDDAF the point on dark */
+
+  /* v3 names, kept so every page and the other lanes inherit the look */
+  --pm-accent: var(--pm-brand);
+  --pm-accent-strong: var(--pm-brand-strong);
+  --pm-accent-soft: var(--pm-brand-soft);
+  --pm-focus: var(--pm-brand);
+
+  /* Semantic */
+  --pm-warn: 131 80 0;              /* #835000 Reported, changes ahead: 6.2 : 1 */
+  --pm-warn-soft: 251 240 217;      /* #FBF0D9 */
+  --pm-danger: 180 35 24;           /* #B42318 errors: 6.1 : 1 */
+  --pm-danger-soft: 253 236 234;
+  --pm-ok: var(--pm-brand);
+
+  /* ---- Type: one family, Instrument Sans ---- */
+  --font-g-display: var(--font-g-text);
+  --pm-font-text: var(--font-g-text), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --pm-font-display: var(--pm-font-text);
+  /* Scale (rem at 16 px): display 36-60, h1 30-44, h2 22-28, h3 18, lead 17-19, body 16, small 14, meta 13, label 12 */
+  --pm-t-display: clamp(2.25rem, 1.55rem + 2.9vw, 3.75rem);
+  --pm-t-h1: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
+  --pm-t-h2: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --pm-t-h3: 1.125rem;
   --pm-t-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --pm-t-body: 1rem;
+  --pm-t-small: 0.875rem;
+  --pm-t-meta: 0.8125rem;
+  --pm-t-label: 0.75rem;
+  /* Figures: the miles a row arrives at */
+  --pm-t-figure: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
 
-  /* ---- Space ---- */
+  /* ---- Space: a 4 px grid ---- */
+  --pm-s-1: 0.25rem;
+  --pm-s-2: 0.5rem;
+  --pm-s-3: 0.75rem;
+  --pm-s-4: 1rem;
+  --pm-s-5: 1.5rem;
+  --pm-s-6: 2rem;
+  --pm-s-7: 3rem;
+  --pm-s-8: 4rem;
+  --pm-section: clamp(2.5rem, 1.8rem + 2.8vw, 4rem);
   --pm-gutter: clamp(1.25rem, 0.8rem + 2vw, 3rem);
   --pm-max: 72rem;
   --pm-measure: 40rem;
+  --pm-header-h: 4rem;
 
   /* ---- Shape ---- */
-  --pm-r-sm: 8px;
-  --pm-r-md: 12px;
-  --pm-r-pill: 999px;
+  --pm-r-xs: 6px;                   /* status marks, small tags */
+  --pm-r-sm: 10px;                  /* buttons' focus, fields, rows */
+  --pm-r-md: 14px;                  /* panels, tables, notices, wells */
+  --pm-r-lg: 20px;                  /* the picker, big panels */
+  --pm-r-pill: 999px;               /* buttons and chips */
   /* An ID-1 card: 85.6 x 53.98 mm with 3.18 mm corners. */
   --pm-r-card: 3.7% / 5.9%;
-  --pm-shadow: 0 1px 2px rgb(40 25 12 / 0.1), 0 12px 24px -12px rgb(40 25 12 / 0.32);
 
-  /* ---- Motion ---- */
+  /* ---- Elevation: hairline first; shadows only for things that lift or float ---- */
+  --pm-e-0: 0 0 0 1px rgb(var(--pm-rule));
+  --pm-e-1: 0 1px 2px rgb(18 25 21 / 0.06), 0 0 0 1px rgb(var(--pm-rule));
+  --pm-e-card: 0 1px 2px rgb(18 25 21 / 0.14), 0 6px 14px -8px rgb(18 25 21 / 0.28);
+  --pm-e-lift: 0 2px 4px rgb(18 25 21 / 0.1), 0 18px 32px -14px rgb(18 25 21 / 0.38);
+  --pm-e-float: 0 1px 2px rgb(18 25 21 / 0.08), 0 24px 56px -20px rgb(18 25 21 / 0.4);
+  --pm-shadow: var(--pm-e-lift);
+
+  /* ---- Motion: functional only ---- */
   --pm-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --pm-dur-ui: 150ms;
-  --pm-dur-card: 350ms;
+  --pm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --pm-dur-ui: 150ms;               /* colour, borders */
+  --pm-dur-lift: 260ms;             /* a card growing under the pointer */
+  --pm-dur-card: 350ms;             /* a card travelling from a list to its page */
+  --pm-dur-figure: 320ms;           /* a figure settling after it changes */
 
   /* ---- Focus ---- */
   --pm-focus-width: 2px;

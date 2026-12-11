@@ -44,14 +44,16 @@ export const Picker = forwardRef<PickerHandle, { held: string[]; onPick: (slug: 
           <div className="wl-picker__head">
             <h2 id="wl-picker-title" className="pm-h2">Add a card</h2>
             <button type="button" className="wl-picker__close" onClick={close} aria-label="Close">×</button>
+            <div className="wl-picker__search">
+              <label htmlFor="wl-picker-q" className="pm-fieldlabel pm-sr">Search cards</label>
+              <input id="wl-picker-q" type="search" className="pm-input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by card, bank or points name" autoComplete="off" autoFocus />
+            </div>
           </div>
-          <label htmlFor="wl-picker-q" className="pm-fieldlabel">Search cards</label>
-          <input id="wl-picker-q" type="search" className="pm-input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Card, bank or points name" autoComplete="off" autoFocus />
           <div className="wl-picker__list">
             {groups.length === 0 ? <p className="pm-muted">No card matches “{q}”.</p> : null}
             {groups.map(({ bank, cards }) => (
               <section key={bank.slug} aria-labelledby={`wl-pb-${bank.slug}`}>
-                <h3 id={`wl-pb-${bank.slug}`} className="wl-picker__bank">{bank.name}</h3>
+                <h3 id={`wl-pb-${bank.slug}`} className="wl-picker__bank pm-eyebrow">{bank.name}</h3>
                 <ul className="wl-picker__grid">
                   {cards.map((c) => {
                     const isHeld = held.includes(c.slug)
@@ -66,7 +68,7 @@ export const Picker = forwardRef<PickerHandle, { held: string[]; onPick: (slug: 
                             close()
                           }}
                         >
-                          <CardPic card={c} />
+                          <span className="pm-well"><CardPic card={c} /></span>
                           <span className="wl-pick__name">{c.name}</span>
                           {isHeld ? <span className="wl-pick__note">In your wallet</span> : null}
                         </button>

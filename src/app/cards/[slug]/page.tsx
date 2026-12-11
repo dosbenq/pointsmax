@@ -44,7 +44,7 @@ export default async function CardPage({ params }: Props) {
     <SiteShell current="/cards">
       <div className="pm-page">
         <div className="cp-head">
-          <div className="cp-head__pic">
+          <div className="cp-head__pic pm-well">
             <CardPic card={card} priority style={vtStyle('card', slug)} />
           </div>
           <div>

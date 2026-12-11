@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['var(--font-g-display)', 'Georgia', 'serif'],
+        display: ['var(--font-g-text)', 'system-ui', 'sans-serif'],
         text: ['var(--font-g-text)', 'system-ui', 'sans-serif'],
       },
       maxWidth: { page: 'var(--pm-max)', measure: 'var(--pm-measure)' },

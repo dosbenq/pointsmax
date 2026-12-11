@@ -50,7 +50,7 @@ function Row({ r, when, today }: { r: ProgrammeReach; when: When; today: string 
         <span className="wl-row__fig">
           {numbered ? (
             <>
-              <span className="wl-row__num pm-num">{formatNumber(miles)}</span>
+              <span key={miles} className="wl-row__num pm-num pm-settle">{formatNumber(miles)}</span>
               <span className="wl-row__unit">{unitWord(p.kind, miles)}</span>
             </>
           ) : null}

@@ -47,7 +47,7 @@ export default function ProgrammesIndexPage() {
             return (
               <section key={g.id} aria-labelledby={`pi-${g.id}`} className="pi-group">
                 <h2 id={`pi-${g.id}`} className="pi-group__title">{g.title}</h2>
-                <ul>
+                <ul className="pi-list">
                   {list.map((p) => {
                     const n = cardsReaching(data, p.slug).cards.length
                     return (

@@ -98,25 +98,30 @@ addCardWithUndo(slug, name)                      // from any page: applies at on
   per-bank CSS. `useHydrated()` and `useToday()` (`src/lib/hooks/`) for browser-only
   values; `useSearch()` / `replaceSearch()` for the query string.
 
-## 4. Design tokens (`src/styles/tokens.css`, `base.css`)
+## 4. Design tokens (`src/styles/tokens.css`, `base.css`; the system is `docs/DESIGN.md`)
 
-- One Paper surface: `--pm-bg` (paper), `--pm-raised` (inputs, the picker), `--pm-fg`,
-  `--pm-fg-soft`, `--pm-fg-muted`, `--pm-rule`, `--pm-rule-strong`, `--pm-accent`
-  (terracotta, 6.1 : 1 on paper), `--pm-accent-strong`, `--pm-accent-soft`. Colours are
+- Chalk canvas `--pm-bg`, white `--pm-raised` (panels, fields, tables), `--pm-sunken`
+  (wells, table heads), ink `--pm-fg`, `--pm-fg-soft`, `--pm-fg-muted`, `--pm-rule`,
+  `--pm-rule-strong`, `--pm-field`; jade `--pm-brand` (also `--pm-accent`, 6.1 : 1 on
+  chalk) with `-strong`, `-soft`, `-wash`, `-mint`; `--pm-warn`, `--pm-danger`. Colours are
   "R G B" triplets: `rgb(var(--pm-fg) / 0.5)`. Tailwind exposes `bg`, `fg`, `rule`,
   `accent` for layout utilities.
-- Type: Fraunces (`--pm-font-display`) for `pm-display` and `pm-h2`, Inter for text,
-  `pm-lead`, `pm-num` (lining tabular figures).
-- Shared patterns in `base.css`: `pm-page`, `pm-pagehead`, `pm-btn` (solid),
-  `pm-btn--quiet`, `pm-btn--sm`, `pm-textbtn`, `pm-input`, `pm-fieldlabel`, `pm-chips`,
-  `pm-cardpic` and `pm-grow` (a card picture grows to 1.04 with a soft shadow on hover
-  and focus, 150 ms, not under reduced motion), `pm-table` (stacks into labelled rows
-  under 48rem, using `data-label` on each cell), `pm-add`, the toast, `pm-status`, and
-  `pm-prose` for the footer pages.
-- Motion: `--pm-dur-ui` 150 ms, `--pm-dur-card` 350 ms, `--pm-ease`. Reduced motion makes
-  every transition instant. Full page loads cross-fade; a card picture named with
-  `vtStyle('card', slug)` travels from the cards index to its page.
-- Focus: 2 px ring in terracotta, never removed.
+- Type: Instrument Sans for everything (`brandFont` in `components/guide/fonts.ts`),
+  tabular figures on the whole page; `pm-display`, `pm-h1`, `pm-h2`, `pm-h3`, `pm-lead`,
+  `pm-eyebrow`, `pm-num`, `pm-fig`.
+- Shared patterns in `base.css`: `pm-page`, `pm-pagehead`, `pm-panel`, `pm-btn` (jade),
+  `pm-btn--quiet`, `pm-btn--sm`, `pm-btn--ink`, `pm-textbtn`, `pm-link`, `pm-input`,
+  `pm-fieldlabel`, `pm-chips` and `pm-chip`, `pm-tag`, `pm-notice`, `pm-ratio`, `pm-well`,
+  `pm-cardpic` and `pm-grow` (a card grows to 1.04 and lifts 3 px on hover and focus,
+  not under reduced motion), `pm-table` (a white panel; stacks into labelled rows under
+  48rem, using `data-label` on each cell), `pm-add`, the toast, `pm-status`, `pm-settle`,
+  and `pm-prose` for the footer pages.
+- Motion: `--pm-dur-ui` 150 ms, `--pm-dur-lift` 260 ms, `--pm-dur-card` 350 ms,
+  `--pm-dur-figure` 320 ms, `--pm-ease`. Reduced motion makes every transition instant.
+  Full page loads cross-fade; a card picture named with `vtStyle('card', slug)` travels
+  from the cards index to its page.
+- Focus: 2 px jade ring, never removed.
+- Logo: `components/shell/Logo.tsx`, files in `public/brand/`.
 
 ## 5. Primitives (`src/components/ui/`)
 

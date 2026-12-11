@@ -27,7 +27,7 @@ function ChangeNotice({ cards, today, chosen, onChoose }: { cards: string[]; tod
   const first = ahead[0]
   const selected = chosen === 'today' || chosen <= today || !ahead.some((a) => a.date === chosen) ? 'today' : chosen
   return (
-    <div className="wl-change">
+    <div className="wl-change pm-notice pm-notice--warn">
       <p>
         {names(first.cards)} rates change on <time dateTime={first.date}>{formatDate(first.date)}</time>, {daysText(daysBetween(today, first.date))}.
       </p>
@@ -102,11 +102,11 @@ export function WalletHome() {
   const hydratedAttr = hydrated ? { 'data-hydrated': '' } : {}
 
   return (
-    <>
-      <section aria-labelledby="wl-cards-h" className="wl-section">
+    <div className="wl-board" data-split={view.cards.length > 0 ? '' : undefined}>
+      <section aria-labelledby="wl-cards-h" className="wl-section wl-wallet">
         <h2 id="wl-cards-h" className="pm-h2">{readOnly ? 'Their cards' : 'Your cards'}</h2>
         {shared ? (
-          <div className="wl-banner" role="note">
+          <div className="wl-banner pm-notice" role="note">
             <p>
               This is a wallet someone shared with you.
               {state.cards.length ? ` Making it yours replaces the ${formatNumber(state.cards.length)} ${state.cards.length === 1 ? 'card' : 'cards'} in your wallet.` : ''}
@@ -127,7 +127,7 @@ export function WalletHome() {
                 return (
                   <li key={slug} data-extra={i >= 6 ? '' : undefined}>
                     <button type="button" className="wl-start__card pm-grow" onClick={() => add(slug)}>
-                      <CardPic card={c} priority={i < 6} />
+                      <span className="pm-well wl-start__well"><CardPic card={c} priority={i < 6} /></span>
                       <span className="wl-start__name">{c.shortName}</span>
                     </button>
                   </li>
@@ -148,7 +148,7 @@ export function WalletHome() {
                 const inputId = `wl-pts-${c.slug}`
                 return (
                   <li key={c.slug} className="wl-tile">
-                    <CardPic card={c} />
+                    <span className="wl-tile__pic"><CardPic card={c} /></span>
                     <div className="wl-tile__top">
                       <span className="wl-tile__name">{c.name}</span>
                       {readOnly ? null : (
@@ -190,7 +190,7 @@ export function WalletHome() {
       </section>
 
       {view.cards.length > 0 ? (
-        <section aria-labelledby="wl-reach-h" className="wl-section">
+        <section aria-labelledby="wl-reach-h" className="wl-section wl-reach">
           <h2 id="wl-reach-h" className="pm-h2">Where {readOnly ? 'the' : 'your'} points can go</h2>
           {holdings.length === 0 ? (
             <p className="wl-hint">Type the points on {view.cards.length === 1 ? 'the card' : 'a card'} to see the miles they become in every airline and hotel programme it reaches.</p>
@@ -206,6 +206,6 @@ export function WalletHome() {
       ) : null}
 
       <Picker ref={picker} held={held} onPick={add} />
-    </>
+    </div>
   )
 }

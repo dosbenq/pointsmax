@@ -1,5 +1,6 @@
 import { changeDates, type DataIndex } from '@/lib/guide/calc'
 import { formatDate, formatNumber } from '@/lib/guide/calc/format'
+import cardImages from '@/data/guide/card-images.json'
 import type { OgInput } from './og'
 
 /**
@@ -39,7 +40,7 @@ export function cardOg(index: DataIndex, slug: string): OgInput | null {
     kicker: index.bank(card.bank)?.name ?? 'Card',
     title: card.name,
     line: change ? `${reach}. Rates change ${formatDate(change)}.` : `${reach}.`,
-    card: card.art ? `/card-art/${slug}.svg` : null,
+    card: (cardImages as Record<string, { src: string }>)[slug]?.src ?? (card.art ? `/card-art/${slug}.svg` : null),
   }
 }
 

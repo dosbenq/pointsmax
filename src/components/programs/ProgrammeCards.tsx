@@ -86,13 +86,13 @@ export function ProgrammeCards({ programme }: { programme: string }) {
               </td>
               {t.status === 'ok' ? (
                 <>
-                  <td data-label="Rate"><span><span className="pm-num">{ratioText(t.ratio!)}</span>{route.tier === 'reported' ? <> <StatusMark tier="reported" /></> : null}</span></td>
+                  <td data-label="Rate"><span><span className="pm-ratio">{ratioText(t.ratio!)}</span>{route.tier === 'reported' ? <> <StatusMark tier="reported" /></> : null}</span></td>
                   <td data-label="Limit">{limitTerms(data, route, card.slug, today)}</td>
                   <td data-label="Arrives">{arrivalText(route.time)}</td>
                   <td data-label="Points needed" className="pm-table__num pm-table__big">
                     {need ? (
                       need.reachable ? (
-                        <span>{formatNumber(need.pointsNeeded)}<span className="pm-table__sub">{card.pointsName}{periodsText(need) ? `, ${periodsText(need)!.toLowerCase()}` : ''}</span></span>
+                        <span key={need.pointsNeeded} className="pm-settle">{formatNumber(need.pointsNeeded)}<span className="pm-table__sub">{card.pointsName}{periodsText(need) ? `, ${periodsText(need)!.toLowerCase()}` : ''}</span></span>
                       ) : <span className="pm-table__sub">Out of reach: the limit is below the smallest transfer</span>
                     ) : <span className="pm-muted">–</span>}
                   </td>

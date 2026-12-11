@@ -76,11 +76,12 @@ suggestions, goals, walls of cards or programmes, guides or countdowns.
 
 ## Look
 
-Minimal and calm. One light Paper surface everywhere, ink text, terracotta as the only
-accent, Fraunces for headings and Inter for text, generous white space, hairline rules.
-No dark bands, gradients, textures or ornaments. The card images are the only pictures
-apart from the small programme emblems. Motion only where it tells the reader something:
-a card grows a little on hover and focus, a card image travels from a list to its page.
+Minimal, crisp and numerate; the full system is `docs/DESIGN.md`. A light chalk canvas,
+white panels for the things you use, ink text, jade as the one brand colour, Instrument
+Sans for everything with tabular figures, hairlines first. No dark bands, gradients,
+textures or ornaments. The card images are the only pictures apart from the programmes'
+logos. Motion only where it tells the reader something: a card grows a little on hover
+and focus, a card image travels from a list to its page, a changed figure settles.
 Everything must be excellent at 390 px wide. On phones a table becomes stacked rows; no
 horizontal scrolling anywhere.
 

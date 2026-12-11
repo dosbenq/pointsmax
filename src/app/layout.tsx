@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
-import { displayFont, textFont } from '@/components/guide/fonts'
+import { brandFont } from '@/components/guide/fonts'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteOrigin } from '@/config/site'
 import { JsonLd, webSite } from '@/lib/seo/structured-data'
 import { Toaster } from '@/components/ui/Toast'
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${displayFont.variable} ${textFont.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={brandFont.variable} suppressHydrationWarning>
       <head>
         <WalletPrepaint />
         {/* In <head>, so <body> holds only what React hydrates. */}

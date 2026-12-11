@@ -41,7 +41,7 @@ export function CardRoutes({ card }: { card: string }) {
   return (
     <>
       {ahead.length ? (
-        <div className="cp-change">
+        <div className="cp-change pm-notice pm-notice--warn">
           <p>Rates change on <time dateTime={ahead[0].date}>{formatDate(ahead[0].date)}</time>, {daysText(daysBetween(today, ahead[0].date))}.</p>
           <div className="pm-chips" role="group" aria-label="Rates to use">
             {[{ value: 'today', label: 'Today' }, ...ahead.map((a) => ({ value: a.date, label: `From ${formatDate(a.date).replace(/ \d{4}$/, '')}` }))].map((o) => (
@@ -76,11 +76,11 @@ export function CardRoutes({ card }: { card: string }) {
               </td>
               {t.status === 'ok' ? (
                 <>
-                  <td data-label="Rate"><span><span className="pm-num">{ratioText(t.ratio!)}</span>{route.tier === 'reported' ? <> <StatusMark tier="reported" /></> : null}</span></td>
+                  <td data-label="Rate"><span><span className="pm-ratio">{ratioText(t.ratio!)}</span>{route.tier === 'reported' ? <> <StatusMark tier="reported" /></> : null}</span></td>
                   <td data-label="Limit">{limitTerms(data, route, card, when)}</td>
                   <td data-label="Arrives">{arrivalText(route.time)}</td>
                   <td data-label="You get" className="pm-table__num pm-table__big">
-                    {result ? <span>{formatNumber(result.miles)} <span className="pm-table__sub">{unitWord(p.kind, result.miles)}</span></span> : <span className="pm-muted">–</span>}
+                    {result ? <span key={result.miles} className="pm-settle">{formatNumber(result.miles)} <span className="pm-table__sub">{unitWord(p.kind, result.miles)}</span></span> : <span className="pm-muted">–</span>}
                   </td>
                 </>
               ) : (

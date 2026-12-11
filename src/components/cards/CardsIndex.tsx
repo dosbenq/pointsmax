@@ -37,9 +37,9 @@ export function CardsIndex({ cards, banks }: { cards: IndexCard[]; banks: { slug
     <>
       <div className="ci-tools">
         <div className="pm-chips" role="group" aria-label="Bank">
-          <button type="button" className="pm-btn pm-btn--sm pm-btn--quiet" aria-pressed={hydrated && !bank} onClick={() => setBank(null)}>All banks</button>
+          <button type="button" className="pm-chip" aria-pressed={hydrated && !bank} onClick={() => setBank(null)}>All banks</button>
           {banks.map((b) => (
-            <button key={b.slug} type="button" className="pm-btn pm-btn--sm pm-btn--quiet" aria-pressed={bank === b.slug} onClick={() => setBank(bank === b.slug ? null : b.slug)}>
+            <button key={b.slug} type="button" className="pm-chip" aria-pressed={bank === b.slug} onClick={() => setBank(bank === b.slug ? null : b.slug)}>
               {b.name}
             </button>
           ))}
@@ -56,11 +56,11 @@ export function CardsIndex({ cards, banks }: { cards: IndexCard[]; banks: { slug
         {(hydrated ? shown : cards).map(({ card, bankName, reach }) => (
           <li key={card.slug} data-bank={card.bank} className="ci-tile">
             <TransitionLink href={`/cards/${card.slug}`} className="ci-tile__link pm-grow">
-              <CardPic card={card} style={vtStyle('card', card.slug)} />
+              <span className="pm-well ci-tile__well"><CardPic card={card} style={vtStyle('card', card.slug)} /></span>
               <span className="ci-tile__name">{card.name}</span>
             </TransitionLink>
             <p className="ci-tile__meta">{bankName} · {card.pointsName}</p>
-            <p className="ci-tile__meta">{reach ? `Reaches ${formatNumber(reach)} ${reach === 1 ? 'programme' : 'programmes'}` : 'No airline or hotel transfers'}</p>
+            <p className="ci-tile__reach" data-none={reach ? undefined : ''}>{reach ? `Reaches ${formatNumber(reach)} ${reach === 1 ? 'programme' : 'programmes'}` : 'No airline or hotel transfers'}</p>
             <AddToWallet card={card.slug} name={card.name} size="sm" className="ci-tile__add" />
           </li>
         ))}

@@ -3,7 +3,8 @@
 import { captureError } from '@/lib/monitoring/errors'
 import { useEffect } from 'react'
 import './globals.css'
-import { displayFont, textFont } from '@/components/guide/fonts'
+import { brandFont } from '@/components/guide/fonts'
+import { Logo } from '@/components/shell/Logo'
 
 // Replaces the root layout when it fails, so it brings its own <html> and fonts.
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
@@ -12,9 +13,10 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
   }, [error])
 
   return (
-    <html lang="en-IN" className={`${displayFont.variable} ${textFont.variable}`}>
+    <html lang="en-IN" className={brandFont.variable}>
       <body className="flex min-h-screen items-center px-5 font-text antialiased">
         <main className="mx-auto w-full max-w-[640px]">
+          <Logo className="mb-10 h-6 w-auto" />
           <h1 className="pm-display">Something went wrong</h1>
           <p className="pm-lead mt-6">The page failed to load. Try again, or go back to the home page.</p>
           <div className="mt-8 flex flex-wrap items-center gap-6">
