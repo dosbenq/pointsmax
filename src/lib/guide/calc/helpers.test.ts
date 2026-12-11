@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { accentGroup, bankAccent, BRAND_ACCENT, programmeAccent } from '../accents'
 import { fixture as ix } from './fixture'
 import { capPills, maxDays, MIN_MODEST, MIN_SMALL, minimumPills, timePill } from './labels'
 import { fillProse, hasLooseDigits, ProseError } from './prose'
@@ -98,16 +97,5 @@ describe('numbers in prose', () => {
   it('finds loose digits outside tokens', () => {
     expect(hasLooseDigits('About {{miles:atlas>aeroplan@50000}} miles')).toBe(false)
     expect(hasLooseDigits('About 60,000 miles')).toBe(true)
-  })
-})
-
-describe('accents', () => {
-  it('maps banks and programmes to accents', () => {
-    expect(bankAccent('axis')).toBe('151 39 77')
-    expect(bankAccent('unknown')).toBe(BRAND_ACCENT)
-    expect(accentGroup({ kind: 'hotel', alliance: null })).toBe('Hotels')
-    expect(accentGroup({ kind: 'airline', alliance: null })).toBe('Unaligned')
-    expect(accentGroup({ kind: 'airline', alliance: 'SkyTeam' })).toBe('SkyTeam')
-    expect(programmeAccent({ kind: 'airline', alliance: 'Star Alliance' })).toBe('70 80 120')
   })
 })

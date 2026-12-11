@@ -26,14 +26,8 @@ export function evidenceTokens(dataDir = path.join(process.cwd(), 'src', 'data',
   const files = readdirSync(banksDir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(path.join(banksDir, f), 'utf8')))
   const bankWords = files.flatMap((d) => [d.bank, d.bank.split(/\s+/)[0]]).map((w) => w.toLowerCase())
   const tokens = new Set()
-  // Our own guide prose may paraphrase a card note or bank summary; that is reader text, not evidence.
-  const guidesDir = path.join(dataDir, 'guides')
-  const ours = readdirSync(guidesDir).filter((f) => f.endsWith('.json')).map((f) => readFileSync(path.join(guidesDir, f), 'utf8')).join('\n')
   const add = (t) => {
     if (t) tokens.add(t)
-  }
-  const addProse = (t) => {
-    if (t && !ours.includes(t)) tokens.add(t)
   }
   const addName = (name) => {
     if (typeof name !== 'string' || name.length < 4) return
@@ -51,10 +45,10 @@ export function evidenceTokens(dataDir = path.join(process.cwd(), 'src', 'data',
     }
   }
   for (const d of files) {
-    addProse(slice(d.summary, 30))
+    add(slice(d.summary, 30))
     for (const c of d.cards) {
       add(c.card_page_url)
-      addProse(slice(c.notes, 30))
+      add(slice(c.notes, 30))
       if (c.status) claims(c.status.sources)
     }
     for (const t of d.transfers) {
@@ -62,8 +56,8 @@ export function evidenceTokens(dataDir = path.join(process.cwd(), 'src', 'data',
       if (t.confidence === 'reported' || t.confidence === 'disputed') addName(t.source_name)
       add(slice(t.source_quote))
       add(slice(t.offer_source_quote))
-      addProse(slice(t.details, 30))
-      addProse(slice(t.conditions, 40))
+      add(slice(t.details, 30))
+      add(slice(t.conditions, 40))
       for (const c of t.corroborating_sources ?? []) {
         add(c.url)
         addName(c.name)

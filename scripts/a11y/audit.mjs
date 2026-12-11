@@ -32,19 +32,12 @@ const PORT = Number(process.env.A11Y_PORT ?? 4050)
 const BASE = process.env.A11Y_BASE_URL ?? `http://127.0.0.1:${PORT}`
 
 const ROUTES = [
-  ['home', '/', { live: true }],
-  ['wallet', '/wallet', { live: true }],
-  ['wallet (shared)', '/wallet?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand', {}],
+  ['home (empty)', '/', {}],
+  ['home (shared wallet)', '/?w=1~hdfc-infinia.150000_axis-atlas.100000', { live: true }],
   ['cards index', '/cards', {}],
   ['card', '/cards/axis-atlas', { live: true }],
-  ['banks index', '/banks', {}],
-  ['bank', '/banks/hdfc', {}],
   ['programmes index', '/programs', {}],
   ['programme', '/programs/singapore-krisflyer', { live: true }],
-  ['compare', '/compare?cards=axis-atlas,hdfc-infinia', { live: true }],
-  ['changes', '/changes', {}],
-  ['guides index', '/guides', {}],
-  ['guide', '/guides/cards-that-transfer-to-air-india-maharaja-club', {}],
   ['how we check', '/how-we-check', {}],
   ['privacy', '/privacy', {}],
   ['404', '/not-a-real-page', {}],

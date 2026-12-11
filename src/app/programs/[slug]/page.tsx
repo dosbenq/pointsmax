@@ -1,21 +1,14 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { guideMetadata } from '@/components/guide/meta'
-import { ProgrammeMark } from '@/components/guide/art/emblems/ProgrammeMark'
-import { ProgrammeHero } from '@/components/programs/ProgrammeHero'
-import { ReachTarget } from '@/components/programs/ReachTarget'
-import { RoutesIn } from '@/components/programs/RoutesIn'
-import { groupTitle, indexEntry, programmeFacts, programmeFaq, possessive } from '@/components/programs/facts'
 import { SiteShell } from '@/components/shell/SiteShell'
-import { CardObject } from '@/components/ui/CardObject'
-import { ExplainedLinkRow } from '@/components/ui/editorial'
-import { StatusLegend } from '@/components/ui/StatusMark'
-import { Container, Surface } from '@/components/ui/Surface'
-import { faqJsonLd } from '@/lib/guide/calc'
-import { formatNumber, numberWord, unitWord } from '@/lib/guide/calc/format'
-import { data, RATES_CHECKED } from '@/lib/guide/client-data'
-import { getGuideModel } from '@/lib/guide/load'
-import { guidesForProgram } from '@/lib/guide/model'
-import { SectionHead } from '@/components/ui/editorial'
+import { ProgrammeCards } from '@/components/programs/ProgrammeCards'
+import { Emblem } from '@/components/ui/Emblem'
+import { data } from '@/lib/guide/client-data'
+import { cardsReaching } from '@/lib/seo/og-content'
+import { pageMetadata } from '@/lib/seo/meta'
+import { allianceLabel } from '@/lib/guide/words'
+import { STORAGE_KEY } from '@/lib/guide/store/wallet-keys'
+import '@/components/programs/programs.css'
 
 export const dynamicParams = false
 
@@ -27,105 +20,43 @@ type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
-  const program = data.programme(slug)
-  if (!program) return {}
-  const f = programmeFacts(data, slug)
-  return guideMetadata({
-    title: `Indian cards that transfer to ${program.name} | PointsMax`,
-    description: `${formatNumber(f?.numberedCards.length ?? 0)} Indian credit cards reach ${program.name}. Enter the ${unitWord(program.kind)} you need and see which card gets there in the fewest points, within its caps.`,
+  const p = data.programme(slug)
+  if (!p) return {}
+  const { cards } = cardsReaching(data, slug)
+  return pageMetadata({
+    title: `Indian cards that transfer to ${p.name} | PointsMax`,
+    description: cards.length
+      ? `The ${cards.length === 1 ? 'Indian card' : `${cards.length} Indian cards`} whose points move to ${p.name}, with the rate, the limit, the transfer time and the points a target takes.`
+      : `${p.name}: no Indian card transfer that we could confirm.`,
     path: `/programs/${slug}`,
-    sample: false,
   })
 }
 
 export default async function ProgrammePage({ params }: Props) {
   const { slug } = await params
-  const facts = programmeFacts(data, slug)
-  if (!facts) notFound()
-  const p = facts.programme
-  const faq = programmeFaq(data, facts)
-  const siblings = data.programmes.filter((x) => x.slug !== slug).map((x) => indexEntry(data, x)).filter((e) => e.group === facts.group).sort((a, b) => b.cards.length - a.cards.length)
-  const bestCards = facts.ranking.filter((n) => n.status === 'ok' && n.reachable).slice(0, 4)
-  const guides = guidesForProgram(getGuideModel(), slug)
-  const unit = unitWord(p.kind)
-
+  const p = data.programme(slug)
+  if (!p) notFound()
+  // Before paint: when the reader's saved wallet holds a card that reaches this
+  // programme, the table (which moves those cards to the top after hydration)
+  // stays hidden until then, so its rows never jump.
+  const here = [...new Set(data.routesForProgramme(slug).flatMap((r) => r.cards))]
+  const prepaint = `try{var w=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||'null'),h=${JSON.stringify(here)};if(w&&w.cards&&w.cards.some(function(c){return h.indexOf(c.card)>-1}))document.documentElement.dataset.heldHere=''}catch(e){}`
   return (
-    <SiteShell current="/programs" surface="night">
-      <ProgrammeHero index={data} facts={facts} checked={RATES_CHECKED} />
-
-      <Surface tone="night" pad="tight" id="target" className="pt-band">
-        <Container>
-          <ReachTarget programme={slug} />
-        </Container>
-      </Surface>
-
-      <Surface tone="paper" aria-labelledby="pr-title" id="routes">
-        <Container>
-          <SectionHead id="pr-title" eyebrow="All routes in" title={<>Every card that reaches {p.shortName}</>} lead="Grouped by bank, best rate first. Rates without a mark are published by the bank." />
-          <RoutesIn index={data} facts={facts} />
-          <StatusLegend className="mt-8" />
-        </Container>
-      </Surface>
-
-      <Surface tone="paper-deep" aria-label="Where to next">
-        <Container className="pp-onward">
-          {bestCards.length ? (
-            <ExplainedLinkRow
-              title={`Cards that reach ${p.shortName} best`}
-              links={bestCards.map((n) => {
-                const c = data.card(n.card)!
-                return {
-                  href: `/cards/${c.slug}`,
-                  label: c.name,
-                  reason: `${formatNumber(n.pointsNeeded)} ${c.pointsName} for ${formatNumber(facts.target)} ${unit}${n.tier === 'reported' ? ', reported rate' : ''}${n.periods > 1 && n.period ? `, over ${numberWord(n.periods)} ${n.period}s` : ''}`,
-                  media: <CardObject card={c} size="xs" tilt={false} shadow={false} />,
-                }
-              })}
-            />
-          ) : null}
-          {siblings.length ? (
-            <ExplainedLinkRow
-              title={p.kind === 'hotel' ? 'Other hotel programmes' : `Also in ${groupTitle(facts.group)}`}
-              links={siblings.slice(0, 6).map((s) => ({
-                href: `/programs/${s.slug}`,
-                label: s.name,
-                reason: `${s.cards.length ? `${formatNumber(s.cards.length)} ${s.cards.length === 1 ? 'card reaches' : 'cards reach'} it` : 'No confirmed route'}${s.best ? `; ${s.bestLabel.toLowerCase()} ${s.best.text}` : ''}`,
-                media: <ProgrammeMark slug={s.slug} kind={s.kind} size={36} />,
-              }))}
-            />
-          ) : null}
-          {guides.length ? (
-            <ExplainedLinkRow
-              title={`Guides that feature ${p.shortName}`}
-              links={guides.map((g) => {
-                const picks = g.picks.filter((x) => x.transfer.programSlug === slug).length
-                return { href: `/guides/${g.slug}`, label: g.title, reason: `${capital(numberWord(picks))} of its ${numberWord(g.picks.length)} picks ${picks === 1 ? 'goes' : 'go'} to ${p.shortName}` }
-              })}
-            />
-          ) : null}
-        </Container>
-      </Surface>
-
-      {faq.length ? (
-        <Surface tone="paper" aria-labelledby="pp-faq">
-          <Container narrow>
-            <SectionHead id="pp-faq" eyebrow="Questions" title={<>{possessive(p.shortName)} transfers, answered</>} />
-            <div className="pp-faq">
-              {faq.map((q, i) => (
-                <details key={q.question} open={i < 2}>
-                  <summary>{q.question}</summary>
-                  <p>{q.answer}</p>
-                </details>
-              ))}
-            </div>
-          </Container>
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faq)) }} />
-        </Surface>
-      ) : null}
+    <SiteShell current="/programs">
+      <div className="pm-page">
+        <div className="pp-head">
+          <Emblem slug={slug} size={72} eager />
+          <div>
+            <p className="pm-muted pp-crumb"><Link href="/programs" className="pm-link">Programmes</Link> · {allianceLabel(p)}</p>
+            <h1 className="pm-display pp-title">{p.name}</h1>
+          </div>
+        </div>
+        <section aria-labelledby="pp-cards" className="pp-cards">
+          <h2 id="pp-cards" className="pm-h2">Cards that transfer here</h2>
+          <script dangerouslySetInnerHTML={{ __html: prepaint }} />
+          <ProgrammeCards programme={slug} />
+        </section>
+      </div>
     </SiteShell>
   )
-}
-
-function capital(s: string): string {
-  return s.charAt(0).toUpperCase() + s.slice(1)
 }

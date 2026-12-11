@@ -2,14 +2,13 @@
 
 import Link from 'next/link'
 import { useEffect, useSyncExternalStore } from 'react'
-import './toast.css'
 
 export interface ToastMessage {
   id: number
   text: string
   /** An action button: "Undo". */
   action?: { label: string; onClick: () => void }
-  /** A link: "Open wallet". */
+  /** A link: "See your wallet". */
   link?: { label: string; href: string }
 }
 
@@ -55,7 +54,7 @@ export function Toaster() {
   return (
     <div className="pm-toast-region" role="status" aria-live="polite">
       {toast ? (
-        <div key={toast.id} className="pm-toast" data-surface="night">
+        <div key={toast.id} className="pm-toast">
           <span className="pm-toast__text">{toast.text}</span>
           {toast.action ? (
             <button type="button" className="pm-toast__action" onClick={() => { toast.action?.onClick(); dismissToast() }}>{toast.action.label}</button>

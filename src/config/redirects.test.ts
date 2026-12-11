@@ -23,12 +23,24 @@ describe('legacy redirects', () => {
     ['/pricing', '/'],
     ['/award-search', '/'],
     ['/auth/callback', '/'],
-    ['/how-it-works', '/#how-we-check'],
+    ['/how-it-works', '/how-we-check'],
+    ['/wallet', '/'],
+    ['/compare', '/cards'],
+    ['/banks', '/cards'],
+    ['/changes', '/cards'],
+    ['/guides', '/'],
+    ['/guides/which-axis-card', '/'],
+    ['/guides/hdfc-infinia-transfer-partners', '/cards/hdfc-infinia'],
   ])('%s -> %s', (from, to) => {
     expect(redirectFor(from)).toBe(to)
   })
 
-  it.each(['/', '/guides', '/cards', '/programs', '/privacy', '/terms', '/india', '/cards/hdfc-infinia', '/api/health', '/ingest/e/'])(
+  it('sends a bank page to the cards index, filtered by that bank', () => {
+    const hit = LEGACY_REDIRECTS.find((r) => getPathMatch(r.source)('/banks/hdfc'))
+    expect(hit?.destination).toBe('/cards?bank=:slug')
+  })
+
+  it.each(['/', '/cards', '/programs', '/privacy', '/terms', '/india', '/cards/hdfc-infinia', '/programs/singapore-krisflyer', '/how-we-check', '/api/health', '/ingest/e/'])(
     'leaves %s alone',
     (path) => {
       expect(redirectFor(path)).toBeNull()
@@ -44,7 +56,7 @@ describe('trailing slash', () => {
   const match = getPathMatch(TRAILING_SLASH_REDIRECT.source)
 
   it('strips it from pages', () => {
-    expect(match('/guides/')).toEqual({ path: 'guides' })
+    expect(match('/cards/')).toEqual({ path: 'cards' })
     expect(match('/cards/hdfc-infinia/')).toEqual({ path: 'cards/hdfc-infinia' })
   })
 
@@ -52,6 +64,6 @@ describe('trailing slash', () => {
     expect(match('/ingest/e/')).toBe(false)
     expect(match('/ingest/static/array.js')).toBe(false)
     expect(match('/')).toBe(false)
-    expect(match('/guides')).toBe(false)
+    expect(match('/cards')).toBe(false)
   })
 })

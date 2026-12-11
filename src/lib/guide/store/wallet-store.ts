@@ -1,23 +1,18 @@
 'use client'
 
-// The wallet store: cards, balances, date mode, material, goals and the card
-// in hand. One module-level store shared by every island on the page,
-// persisted to localStorage (defensively: private mode, full storage and bad
-// JSON all fall back to memory), mirrored to the URL on request, and read
+// The wallet store: cards, balances and the date mode. One module-level store
+// shared by every island on the page, persisted to localStorage (defensively:
+// private mode, full storage and bad JSON all fall back to memory), and read
 // through useSyncExternalStore so the server render and the first client
 // render agree (no hydration mismatch); saved state arrives on the next render.
 
 import { useMemo, useSyncExternalStore } from 'react'
 import { useHydrated } from '../../hooks/use-hydrated'
 import { KNOWN_SLUGS } from './known-slugs'
-import type { Goal } from '../calc/wallet'
-import {
-  decodeWallet, EMPTY_WALLET, MAX_CARDS, MAX_GOALS, MAX_POINTS, migrateWallet, sanitizeWallet, SHARE_PARAM,
-  type WalletMaterial, type WalletState,
-} from './wallet-state'
+import { STORAGE_KEY } from './wallet-keys'
+import { decodeWallet, EMPTY_WALLET, MAX_CARDS, MAX_POINTS, migrateWallet, sanitizeWallet, SHARE_PARAM, type WalletState } from './wallet-state'
 
-export { STORAGE_KEY, WALLET_EVENT } from './wallet-count'
-import { STORAGE_KEY, WALLET_EVENT } from './wallet-count'
+export { STORAGE_KEY }
 
 type Listener = () => void
 
@@ -29,14 +24,7 @@ export interface WalletStore {
   addCard(card: string, balance?: number | null): void
   removeCard(card: string): void
   setBalance(card: string, balance: number | null): void
-  /** Moves the card at `from` to `to` (indexes in the current order). */
-  moveCard(from: number, to: number): void
   setWhen(when: 'today' | string): void
-  setMaterial(material: WalletMaterial): void
-  setActive(card: string | null): void
-  addGoal(goal: Goal): void
-  updateGoal(index: number, goal: Goal): void
-  removeGoal(index: number): void
   reset(): void
 }
 
@@ -69,7 +57,7 @@ export function loadWallet(storage: StorageLike | null): WalletState {
   }
 }
 
-/** A store over any storage (tests pass a fake; the site uses walletStore below). */
+/** A store over any storage (tests pass a fake; the site uses getWalletStore below). */
 export function createWalletStore(storage: StorageLike | null, initial?: WalletState): WalletStore {
   let state = initial ?? loadWallet(storage)
   const listeners = new Set<Listener>()
@@ -80,8 +68,6 @@ export function createWalletStore(storage: StorageLike | null, initial?: WalletS
     } catch {
       // Full or blocked storage: keep the wallet in memory for this visit.
     }
-    // Light listeners (the header's card count) follow without loading the data.
-    if (typeof window !== 'undefined') window.dispatchEvent(new Event(WALLET_EVENT))
   }
   const set: WalletStore['set'] = (next) => {
     const value = typeof next === 'function' ? next(state) : next
@@ -100,21 +86,9 @@ export function createWalletStore(storage: StorageLike | null, initial?: WalletS
     },
     set,
     addCard: (card, balance = null) => set((s) => (s.cards.some((c) => c.card === card) || s.cards.length >= MAX_CARDS ? s : { ...s, cards: [...s.cards, { card, balance: clampBalance(balance) }] })),
-    removeCard: (card) => set((s) => ({ ...s, cards: s.cards.filter((c) => c.card !== card), active: s.active === card ? null : s.active })),
+    removeCard: (card) => set((s) => ({ ...s, cards: s.cards.filter((c) => c.card !== card) })),
     setBalance: (card, balance) => set((s) => ({ ...s, cards: s.cards.map((c) => (c.card === card ? { ...c, balance: clampBalance(balance) } : c)) })),
-    moveCard: (from, to) => set((s) => {
-      if (from === to || from < 0 || from >= s.cards.length) return s
-      const cards = [...s.cards]
-      const [moved] = cards.splice(from, 1)
-      cards.splice(Math.max(0, Math.min(cards.length, to)), 0, moved)
-      return { ...s, cards }
-    }),
     setWhen: (when) => set((s) => ({ ...s, when })),
-    setMaterial: (material) => set((s) => ({ ...s, material })),
-    setActive: (active) => set((s) => ({ ...s, active })),
-    addGoal: (goal) => set((s) => (s.goals.length >= MAX_GOALS ? s : { ...s, goals: [...s.goals, goal] })),
-    updateGoal: (i, goal) => set((s) => ({ ...s, goals: s.goals.map((g, j) => (j === i ? goal : g)) })),
-    removeGoal: (i) => set((s) => ({ ...s, goals: s.goals.filter((_, j) => j !== i) })),
     reset: () => set(EMPTY_WALLET),
   }
 }
@@ -138,8 +112,8 @@ const serverSnapshot = () => EMPTY_WALLET
 
 /**
  * The reader's own wallet. The server and the hydration render see the empty
- * wallet; the saved one follows right after. Render a stable frame (fixed
- * heights, an example wallet while `hydrated` is false) so nothing shifts.
+ * wallet; the saved one follows right after (see prepaint.tsx for how the
+ * page avoids a flash of the empty state).
  */
 export function useWallet(): { state: WalletState; store: WalletStore; hydrated: boolean } {
   const store = getWalletStore()
@@ -148,23 +122,7 @@ export function useWallet(): { state: WalletState; store: WalletStore; hydrated:
   return { state, store, hydrated }
 }
 
-/**
- * The reader's wallet, or `example` when they have none. The server and the
- * hydration render always use the example (so the page is complete, static
- * and indexable); a saved wallet replaces it right after. Render both through
- * the same component, in a frame whose size does not depend on which one it
- * is, and mark example-only text with class "pm-example-only" (hidden before
- * paint for readers with a saved wallet; see WalletPrepaint).
- */
-export function useWalletOrExample(example: WalletState): { state: WalletState; isExample: boolean; hydrated: boolean; store: WalletStore } {
-  const { state, store, hydrated } = useWallet()
-  const own = hydrated && (state.cards.length > 0 || state.goals.length > 0)
-  return { state: own ? state : example, isExample: !own, hydrated, store }
-}
-
-export { useHydrated }
-
-/** The wallet in the current URL (?w=...), for the read-only shared view. Null when there is none or it is unreadable. */
+/** The wallet in a query string (?w=...). Null when there is none or it is unreadable. */
 export function readSharedWallet(search: string): WalletState | null {
   try {
     return decodeWallet(new URLSearchParams(search).get(SHARE_PARAM), KNOWN_SLUGS)
@@ -173,9 +131,7 @@ export function readSharedWallet(search: string): WalletState | null {
   }
 }
 
-/** The shared wallet from the URL, after hydration (null before, and when absent). */
-export function useSharedWallet(): WalletState | null {
-  const hydrated = useHydrated()
-  const search = hydrated && typeof window !== 'undefined' ? window.location.search : ''
+/** The shared wallet from the URL, after hydration (null before, and when absent). `search` lets the caller re-read after it changes the URL. */
+export function useSharedWallet(search: string): WalletState | null {
   return useMemo(() => (search ? readSharedWallet(search) : null), [search])
 }

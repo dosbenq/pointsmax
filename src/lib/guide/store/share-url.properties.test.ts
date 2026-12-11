@@ -2,9 +2,8 @@
 // never throw, never leak an unknown slug and never produce an invalid state.
 import { describe, expect, it } from 'vitest'
 import { data } from '../client-data'
-import { WALLET_MATERIAL_IDS } from '@/components/guide/art/wallet/materials'
 import { KNOWN_SLUGS } from './known-slugs'
-import { decodeWallet, EMPTY_WALLET, encodeWallet, MAX_CARDS, MAX_GOALS, MAX_POINTS, sanitizeWallet, shareHref, type WalletState } from './wallet-state'
+import { decodeWallet, EMPTY_WALLET, encodeWallet, MAX_CARDS, MAX_POINTS, sanitizeWallet, shareHref, type WalletState } from './wallet-state'
 import { readSharedWallet } from './wallet-store'
 
 function rng(seed: number) {
@@ -19,31 +18,21 @@ const pick = <T,>(xs: readonly T[]) => xs[Math.floor(rand() * xs.length)]
 
 function randomWallet(): WalletState {
   const cards = [...new Set(Array.from({ length: Math.floor(rand() * 7) }, () => pick(data.cards).slug))]
-  const goals = Array.from({ length: Math.floor(rand() * 4) }, () => ({ programme: pick(data.programmes).slug, target: 1 + Math.floor(rand() * 500000) }))
   return sanitizeWallet({
     v: 1,
     cards: cards.map((card) => ({ card, balance: rand() < 0.4 ? null : Math.floor(rand() * 3_000_000) })),
-    goals,
-    material: pick(WALLET_MATERIAL_IDS),
     when: rand() < 0.5 ? 'today' : '2027-01-01',
-    active: null,
   }, data)
 }
 
 function isValid(w: WalletState) {
-  expect(w.v).toBe(1)
+  expect(Object.keys(w).sort()).toEqual(['cards', 'v', 'when'])
   expect(w.cards.length).toBeLessThanOrEqual(MAX_CARDS)
-  expect(w.goals.length).toBeLessThanOrEqual(MAX_GOALS)
   expect(new Set(w.cards.map((c) => c.card)).size).toBe(w.cards.length)
   for (const c of w.cards) {
     expect(data.card(c.card)).toBeDefined()
     if (c.balance !== null) expect(Number.isInteger(c.balance) && c.balance >= 0 && c.balance <= MAX_POINTS).toBe(true)
   }
-  for (const g of w.goals) {
-    expect(data.programme(g.programme)).toBeDefined()
-    expect(Number.isInteger(g.target) && g.target > 0).toBe(true)
-  }
-  expect((WALLET_MATERIAL_IDS as readonly string[]).includes(w.material)).toBe(true)
   expect(w.when === 'today' || /^\d{4}-\d{2}-\d{2}$/.test(w.when)).toBe(true)
 }
 
@@ -92,10 +81,9 @@ describe('hostile share strings', () => {
     }
   })
 
-  it('caps the number of cards and goals', () => {
+  it('caps the number of cards', () => {
     const w = decodeWallet(hostile[5], KNOWN_SLUGS)!
     expect(w.cards).toHaveLength(MAX_CARDS)
-    expect(w.goals).toHaveLength(MAX_GOALS)
   })
 
   it('does not let a prototype key through', () => {

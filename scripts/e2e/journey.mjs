@@ -2,12 +2,13 @@
 // End-to-end smoke of the main journey in a real browser, against the built
 // app (`npm run build` first):
 //
-//   home: change the balance and the card, add the card to the wallet
-//   wallet: the card is there; add a goal; read the share link
-//   share link: opens read-only in a fresh browser with the same cards and goal
-//   card page: a balance drives the allocation within the caps
-//   programme page: a target ranks the cards that reach it
-//   compare: two cards side by side from the URL
+//   home: empty; tap a card; type points; see miles; add a second card;
+//     open a row; switch to an announced change; copy the share link
+//   share link: opens in a fresh browser with the same figures; Make it mine;
+//     an old /wallet?w= link with goals and material still opens
+//   card page: points fill the "You get" column
+//   programme page: a target fills "Points needed"; wallet cards first
+//   old URLs: each redirects permanently; /kit is gone
 //
 // Every page is also watched for uncaught errors, console errors and
 // Content-Security-Policy violations. At a phone width and a desktop width.
@@ -76,6 +77,7 @@ const walletOf = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('
 
 async function journey(browser, { width, height, label }) {
   const context = await browser.newContext({ viewport: { width, height } })
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {})
   const step = async (name, fn) => {
     try {
       await fn()
@@ -85,107 +87,120 @@ async function journey(browser, { width, height, label }) {
       log(`  FAIL ${label} ${name}`)
     }
   }
+  const rows = (page) => page.locator('.wl-row')
 
-  // Home: balance, card, add to wallet.
+  // Home: empty, one tap, one number, the miles.
   const home = await watched(context, `${label} /`)
-  await step('home: balance and card change the answer', async () => {
+  let shareLink = ''
+  await step('home: an empty wallet offers common cards and an example', async () => {
     await home.goto(`${BASE}/`)
     await hydrated(home)
-    const points = home.getByLabel(/^Points on the card/)
-    await points.fill('50000')
-    await points.press('Enter')
-    await home.waitForURL(/points=50000/, { timeout: 5000 })
-    await home.getByRole('button', { name: /change card/ }).first().click()
+    await home.getByRole('heading', { level: 1, name: /points can go/ }).waitFor()
+    await home.getByRole('button', { name: 'Try an example' }).waitFor()
+    check(await rows(home).count() === 0, `${label}: results shown on an empty wallet`)
+  })
+  await step('home: tap a card, type points, see miles', async () => {
+    await home.getByRole('button', { name: /Axis Atlas/ }).first().click()
+    const field = home.getByLabel('EDGE Miles')
+    await field.waitFor()
+    check(await field.evaluate((el) => el === document.activeElement), `${label}: the new card's points field did not take the focus`)
+    await home.keyboard.type('100000')
+    check((await field.inputValue()) === '1,00,000', `${label}: points not grouped the Indian way`)
+    await rows(home).first().waitFor({ timeout: 5000 })
+    const aeroplan = rows(home).filter({ hasText: 'Air Canada Aeroplan' })
+    check((await aeroplan.locator('.wl-row__num').textContent())?.trim() === '60,000', `${label}: Atlas 1,00,000 to Aeroplan is not 60,000`)
+  })
+  await step('home: a second card adds to the figures', async () => {
+    await home.getByRole('button', { name: 'Add a card' }).click()
     const dialog = home.getByRole('dialog')
     await dialog.getByLabel('Search cards').fill('Infinia')
-    await dialog.getByRole('button', { name: /Infinia/ }).first().click()
-    await home.waitForURL(/card=hdfc-infinia/, { timeout: 5000 })
-    await home.getByRole('heading', { name: /destinations?/ }).first().waitFor()
+    await dialog.getByRole('button', { name: /^HDFC Infinia/ }).click()
+    await dialog.waitFor({ state: 'hidden' })
+    await home.getByLabel('Reward Points').fill('150000')
+    const aeroplan = rows(home).filter({ hasText: 'Air Canada Aeroplan' })
+    await home.waitForFunction(() => [...document.querySelectorAll('.wl-row')].find((r) => r.textContent.includes('Air Canada Aeroplan'))?.querySelector('.wl-row__num')?.textContent.trim() === '1,35,000', null, { timeout: 5000 })
+    check((await aeroplan.locator('.wl-row__meta').textContent()).includes('HDFC Infinia'), `${label}: combined row does not name both cards`)
+    const saved = await walletOf(home)
+    check(saved?.cards?.length === 2, `${label}: wallet not saved with two cards`)
   })
-  await step('home: add the card to the wallet', async () => {
-    // On a phone the boarding pass opens in a sheet from the answer; on a desktop it sits beside the board.
-    const add = home.getByRole('button', { name: /^Add to wallet: / }).locator('visible=true')
-    if ((await add.count()) === 0) await home.getByRole('button', { name: /open the boarding pass/ }).first().click()
-    await add.first().click()
-    const w = await walletOf(home)
-    if (!w?.cards?.some((c) => c.card === 'hdfc-infinia')) throw new Error(`wallet holds ${JSON.stringify(w?.cards)}`)
+  await step('home: a row opens in place and says what limited it', async () => {
+    const head = rows(home).filter({ hasText: 'Air Canada Aeroplan' }).getByRole('button').first()
+    await head.focus()
+    await home.keyboard.press('Enter')
+    check((await head.getAttribute('aria-expanded')) === 'true', `${label}: row did not open`)
+    await home.getByText('Only 30,000 of your 1,00,000 EDGE Miles can go to Group A partners this year.').waitFor()
+  })
+  await step('home: the change switch recalculates', async () => {
+    await home.getByRole('button', { name: /^From 1 Jan/ }).click()
+    await home.waitForFunction(() => [...document.querySelectorAll('.wl-row')].find((r) => r.textContent.includes('Air Canada Aeroplan'))?.querySelector('.wl-row__num')?.textContent.trim() === '90,000', null, { timeout: 5000 })
+    await home.getByRole('button', { name: 'Today' }).click()
+  })
+  await step('home: copy the share link', async () => {
+    await home.getByRole('button', { name: 'Copy link' }).click()
+    await home.getByText(/Link copied|Copy this link/).waitFor()
+    shareLink = await home.evaluate(() => navigator.clipboard.readText()).catch(() => '')
+    if (!shareLink) shareLink = await home.getByLabel('Share link').inputValue()
+    check(/\/\?w=1~axis-atlas\.100000_hdfc-infinia\.150000$/.test(shareLink), `${label}: share link ${shareLink}`)
   })
   home.done()
 
-  // Wallet: the card, a goal, the share link.
-  const wallet = await watched(context, `${label} /wallet`)
-  let share = ''
-  await step('wallet: holds the card; a goal is added', async () => {
-    await wallet.goto(`${BASE}/wallet`)
-    await hydrated(wallet)
-    await wallet.getByText(/Infinia/).first().waitFor()
-    await wallet.getByRole('combobox', { name: 'Programme' }).first().selectOption('singapore-krisflyer')
-    await wallet.getByLabel(/^How many/).first().fill('80000')
-    await wallet.getByRole('button', { name: 'Add goal' }).click()
-    const w = await walletOf(wallet)
-    if (!w?.goals?.some((g) => g.programme === 'singapore-krisflyer' && g.target === 80000)) throw new Error(`goals ${JSON.stringify(w?.goals)}`)
+  // The share link in a fresh browser.
+  const fresh = await browser.newContext({ viewport: { width, height } })
+  const shared = await watched(fresh, `${label} shared`)
+  await step('share link: opens in a fresh browser with the same figures', async () => {
+    await shared.goto(shareLink.replace(/^https?:\/\/[^/]+/, BASE))
+    await hydrated(shared)
+    await shared.getByText('This is a wallet someone shared with you.').waitFor()
+    await shared.waitForFunction(() => [...document.querySelectorAll('.wl-row')].find((r) => r.textContent.includes('Air Canada Aeroplan'))?.querySelector('.wl-row__num')?.textContent.trim() === '1,35,000', null, { timeout: 5000 })
+    await shared.getByRole('button', { name: 'Make it mine' }).click()
+    check((await walletOf(shared))?.cards?.length === 2, `${label}: Make it mine did not save the wallet`)
+    check(!shared.url().includes('w='), `${label}: the share query stayed after Make it mine`)
   })
-  await step('wallet: share link carries the cards and the goal', async () => {
-    share = await wallet.getByLabel('Share link').first().inputValue()
-    const url = new URL(share)
-    const w = url.searchParams.get('w') ?? ''
-    if (url.pathname !== '/wallet' || !w.includes('hdfc-infinia') || !w.includes('g:singapore-krisflyer.80000')) throw new Error(`share link ${share}`)
+  await step('old share link: /wallet?w= with goals and material still opens', async () => {
+    await shared.evaluate(() => localStorage.clear())
+    await shared.goto(`${BASE}/wallet?w=1~axis-atlas.100000~g:singapore-krisflyer.80000~m:marble-stand`)
+    await hydrated(shared)
+    check(new URL(shared.url()).pathname === '/', `${label}: /wallet did not redirect home`)
+    await shared.getByText('This is a wallet someone shared with you.').waitFor()
+    await rows(shared).first().waitFor()
   })
-  wallet.done()
+  shared.done()
+  await fresh.close()
 
-  // The share link in a fresh browser: read-only, same cards and goal, nothing saved.
-  await step('share link: round trip in a fresh browser', async () => {
-    const other = await browser.newContext({ viewport: { width, height } })
-    const page = await watched(other, `${label} shared wallet`)
-    const url = new URL(share)
-    await page.goto(`${BASE}${url.pathname}${url.search}`)
-    await hydrated(page)
-    await page.getByText(/Infinia/).first().waitFor()
-    await page.getByText(/KrisFlyer/).first().waitFor()
-    await page.getByRole('button', { name: /Copy these cards into my wallet/ }).first().waitFor()
-    const saved = await walletOf(page)
-    if (saved && saved.cards?.length) throw new Error('opening a shared link changed the visitor’s own wallet')
-    page.done()
-    await other.close()
-  })
-
-  // Card page: a balance drives the allocation.
-  const card = await watched(context, `${label} /cards/axis-atlas`)
-  await step('card page: a balance is allocated within the caps', async () => {
+  // Card page: points fill "You get".
+  const card = await watched(context, `${label} card`)
+  await step('card page: points fill the You get column', async () => {
     await card.goto(`${BASE}/cards/axis-atlas`)
     await hydrated(card)
-    const input = card.getByLabel(/on this card$/).first()
-    await input.fill('200000')
-    await input.press('Tab')
-    // Atlas's Group A allowance is 30,000 EDGE Miles a year: the page says so somewhere.
-    await card.getByText(/30,000/).first().waitFor({ timeout: 5000 })
+    await card.getByLabel('Your EDGE Miles').fill('100000')
+    const row = card.locator('tr', { hasText: 'Air Canada Aeroplan' })
+    await card.waitForFunction(() => [...document.querySelectorAll('tr')].find((r) => r.textContent.includes('Air Canada Aeroplan'))?.lastElementChild?.textContent.includes('60,000'), null, { timeout: 5000 })
+    check(await row.count() === 1, `${label}: no Aeroplan row`)
   })
   card.done()
 
-  // Programme page: a target ranks the cards.
-  const programme = await watched(context, `${label} /programs/singapore-krisflyer`)
-  await step('programme page: a target ranks the cards that reach it', async () => {
-    await programme.goto(`${BASE}/programs/singapore-krisflyer`)
-    await hydrated(programme)
-    const input = programme.getByLabel(/you need$/).first()
-    await input.fill('60000')
-    await input.press('Tab')
-    const list = programme.getByRole('list', { name: /Cards ranked by points needed for 60,000/ })
-    await list.waitFor({ timeout: 5000 })
-    if ((await list.getByRole('listitem').count()) < 2) throw new Error('fewer than two cards ranked')
+  // Programme page: a target fills "Points needed"; wallet cards first.
+  const prog = await watched(context, `${label} programme`)
+  await step('programme page: a target fills Points needed, wallet cards first', async () => {
+    await prog.goto(`${BASE}/programs/air-canada-aeroplan`)
+    await hydrated(prog)
+    await prog.getByLabel('I need').fill('20000')
+    await prog.waitForFunction(() => document.querySelector('tbody tr td:last-child')?.textContent.match(/\d/), null, { timeout: 5000 })
+    const first = await prog.locator('tbody tr').first().textContent()
+    check(/Axis Atlas|HDFC Infinia/.test(first) && first.includes('In your wallet'), `${label}: wallet cards are not first`)
   })
-  programme.done()
+  prog.done()
 
-  // Compare from the URL.
-  const compare = await watched(context, `${label} /compare`)
-  await step('compare: two cards side by side from the URL', async () => {
-    await compare.goto(`${BASE}/compare?cards=axis-atlas,hdfc-infinia`)
-    await hydrated(compare)
-    await compare.getByText(/Atlas/).first().waitFor()
-    await compare.getByText(/Infinia/).first().waitFor()
+  // Old URLs.
+  await step('old URLs redirect', async () => {
+    for (const [from, to] of [['/compare', '/cards'], ['/banks', '/cards'], ['/banks/axis', '/cards?bank=axis'], ['/changes', '/cards'], ['/guides', '/'], ['/guides/which-axis-card', '/']]) {
+      const res = await fetch(`${BASE}${from}`, { redirect: 'manual' })
+      const loc = new URL(res.headers.get('location') ?? '', BASE)
+      check(res.status === 308 && loc.pathname + loc.search === to, `${label}: ${from} -> ${res.status} ${loc.pathname}${loc.search}`)
+    }
+    const kit = await fetch(`${BASE}/kit`)
+    check(kit.status === 404, `${label}: /kit answers ${kit.status}`)
   })
-  compare.done()
-
   await context.close()
 }
 

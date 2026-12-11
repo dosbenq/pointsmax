@@ -6,7 +6,7 @@ export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
   title: 'Privacy',
-  description: 'What PointsMax collects when you read the site: anonymous analytics from PostHog and error reports from Sentry. No accounts, no payments.',
+  description: 'What PointsMax keeps and collects: your wallet stays in your browser; anonymous analytics from PostHog and error reports from Sentry. No accounts, no payments.',
   alternates: { canonical: '/privacy' },
 }
 
@@ -15,8 +15,16 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy"
       updated="2026-12-10"
-      intro="PointsMax is a reading site. There are no accounts, nothing to buy and no forms, so we never ask for your name, email address or card details. Two services help us run it, and this page says what each one sees."
+      intro="PointsMax has no accounts and nothing to buy, so we never ask for your name, email address or card details. Your wallet stays in your browser. Two services help us run the site, and this page says what each one sees."
     >
+      <LegalSection title="Your wallet">
+        <p>
+          The cards and points you add are saved in your browser&apos;s local storage, on this device only. They are never sent to us.
+          If you copy a share link, the cards and points are written into the link itself; whoever you send it to can see them, and
+          so can any service the link passes through.
+        </p>
+      </LegalSection>
+
       <LegalSection title="Analytics: PostHog">
         <p>
           We use PostHog to learn which pages people read and what they click, so we know what to improve. When you visit, PostHog

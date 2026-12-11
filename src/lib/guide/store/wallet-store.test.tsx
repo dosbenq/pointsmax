@@ -14,19 +14,25 @@ const full: WalletState = {
   v: 1,
   cards: [{ card: 'hdfc-infinia', balance: 150000 }, { card: 'axis-atlas', balance: null }],
   when: '2027-01-01',
-  material: 'marble-stand',
-  goals: [{ programme: 'singapore-krisflyer', target: 80000 }],
-  active: null,
 }
 
 describe('wallet state', () => {
   it('round-trips through a share string', () => {
     const text = encodeWallet(full)
-    expect(text).toBe('1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand~d:2027-01-01')
+    expect(text).toBe('1~hdfc-infinia.150000_axis-atlas~d:2027-01-01')
     expect(decodeWallet(text, data)).toEqual(full)
-    expect(encodeWallet(full, { balances: false })).toBe('1~hdfc-infinia_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand~d:2027-01-01')
-    expect(shareHref(full)).toMatch(/^\/wallet\?w=1~hdfc-infinia/)
+    expect(encodeWallet(full, { balances: false })).toBe('1~hdfc-infinia_axis-atlas~d:2027-01-01')
+    expect(shareHref(full)).toBe('/?w=1~hdfc-infinia.150000_axis-atlas~d:2027-01-01')
     expect(encodeWallet(EMPTY_WALLET)).toBe('1~')
+  })
+
+  it('reads links made by earlier versions, ignoring their goals and material', () => {
+    const old = '1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand~d:2027-01-01'
+    expect(decodeWallet(old, data)).toEqual(full)
+    expect(readSharedWallet(`?w=${old}`)).toEqual(full)
+    // A v2 saved wallet in localStorage keeps its cards and date; the rest is dropped.
+    expect(sanitizeWallet({ v: 1, cards: full.cards, when: 'today', material: 'tan-leather', goals: [{ programme: 'singapore-krisflyer', target: 1 }], active: 'axis-atlas' }, data))
+      .toEqual({ v: 1, cards: full.cards, when: 'today' })
   })
 
   it('ignores what it cannot read', () => {
@@ -64,28 +70,24 @@ describe('wallet store', () => {
     expect(s2.getState().cards).toHaveLength(1)
   })
 
-  it('edits cards, order, goals and modes', () => {
+  it('edits cards, balances and the date', () => {
     const store = createWalletStore(memory())
     let calls = 0
     store.subscribe(() => calls++)
     store.addCard('hdfc-infinia')
     store.addCard('axis-atlas')
     store.addCard('sbi-card-miles-elite')
-    store.moveCard(2, 0)
-    expect(store.getState().cards.map((c) => c.card)).toEqual(['sbi-card-miles-elite', 'hdfc-infinia', 'axis-atlas'])
+    expect(store.getState().cards.map((c) => c.card)).toEqual(['hdfc-infinia', 'axis-atlas', 'sbi-card-miles-elite'])
     store.setBalance('axis-atlas', 30000)
-    store.setActive('axis-atlas')
+    expect(store.getState().cards[1]).toEqual({ card: 'axis-atlas', balance: 30000 })
+    store.setBalance('axis-atlas', null)
+    expect(store.getState().cards[1].balance).toBeNull()
     store.removeCard('axis-atlas')
-    expect(store.getState().active).toBeNull()
-    store.addGoal({ programme: 'singapore-krisflyer', target: 50000 })
-    store.updateGoal(0, { programme: 'singapore-krisflyer', target: 60000 })
-    expect(store.getState().goals).toEqual([{ programme: 'singapore-krisflyer', target: 60000 }])
-    store.removeGoal(0)
+    expect(store.getState().cards.map((c) => c.card)).toEqual(['hdfc-infinia', 'sbi-card-miles-elite'])
     store.setWhen('2027-01-01')
-    store.setMaterial('aubergine-travel')
-    expect(store.getState()).toMatchObject({ when: '2027-01-01', material: 'aubergine-travel', goals: [] })
+    expect(store.getState().when).toBe('2027-01-01')
     const before = calls
-    store.setMaterial('aubergine-travel')
+    store.setWhen('2027-01-01')
     expect(calls).toBe(before)
     store.reset()
     expect(store.getState()).toEqual(EMPTY_WALLET)

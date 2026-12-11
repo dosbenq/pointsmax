@@ -1,8 +1,8 @@
-// Shapes for the India guide. The data files are written by
-// research/build_guide_data.py: one file per bank in src/data/guide/banks/ and
-// the programme registry in src/data/guide/programs.json. Guides live in
-// src/data/guide/guides/, and site-side choices (which cards lead, guide order)
-// in src/data/guide/site.json.
+// Shapes for the full data, read on the server and in tests only. The data
+// files are written by research/build_guide_data.py: one file per bank in
+// src/data/guide/banks/ and the programme registry in
+// src/data/guide/programs.json. Site-side choices (bank order, featured
+// cards) live in src/data/guide/site.json.
 
 /**
  * official          on the bank's own page: shown as fact
@@ -186,8 +186,6 @@ export interface SiteFile {
   bank_order?: string[]
   /** Card slugs that lead their bank's list, in order: the cards people actually hold. */
   featured_cards?: string[]
-  /** Guide slugs in display order. Guides not listed follow, by title. */
-  guide_order?: string[]
 }
 
 export interface Bank {
@@ -304,60 +302,10 @@ export interface Program {
   aliases: string[]
 }
 
-export interface GuidePickInput {
-  card: string
-  program: string
-  label: string
-  body: string
-}
-
-export interface GuideFile {
-  slug: string
-  title: string
-  dek: string
-  category: string
-  sample?: boolean
-  /**
-   * "best_rate": picks are ranked by programme units per card point, best first
-   * (ties keep the file order). "editorial" (default): the file order is the ranking.
-   */
-  order?: 'editorial' | 'best_rate'
-  /** What each pick's headline names: the card (default) or the programme, for guides about one card. */
-  pick_heading?: 'card' | 'program'
-  intro: string[]
-  picks: GuidePickInput[]
-  outro?: string[]
-}
-
-export interface GuidePick {
-  rank: number
-  label: string
-  body: string
-  card: Card
-  transfer: Transfer
-  /** True for the pick(s) with the most programme units per card point in this guide. */
-  bestRatio: boolean
-}
-
-export interface Guide {
-  slug: string
-  title: string
-  dek: string
-  category: string
-  sample: boolean
-  pickHeading: 'card' | 'program'
-  intro: string[]
-  outro: string[]
-  picks: GuidePick[]
-  /** Latest checked-on date among the transfers this guide uses. */
-  checkedOn: string | null
-}
-
 export interface GuideModel {
   cards: Card[]
   transfers: Transfer[]
   programs: Program[]
-  guides: Guide[]
   banks: Bank[]
   /** Dated changes banks have announced, soonest first. */
   notices: CardNotice[]

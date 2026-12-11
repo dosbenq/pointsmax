@@ -2,13 +2,6 @@
 // it is written to localStorage and to a share URL. Pure: no React, no window.
 // The store (wallet-store.ts) wraps this.
 
-import type { Goal } from '../calc/wallet'
-
-import { WALLET_MATERIAL_IDS, type WalletMaterialId } from '@/components/guide/art/wallet/materials'
-
-/** A wallet material the art library draws (src/components/guide/art/wallet/materials.ts). */
-export type WalletMaterial = WalletMaterialId
-
 export interface WalletCard {
   card: string
   /** Points on the card; null when not entered. */
@@ -18,22 +11,17 @@ export interface WalletCard {
 export interface WalletState {
   /** Schema version of this shape. */
   v: 1
-  /** In the reader's order (drag or keyboard to reorder). */
+  /** In the order the reader added them. */
   cards: WalletCard[]
   /** "today", or an announced change date (see calc/changeDates). */
   when: 'today' | string
-  material: WalletMaterial
-  goals: Goal[]
-  /** The card in hand in the home instrument, if any. */
-  active: string | null
 }
 
 export const MAX_CARDS = 12
-export const MAX_GOALS = 6
 export const MAX_POINTS = 1_00_00_00_000
 const ISO = /^\d{4}-\d{2}-\d{2}$/
 
-export const EMPTY_WALLET: WalletState = { v: 1, cards: [], when: 'today', material: 'tan-leather', goals: [], active: null }
+export const EMPTY_WALLET: WalletState = { v: 1, cards: [], when: 'today' }
 
 function int(value: unknown, max = MAX_POINTS): number | null {
   const n = typeof value === 'string' ? Number(value) : value
@@ -41,21 +29,17 @@ function int(value: unknown, max = MAX_POINTS): number | null {
   return Math.min(max, Math.floor(n))
 }
 
-function isMaterial(value: unknown): value is WalletMaterial {
-  return (WALLET_MATERIAL_IDS as string[]).includes(value as string)
-}
-
 /**
- * What the wallet needs to know about the data: which card and programme
- * slugs exist. The full index (`data`) satisfies it; the store uses the light
- * `KNOWN_SLUGS` so pages with only an "Add to wallet" button skip the bundle.
+ * What the wallet needs to know about the data: which card slugs exist. The
+ * full index (`data`) satisfies it; the store uses the light `KNOWN_SLUGS` so
+ * pages with only an "Add to wallet" button skip the bundle.
  */
-export type KnownSlugs = { card(slug: string): unknown; programme(slug: string): unknown }
+export type KnownSlugs = { card(slug: string): unknown }
 
 /**
- * Turns anything (an old saved state, a hand-edited URL) into a valid state:
- * unknown cards, programmes and materials are dropped, numbers are clamped,
- * duplicates removed. Never throws.
+ * Turns anything (an older saved state, a hand-edited URL) into a valid
+ * state: unknown cards are dropped, numbers clamped, duplicates removed, and
+ * fields this version no longer uses (goals, material) ignored. Never throws.
  */
 export function sanitizeWallet(raw: unknown, index: KnownSlugs): WalletState {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
@@ -66,18 +50,11 @@ export function sanitizeWallet(raw: unknown, index: KnownSlugs): WalletState {
     seen.add(slug)
     return [{ card: slug, balance: typeof c === 'object' && c !== null ? int((c as WalletCard).balance) : null }]
   }).slice(0, MAX_CARDS)
-  const goals: Goal[] = (Array.isArray(r.goals) ? r.goals : []).flatMap((g): Goal[] => {
-    if (!g || typeof g !== 'object') return []
-    const programme = (g as Goal).programme
-    const target = int((g as Goal).target)
-    return typeof programme === 'string' && index.programme(programme) && target !== null && target > 0 ? [{ programme, target }] : []
-  }).slice(0, MAX_GOALS)
   const when = typeof r.when === 'string' && (r.when === 'today' || ISO.test(r.when)) ? r.when : 'today'
-  const active = typeof r.active === 'string' && index.card(r.active) ? r.active : null
-  return { v: 1, cards, when, material: isMaterial(r.material) ? r.material : EMPTY_WALLET.material, goals, active }
+  return { v: 1, cards, when }
 }
 
-/** Upgrades an older saved shape. Version 1 is the first; add steps here when the shape changes. */
+/** Upgrades an older saved shape. Version 1 is the only one; add steps here when the shape changes. */
 export function migrateWallet(raw: unknown): unknown {
   if (!raw || typeof raw !== 'object') return raw
   const v = (raw as { v?: unknown }).v
@@ -88,21 +65,20 @@ export function migrateWallet(raw: unknown): unknown {
 // ---------------------------------------------------------------------------
 // Share URLs
 // ---------------------------------------------------------------------------
-// ?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble~d:2027-01-01
+// /?w=1~hdfc-infinia.150000_axis-atlas~d:2027-01-01
 // Version first; then sections joined by "~": the cards ("slug" or
-// "slug.balance", joined by "_"), goals ("g:" then "programme.target" joined
-// by "_"), material ("m:") and date ("d:"). Only URL-safe characters, so the
-// link reads plainly and survives chat apps.
+// "slug.balance", joined by "_") and the date ("d:"). Only URL-safe
+// characters, so the link reads plainly and survives chat apps. Links made by
+// earlier versions may also carry goals ("g:") and a material ("m:"): they
+// are read and ignored.
 
 export const SHARE_PARAM = 'w'
 const SHARE_VERSION = '1'
 
-export function encodeWallet(state: Pick<WalletState, 'cards' | 'goals' | 'material' | 'when'>, options: { balances?: boolean } = {}): string {
+export function encodeWallet(state: Pick<WalletState, 'cards' | 'when'>, options: { balances?: boolean } = {}): string {
   const withBalances = options.balances ?? true
   const parts = [SHARE_VERSION]
   parts.push(state.cards.map((c) => (withBalances && c.balance !== null ? `${c.card}.${c.balance}` : c.card)).join('_'))
-  if (state.goals.length) parts.push(`g:${state.goals.map((g) => `${g.programme}.${g.target}`).join('_')}`)
-  if (state.material !== EMPTY_WALLET.material) parts.push(`m:${state.material}`)
   if (state.when !== 'today') parts.push(`d:${state.when}`)
   return parts.join('~')
 }
@@ -112,28 +88,17 @@ export function decodeWallet(text: string | null | undefined, index: KnownSlugs)
   if (!text) return null
   const [version, cardPart = '', ...rest] = text.split('~')
   if (version !== SHARE_VERSION) return null
-  const pair = (s: string) => {
-    const dot = s.lastIndexOf('.')
-    return dot > 0 ? [s.slice(0, dot), s.slice(dot + 1)] as const : [s, null] as const
-  }
   const raw: Record<string, unknown> = {
     cards: cardPart.split('_').filter(Boolean).map((s) => {
-      const [card, balance] = pair(s)
-      return { card, balance }
+      const dot = s.lastIndexOf('.')
+      return dot > 0 ? { card: s.slice(0, dot), balance: s.slice(dot + 1) } : { card: s, balance: null }
     }),
   }
-  for (const section of rest) {
-    if (section.startsWith('g:')) raw.goals = section.slice(2).split('_').filter(Boolean).map((s) => {
-      const [programme, target] = pair(s)
-      return { programme, target }
-    })
-    else if (section.startsWith('m:')) raw.material = section.slice(2)
-    else if (section.startsWith('d:')) raw.when = section.slice(2)
-  }
+  for (const section of rest) if (section.startsWith('d:')) raw.when = section.slice(2)
   return sanitizeWallet(raw, index)
 }
 
-/** "/wallet?w=..." for a share link (relative; prefix the origin when copying). */
-export function shareHref(state: WalletState, path = '/wallet', options?: { balances?: boolean }): string {
-  return `${path}?${SHARE_PARAM}=${encodeWallet(state, options)}`
+/** "/?w=..." for a share link (relative; prefix the origin when copying). */
+export function shareHref(state: WalletState, options?: { balances?: boolean }): string {
+  return `/?${SHARE_PARAM}=${encodeWallet(state, options)}`
 }

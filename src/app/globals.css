@@ -6,9 +6,8 @@
 @tailwind utilities;
 
 /*
- * Tokens: src/styles/tokens.css (CSS variables for both surfaces and motion),
- * exposed to Tailwind in tailwind.config.ts. Base behaviour (focus, reduced
- * motion, view transitions): src/styles/base.css. See docs/V2_FOUNDATION.md.
+ * Tokens: src/styles/tokens.css; shared patterns, focus, reduced motion and
+ * view transitions: src/styles/base.css. See docs/FOUNDATION.md.
  */
 
 html {

@@ -13,22 +13,21 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
 
   return (
     <html lang="en-IN" className={`${displayFont.variable} ${textFont.variable}`}>
-      <body className="flex min-h-screen items-center bg-g-paper px-5 font-text text-g-ink antialiased">
+      <body className="flex min-h-screen items-center px-5 font-text antialiased">
         <main className="mx-auto w-full max-w-[640px]">
-          <p className="font-text text-g-eyebrow font-semibold uppercase text-g-ink-muted">Error</p>
-          <h1 className="mt-5 font-display text-g-h1 font-light [font-variation-settings:'opsz'_144]">Something went wrong</h1>
-          <p className="mt-6 text-g-lead text-g-ink-soft">The page failed to load. Try again, or go back to the home page.</p>
+          <h1 className="pm-display">Something went wrong</h1>
+          <p className="pm-lead mt-6">The page failed to load. Try again, or go back to the home page.</p>
           <div className="mt-8 flex flex-wrap items-center gap-6">
             <button
               type="button"
               onClick={reset}
-              className="inline-flex min-h-11 items-center rounded-full bg-g-ink px-5 text-[0.9375rem] font-semibold text-g-paper transition-colors hover:bg-g-accent"
+              className="pm-btn"
             >
               Try again
             </button>
             {/* A plain link: the app's router may be what failed. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-            <a href="/" className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold underline decoration-g-rule-strong underline-offset-[6px] hover:text-g-accent">
+            <a href="/" className="pm-textbtn">
               Home page
             </a>
           </div>

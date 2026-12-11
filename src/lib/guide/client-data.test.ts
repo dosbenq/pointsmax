@@ -45,13 +45,12 @@ describe('client.json against the full data', () => {
     expect(data.card('axis-atlas')?.shortName).toBe('Axis Atlas')
   })
 
-  it('client-keys.json lists exactly the card and programme slugs of the bundle (the wallet store checks against it)', () => {
+  it('client-keys.json lists exactly the card and programme slugs of the bundle (the wallet store checks cards against it)', () => {
     expect(keys.cards).toEqual(clientData.cards.map((c) => c.slug))
     expect(keys.programmes).toEqual(clientData.programmes.map((p) => p.slug))
     for (const c of clientData.cards) expect(KNOWN_SLUGS.card(c.slug)).toBeTruthy()
-    for (const p of clientData.programmes) expect(KNOWN_SLUGS.programme(p.slug)).toBeTruthy()
     expect(KNOWN_SLUGS.card('not-a-card')).toBeFalsy()
-    expect(KNOWN_SLUGS.programme(clientData.cards[0].slug)).toBeFalsy()
+    expect(KNOWN_SLUGS.card(clientData.programmes[0].slug)).toBeFalsy()
   })
 
   it('carries every shown transfer with its rate, folded tier and caps', () => {

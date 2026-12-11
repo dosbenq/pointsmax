@@ -2,10 +2,10 @@
 
 export const SITE_NAME = 'PointsMax'
 
-export const SITE_TITLE = 'PointsMax: what Indian credit card points can become'
+export const SITE_TITLE = 'PointsMax: see where your card points can go'
 
 export const SITE_DESCRIPTION =
-  'See what your Indian credit card points become in airline and hotel programmes, within every cap and shared allowance, today and after announced changes. Independent, no accounts, no affiliate links.'
+  'Add the Indian credit cards you hold and your points, and see the miles they become in every airline and hotel programme, within each bank’s limits. Independent, no accounts, no affiliate links.'
 
 /** Address for privacy and other requests, shown on the privacy and terms pages. */
 export const CONTACT_EMAIL = 'hello@pointsmax.com'

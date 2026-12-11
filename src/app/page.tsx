@@ -1,43 +1,31 @@
-import { guideMetadata } from '@/components/guide/meta'
+import { pageMetadata } from '@/lib/seo/meta'
 import { SiteShell } from '@/components/shell/SiteShell'
-import { Container, Surface } from '@/components/ui/Surface'
-import { Instrument } from '@/components/home/Instrument'
-import { ChangingSoon, EntryWalls, GuideStages, HowWeCheckStrip } from '@/components/home/HomeSections'
-import { WalletInvite } from '@/components/home/WalletInvite'
-import { getGuideModel } from '@/lib/guide/load'
+import { WalletHome } from '@/components/wallet/Home'
+import '@/components/wallet/home.css'
 
 export const dynamic = 'force-static'
 
 export function generateMetadata() {
-  return guideMetadata({
-    title: 'PointsMax: what Indian credit card points can become',
-    description: 'See what your Indian credit card points become in airline and hotel programmes, within every cap and shared allowance, today and after announced changes.',
+  return pageMetadata({
+    title: 'PointsMax: see where your card points can go',
+    description: 'Add the Indian credit cards you hold and your points. See the miles they become in every airline and hotel programme, within each bank’s limits. No account; it stays in your browser.',
     path: '/',
-    sample: false,
   })
 }
 
-/**
- * Home: the instrument first (on Night, under the dusk sky), then a short
- * page on Paper that routes into the wallet, the changes, the cards, the
- * programmes and the guides.
- */
+/** The wallet is the home page: a headline, one sentence, then the reader's cards and what their points become. */
 export default function HomePage() {
-  const { guides } = getGuideModel()
   return (
-    <SiteShell current="/" surface="night" endsWithBand={false}>
-      <div data-surface="night">
-        <Instrument title="What your card points can become, within every cap" />
+    <SiteShell current="/">
+      <div className="pm-page wl">
+        <div className="pm-pagehead">
+          <h1 className="pm-display">See where your card points can go.</h1>
+          <p className="pm-lead">
+            Add the cards you hold and your points. We show the miles they become in every airline and hotel programme, within each bank’s limits. No account; it stays in this browser.
+          </p>
+        </div>
+        <WalletHome />
       </div>
-      <Surface tone="paper" aria-label="The wallet and the rest of PointsMax" className="pm-home-paper">
-        <Container className="pm-hpage">
-          <WalletInvite />
-          <ChangingSoon />
-          <EntryWalls />
-          <GuideStages guides={guides} />
-          <HowWeCheckStrip />
-        </Container>
-      </Surface>
     </SiteShell>
   )
 }

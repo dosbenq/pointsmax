@@ -1,4 +1,4 @@
-import { bankStats, changeDates, type DataIndex } from '@/lib/guide/calc'
+import { changeDates, type DataIndex } from '@/lib/guide/calc'
 import { formatDate, formatNumber } from '@/lib/guide/calc/format'
 import type { OgInput } from './og'
 
@@ -26,7 +26,7 @@ export function siteFacts(index: DataIndex): string {
 }
 
 export function homeOg(index: DataIndex): OgInput {
-  return { kicker: 'India', title: 'What your card points can become, within every cap', line: siteFacts(index) }
+  return { kicker: 'Your wallet', title: 'See where your card points can go', line: siteFacts(index) }
 }
 
 export function cardOg(index: DataIndex, slug: string): OgInput | null {
@@ -55,31 +55,6 @@ export function programmeOg(index: DataIndex, slug: string): OgInput | null {
   }
 }
 
-export function bankOg(index: DataIndex, slug: string): OgInput | null {
-  const bank = index.bank(slug)
-  if (!bank) return null
-  const s = bankStats(index, slug)
-  return {
-    kicker: 'Bank',
-    title: `${bank.name} cards and where their points go`,
-    line: `${plural(s.cardsThatTransfer, 'card')} that transfer, to ${plural(s.programmes, 'programme')}.`,
-  }
-}
-
-export function guideOg(guide: { title: string; category: string } | null): OgInput | null {
-  return guide ? { kicker: guide.category, title: guide.title } : null
-}
-
-export function changesOg(index: DataIndex): OgInput {
-  const dates = changeDates(index, index.cards.map((c) => c.slug))
-  const cards = index.cards.filter((c) => changeDates(index, [c.slug]).length > 0).length
-  return {
-    kicker: 'Announced changes',
-    title: 'What is changing, and when',
-    line: dates.length > 0 ? `${plural(cards, 'card')} with an announced rate change, from ${formatDate(dates[0])}.` : 'No announced rate change right now.',
-  }
-}
-
 export const INDEX_OG = {
   cards: (index: DataIndex): OgInput => ({ kicker: 'Cards', title: 'Every card, and where its points can go', line: `${plural(index.cards.length, 'card')} from ${plural(index.banks.length, 'bank')}.` }),
   programmes: (index: DataIndex): OgInput => ({
@@ -87,14 +62,5 @@ export const INDEX_OG = {
     title: 'Every airline and hotel programme Indian cards reach',
     line: `${plural(index.programmes.filter((p) => p.kind === 'airline').length, 'airline')} and ${plural(index.programmes.filter((p) => p.kind === 'hotel').length, 'hotel')}.`,
   }),
-  banks: (index: DataIndex): OgInput => ({ kicker: 'Banks', title: 'Banks and their transfer partners', line: `${plural(index.banks.length, 'bank')}, ${plural(index.cards.length, 'card')}.` }),
-  guides: (count: number): OgInput => ({ kicker: 'Guides', title: 'Short answers, worked out from the data', line: `${plural(count, 'guide')}.` }),
-  compare: (): OgInput => ({ kicker: 'Compare', title: 'Two or three cards, side by side', line: 'Programme by programme, within every cap.' }),
   howWeCheck: (index: DataIndex): OgInput => ({ kicker: 'How we check', title: 'Confirmed, reported, unconfirmed', line: `Rates checked ${formatDate(index.data.checkedOn)}. Terms change; check your bank before you transfer.` }),
-  wallet: (): OgInput => ({
-    kicker: 'Wallet',
-    title: 'Your wallet, read',
-    line: 'Your cards, and what they reach together within every cap. Kept in your browser, shared by link.',
-    art: { kind: 'wallet', poster: '/art/wallet/poster-tan-leather.jpg' },
-  }),
 }

@@ -25,11 +25,26 @@ const REMOVED_PAGES = [
   'auth',
 ]
 
-/** Guides replaced in v2, and the page that now answers each one's question. */
-export const RETIRED_GUIDES: [slug: string, destination: string][] = [
+/** Guides retired in v2, and the page that now answers each one's question. */
+const RETIRED_GUIDES: [slug: string, destination: string][] = [
   ['hdfc-infinia-transfer-partners', '/cards/hdfc-infinia'],
   ['amex-india-membership-rewards-partners', '/cards/amex-india-platinum-charge'],
-  ['sbi-card-miles-and-kotak-air-cards', '/guides/cards-that-transfer-to-air-india-maharaja-club'],
+  ['sbi-card-miles-and-kotak-air-cards', '/programs/air-india-maharaja-club'],
+]
+
+/**
+ * Pages removed in v3, when the wallet became the home page. Next keeps the
+ * query string on a redirect, so an old share link /wallet?w=... opens the
+ * same wallet at /?w=....
+ */
+const V3_REMOVED: Redirect[] = [
+  { source: '/wallet', destination: '/', permanent: true },
+  { source: '/compare', destination: '/cards', permanent: true },
+  { source: '/banks', destination: '/cards', permanent: true },
+  { source: '/banks/:slug', destination: '/cards?bank=:slug', permanent: true },
+  { source: '/changes', destination: '/cards', permanent: true },
+  { source: '/guides', destination: '/', permanent: true },
+  { source: '/guides/:slug', destination: '/', permanent: true },
 ]
 
 export const LEGACY_REDIRECTS: Redirect[] = [
@@ -39,13 +54,14 @@ export const LEGACY_REDIRECTS: Redirect[] = [
     destination: `/${page}`,
     permanent: true as const,
   })),
-  { source: '/how-it-works', destination: '/#how-we-check', permanent: true },
-  { source: `/${REGION}/how-it-works`, destination: '/#how-we-check', permanent: true },
+  { source: '/how-it-works', destination: '/how-we-check', permanent: true },
+  { source: `/${REGION}/how-it-works`, destination: '/how-we-check', permanent: true },
   // Everything else under /in and /us (including /in itself) goes home.
   { source: `/${REGION}/:path*`, destination: '/', permanent: true },
   ...REMOVED_PAGES.map((page) => ({ source: `/${page}/:path*`, destination: '/', permanent: true as const })),
   // Guides retired in v2: each goes to the page that now answers its question.
   ...RETIRED_GUIDES.map(([slug, destination]) => ({ source: `/guides/${slug}`, destination, permanent: true as const })),
+  ...V3_REMOVED,
 ]
 
 /**

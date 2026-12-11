@@ -1,20 +1,18 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { loadGuideModel } from './load'
-import { hasRatio, isBankConfirmed, transfersForProgram } from './model'
+import { hasRatio, transfersForProgram } from './model'
 
 const model = loadGuideModel()
 const forCard = (card: string) => model.transfers.filter((t) => t.cardSlug === card)
-const PUBLIC = path.join(process.cwd(), 'public')
 const DATA = path.join(process.cwd(), 'src', 'data', 'guide')
 
 describe('guide data in src/data/guide', () => {
-  it('loads every bank file, the registry and the guides', () => {
+  it('loads every bank file and the registry', () => {
     expect(model.banks.map((b) => b.slug)).toEqual(['hdfc', 'axis', 'amex-india', 'sbi-card', 'kotak', 'icici'])
     expect(model.cards).toHaveLength(56)
     expect(model.programs).toHaveLength(36)
-    expect(model.guides.length).toBeGreaterThanOrEqual(8)
   })
 
   it('carries every data row for every card it lists (413 rows, including the added Kotak Air+ Air India row)', () => {
@@ -42,32 +40,11 @@ describe('guide data in src/data/guide', () => {
     for (const t of model.transfers.filter((x) => x.cardSlug === 'sbi-card-miles')) expect(t.conditions).toMatch(/1,000 minimum/)
   })
 
-  it('has no guide pick that presents HDFC to Marriott as a settled rate', () => {
-    for (const g of model.guides) {
-      for (const p of g.picks) {
-        if (p.card.bankSlug === 'hdfc' && p.transfer.programSlug === 'marriott-bonvoy') {
-          expect(p.transfer.confidence).toBe('disputed')
-          expect(p.bestRatio).toBe(false)
-          expect(`${p.label} ${p.body}`).toMatch(/disagree|dispute/i)
-        }
-      }
-      for (const text of [...g.intro, ...g.outro, ...g.picks.map((p) => p.body)]) {
-        if (/Marriott/.test(text) && /Infinia|HDFC/.test(text)) expect(text).not.toMatch(/reported Marriott|report Marriott/)
-      }
-    }
-  })
-
-  it('notes Atlas as reported closed to new applicants, and no guide recommends getting it', () => {
+  it('notes Atlas as reported closed to new applicants', () => {
     const atlas = model.cards.find((c) => c.slug === 'axis-atlas')
     expect(atlas?.status).toMatchObject({ confidence: 'reported', short: 'reported closed to new applicants' })
     expect(atlas?.status?.text).toBe('Reported closed to new applicants (CardExpress, CardInsider and Live From A Lounge, Dec 2026); Axis has not said so on the pages we read.')
     expect(model.cards.filter((c) => c.status).map((c) => c.slug)).toEqual(['axis-atlas'])
-    const recommend = /\b(apply|applying|application|sign up|get (?:the|an|this) (?:card|Atlas)|worth getting|should get)\b/i
-    for (const g of model.guides) {
-      for (const text of [g.title, g.dek, ...g.intro, ...g.outro, ...g.picks.flatMap((p) => [p.label, p.body])]) {
-        if (/Atlas/.test(text)) expect(text).not.toMatch(recommend)
-      }
-    }
   })
 
   it('has no sample data left, so the preview ribbon is off', () => {
@@ -112,21 +89,6 @@ describe('guide data in src/data/guide', () => {
     expect(model.cards[0].slug).toBe('hdfc-infinia')
   })
 
-  it('gives every guide pick a real card and transfer', () => {
-    for (const g of model.guides) {
-      for (const p of g.picks) {
-        expect(model.transfers).toContain(p.transfer)
-        expect(p.transfer.cardSlug).toBe(p.card.slug)
-      }
-    }
-  })
-
-  it('ranks bank-confirmed picks above reported ones in every guide', () => {
-    for (const g of model.guides) {
-      const tiers = g.picks.map((p) => (isBankConfirmed(p.transfer) ? 0 : p.transfer.confidence === 'reported' ? 1 : 2))
-      expect([...tiers].sort(), g.slug).toEqual(tiers)
-    }
-  })
 })
 
 describe('Axis changes announced for 1 Jan 2027', () => {
@@ -154,35 +116,5 @@ describe('Axis changes announced for 1 Jan 2027', () => {
 
   it('lists the dated notices for Atlas, Magnus for Burgundy and Magnus', () => {
     expect(new Set(model.notices.flatMap((n) => n.cardSlugs))).toEqual(new Set(['axis-atlas', 'axis-magnus-for-burgundy', 'axis-magnus']))
-  })
-
-  it('makes every guide verdict on a changing row say when it changes', () => {
-    for (const g of model.guides) {
-      for (const p of g.picks) {
-        if (!p.transfer.upcoming) continue
-        expect(`${p.label} ${p.body}`, `${g.slug} #${p.rank}`).toMatch(/1 January 2027/)
-      }
-    }
-  })
-})
-
-describe('photo sources', () => {
-  const SOURCES = path.join(process.cwd(), 'scripts', 'art', 'sources', 'photos')
-  const credits = JSON.parse(readFileSync(path.join(SOURCES, 'credits.json'), 'utf8')) as {
-    photos: { file: string; licence: string; source_page: string }[]
-  }
-  const manifest = JSON.parse(readFileSync(path.join(process.cwd(), 'src', 'components', 'guide', 'art', 'photos', 'manifest.json'), 'utf8')) as {
-    photos: Record<string, { source: string; files: Record<string, { src: string }> }>
-  }
-
-  it('has a source file and a free-licence credit for every graded photo the site serves', () => {
-    for (const [name, photo] of Object.entries(manifest.photos)) {
-      expect(existsSync(path.join(process.cwd(), photo.source)), photo.source).toBe(true)
-      const credit = credits.photos.find((p) => p.file === `${name}.webp`)
-      expect(credit?.licence, name).toMatch(/Unsplash|Pexels/)
-      expect(new URL(credit!.source_page).hostname).toMatch(/(^|\.)unsplash\.com$|(^|\.)pexels\.com$/)
-      for (const file of Object.values(photo.files)) expect(existsSync(path.join(PUBLIC, file.src)), file.src).toBe(true)
-    }
-    expect(credits.photos).toHaveLength(Object.keys(manifest.photos).length)
   })
 })

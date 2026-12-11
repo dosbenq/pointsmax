@@ -1,11 +1,9 @@
 # PointsMax
 
-An instrument for Indian credit card points: pick your card, enter your points and see
-what they become in every airline and hotel programme the card reaches, within the
-bank's real caps and shared allowances, today and after an announced change. A Wallet
-holds several cards (kept in the browser, shared by link) and reads what they reach
-together. Card, programme, bank, compare, changes and guide pages are the same
-calculation seen from another side.
+Add the Indian credit cards you hold and your points. See the miles they become in every
+airline and hotel programme, within each bank's limits (yearly and monthly limits,
+allowances shared by several partners, minimums, steps), today and after an announced
+change. The wallet is the home page; it stays in the browser and is shared by link.
 
 No accounts, no valuations of points, no award prices, no affiliate or "apply" links.
 The site is static: Next.js prerenders every page and Vercel serves it.
@@ -14,22 +12,20 @@ The site is static: Next.js prerenders every page and Vercel serves it.
 
 | Path | What |
 | --- | --- |
-| `/` | The instrument: card, balance, today or after a change, every destination as a departures board and boarding pass; then the wallet invitation, what is changing, walls of cards and programmes, guides |
-| `/wallet` | The Wallet: your cards in a material you choose, "your wallet, read", stats and charts, combined reach within caps, goals, suggestions; `?w=...` is a read-only shared wallet |
-| `/cards`, `/cards/<slug>` | Every card; a card's routes driven by a balance, cap meters, the today/after switch, cards with similar reach |
-| `/banks`, `/banks/<slug>` | Every bank and its cards, with computed stats |
-| `/programs`, `/programs/<slug>` | Every programme; "reach a target": the cards that get N miles there, ranked, within caps |
-| `/compare` | Two or three cards side by side (`?cards=a,b`) |
-| `/changes` | Announced changes with before and after, and a countdown |
-| `/guides`, `/guides/<slug>` | Short answers with live widgets; every number is filled from the data |
-| `/how-we-check` | What Confirmed, Reported and Unconfirmed mean; when rates were checked |
-| `/privacy`, `/terms` | Plain-language notices |
-| `/kit` | Internal: every primitive in its states (noindex, not in the sitemap) |
+| `/` | The wallet: a headline, one sentence, your cards (common cards to tap when empty, "Try an example", "Add a card" picker), points per card, then where the points can go: one row per programme, the most miles first, a row opens to say what limited it. A change notice with a Today / From switch when a held card has one. "Copy link". `?w=...` opens a shared wallet with "Make it mine" |
+| `/cards` | Every card as its picture, with bank, points currency and reach; bank chips (`?bank=`), search, "Add to wallet" |
+| `/cards/<slug>` | The card, "Add to wallet", and one table: where its points go (rate, limit, transfer time) with a points field that fills "You get" |
+| `/programs` | Every programme by alliance, other airlines and hotels, with the number of cards |
+| `/programs/<slug>` | One table: cards that transfer here, with an "I need [ ] miles" field that fills "Points needed"; the reader's wallet cards first |
+| `/how-we-check`, `/privacy`, `/terms` | Short footer pages |
 | `/api/health` | `{ ok, version }` for the uptime check |
 | `/sitemap.xml`, `/robots.txt`, `*/opengraph-image` | Generated from the data |
 
-Old URLs (`/in/...`, `/us/...`, `/profile`, `/pricing`, retired guides) redirect
-permanently to the closest page (`src/config/redirects.ts`).
+Removed pages redirect permanently (`src/config/redirects.ts`): `/wallet` to `/` (the
+query string is kept, so old share links open), `/compare`, `/banks` and `/changes` to
+`/cards`, `/banks/<slug>` to `/cards?bank=<slug>`, `/guides` and `/guides/<slug>` to `/`.
+`/kit` is gone. Older URLs (`/in/...`, `/us/...`, `/profile`, `/pricing`, retired v1
+guides) still redirect too.
 
 ## How the data flows
 
@@ -46,20 +42,22 @@ src/data/guide/client-keys.json card and programme slugs (the wallet store's che
    |
    v
 src/lib/guide/calc/             the engine (pure, tested): transfer within caps and shared
-                                allowances, allocation, reverse targets, wallet reach, goals,
-                                wording; the only place numbers are computed
+                                allowances, allocation, reverse targets, wallet reach; the
+                                only place numbers are computed
+src/lib/guide/words.ts          what the engine computed, in plain words (limits, minimums,
+                                transfer times, what held a transfer back)
 src/lib/guide/store/            the wallet store: localStorage, URL sharing, no server
    |
    v
-src/app/**                      static pages that prerender a real default (an example
-src/components/**               balance, labelled) and hydrate small islands
+src/app/**                      static pages that prerender their default state and
+src/components/**               hydrate small islands
 ```
 
 Tiers on the page: bank-confirmed rates carry no mark; `official_partial`, `reported` and
 stale rows show a quiet **Reported** mark and are never ranked "best" over a confirmed
 row; `disputed` rows are **Unconfirmed**: no number at all. Details, and how to add a bank
-or an announced change: `research/README.md`. The engine and primitives:
-`docs/V2_FOUNDATION.md`. Product direction: `docs/V2_DIRECTION.md`.
+or an announced change: `research/README.md`. The engine, store and primitives:
+`docs/FOUNDATION.md`. Product direction: `docs/DIRECTION.md`.
 
 ## Run it
 
@@ -93,10 +91,12 @@ globally with `npm i -g playwright && npx playwright install chromium`, or set `
 
 ```bash
 npm run build && npm run e2e    # the main journey in a browser at phone and desktop widths:
-                                # home, change card and balance, add to wallet, a goal, the
-                                # share link in a fresh browser, card allocation, programme
-                                # target, compare; fails on any page error, console error or
-                                # CSP violation. E2E_BASE_URL=... runs it against a live site.
+                                # empty home, tap a card, type points, see miles, a second
+                                # card, open a row, the change switch, copy the share link and
+                                # open it in a fresh browser, an old /wallet?w= link, the card
+                                # and programme inputs, every removed URL's redirect; fails on
+                                # any page error, console error or CSP violation.
+                                # E2E_BASE_URL=... runs it against a live site.
 npm run build && npm run a11y   # axe-core (WCAG 2.1 AA) on every route type at both widths,
                                 # plus focus visibility, reduced motion and live regions
 npm run build && npm run perf   # per route on a throttled phone (4x CPU, 1.6 Mbps, 150 ms):
@@ -107,18 +107,22 @@ npm run build && npm run perf   # per route on a throttled phone (4x CPU, 1.6 Mb
 
 ```text
 src/app/                  pages, metadata routes (sitemap, robots, icons, Open Graph images), /api/health
-src/components/ui/        primitives (CardObject, CardDeck, BoardingPass, CapMeter, NumberRoll, ...)
-src/components/<feature>/ home, wallet, cards, programs, compare, changes, guides, search, shell
-src/components/guide/art/ the art library (card backs, programme marks, wallet materials, dusk sky, ...)
+src/components/wallet/    the home page: Home, Picker, PointsField, Results
+src/components/cards/     cards index and the card page's table
+src/components/programs/  the programme page's table
+src/components/ui/        CardFace (the card picture), CardPic, Emblem, AddToWallet, StatusMark,
+                          Toast, LiveRegion, view transitions
+src/components/shell/     header and footer
 src/lib/guide/calc/       the calculation engine
-src/lib/guide/store/      the wallet store and share URLs
-src/lib/guide/            client-data.ts (the bundle, indexed), load.ts/model.ts (server-side full data)
-src/lib/seo/              Open Graph images, structured data (JSON-LD)
+src/lib/guide/words.ts    engine results in plain words
+src/lib/guide/store/      the wallet store, share URLs, the before-paint script
+src/lib/guide/            client-data.ts (the bundle, indexed), load.ts/model.ts (full data, tests only)
+src/lib/seo/              page metadata, Open Graph images, structured data (JSON-LD)
 src/lib/monitoring/       error reporting (Sentry, loaded after the page is interactive)
 src/config/               site settings, analytics, security headers and CSP, redirects
-src/styles/               design tokens
+src/styles/               design tokens and the shared patterns
 research/                 evidence and the data build
-scripts/                  smoke test, e2e journey, perf, quality gates, art generators
+scripts/                  smoke test, e2e journey, a11y, perf, quality gates, emblem and card-art generators
 ```
 
 ## Deploy

@@ -26,7 +26,7 @@ export default function TermsPage() {
 
       <LegalSection title="Check with your bank before you transfer">
         <p>
-          We check every transfer against the source named next to it, on the date shown. Banks, airlines and hotel programmes change
+          We check every transfer against the bank’s own terms, on the date shown at the foot of every page. Banks, airlines and hotel programmes change
           their terms, sometimes without notice, so a rate or rule may have changed since we looked. Points transfers usually cannot be
           reversed. Before you move points, confirm the current terms with your bank. We are not responsible for losses that come from
           relying on information here.
@@ -40,17 +40,10 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Other websites">
-        <p>
-          We link to bank pages and other sources so you can check them yourself. We don&apos;t control those sites and are not
-          responsible for what they say.
-        </p>
-      </LegalSection>
-
       <LegalSection title="Our content">
         <p>
-          You are welcome to read, share and link to any page. Please don&apos;t copy the site wholesale. Photographs are used under
-          their own licences, credited in the footer.
+          You are welcome to read, share and link to any page. Please don&apos;t copy the site wholesale. Card pictures belong to the
+          banks that issue the cards and are shown only so you can recognise your card.
         </p>
       </LegalSection>
 

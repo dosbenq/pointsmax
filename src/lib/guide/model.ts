@@ -11,10 +11,7 @@ import type {
   CardNotice,
   Confidence,
   CorroboratingSource,
-  Guide,
-  GuideFile,
   GuideModel,
-  GuidePick,
   Program,
   ProgramKind,
   ProgramRecord,
@@ -132,7 +129,7 @@ export function parseSiteFile(file: string, data: unknown): SiteFile {
     if (!Array.isArray(value)) fail(file, `${name} must be an array of slugs`)
     return value.map((s, i) => requireSlug(file, `${name}[${i}]`, s))
   }
-  return { bank_order: list('bank_order'), featured_cards: list('featured_cards'), guide_order: list('guide_order') }
+  return { bank_order: list('bank_order'), featured_cards: list('featured_cards') }
 }
 
 /** Checks one bank file and returns it typed. Throws GuideDataError on any problem. */
@@ -416,59 +413,10 @@ function parseNotices(file: string, value: unknown): RawCardNotice[] {
   })
 }
 
-const DIGIT = /\d/
-
-/** Checks one guide file. Prose may not contain digits: every number comes from the bank data. */
-export function parseGuideFile(file: string, data: unknown): GuideFile {
-  if (!isRecord(data)) fail(file, 'must be a JSON object')
-  const prose = (where: string, value: unknown) => {
-    const text = requireString(file, where, value)
-    // {{date:<change-id>}} is filled from the data, so its digits do not count.
-    // Tokens ({{date:...}}, {{miles:...}}: see calc/prose.ts) are filled from the data, so their digits do not count.
-    if (DIGIT.test(text.replace(/\{\{[^}]*\}\}/g, ''))) {
-      fail(file, `${where} contains a number. Numbers must come from the bank data, not the prose.`)
-    }
-    return text
-  }
-  const slug = requireSlug(file, 'slug', data.slug)
-  if (!Array.isArray(data.intro) || data.intro.length === 0) fail(file, 'intro must have at least one paragraph')
-  if (!Array.isArray(data.picks) || data.picks.length === 0) fail(file, 'picks must have at least one pick')
-  const outro = data.outro === undefined ? [] : data.outro
-  if (!Array.isArray(outro)) fail(file, 'outro must be an array of paragraphs')
-  const order = data.order === undefined ? 'editorial' : data.order
-  if (order !== 'editorial' && order !== 'best_rate') fail(file, 'order must be "editorial" or "best_rate"')
-  const pickHeading = data.pick_heading === undefined ? 'card' : data.pick_heading
-  if (pickHeading !== 'card' && pickHeading !== 'program') fail(file, 'pick_heading must be "card" or "program"')
-
-  return {
-    slug,
-    title: prose('title', data.title),
-    dek: prose('dek', data.dek),
-    category: requireString(file, 'category', data.category),
-    sample: data.sample === true,
-    order,
-    pick_heading: pickHeading,
-    intro: data.intro.map((p, i) => prose(`intro[${i}]`, p)),
-    outro: outro.map((p, i) => prose(`outro[${i}]`, p)),
-    picks: data.picks.map((raw, i) => {
-      if (!isRecord(raw)) fail(file, `picks[${i}] must be an object`)
-      return {
-        card: requireString(file, `picks[${i}].card`, raw.card),
-        program: requireString(file, `picks[${i}].program`, raw.program),
-        label: prose(`picks[${i}].label`, raw.label),
-        body: prose(`picks[${i}].body`, raw.body),
-      }
-    }),
-  }
-}
-
 /** Programme units per card point. Higher is better for the cardholder. */
 export function milesPerPoint(t: Pick<Transfer, 'ratioPoints' | 'ratioMiles'>): number {
   return t.ratioMiles / t.ratioPoints
 }
-
-/** A date that guide prose takes from an announced change: {{date:axis-atlas-2027-group-a}}. */
-const DATE_TOKEN = /\{\{date:([a-z0-9-]+)\}\}/g
 
 const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -510,11 +458,6 @@ export function isBankConfirmed(t: Pick<Transfer, 'confidence'>): boolean {
   return tierOf(t) === 0
 }
 
-/** Bank-confirmed and with a stated rate: the only rows that can be "the best rate". */
-function rankable(t: Transfer): boolean {
-  return isBankConfirmed(t) && hasRatio(t)
-}
-
 /**
  * Bank-confirmed rows first, then reported, then disputed. Within a tier,
  * best rate first (disputed rows have no rate), official before partly
@@ -547,13 +490,12 @@ function byOrder<T>(items: T[], slugOf: (item: T) => string, order: string[] | u
 interface BuildOptions {
   bankFiles: { file: string; data: BankFile }[]
   programs: ProgramRecord[]
-  guideFiles: { file: string; data: GuideFile }[]
   site?: SiteFile
   hasArt: (cardSlug: string) => boolean
 }
 
-/** Merges bank files, the programme registry and guides into the model every page renders from. */
-export function buildModel({ bankFiles, programs: registry, guideFiles, site = {}, hasArt }: BuildOptions): GuideModel {
+/** Merges the bank files and the programme registry into the full model (server and tests only). */
+export function buildModel({ bankFiles, programs: registry, site = {}, hasArt }: BuildOptions): GuideModel {
   const registryBySlug = new Map(registry.map((p) => [p.slug, p]))
   const featured = new Set(site.featured_cards ?? [])
 
@@ -698,68 +640,13 @@ export function buildModel({ bankFiles, programs: registry, guideFiles, site = {
     byCardProgram.set(key, [...(byCardProgram.get(key) ?? []), t])
   }
 
-  const changeDates = new Map(bankFiles.flatMap(({ data }) => (data.upcoming_changes ?? []).map((c) => [c.id, c.effective] as const)))
-
-  const guides: Guide[] = guideFiles.map(({ file, data }) => {
-    const fill = (text: string) => text.replace(DATE_TOKEN, (_, id: string) => {
-      const date = changeDates.get(id)
-      if (!date) fail(file, `{{date:${id}}} names no announced change`)
-      return formatDateLong(date)
-    })
-    const resolved = data.picks.flatMap((p) => {
-      const card = cards.get(p.card)
-      if (!card) fail(file, `pick names unknown card "${p.card}"`)
-      if (!registryBySlug.has(p.program)) fail(file, `pick names unknown programme "${p.program}"`)
-      // With several rows for one card and programme, the pick uses the best-evidenced one.
-      const transfer = [...(byCardProgram.get(`${p.card}--${p.program}`) ?? [])].sort((a, b) => compareTransfers(a, b, (t) => t.id))[0]
-      // A pick whose transfer is unverified or missing is not shown.
-      return transfer ? [{ input: p, card, transfer }] : []
-    })
-    if (data.order === 'best_rate') {
-      // Bank-confirmed rows rank above reported ones; disputed rows go last.
-      // Array.prototype.sort is stable, so equal rates keep the file order.
-      resolved.sort((a, b) => tierOf(a.transfer) - tierOf(b.transfer)
-        || Number(!hasRatio(a.transfer)) - Number(!hasRatio(b.transfer))
-        || (hasRatio(a.transfer) && hasRatio(b.transfer) ? milesPerPoint(b.transfer) - milesPerPoint(a.transfer) : 0))
-    }
-    // Only bank-confirmed rows can be called the best rate, and only when every
-    // pick goes to the same programme: a mile in one programme is not a mile in another.
-    const confirmed = resolved.filter((r) => rankable(r.transfer))
-    const best = Math.max(...confirmed.map((r) => milesPerPoint(r.transfer)))
-    const oneProgramme = new Set(resolved.map((r) => r.transfer.programSlug)).size === 1
-    const picks: GuidePick[] = resolved.map((r, i) => ({
-      rank: i + 1,
-      label: fill(r.input.label),
-      body: fill(r.input.body),
-      card: r.card,
-      transfer: r.transfer,
-      bestRatio: oneProgramme && rankable(r.transfer) && milesPerPoint(r.transfer) === best,
-    }))
-    return {
-      slug: data.slug,
-      title: fill(data.title),
-      dek: fill(data.dek),
-      category: data.category,
-      sample: data.sample === true || picks.some((p) => p.transfer.sample || p.card.sample),
-      pickHeading: data.pick_heading ?? 'card',
-      intro: data.intro.map(fill),
-      outro: (data.outro ?? []).map(fill),
-      picks,
-      checkedOn: latestDate(picks.map((p) => p.transfer.checkedOn)),
-    }
-  }).filter((g) => g.picks.length > 0)
-
-  const guideList = byOrder([...guides].sort((a, b) => a.title.localeCompare(b.title)), (g) => g.slug, site.guide_order)
-
   const hasSample = cardList.some((c) => c.sample)
     || transfers.some((t) => t.sample)
-    || guideList.some((g) => g.sample)
 
   return {
     cards: cardList,
     transfers,
     programs: programList,
-    guides: guideList,
     banks: bankList.filter((b) => cardList.some((c) => c.bankSlug === b.slug)),
     notices: notices.sort((a, b) => a.effective.localeCompare(b.effective)),
     hasSample,
@@ -770,12 +657,4 @@ export function transfersForProgram(model: GuideModel, programSlug: string): Tra
   const cardName = new Map(model.cards.map((c) => [c.slug, c.name]))
   const name = (t: Transfer) => cardName.get(t.cardSlug) ?? t.cardSlug
   return model.transfers.filter((t) => t.programSlug === programSlug).sort((a, b) => compareTransfers(a, b, name))
-}
-
-export function guidesForCard(model: GuideModel, cardSlug: string): Guide[] {
-  return model.guides.filter((g) => g.picks.some((p) => p.card.slug === cardSlug))
-}
-
-export function guidesForProgram(model: GuideModel, programSlug: string): Guide[] {
-  return model.guides.filter((g) => g.picks.some((p) => p.transfer.programSlug === programSlug))
 }

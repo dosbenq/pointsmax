@@ -1,150 +1,64 @@
-// Small helpers the wallet page needs on top of the engine. Pure, tested
-// (model.test.ts). They only select, order and group what the engine
-// computed; every figure still comes from src/lib/guide/calc.
+// What the home page needs on top of the engine: which cards to offer first,
+// the example wallet, a shared wallet from the URL, and the date the figures
+// use. Pure (tested in model.test.ts); every figure still comes from
+// src/lib/guide/calc.
 
-import { allowanceScope, allowanceText, formatNumber, perPoint, termsAt, transfer, walletReach, type Allowance, type ClientProgramme, type Contribution, type GoalResult, type Holding, type ProgrammeReach, type Ratio, type Tier, type When } from '@/lib/guide/calc'
-import type { DataIndex } from '@/lib/guide/calc/data'
-import { accentGroup, type AccentGroup } from '@/lib/guide/accents'
-
-export const REACH_GROUPS: AccentGroup[] = ['Star Alliance', 'oneworld', 'SkyTeam', 'Unaligned', 'Hotels']
-
-/** "1 programme", "21 programmes". */
-export function programmesText(n: number): string {
-  return `${formatNumber(n)} ${n === 1 ? 'programme' : 'programmes'}`
-}
-
-/** Programmes each card reaches with a number (confirmed or reported), for the picker and the contents list. */
-export function cardReachCounts(index: DataIndex, when: When = 'today'): Map<string, number> {
-  return new Map(index.cards.map((c) => [c.slug, walletReach(index, [{ card: c.slug }], when).filter((r) => r.best).length]))
-}
-
-const TIER_ORDER: Record<Tier, number> = { confirmed: 0, reported: 1, unconfirmed: 2 }
+import { changeDates, type DataIndex } from '@/lib/guide/calc'
+import { EXAMPLE_POINTS, EXAMPLE_WALLET } from '@/lib/guide/client-data'
+import { readSharedWallet } from '@/lib/guide/store/wallet-store'
+import { MAX_POINTS, type WalletState } from '@/lib/guide/store/wallet-state'
 
 /**
- * Programmes in reach, best first: by miles that arrive when balances are
- * entered, otherwise by the best rate; confirmed before reported at equal
- * value; then by name. Rows with no computable route come last.
+ * The cards offered on an empty wallet: the data's featured cards, taken one
+ * bank at a time in the featured order, so the first row has one card from
+ * every bank.
  */
-export function rankReach(reach: ProgrammeReach[]): ProgrammeReach[] {
-  const value = (r: ProgrammeReach) => (r.best?.ratio ? perPoint(r.best.ratio) : -1)
-  return [...reach].sort((a, b) => {
-    if (!a.best !== !b.best) return a.best ? -1 : 1
-    const miles = (b.miles ?? 0) - (a.miles ?? 0)
-    return miles || value(b) - value(a) || TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.programme.name.localeCompare(b.programme.name)
-  })
-}
-
-export interface ReachGroup {
-  group: AccentGroup
-  /** Programmes reached with a number, best first. */
-  reached: ProgrammeReach[]
-  /** Programmes the wallet has a route to, but none it can put a number on (unconfirmed or unclear). */
-  unconfirmed: ProgrammeReach[]
-  /** Programmes of the group the wallet has no route to at all. */
-  missing: ClientProgramme[]
-  total: number
-}
-
-/** The 36 programmes by alliance (and hotels), each group best first, with what is out of reach. */
-export function groupReach(index: DataIndex, reach: ProgrammeReach[]): ReachGroup[] {
-  const ranked = rankReach(reach)
-  return REACH_GROUPS.map((group) => {
-    const all = index.programmes.filter((p) => accentGroup(p) === group)
-    const mine = ranked.filter((r) => accentGroup(r.programme) === group)
-    const has = new Set(mine.map((r) => r.programme.slug))
-    return {
-      group,
-      reached: mine.filter((r) => r.best),
-      unconfirmed: mine.filter((r) => !r.best),
-      missing: all.filter((p) => !has.has(p.slug)),
-      total: all.length,
-    }
-  })
-}
-
-/** Why a contribution was cut by a cap, in words ("30,000 EDGE Miles a year, shared by all Group A partners"), or null. */
-export function capNote(index: DataIndex, c: Contribution): { allowance: Allowance; text: string; scope: string } | null {
-  const limit = c.result.limits.find((l) => l.kind === 'allowance')
-  if (!limit || limit.kind !== 'allowance') return null
-  const state = c.result.allowances.find((s) => s.allowance.id === limit.allowanceId)
-  if (!state) return null
-  const pointsName = index.card(c.card)?.pointsName ?? 'points'
-  return { allowance: state.allowance, text: allowanceText(state.allowance, pointsName), scope: allowanceScope(state.allowance) }
-}
-
-export interface ImpactRow {
-  card: string
-  programme: ClientProgramme
-  before: { ratio: Ratio | null; miles: number | null }
-  after: { ratio: Ratio | null; miles: number | null; status: 'ok' | 'unconfirmed' | 'unclear' }
-  /** Miles lost (positive) or gained (negative) for the card's balance; null without a balance. */
-  loss: number | null
-}
-
-/**
- * What an announced change on `date` does for one card of the wallet: each
- * of its routes that the change touches, today and after, as rates and (with
- * a balance) as the miles the card's own balance would get, within caps.
- * Biggest losses first, then the biggest rate drops.
- */
-export function changeImpact(index: DataIndex, holding: Holding, date: string): ImpactRow[] {
-  const balance = typeof holding.balance === 'number' && holding.balance > 0 ? holding.balance : null
-  const rows: ImpactRow[] = []
-  for (const route of index.routesForCard(holding.card)) {
-    if (!route.change || route.change.effective !== date) continue
-    const programme = index.programme(route.programme)
-    if (!programme) continue
-    const now = termsAt(index, route, 'today')
-    const later = termsAt(index, route, date)
-    if (!now.ratio) continue
-    const milesNow = balance ? transfer(index, holding.card, route.programme, balance, 'today').miles : null
-    const milesLater = balance && later.ratio ? transfer(index, holding.card, route.programme, balance, date).miles : balance ? 0 : null
-    rows.push({
-      card: holding.card,
-      programme,
-      before: { ratio: now.ratio, miles: milesNow },
-      after: { ratio: later.ratio, miles: later.ratio ? milesLater : null, status: later.status },
-      loss: milesNow !== null && milesLater !== null ? milesNow - milesLater : null,
-    })
+export function startCards(index: DataIndex, count: number): string[] {
+  const featured = index.cards.filter((c) => c.featured)
+  const byBank = index.banks.map((b) => featured.filter((c) => c.bank === b.slug).map((c) => c.slug))
+  const out: string[] = []
+  for (let round = 0; out.length < count && byBank.some((l) => l.length > round); round++) {
+    for (const list of byBank) if (list[round] && out.length < count) out.push(list[round])
   }
-  const drop = (r: ImpactRow) => (r.before.ratio ? perPoint(r.before.ratio) : 0) - (r.after.ratio ? perPoint(r.after.ratio) : 0)
-  return rows.sort((a, b) => (b.loss ?? 0) - (a.loss ?? 0) || drop(b) - drop(a) || a.programme.name.localeCompare(b.programme.name))
+  return out
 }
 
-export type GoalState =
-  | { kind: 'no-route' }
-  /** No balance entered for any card that reaches the programme: the plan shows the points it takes. */
-  | { kind: 'plan-only'; fitsThisPeriod: boolean }
-  | { kind: 'reached' }
-  | { kind: 'short-balance'; shortfall: number }
-  | { kind: 'short-cap'; shortfall: number }
+/** "Try an example": real cards, each with the example balance (labelled as an example wherever shown). */
+export const EXAMPLE_STATE: WalletState = { v: 1, cards: EXAMPLE_WALLET.map((card) => ({ card, balance: EXAMPLE_POINTS })), when: 'today' }
 
-/** The goal's situation in one word, from the engine's plan. */
-export function goalState(g: GoalResult): GoalState {
-  if (g.status === 'no-route') return { kind: 'no-route' }
-  if (g.progress === null) return { kind: 'plan-only', fitsThisPeriod: !g.periodsAlone || g.periodsAlone.periods <= 1 }
-  if (g.shortfall <= 0) return { kind: 'reached' }
-  return g.limitedBy === 'cap' ? { kind: 'short-cap', shortfall: g.shortfall } : { kind: 'short-balance', shortfall: g.shortfall }
+export function isExample(state: WalletState): boolean {
+  return JSON.stringify(state.cards) === JSON.stringify(EXAMPLE_STATE.cards)
 }
 
-/** Progress as a whole percent, and what the next announced change does to the miles (positive: more). */
-export function goalFigures(g: GoalResult): { percent: number | null; afterDelta: number | null } {
-  return {
-    percent: g.progress !== null ? Math.round(g.progress * 100) : null,
-    afterDelta: g.afterChange && g.progress !== null ? g.afterChange.miles - g.miles : null,
-  }
-}
-
-/** The programme that would receive the most, when balances are entered (for the "what they become" tile). */
 /**
- * The programme the "What they become" tile leads with, by the same rule as
- * every headline figure (calc headlineRank): the alliance airline where the
- * most arrives, then any airline, then a hotel, so a regional airline at a
- * generous rate does not lead the wallet.
+ * A wallet someone shared: ?w=... (the share link), or the older
+ * ?card=<slug>&points=<n> link of the previous home page. Null when the
+ * query holds neither, or nothing readable.
  */
-export function topProgramme(reach: ProgrammeReach[]): ProgrammeReach | null {
-  const moving = rankReach(reach).filter((r) => r.best && (r.miles ?? 0) > 0)
-  const role = (r: ProgrammeReach) => (r.programme.kind === 'hotel' ? 2 : r.programme.alliance === 'Star Alliance' || r.programme.alliance === 'oneworld' || r.programme.alliance === 'SkyTeam' ? 0 : 1)
-  const best = Math.min(...moving.map(role))
-  return moving.find((r) => role(r) === best) ?? null
+export function sharedFromQuery(index: DataIndex, search: string): WalletState | null {
+  const shared = readSharedWallet(search)
+  if (shared && shared.cards.length) return shared
+  const q = new URLSearchParams(search)
+  const card = q.get('card')
+  if (!card || !index.card(card)) return null
+  const n = Number(q.get('points'))
+  const balance = Number.isFinite(n) && n > 0 ? Math.min(MAX_POINTS, Math.floor(n)) : null
+  const when = q.get('when')
+  return { v: 1, cards: [{ card, balance }], when: when && /^\d{4}-\d{2}-\d{2}$/.test(when) ? when : 'today' }
+}
+
+/**
+ * The date the figures use. "Today" is the reader's date (an ISO date, so a
+ * change whose date has passed is already in force); a chosen change date
+ * applies only while it is still ahead.
+ */
+export function effectiveWhen(chosen: WalletState['when'], today: string): string {
+  return chosen !== 'today' && chosen > today ? chosen : today
+}
+
+/** Announced rate changes ahead of `today` for these cards, each with the cards it touches, soonest first. */
+export function changesAhead(index: DataIndex, cards: string[], today: string): { date: string; cards: string[] }[] {
+  return changeDates(index, cards)
+    .filter((d) => d > today)
+    .map((date) => ({ date, cards: cards.filter((c) => index.routesForCard(c).some((r) => r.change?.effective === date)) }))
 }

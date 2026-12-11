@@ -1,140 +1,239 @@
 /*
- * Base behaviour for v2: focus, selection, numbers, labels, reduced motion,
- * view transitions. Imported once from src/app/globals.css.
+ * Base behaviour and the few shared patterns: focus, numbers, headings,
+ * buttons, fields, the card picture, reduced motion, view transitions.
+ * Imported once from src/app/globals.css.
  */
 
-/* ---- Focus: visible, in the surface's own focus colour, never removed ---- */
+html { background: rgb(var(--pm-bg)); color: rgb(var(--pm-fg)); }
+body { font-family: var(--pm-font-text); }
+
+/* ---- Focus: visible, never removed ---- */
 :focus-visible {
   outline: var(--pm-focus-width) solid rgb(var(--pm-focus));
   outline-offset: var(--pm-focus-offset);
 }
-/* Inputs show focus with their own ring (inset), so text does not jump. */
-.pm-field:focus-within {
-  outline: var(--pm-focus-width) solid rgb(var(--pm-focus));
-  outline-offset: 2px;
-}
-.pm-field :focus-visible { outline: none; }
 
-/* A safety net: nothing decorative (a tilted card, a tooltip) may widen the page on a phone. clip, not hidden, so sticky still works. */
+/* Nothing may widen the page on a phone. clip, not hidden, so sticky still works. */
 html, body { overflow-x: clip; }
 
-::selection {
-  background: rgb(var(--pm-accent) / 0.22);
-}
+::selection { background: rgb(var(--pm-accent) / 0.2); }
 
-/* ---- Numbers and labels ---- */
+/* ---- Numbers ---- */
 .pm-num {
-  font-family: var(--pm-font-display);
-  font-variant-numeric: var(--pm-num);
+  font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: 'lnum' 1, 'tnum' 1;
-  font-variation-settings: 'opsz' 96;
+}
+
+/* ---- Headings and text ---- */
+.pm-display {
+  font-family: var(--pm-font-display);
+  font-weight: 340;
+  font-size: var(--pm-t-display);
+  line-height: 1.05;
   letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 144;
+  text-wrap: balance;
 }
-.pm-tabular {
-  font-variant-numeric: tabular-nums lining-nums;
+.pm-h2 {
+  font-family: var(--pm-font-display);
+  font-weight: 400;
+  font-size: var(--pm-t-h2);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 96;
+  text-wrap: balance;
 }
-/* The tiny tracked label above a big number: "MILES THAT ARRIVE". */
-.pm-label {
-  font-family: var(--pm-font-text);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgb(var(--pm-fg-muted));
+.pm-lead {
+  font-size: var(--pm-t-lead);
+  line-height: 1.6;
+  color: rgb(var(--pm-fg-soft));
+  max-width: var(--pm-measure);
+  text-wrap: pretty;
 }
+.pm-muted { color: rgb(var(--pm-fg-muted)); }
+.pm-link { color: rgb(var(--pm-fg)); text-decoration: underline; text-decoration-color: rgb(var(--pm-accent) / 0.6); text-underline-offset: 0.2em; }
+.pm-link:hover { text-decoration-color: rgb(var(--pm-accent)); }
 
-/* ---- One set of section headers (see SectionHead in components/ui/editorial.tsx) ---- */
-/* The tracked eyebrow over a section, in the surface's accent. */
-.pm-eyebrow { font-family: var(--pm-font-text); font-size: 0.6875rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(var(--pm-accent)); }
-[data-surface='night'] .pm-eyebrow { color: rgb(var(--pm-c-amber)); }
-.pm-display { font-family: var(--pm-font-display); font-weight: 300; font-size: var(--pm-t-display); line-height: 1.02; letter-spacing: -0.025em; font-variation-settings: 'opsz' 144; text-wrap: balance; color: rgb(var(--pm-fg)); }
-.pm-h2 { font-family: var(--pm-font-display); font-weight: 360; font-size: var(--pm-t-h2); line-height: 1.08; letter-spacing: -0.018em; font-variation-settings: 'opsz' 144; text-wrap: balance; color: rgb(var(--pm-fg)); }
-.pm-h3 { font-family: var(--pm-font-display); font-weight: 400; font-size: var(--pm-t-h3); line-height: 1.15; letter-spacing: -0.01em; color: rgb(var(--pm-fg)); }
-.pm-lead { font-size: var(--pm-t-lead); line-height: 1.6; color: rgb(var(--pm-fg-soft)); max-width: 40rem; text-wrap: pretty; }
+/* ---- Page frame ---- */
+.pm-page { max-width: var(--pm-max); margin-inline: auto; padding-inline: var(--pm-gutter); }
+.pm-pagehead { padding-block: clamp(2rem, 1.4rem + 2.5vw, 3.5rem) clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+.pm-pagehead .pm-lead { margin-top: 0.75rem; }
 
-/* ---- One button family for every page: solid (the action), ghost (the alternative), small ---- */
+/* ---- Buttons: solid (the action), quiet (the alternative), link-like ---- */
 .pm-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  min-height: 3rem; padding: 0 1.4rem; border-radius: var(--pm-r-pill);
-  font-family: var(--pm-font-text); font-size: 0.9375rem; font-weight: 600; line-height: 1; white-space: nowrap;
+  min-height: 2.75rem; padding: 0 1.15rem; border-radius: var(--pm-r-pill);
+  font-size: 0.9375rem; font-weight: 600; line-height: 1; white-space: nowrap;
   background: rgb(var(--pm-fg)); color: rgb(var(--pm-bg));
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 6px 16px -8px rgb(20 12 6 / 0.5);
-  transition: transform var(--pm-dur-ui) var(--pm-ease), box-shadow var(--pm-dur-ui) var(--pm-ease), opacity var(--pm-dur-ui) var(--pm-ease), background-color var(--pm-dur-ui) linear;
+  transition: background-color var(--pm-dur-ui) linear, box-shadow var(--pm-dur-ui) linear;
 }
-.pm-btn--ghost { background: transparent; color: rgb(var(--pm-fg)); box-shadow: inset 0 0 0 1px rgb(var(--pm-fg) / 0.28); }
-.pm-btn--sm { min-height: 2.5rem; padding: 0 1rem; font-size: 0.875rem; }
-.pm-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-@media (hover: hover) {
-  .pm-btn:not(:disabled):hover { transform: translateY(-1px); }
-  .pm-btn--ghost:not(:disabled):hover { box-shadow: inset 0 0 0 1.5px rgb(var(--pm-fg) / 0.6); }
+.pm-btn:hover { background: rgb(var(--pm-accent-strong)); }
+.pm-btn--quiet { background: transparent; color: rgb(var(--pm-fg)); box-shadow: inset 0 0 0 1px rgb(var(--pm-rule-strong)); }
+.pm-btn--quiet:hover { background: transparent; box-shadow: inset 0 0 0 1.5px rgb(var(--pm-fg) / 0.7); }
+.pm-btn--sm { min-height: 2.25rem; padding: 0 0.85rem; font-size: 0.8125rem; }
+.pm-btn[aria-pressed='true'] { background: rgb(var(--pm-fg)); color: rgb(var(--pm-bg)); box-shadow: none; }
+.pm-btn:disabled { opacity: 0.45; cursor: default; }
+.pm-textbtn {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0;
+  font-weight: 600; color: rgb(var(--pm-accent));
+  text-decoration: underline; text-decoration-color: rgb(var(--pm-accent) / 0.4); text-underline-offset: 0.25em;
 }
-.pm-btn:active:not(:disabled) { transform: scale(0.97); }
+.pm-textbtn:hover { text-decoration-color: rgb(var(--pm-accent)); }
 
-/* ---- "In your wallet": a tick over a card that the reader holds (InWalletMark) ---- */
-.pm-inwallet {
-  position: absolute; top: 0.4rem; left: 0.4rem; z-index: 3;
-  display: inline-flex; align-items: center; gap: 0.3rem;
-  padding: 0.15rem 0.5rem; border-radius: var(--pm-r-pill);
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
-  background: rgb(var(--pm-c-sage)); color: #fff;
-  box-shadow: 0 2px 6px rgb(20 12 6 / 0.25);
-  animation: pm-inwallet-in var(--pm-dur-card) var(--pm-spring);
+/* ---- Fields ---- */
+.pm-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: var(--pm-r-sm);
+  border: 1px solid rgb(var(--pm-rule-strong));
+  background: rgb(var(--pm-raised));
+  color: rgb(var(--pm-fg));
+  font-size: 1rem;
 }
-@keyframes pm-inwallet-in { from { opacity: 0; transform: scale(0.6); } }
+.pm-input::placeholder { color: rgb(var(--pm-fg-muted)); opacity: 1; }
+.pm-input:focus-visible { outline-offset: 1px; border-color: rgb(var(--pm-accent)); }
+.pm-input--num { text-align: right; font-variant-numeric: lining-nums tabular-nums; font-weight: 600; }
+.pm-fieldlabel { display: block; font-size: 0.8125rem; font-weight: 600; color: rgb(var(--pm-fg-soft)); margin-bottom: 0.35rem; }
+
+/* ---- Filter chips (one row, wraps) ---- */
+.pm-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* ---- A card's picture: the bank's image in an ID-1 box. Grows a little on hover and focus. ---- */
+.pm-cardpic {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.586;
+  border-radius: var(--pm-r-card);
+  overflow: hidden;
+  container-type: inline-size;
+  background: rgb(var(--pm-fg) / 0.06);
+  box-shadow: 0 1px 2px rgb(40 25 12 / 0.12);
+  transition: transform var(--pm-dur-ui) var(--pm-ease), box-shadow var(--pm-dur-ui) var(--pm-ease);
+}
+@media (hover: hover) {
+  .pm-grow:hover .pm-cardpic { transform: scale(1.04); box-shadow: var(--pm-shadow); }
+}
+.pm-grow:focus-visible .pm-cardpic,
+.pm-grow:focus-within .pm-cardpic { transform: scale(1.04); box-shadow: var(--pm-shadow); }
 
 /* ---- Visually hidden, but read ---- */
 .pm-sr {
   position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
 /* ---- Reduced motion: state changes stay instant and clear ---- */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
+  .pm-grow:hover .pm-cardpic, .pm-grow:focus-visible .pm-cardpic, .pm-grow:focus-within .pm-cardpic { transform: none; }
 }
 
-/* ---- View transitions (see src/components/ui/view-transitions.tsx) ---- */
-/* Full page loads between our pages cross-fade where the browser supports it. */
-@view-transition {
-  navigation: auto;
-}
+/* ---- View transitions: a card's picture travels from a list to its page ---- */
+@view-transition { navigation: auto; }
 ::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: var(--pm-dur-3);
-  animation-timing-function: var(--pm-ease);
-}
-/* Shared elements (cards, emblems) travel on the spring. */
-::view-transition-group(*) {
-  animation-duration: var(--pm-dur-spring);
-  animation-timing-function: var(--pm-spring-soft);
-}
-::view-transition-image-pair(*) {
-  isolation: auto;
-}
+::view-transition-new(root) { animation-duration: 200ms; animation-timing-function: var(--pm-ease); }
+::view-transition-group(*) { animation-duration: var(--pm-dur-card); animation-timing-function: var(--pm-ease); }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
-/* ---- Example content (see src/lib/guide/store/prepaint.tsx) ---- */
-/* Readers with a saved wallet never see the example's words flash; the space is kept. */
-html[data-wallet='own'] .pm-example-only:not([data-hydrated]) { visibility: hidden; }
+/* ---- Before hydration, readers with their own (or a shared) wallet never see the empty home flash ---- */
+html[data-wallet='own'] .pm-empty-only:not([data-hydrated]),
+html[data-wallet='shared'] .pm-empty-only:not([data-hydrated]) { display: none; }
+
+/* ---- "Add to wallet" (AddToWallet) ---- */
+.pm-add {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  min-height: 2.75rem; padding: 0 1rem; border-radius: var(--pm-r-pill);
+  font-size: 0.9375rem; font-weight: 600; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgb(var(--pm-rule-strong));
+  transition: box-shadow var(--pm-dur-ui) linear, background-color var(--pm-dur-ui) linear;
+}
+.pm-add:hover { box-shadow: inset 0 0 0 1.5px rgb(var(--pm-fg) / 0.7); }
+.pm-add--sm { min-height: 2.25rem; padding: 0 0.75rem; font-size: 0.8125rem; }
+.pm-add[data-held='true'] { background: rgb(var(--pm-accent-soft)); box-shadow: inset 0 0 0 1px rgb(var(--pm-accent) / 0.5); }
+.pm-add__icon { width: 1em; text-align: center; color: rgb(var(--pm-accent)); }
+.pm-add__text { display: inline-grid; }
+.pm-add__text > span { grid-area: 1 / 1; }
+.pm-add__text > span:not([data-shown]) { visibility: hidden; }
+
+/* ---- Toast (Toast.tsx) ---- */
+.pm-toast-region {
+  position: fixed; left: 0; right: 0; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 60;
+  display: flex; justify-content: center; padding: 0 0.75rem; pointer-events: none;
+}
+.pm-toast {
+  display: flex; align-items: center; gap: 0.25rem 0.5rem; max-width: 34rem;
+  padding: 0.35rem 0.35rem 0.35rem 1rem; border-radius: var(--pm-r-pill);
+  background: rgb(var(--pm-c-ink)); color: rgb(var(--pm-c-chalk));
+  box-shadow: var(--pm-shadow); font-size: 0.875rem; pointer-events: auto;
+}
+.pm-toast__text { flex: 1; min-width: 0; }
+.pm-toast__action {
+  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 0.7rem;
+  border-radius: var(--pm-r-pill); font-weight: 600; color: #F2B79A; white-space: nowrap;
+}
+.pm-toast__action:hover { text-decoration: underline; }
+.pm-toast__close { width: 2.5rem; height: 2.5rem; border-radius: 50%; font-size: 1.1rem; color: rgb(var(--pm-c-chalk) / 0.75); }
+
+/* ---- Tier marks (StatusMark) ---- */
+.pm-status {
+  position: relative; display: inline-flex; align-items: center; gap: 0.3em; vertical-align: 0.08em;
+  font-size: 0.6875rem; font-weight: 600; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgb(var(--pm-fg-muted)); white-space: nowrap; border-radius: var(--pm-r-pill); cursor: help;
+}
+.pm-status__glyph { width: 0.95em; height: 0.95em; flex: none; }
+.pm-status[data-tier='unconfirmed'] { color: rgb(var(--pm-fg-soft)); }
+.pm-status__tip {
+  position: absolute; z-index: 30; left: 50%; bottom: calc(100% + 8px);
+  width: max-content; max-width: 15rem; padding: 0.5rem 0.65rem; border-radius: var(--pm-r-sm);
+  background: rgb(var(--pm-c-ink)); color: rgb(var(--pm-c-chalk)); box-shadow: var(--pm-shadow);
+  font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0; text-transform: none; white-space: normal;
+  pointer-events: none; display: none; transform: translateX(-50%);
+}
+@media (max-width: 480px) { .pm-status__tip { left: auto; right: -0.5rem; transform: none; max-width: min(15rem, 80vw); } }
+@media (hover: hover) { .pm-status:hover .pm-status__tip { display: block; } }
+.pm-status:focus-visible .pm-status__tip, .pm-status:focus .pm-status__tip { display: block; }
+
+/* ---- One table pattern (card and programme pages). On phones each row becomes a stacked block; never a horizontal scroll. ---- */
+.pm-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.pm-table th { text-align: left; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(var(--pm-fg-muted)); padding: 0 0.75rem 0.5rem 0; border-bottom: 1px solid rgb(var(--pm-rule-strong)); vertical-align: bottom; }
+.pm-table td { padding: 0.75rem 0.75rem 0.75rem 0; border-bottom: 1px solid rgb(var(--pm-rule)); vertical-align: top; line-height: 1.45; }
+.pm-table th:last-child, .pm-table td:last-child { padding-right: 0; }
+.pm-table .pm-table__num { text-align: right; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.pm-table td.pm-table__num { font-weight: 600; }
+.pm-table .pm-table__big { font-size: 1.125rem; }
+.pm-table__sub { display: block; font-size: 0.8125rem; font-weight: 400; color: rgb(var(--pm-fg-muted)); }
+.pm-table tr[data-mine] td { background: rgb(var(--pm-accent-soft) / 0.45); }
+@media (max-width: 47.99rem) {
+  .pm-table, .pm-table tbody, .pm-table tr, .pm-table td { display: block; }
+  .pm-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .pm-table tr { padding: 0.75rem 0; border-bottom: 1px solid rgb(var(--pm-rule)); }
+  .pm-table tr[data-mine] { background: rgb(var(--pm-accent-soft) / 0.45); padding-inline: 0.5rem; }
+  .pm-table tr[data-mine] td { background: none; }
+  .pm-table td { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.15rem 0; border: 0; }
+  .pm-table td::before { content: attr(data-label); font-size: 0.8125rem; font-weight: 400; color: rgb(var(--pm-fg-muted)); }
+  .pm-table td[data-head] { display: flex; padding-bottom: 0.4rem; }
+  .pm-table td[data-head]::before { content: none; }
+  .pm-table .pm-table__num { text-align: left; }
+}
+
+/* ---- Short text pages (LegalPage) ---- */
+.pm-prose { max-width: calc(var(--pm-measure) + 2 * var(--pm-gutter)); margin-inline: 0; }
+@media (min-width: 72rem) { .pm-prose { margin-inline: auto; } }
+.pm-prose__date { font-size: 0.875rem; margin-bottom: 0.75rem; }
+.pm-prose__section { padding-top: 1.75rem; margin-top: 1.75rem; border-top: 1px solid rgb(var(--pm-rule)); }
+.pm-prose__section > .pm-h2 { font-size: 1.375rem; margin-bottom: 0.6rem; }
+.pm-prose__section p, .pm-prose__section li { line-height: 1.65; color: rgb(var(--pm-fg-soft)); }
+.pm-prose__section p + p, .pm-prose__section p + ul, .pm-prose__section ul + p { margin-top: 0.75rem; }
+.pm-prose__section ul { list-style: disc; padding-left: 1.25rem; display: grid; gap: 0.35rem; }
+.pm-prose__section a { color: rgb(var(--pm-fg)); text-decoration: underline; text-decoration-color: rgb(var(--pm-accent) / 0.6); text-underline-offset: 0.2em; }

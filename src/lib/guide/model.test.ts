@@ -5,14 +5,13 @@ import {
   formatDateLong,
   GuideDataError,
   parseBankFile,
-  parseGuideFile,
   parseProgramsFile,
   parseSiteFile,
   programSortName,
   slugify,
   transfersForProgram,
 } from './model'
-import type { BankFile, GuideFile, ProgramRecord, RawChange, RawTransfer, SiteFile } from './types'
+import type { BankFile, ProgramRecord, RawChange, RawTransfer, SiteFile } from './types'
 
 const REGISTRY: ProgramRecord[] = [
   { slug: 'air-india-maharaja-club', name: 'Air India Maharaja Club', short_name: 'Maharaja Club', operator: 'Air India', kind: 'airline', alliance: 'Star Alliance', aliases: ['Flying Returns'] },
@@ -68,24 +67,11 @@ const bankB = (o: Partial<BankFile> = {}) => bank({
   ...o,
 })
 
-function guide(overrides: Partial<GuideFile> = {}): GuideFile {
-  return {
-    slug: 'test-guide',
-    title: 'Test guide',
-    dek: 'A test.',
-    category: 'Airline guide',
-    intro: ['Intro.'],
-    picks: [{ card: 'bank-a-gold', program: 'air-india-maharaja-club', label: 'Pick', body: 'Body.' }],
-    ...overrides,
-  }
-}
-
-function model(bankFiles: BankFile[], guideFiles: GuideFile[] = [], site: SiteFile = {}) {
+function model(bankFiles: BankFile[], site: SiteFile = {}) {
   return buildModel({
     // Parsed first, as load.ts does.
     bankFiles: bankFiles.map((data, i) => ({ file: `bank-${i}.json`, data: parseBankFile(`bank-${i}.json`, data) })),
     programs: REGISTRY,
-    guideFiles: guideFiles.map((data, i) => ({ file: `guide-${i}.json`, data })),
     site,
     hasArt: (slug) => slug === 'bank-a-gold',
   })
@@ -169,27 +155,9 @@ describe('parseProgramsFile and parseSiteFile', () => {
 
   it('reads ordering hints and ignores comments', () => {
     expect(parseSiteFile('s.json', { _comment: 'x', featured_cards: ['bank-a-black'] })).toEqual({
-      bank_order: undefined, featured_cards: ['bank-a-black'], guide_order: undefined,
+      bank_order: undefined, featured_cards: ['bank-a-black'],
     })
     expect(() => parseSiteFile('s.json', { featured_cards: 'bank-a-black' })).toThrow(/array/)
-  })
-})
-
-describe('parseGuideFile', () => {
-  it('accepts a guide with no numbers in the prose', () => {
-    const parsed = parseGuideFile('g.json', guide())
-    expect(parsed.order).toBe('editorial')
-    expect(parsed.pick_heading).toBe('card')
-  })
-
-  it('rejects numbers typed into prose', () => {
-    expect(() => parseGuideFile('g.json', guide({ intro: ['Transfers at 2:1.'] }))).toThrow(/number/)
-    expect(() => parseGuideFile('g.json', guide({ title: 'Top 5 cards' }))).toThrow(/number/)
-    expect(() => parseGuideFile('g.json', guide({ picks: [{ card: 'a', program: 'b', label: 'Top 3', body: 'x' }] }))).toThrow(/number/)
-  })
-
-  it('rejects an unknown heading style', () => {
-    expect(() => parseGuideFile('g.json', guide({ pick_heading: 'bank' as never }))).toThrow(/pick_heading/)
   })
 })
 
@@ -228,19 +196,14 @@ describe('buildModel', () => {
     expect(m.cards.find((c) => c.slug === 'bank-b-air')?.cardPageUrl).toBeNull()
   })
 
-  it('orders banks, featured cards and guides by site.json', () => {
-    const m = model(
-      [bank(), bankB()],
-      [guide({ slug: 'a-guide', title: 'A' }), guide({ slug: 'b-guide', title: 'B' })],
-      { bank_order: ['bank-b'], featured_cards: ['bank-a-black'], guide_order: ['b-guide'] },
-    )
+  it('orders banks and featured cards by site.json', () => {
+    const m = model([bank(), bankB()], { bank_order: ['bank-b'], featured_cards: ['bank-a-black'] })
     expect(m.banks.map((b) => b.slug)).toEqual(['bank-b', 'bank-a'])
     expect(m.cards.map((c) => [c.slug, c.featured])).toEqual([['bank-b-air', false], ['bank-a-black', true], ['bank-a-gold', false]])
-    expect(m.guides.map((g) => g.slug)).toEqual(['b-guide', 'a-guide'])
   })
 
   it('rejects a featured card that does not exist', () => {
-    expect(() => model([bank()], [], { featured_cards: ['nope'] })).toThrow(/featured card/)
+    expect(() => model([bank()], { featured_cards: ['nope'] })).toThrow(/featured card/)
   })
 
   it('carries an offer ratio without letting it change the ranking', () => {
@@ -321,56 +284,6 @@ describe('tiers: reported and disputed evidence', () => {
 
 })
 
-describe('guides', () => {
-  const bankWithTwo = bank({
-    transfers: [
-      transfer({ card_slugs: ['bank-a-gold'], ratio_points: 3 }),
-      transfer({ card_slugs: ['bank-a-black'], ratio_points: 1, ratio_miles: 1 }),
-    ],
-  })
-  const picks = [
-    { card: 'bank-a-gold', program: 'air-india-maharaja-club', label: 'First', body: 'x' },
-    { card: 'bank-a-black', program: 'air-india-maharaja-club', label: 'Second', body: 'y' },
-  ]
-
-  it('keeps the file order for editorial guides and marks the best rate', () => {
-    const g = model([bankWithTwo], [guide({ picks })]).guides[0]
-    expect(g.picks.map((p) => [p.rank, p.card.slug, p.bestRatio])).toEqual([[1, 'bank-a-gold', false], [2, 'bank-a-black', true]])
-    expect(g.pickHeading).toBe('card')
-  })
-
-  it('ranks best_rate guides by the data, not the file', () => {
-    const g = model([bankWithTwo], [guide({ picks, order: 'best_rate', pick_heading: 'program' })]).guides[0]
-    expect(g.picks.map((p) => p.card.slug)).toEqual(['bank-a-black', 'bank-a-gold'])
-    expect(g.pickHeading).toBe('program')
-  })
-
-  it('ranks best_rate guides confirmed first and keeps the best-rate badge off reported picks', () => {
-    const g = model(
-      [bank({ transfers: [transfer({ confidence: 'reported', source_name: 'T', source_quote: null, ratio_points: 1, ratio_miles: 5 }), transfer({ card_slugs: ['bank-a-black'], ratio_points: 3 })] })],
-      [guide({ order: 'best_rate', picks })],
-    ).guides[0]
-    expect(g.picks.map((p) => [p.card.slug, p.bestRatio])).toEqual([['bank-a-black', true], ['bank-a-gold', false]])
-  })
-
-  it('rejects a pick that names an unknown card or programme', () => {
-    expect(() => model([bank()], [guide({ picks: [{ card: 'nope', program: 'air-india-maharaja-club', label: 'x', body: 'y' }] })])).toThrow(/unknown card/)
-    expect(() => model([bank()], [guide({ picks: [{ card: 'bank-a-gold', program: 'nope', label: 'x', body: 'y' }] })])).toThrow(/unknown programme/)
-  })
-
-  it('drops picks whose transfer is unverified or missing, and guides left with none', () => {
-    const m = model([bank({ transfers: [transfer(), transfer({ card_slugs: ['bank-a-black'], confidence: 'unverified' })] })], [guide({ picks })])
-    expect(m.guides[0].picks.map((p) => p.card.slug)).toEqual(['bank-a-gold'])
-    expect(model([bank()], [guide({ picks: [{ card: 'bank-a-black', program: 'marriott-bonvoy', label: 'x', body: 'y' }] })]).guides).toEqual([])
-  })
-
-  it('dates a guide by its latest checked transfer', () => {
-    const later = bankB({ checked_on: '2026-12-09' })
-    const g = model([bank(), later], [guide({ picks: [picks[0], { card: 'bank-b-air', program: 'air-india-maharaja-club', label: 'z', body: 'z' }] })]).guides[0]
-    expect(g.checkedOn).toBe('2026-12-09')
-  })
-})
-
 describe('announced changes', () => {
   const change: RawChange = {
     id: 'bank-a-2027-group-a',
@@ -423,22 +336,5 @@ describe('announced changes', () => {
 
   it('words dates so they stay true after the change', () => {
     expect(formatDateLong('2027-01-01')).toBe('1 January 2027')
-  })
-
-  it('fills guide prose dates from the data, and rejects unknown ones', () => {
-    const g = model([withChanges()], [guide({ title: 'What changes on {{date:bank-a-2027-group-a}}' })]).guides[0]
-    expect(g.title).toBe('What changes on 1 January 2027')
-    expect(() => model([withChanges()], [guide({ dek: 'On {{date:nope}}.' })])).toThrow(/no announced change/)
-    expect(() => parseGuideFile('g.json', guide({ title: 'On {{date:x}} and 2027' }))).toThrow(/number/)
-  })
-
-  it('shows the best-rate badge only when every pick goes to one programme', () => {
-    const g = model([bank({ transfers: [transfer(), transfer({ program_slug: 'singapore-krisflyer', ratio_points: 1, ratio_miles: 1 })] })], [guide({
-      picks: [
-        { card: 'bank-a-gold', program: 'air-india-maharaja-club', label: 'A', body: 'a' },
-        { card: 'bank-a-gold', program: 'singapore-krisflyer', label: 'B', body: 'b' },
-      ],
-    })]).guides[0]
-    expect(g.picks.some((p) => p.bestRatio)).toBe(false)
   })
 })

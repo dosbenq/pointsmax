@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import { buildModel, GuideDataError, parseBankFile, parseGuideFile, parseProgramsFile, parseSiteFile } from './model'
+import { buildModel, GuideDataError, parseBankFile, parseProgramsFile, parseSiteFile } from './model'
 import type { GuideModel } from './types'
 
 const DATA_DIR = path.join(process.cwd(), 'src', 'data', 'guide')
@@ -26,20 +26,17 @@ function readJsonDir(dir: string): { file: string; data: unknown }[] {
 }
 
 /**
- * Reads the bank files, the programme registry, the guides and site.json under
- * src/data/guide. Pages are static, so this runs at build time.
+ * Reads the bank files, the programme registry and site.json under
+ * src/data/guide. Only tests use the full model: pages read the client bundle.
  */
 export function loadGuideModel(dataDir = DATA_DIR, cardArtDir = CARD_ART_DIR): GuideModel {
   const bankFiles = readJsonDir(path.join(dataDir, 'banks')).map(({ file, data }) => ({ file, data: parseBankFile(file, data) }))
   const programs = parseProgramsFile('guide/programs.json', readJson(path.join(dataDir, 'programs.json'), 'guide/programs.json'))
   const sitePath = path.join(dataDir, 'site.json')
   const site = existsSync(sitePath) ? parseSiteFile('guide/site.json', readJson(sitePath, 'guide/site.json')) : {}
-  const guideFiles = readJsonDir(path.join(dataDir, 'guides'))
-    .map(({ file, data }) => ({ file, data: parseGuideFile(file, data) }))
   return buildModel({
     bankFiles,
     programs,
-    guideFiles,
     site,
     hasArt: (slug) => existsSync(path.join(cardArtDir, `${slug}.svg`)),
   })

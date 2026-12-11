@@ -1,7 +1,6 @@
 import { readdirSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { GUIDE_SOURCES } from '@/components/guides/content'
 import { data } from '@/lib/guide/client-data'
 import robots from './robots'
 import { buildSitemap } from '@/lib/sitemap'
@@ -9,21 +8,26 @@ import { buildSitemap } from '@/lib/sitemap'
 const ORIGIN = 'https://example.test'
 
 describe('sitemap', () => {
-  const entries = buildSitemap(data, GUIDE_SOURCES, ORIGIN)
+  const entries = buildSitemap(data, ORIGIN)
   const urls = entries.map((entry) => entry.url)
 
-  it('lists the home page, the indexes, wallet, compare, changes, how we check, privacy and terms', () => {
-    for (const path of ['/', '/guides', '/cards', '/programs', '/wallet', '/compare', '/changes', '/how-we-check', '/privacy', '/terms']) {
+  it('lists the home page, the indexes, how we check, privacy and terms, and none of the removed pages', () => {
+    for (const path of ['/', '/cards', '/programs', '/how-we-check', '/privacy', '/terms']) {
+      expect(urls).toContain(`${ORIGIN}${path}`)
+    }
+    for (const path of ['/wallet', '/compare', '/changes', '/guides', '/banks', '/kit']) {
+      expect(urls).not.toContain(`${ORIGIN}${path}`)
+    }
+    for (const path of ['/', '/cards', '/programs', '/how-we-check', '/privacy', '/terms']) {
       expect(urls).toContain(`${ORIGIN}${path}`)
     }
   })
 
-  it('leaves out the kit and every URL with a query string', () => {
-    expect(urls).not.toContain(`${ORIGIN}/kit`)
+  it('leaves out every URL with a query string', () => {
     expect(urls.filter((u) => u.includes('?'))).toEqual([])
   })
 
-  it('lists exactly the routes under src/app that render a page (except /kit), with every dynamic segment expanded', () => {
+  it('lists exactly the routes under src/app that render a page with every dynamic segment expanded', () => {
     const appDir = path.join(process.cwd(), 'src', 'app')
     const pages: string[] = []
     const walk = (dir: string) => {
@@ -35,19 +39,15 @@ describe('sitemap', () => {
     walk(appDir)
     const statics = pages.filter((p) => !p.includes('[')).map((p) => (p === '/' ? '/' : p.replace(/\/$/, '')))
     const listed = new Set(urls.map((u) => new URL(u).pathname))
-    for (const p of statics) if (p !== '/kit') expect(listed.has(p), p).toBe(true)
+    for (const p of statics) expect(listed.has(p), p).toBe(true)
     const dynamic = pages.filter((p) => p.includes('[')).map((p) => p.replace(/\/\[slug\]$/, ''))
-    expect(dynamic.sort()).toEqual(['/banks', '/cards', '/guides', '/programs'])
+    expect(dynamic.sort()).toEqual(['/cards', '/programs'])
   })
 
-  it('lists every guide, card, bank and programme page the routes prerender', () => {
-    expect(GUIDE_SOURCES.length).toBeGreaterThanOrEqual(8)
-    for (const g of GUIDE_SOURCES) expect(urls).toContain(`${ORIGIN}/guides/${g.slug}`)
+  it('lists every card and programme page the routes prerender', () => {
     for (const c of data.cards) expect(urls).toContain(`${ORIGIN}/cards/${c.slug}`)
     for (const p of data.programmes) expect(urls).toContain(`${ORIGIN}/programs/${p.slug}`)
-    expect(urls).toContain(`${ORIGIN}/banks`)
-    for (const b of data.banks) expect(urls).toContain(`${ORIGIN}/banks/${b.slug}`)
-    expect(urls).toHaveLength(11 + GUIDE_SOURCES.length + data.cards.length + data.programmes.length + data.banks.length)
+    expect(urls).toHaveLength(6 + data.cards.length + data.programmes.length)
   })
 
   it('has no duplicates and no legacy region paths', () => {
@@ -66,7 +66,7 @@ describe('sitemap', () => {
 })
 
 describe('robots.txt', () => {
-  it('allows every page (the kit too, so crawlers see its noindex), keeps out /api/ and points at the sitemap', () => {
+  it('allows every page, keeps out /api/ and points at the sitemap', () => {
     process.env.NEXT_PUBLIC_APP_URL = ORIGIN
     expect(robots()).toEqual({ rules: [{ userAgent: '*', allow: '/', disallow: '/api/' }], sitemap: `${ORIGIN}/sitemap.xml` })
   })

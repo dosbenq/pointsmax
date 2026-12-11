@@ -30,9 +30,9 @@ research/
 | `src/data/guide/banks/<bank>.json` | cards and transfer rows with their evidence (quotes, sources, dates, conditions), announced changes, card notices | server code only (`src/lib/guide/load.ts`, tests) |
 | `src/data/guide/programs.json` | the programme registry: name, short name, operator, kind, alliance, spellings seen in sources | server code only |
 | `src/data/guide/client.json` | **the only data the browser gets**: cards, programmes, banks, deduplicated cap terms, routes with folded tiers, structured minimums, fees, transfer times, announced changes, dated notices | `src/lib/guide/client-data.ts` and the engine |
-| `src/data/guide/client-keys.json` | just the card and programme slugs of `client.json` (about 2 KB) | the wallet store, so pages with only an "Add to wallet" button skip the bundle |
+| `src/data/guide/client-keys.json` | just the card and programme slugs of `client.json` (about 2 KB) | the wallet store checks cards against it, so pages with only an "Add to wallet" button skip the bundle |
 
-Site-side choices that are not research (which cards lead, bank and guide order) live in
+Site-side choices that are not research (which cards lead, bank order) live in
 `src/data/guide/site.json`, never in the build output.
 
 Order of work in `main()`: read and curate each bank's evidence, apply `conflicts.json`,
@@ -127,6 +127,6 @@ npm run test -- --run     # the loader, the bundle and the engine check the resu
    those cards a note and no number after the date, so the site never guesses.
 3. Fee, pooling or wording notices go in `CARD_NOTICES`, each with `backed_by`: text that
    must appear in the evidence file.
-4. `npm run data:build`. The engine, `/changes`, the "today / after" switches and the
-   wallet's "changing soon" pick the change up from `client.json`; nothing in the
+4. `npm run data:build`. The engine, the change notice on the home page and the card page,
+   and their "Today / From" switches pick the change up from `client.json`; nothing in the
    interface is edited by hand.

@@ -2,17 +2,25 @@
 
 Where the project stands, so the next session can start without the earlier
 conversations. How to run, test and deploy is in `README.md`; the product direction is
-`docs/V2_DIRECTION.md`; the engine, store and primitives are in `docs/V2_FOUNDATION.md`;
-the data pipeline is in `research/README.md`.
+`docs/DIRECTION.md`; the engine, store and primitives are in `docs/FOUNDATION.md`; the
+data pipeline is in `research/README.md`.
 
-## What the site is now (v2)
+## What the site is now (v3)
 
-An instrument, not a magazine: the home page is a live tool that turns a card and a
-balance into what arrives in every airline and hotel programme, within real caps and
-shared allowances, today and after announced changes. The Wallet holds several cards in
-the browser and reads what they reach together, with goals and a shareable link. Card,
-bank, programme, compare, changes and guide pages are the same engine seen from another
-side. Data: 6 banks, 56 cards, 36 programmes, rates checked 10 Dec 2026.
+One job: add the cards you hold and your points, and see the miles they become. The
+wallet is the home page: common cards to tap, a points field per card, then one row per
+programme with the miles the cards get there within every limit (the most first); a row
+opens to say what held it back. A change notice with a Today / From switch appears when a
+held card has an announced rate change. The wallet stays in the browser and is shared by
+link. Besides the home page there are the cards index and card pages, the programmes
+index and programme pages (one table and one input each), and three short footer pages.
+Data: 6 banks, 56 cards, 36 programmes, rates checked 10 Dec 2026.
+
+v3 removed `/wallet`, `/compare`, `/banks`, `/changes`, `/guides` and `/kit` (all but
+`/kit` redirect permanently; old `/wallet?w=` share links open on the home page), the
+dark "Night" surface and its art (dusk sky, card backs, wallet materials, photos), goals,
+insights, suggestions, the departures board and boarding passes, and every component,
+style, asset and test that only they used.
 
 ## Decisions
 
@@ -23,19 +31,19 @@ side. Data: 6 banks, 56 cards, 36 programmes, rates checked 10 Dec 2026.
 - **Correctness is the feature.** Every number comes from one engine
   (`src/lib/guide/calc/`): caps, shared group allowances, per-period limits, minimums and
   steps, announced ratios. A partner an announced change does not clearly cover gets no
-  number after the date. Reported rates never win "best" over confirmed ones.
+  number after the date. Reported rates never rank above confirmed ones.
 - **No accounts, no server.** The wallet lives in `localStorage` and in the share URL.
   The only API route is `/api/health`.
 - **No valuations or award prices.** No rupee "worth" of points, no award charts, no seat
-  availability, no affiliate or apply links. Suggestions are about reach, not advice to
-  apply, and never name a card reported closed to new applicants.
-- **Static site.** Every page is prerendered with a real default (an example balance,
-  labelled as one) and hydrates small islands. CSS is inlined per page; Sentry and PostHog
-  load after the page is interactive.
+  availability, no affiliate or apply links.
+- **Static site.** Every page is prerendered and hydrates small islands. The home page is
+  prerendered empty; a before-paint script keeps returning and shared-link readers from
+  seeing the empty state flash. CSS is inlined per page; Sentry and PostHog load after the
+  page is interactive.
 - **Search engines.** The sitemap lists bare paths from the same lists the pages are
-  built from. States in a query string (`/wallet?w=`, `/compare?cards=`, `/?card=`) are
-  the same static page with a canonical to the bare path. `/kit` is noindex. Every route
-  type has a generated Open Graph image; detail pages carry BreadcrumbList JSON-LD.
+  built from. A shared wallet (`/?w=`) and a filtered index (`/cards?bank=`) are the same
+  static page with a canonical to the bare path. Every route type has a generated Open
+  Graph image on Paper; detail pages carry BreadcrumbList JSON-LD, the indexes ItemList.
 
 ## Deliberately not built
 
@@ -43,21 +51,21 @@ side. Data: 6 banks, 56 cards, 36 programmes, rates checked 10 Dec 2026.
   need a commercial agreement; Air India's site refuses server requests).
 - Accounts, server-side saved wallets, alerts, paid plans.
 - A personalised Open Graph image for a shared wallet: the site is static, so a shared
-  link previews with the generic wallet image.
+  link previews with the home page's image.
 - The yearly "State of Indian card transfers" report (a later piece, from the change
   timeline).
 
 ## Known rough edges (next pass)
 
-- Route rows (home board, card routes, programme table, compare, guides) and the two
-  filter sheets (cards index, programme wall) look related but are separate components.
-  One `RouteRow` family and one `FilterSheet` in `src/components/ui` would finish the job.
-- Two large countdown designs (home, `/changes`).
-- Programme emblems ship as inline JS (`marks.generated.ts`, about 78 KB parsed) on every
-  page that draws one in a client component; the `/art/marks/*.svg` files could be used.
-- `tailwind-merge` (26 KB parsed) rides on every page through `src/components/guide/cn.ts`.
-- Home loads card-back art before any card is turned over; the wallet loads all five
-  material textures for its swatches.
+- The card pictures are being replaced with the banks' own card images by separate work
+  (`src/components/ui/CardFace.tsx`, `public/cards/**`). Every page prints the card's name
+  beside its picture, so nothing depends on text inside the image. The card Open Graph
+  images still draw `public/card-art/<slug>.svg`.
+- The card and programme tables repeat long limit text ("30,000 EDGE Miles a year, shared
+  by all Group A partners") on many rows; a grouped layout could say it once.
+- The results list shows the combined figure for each programme as if all the points
+  went there; splitting points across several programmes (`allocateWallet` exists in the
+  engine) has no interface.
 - No screen-reader pass (VoiceOver, TalkBack) and no real-device touch test yet. The
   automated audit (`npm run a11y`) reports no serious findings.
 
@@ -71,12 +79,6 @@ on SmartBuy transfers.
 
 ## Waiting on the owner (by hand; nothing in the code needs these)
 
-- **Privacy page wording.** It says Sentry sends "timing data for one in ten page loads".
-  The browser no longer sends any timing data (errors only), so that sentence should go.
-  The page is owned by the pages work; the change is one sentence.
-- **Photo credits.** `scripts/art/sources/photos/credits.json` lists the 11 Unsplash
-  photos the art library grades. Photographer names and unsplash.com/photos pages could
-  not be read from the build machine; fill them in before launch.
 - **Sentry**: set `NEXT_PUBLIC_SENTRY_DSN` (and `SENTRY_ORG`, `SENTRY_PROJECT`,
   `SENTRY_AUTH_TOKEN` for readable stack traces) on Vercel if not already set. Without
   a DSN no Sentry code reaches the browser. In Sentry's project settings, performance
@@ -106,5 +108,10 @@ on SmartBuy transfers.
 December 2026 (v1 cleanup): sign-in, the database, Stripe, email alerts, background jobs,
 the AI features, award search, the browser extension, the US catalogue, airports data.
 v2 cleanup: the v1 guide components, the v1 model's presentation helpers, the v1 photo
-library (6.5 MB under `public/images/guide`; the 11 graded sources moved to
-`scripts/art/sources/photos`), unlinked art outputs, and Sentry's tracing in the browser.
+library, unlinked art outputs, and Sentry's tracing in the browser.
+v3 (the wallet as home): the compare, banks, changes, guides and kit pages; the guide
+content files; the art library (dusk sky, card backs, wallet materials and textures,
+photos, flight art, the departures board, pass ornaments) and its generators except the
+programme emblems; the v2 home, wallet, compare, changes, guides and search components;
+most primitives (CardObject, CardDeck, CardStack, BoardingPass, CapMeter, NumberRoll,
+charts, editorial blocks); the Night surface and its tokens; `tailwind-merge` and `clsx`.
