@@ -77,22 +77,29 @@
     "notes": "Portrait design. Cropped from the product page diagram (the card sits among callout labels on a grey ground); corners re-rounded. About 305 px wide at source."
   },
   "axis-magnus-for-burgundy": {
-    "kind": "missing",
-    "page_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
-    "fetched_on": "2026-12-10",
-    "notes": "No page of its own on the Axis site (the Magnus page shows the standard Magnus) and no image of the Burgundy variant was found. Keeps the illustration."
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "axis-magnus-for-burgundy.svg",
+    "portrait": true,
+    "notes": "Reference: a hands-on photo on CardExpert (front, flat enough to read). Portrait; black with a burgundy feather. Simplified: sample name left off, Axis logo set as plain type, feather reduced to one shape.",
+    "page_url": "https://www.cardexpert.in/axis-magnus-burgundy-credit-card-review/",
+    "fetched_on": "2026-12-11"
   },
   "axis-olympus": {
-    "kind": "missing",
-    "page_url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-olympus-credit-card.pdf",
-    "fetched_on": "2026-12-10",
-    "notes": "Only a terms PDF on the Axis site; no card page or image. Keeps the illustration."
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "axis-olympus.svg",
+    "notes": "Design not confirmed: no card picture found on the Axis site or on the allowed reference sites. A restrained card in Axis colours with the name; not a likeness.",
+    "page_url": null,
+    "fetched_on": "2026-12-11"
   },
   "axis-other-eligible-cards": {
-    "kind": "missing",
-    "page_url": "https://www.axis.bank.in/docs/default-source/default-document-library/miles-transfer/pdf/list-of-eligible-cards.pdf?sfvrsn=1813c33d_1",
-    "fetched_on": "2026-12-10",
-    "notes": "Not a single card (a list of eligible Axis cards), so there is no face to show. Keeps the illustration."
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "axis-other-eligible-cards.svg",
+    "notes": "Not a card but a list of eligible Axis cards: a neutral Axis Bank burgundy card with the bank name and no product name.",
+    "page_url": null,
+    "fetched_on": "2026-12-11"
   },
   "axis-privilege": {
     "file": "privilege.webp",
@@ -116,10 +123,12 @@
     "notes": "Flat front from the bank listing thumbnails (244 px wide)."
   },
   "hdfc-all-miles": {
-    "kind": "missing",
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "hdfc-all-miles.svg",
+    "notes": "Reference: HDFC's own angled banner. Black with a grey horizon glow and gold ALLMILES with a small aircraft. Simplified: aircraft is a stroke; number and Visa mark left out.",
     "page_url": "https://www.hdfc.bank.in/credit-cards/all-miles-credit-card",
-    "fetched_on": "2026-12-11",
-    "notes": "HDFC's site shows no usable flat image of this card (its page reuses another card's picture, shows an angled banner, or has no card picture). Keeps the illustration."
+    "fetched_on": "2026-12-11"
   },
   "hdfc-bizblack": {
     "file": "facia-biz-black.png",
@@ -145,16 +154,20 @@
     "notes": "From the bank calculator widget on the card page (low resolution, 280 px wide); soft shadow cropped off."
   },
   "hdfc-diners-clubmiles": {
-    "kind": "missing",
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "hdfc-diners-clubmiles.svg",
+    "notes": "Reference: HDFC's own angled banner. As Diners Premium with CLUBMILES in gold. Simplified: map drawn as crude continents; Diners Club emblem left out.",
     "page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-miles-credit-card",
-    "fetched_on": "2026-12-11",
-    "notes": "HDFC's site shows no usable flat image of this card (its page reuses another card's picture, shows an angled banner, or has no card picture). Keeps the illustration."
+    "fetched_on": "2026-12-11"
   },
   "hdfc-diners-premium": {
-    "kind": "missing",
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "hdfc-diners-premium.svg",
+    "notes": "Reference: HDFC's own angled banner. Maroon with a tinted world map. Simplified: map drawn as crude continents; Diners Club emblem left out, its wording kept.",
     "page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-premium-credit-card",
-    "fetched_on": "2026-12-11",
-    "notes": "HDFC's site shows no usable flat image of this card (its page reuses another card's picture, shows an angled banner, or has no card picture). Keeps the illustration."
+    "fetched_on": "2026-12-11"
   },
   "hdfc-diners-privilege": {
     "file": "diners-club-privilege.png",
@@ -162,16 +175,20 @@
     "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages."
   },
   "hdfc-diners-rewardz": {
-    "kind": "missing",
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "hdfc-diners-rewardz.svg",
+    "notes": "Reference: HDFC's own angled banner. Blue with a light world map. Simplified: map drawn as crude continents; Diners Club emblem left out.",
     "page_url": "https://www.hdfc.bank.in/credit-cards/diners-club-rewardz-credit-card",
-    "fetched_on": "2026-12-11",
-    "notes": "HDFC's site shows no usable flat image of this card (its page reuses another card's picture, shows an angled banner, or has no card picture). Keeps the illustration."
+    "fetched_on": "2026-12-11"
   },
   "hdfc-doctors-regalia": {
-    "kind": "missing",
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "hdfc-doctors-regalia.svg",
+    "notes": "Reference: HDFC's own angled banner (desktop-dr-regalia). Same artwork as Regalia with a sample qualification line. Simplified: glow and stars as gradients.",
     "page_url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
-    "fetched_on": "2026-12-11",
-    "notes": "HDFC's site shows no usable flat image of this card (its page reuses another card's picture, shows an angled banner, or has no card picture). Keeps the illustration."
+    "fetched_on": "2026-12-11"
   },
   "hdfc-infinia": {
     "file": "infinia-credit-card.png",
@@ -189,28 +206,36 @@
     "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages."
   },
   "hdfc-moneyback": {
-    "kind": "missing",
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "hdfc-moneyback.svg",
+    "notes": "Reference: HDFC's own angled banner (this is the plain MoneyBack, not MoneyBack+). Light blue with a cart and @. Simplified: cart drawn as lines.",
     "page_url": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card",
-    "fetched_on": "2026-12-11",
-    "notes": "HDFC's site shows no usable flat image of this card (its page reuses another card's picture, shows an angled banner, or has no card picture). Keeps the illustration."
+    "fetched_on": "2026-12-11"
   },
   "hdfc-platinum-edge": {
-    "kind": "missing",
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "hdfc-platinum-edge.svg",
+    "notes": "Reference: HDFC's own angled banner. Charcoal woven pattern. Simplified: pattern and swirl approximated; Visa mark and number left out.",
     "page_url": "https://www.hdfc.bank.in/credit-cards/platinum-edge-credit-card",
-    "fetched_on": "2026-12-11",
-    "notes": "HDFC's site shows no usable flat image of this card (its page reuses another card's picture, shows an angled banner, or has no card picture). Keeps the illustration."
+    "fetched_on": "2026-12-11"
   },
   "hdfc-regalia": {
-    "kind": "missing",
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "hdfc-regalia.svg",
+    "notes": "Reference: HDFC's own angled banner (regalia-credit-cards-desktop-banner). Black with a gold sunrise over the earth and stars. Simplified: earth and glow reduced to gradients; bank logo set as type.",
     "page_url": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card",
-    "fetched_on": "2026-12-11",
-    "notes": "HDFC's site shows no usable flat image of this card (its page reuses another card's picture, shows an angled banner, or has no card picture). Keeps the illustration."
+    "fetched_on": "2026-12-11"
   },
   "hdfc-regalia-activ": {
-    "kind": "missing",
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "hdfc-regalia-activ.svg",
+    "notes": "Design not confirmed: HDFC's page shows no card picture and no allowed reference site has one (the card is no longer issued). A restrained navy HDFC card with the name; not a likeness.",
     "page_url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
-    "fetched_on": "2026-12-11",
-    "notes": "HDFC's site shows no usable flat image of this card (its page reuses another card's picture, shows an angled banner, or has no card picture). Keeps the illustration."
+    "fetched_on": "2026-12-11"
   },
   "hdfc-regalia-first": {
     "file": "regalia-first-credit-card.png",
@@ -228,16 +253,20 @@
     "notes": "Flat front face from the bank's own image host (s7ap1.scene7.com), as shown on its card pages."
   },
   "hdfc-solitaire": {
-    "kind": "missing",
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "hdfc-solitaire.svg",
+    "notes": "Reference: HDFC's own angled banner. Purple with a woven pattern and a diamond. Simplified: ornate scroll pattern replaced by a weave; diamond as a flat gem.",
     "page_url": "https://www.hdfc.bank.in/credit-cards/solitaire-credit-card",
-    "fetched_on": "2026-12-11",
-    "notes": "HDFC's site shows no usable flat image of this card (its page reuses another card's picture, shows an angled banner, or has no card picture). Keeps the illustration."
+    "fetched_on": "2026-12-11"
   },
   "hdfc-superia": {
-    "kind": "missing",
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "hdfc-superia.svg",
+    "notes": "Reference: HDFC's own angled banner. Plum with a woven pattern and swirl. Simplified: pattern and swirl approximated; Visa mark and number left out.",
     "page_url": "https://www.hdfc.bank.in/credit-cards/superia-credit-card",
-    "fetched_on": "2026-12-11",
-    "notes": "HDFC's site shows no usable flat image of this card (its page reuses another card's picture, shows an angled banner, or has no card picture). Keeps the illustration."
+    "fetched_on": "2026-12-11"
   },
   "hdfc-tata-neu-infinity": {
     "redraw": true,
@@ -254,10 +283,12 @@
     "portrait": true
   },
   "hdfc-titanium-edge": {
-    "kind": "missing",
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "hdfc-titanium-edge.svg",
+    "notes": "Reference: HDFC's own angled banner (the last issued design, flat front; the bank's flat file is the older curved-side design). Blue woven pattern. Simplified: pattern and swirl approximated; Mastercard mark and number left out.",
     "page_url": "https://www.hdfc.bank.in/credit-cards/titanium-edge-credit-card",
-    "fetched_on": "2026-12-11",
-    "notes": "HDFC's site shows no usable flat image of this card (its page reuses another card's picture, shows an angled banner, or has no card picture). Keeps the illustration."
+    "fetched_on": "2026-12-11"
   },
   "icici-emeralde-private-metal": {
     "file": "emeralde-pdp-final.webp",
@@ -310,10 +341,12 @@
     "notes": "Flat front (303 px wide at source)."
   },
   "sbi-card-aurum": {
-    "kind": "missing",
-    "page_url": null,
-    "fetched_on": "2026-12-10",
-    "notes": "Not on the sbicard.com card pages or sitemap; no image found. Keeps the illustration."
+    "redraw": true,
+    "kind": "redrawn",
+    "file": "sbi-card-aurum.svg",
+    "notes": "Reference: hands-on photos on CardExpert. Matte black, gold AURUM and a dotted band running into the chip. Simplified: sample name left off, dots regularised.",
+    "page_url": "https://www.cardexpert.in/sbicard-aurum-review/",
+    "fetched_on": "2026-12-11"
   },
   "sbi-card-miles": {
     "file": "miles-new-card-face-min.png",

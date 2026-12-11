@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="605" viewBox="0 0 960 605">
+<defs><clipPath id="card"><rect width="960" height="605" rx="35.5" ry="35.5"/></clipPath><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3f45" stop-opacity="1"/><stop offset="0.5" stop-color="#5b2b31" stop-opacity="1"/><stop offset="1" stop-color="#42191f" stop-opacity="1"/></linearGradient><radialGradient id="gl" cx="0.7" cy="0.1" r="0.7"><stop offset="0" stop-color="#fff" stop-opacity="0.2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#card)"><rect width="960" height="605" fill="url(#bg)"/><rect width="960" height="605" fill="url(#gl)"/>
+<path d="M96 586.9Q355.2 287.4 960 341.8M96 586.9Q441.6 254.7 960 369.1M96 586.9Q528 222 960 396.3M96 586.9Q614.4 189.4 960 423.5M96 586.9Q700.8 156.7 960 450.7M96 586.9Q787.2 124 960 478M96 586.9Q873.6 91.4 960 505.2" fill="none" stroke="#fff" stroke-opacity="0.2" stroke-width="1.2"/>
+<g transform="translate(163.2 205.7) scale(3.8)" fill="#7a4a50" fill-opacity="0.9">
+<path d="M18 18L40 10L62 12L70 22L62 34L52 40L48 52L40 46L30 36L20 30Z"/><path d="M72 8L88 6L86 18L76 20Z"/>
+<path d="M48 56L62 56L70 68L62 86L54 94L50 78L46 64Z"/><path d="M92 18L112 14L118 24L106 30L94 30Z"/>
+<path d="M94 36L118 34L128 48L120 68L108 78L100 62L90 46Z"/><path d="M114 14L170 10L190 22L180 40L160 48L148 60L138 48L124 40L116 26Z"/>
+<path d="M158 68L184 66L188 80L168 86L158 78Z"/></g>
+<text x="96" y="84.7" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="400" letter-spacing="0" fill="#fff" fill-opacity="1" text-anchor="start">Diners Club</text>
+<text x="96" y="111.9" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" letter-spacing="1.2" fill="#fff" fill-opacity="1" text-anchor="start">INTERNATIONAL</text><text x="268.8" y="205.7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="3.6" fill="#e6b92f" fill-opacity="1" text-anchor="start">CLUBMILES</text><text x="902.4" y="78.7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="3.5" fill="#fff" fill-opacity="0.92" text-anchor="end">HDFC BANK</text>
+<defs><linearGradient id="chip86224" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f1f3"/><stop offset=".55" stop-color="#9c9ea4"/><stop offset="1" stop-color="#d9dadd"/></linearGradient></defs>
+<g><rect x="86.4" y="223.8" width="110.4" height="102.9" rx="16.5" fill="url(#chip86224)"/>
+<g fill="none" stroke="rgb(60 45 20 / 0.45)" stroke-width="2.3">
+<rect x="119.5" y="254.7" width="44.2" height="41.1" rx="9.9"/>
+<path d="M86.4 254.7H119.5M86.4 295.8H119.5M163.7 254.7H196.8M163.7 295.8H196.8M141.6 223.8V254.7M141.6 295.8V326.7"/></g></g></g>
+<rect x=".5" y=".5" width="959" height="604" rx="35.5" ry="35.5" fill="none" stroke="#fff" stroke-opacity=".12"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="605" height="960" viewBox="0 0 605 960">
+<defs><clipPath id="card"><rect width="605" height="960" rx="22.4" ry="22.4"/></clipPath><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151314" stop-opacity="1"/><stop offset="1" stop-color="#0b0a0b" stop-opacity="1"/></linearGradient><linearGradient id="fe" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5e0f30" stop-opacity="1"/><stop offset="0.6" stop-color="#a8234f" stop-opacity="1"/><stop offset="1" stop-color="#d24470" stop-opacity="1"/></linearGradient></defs>
+<g clip-path="url(#card)"><rect width="605" height="960" fill="url(#bg)"/>
+<g transform="rotate(-35 350.9 614.4)"><path d="M60.89999999999998 614.4Q350.9 494.4 640.9 614.4Q350.9 709.4 60.89999999999998 614.4Z" fill="url(#fe)"/>
+<path d="M60.89999999999998 614.4H610.9" stroke="#e58aa8" stroke-opacity=".5" stroke-width="3"/></g>
+<circle cx="302.5" cy="662.4" r="11" fill="#fff" fill-opacity=".4"/>
+<text x="60.5" y="81.6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="500" letter-spacing="3.4" fill="#fff" fill-opacity="0.85" text-anchor="start">MAGNUS</text>
+<path d="M81.9 156.6A11.4 11.4 0 0 1 81.9 169.8M89.9 150.8A21.3 21.3 0 0 1 89.9 175.6M98 145.1A31.2 31.2 0 0 1 98 181.3M106 139.4A41 41 0 0 1 106 187" fill="none" stroke="#fff" stroke-opacity="0.85" stroke-width="4.6" stroke-linecap="round"/>
+<defs><linearGradient id="chip28496" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e2a8"/><stop offset=".55" stop-color="#c39c4f"/><stop offset="1" stop-color="#ecd493"/></linearGradient></defs>
+<g><rect x="284.3" y="96" width="139.2" height="105.6" rx="16.9" fill="url(#chip28496)"/>
+<g fill="none" stroke="rgb(60 45 20 / 0.45)" stroke-width="2.3">
+<rect x="326.1" y="127.7" width="55.7" height="42.2" rx="10.1"/>
+<path d="M284.3 127.7H326.1M284.3 169.9H326.1M381.8 127.7H423.5M381.8 169.9H423.5M353.9 96V127.7M353.9 169.9V201.6"/></g></g>
+<text x="60.5" y="892.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="500" letter-spacing="4.2" fill="#fff" fill-opacity="0.85" text-anchor="start">AXIS BANK</text></g>
+<rect x=".5" y=".5" width="604" height="959" rx="22.4" ry="22.4" fill="none" stroke="#fff" stroke-opacity=".12"/>
+</svg>

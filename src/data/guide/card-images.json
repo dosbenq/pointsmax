@@ -71,6 +71,24 @@
     "h": 478,
     "portrait": true
   },
+  "axis-magnus-for-burgundy": {
+    "src": "/cards/axis-magnus-for-burgundy.webp",
+    "w": 605,
+    "h": 960,
+    "portrait": true
+  },
+  "axis-olympus": {
+    "src": "/cards/axis-olympus.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
+  "axis-other-eligible-cards": {
+    "src": "/cards/axis-other-eligible-cards.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
   "axis-privilege": {
     "src": "/cards/axis-privilege.webp",
     "w": 244,
@@ -93,6 +111,12 @@
     "src": "/cards/axis-select.webp",
     "w": 244,
     "h": 153,
+    "portrait": false
+  },
+  "hdfc-all-miles": {
+    "src": "/cards/hdfc-all-miles.webp",
+    "w": 960,
+    "h": 605,
     "portrait": false
   },
   "hdfc-bizblack": {
@@ -119,10 +143,34 @@
     "h": 175,
     "portrait": false
   },
+  "hdfc-diners-clubmiles": {
+    "src": "/cards/hdfc-diners-clubmiles.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
+  "hdfc-diners-premium": {
+    "src": "/cards/hdfc-diners-premium.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
   "hdfc-diners-privilege": {
     "src": "/cards/hdfc-diners-privilege.webp",
     "w": 505,
     "h": 319,
+    "portrait": false
+  },
+  "hdfc-diners-rewardz": {
+    "src": "/cards/hdfc-diners-rewardz.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
+  "hdfc-doctors-regalia": {
+    "src": "/cards/hdfc-doctors-regalia.webp",
+    "w": 960,
+    "h": 605,
     "portrait": false
   },
   "hdfc-infinia": {
@@ -143,6 +191,30 @@
     "h": 402,
     "portrait": false
   },
+  "hdfc-moneyback": {
+    "src": "/cards/hdfc-moneyback.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
+  "hdfc-platinum-edge": {
+    "src": "/cards/hdfc-platinum-edge.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
+  "hdfc-regalia": {
+    "src": "/cards/hdfc-regalia.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
+  "hdfc-regalia-activ": {
+    "src": "/cards/hdfc-regalia-activ.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
   "hdfc-regalia-first": {
     "src": "/cards/hdfc-regalia-first.webp",
     "w": 638,
@@ -161,6 +233,18 @@
     "h": 402,
     "portrait": false
   },
+  "hdfc-solitaire": {
+    "src": "/cards/hdfc-solitaire.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
+  "hdfc-superia": {
+    "src": "/cards/hdfc-superia.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
+  },
   "hdfc-tata-neu-infinity": {
     "src": "/cards/hdfc-tata-neu-infinity.webp",
     "w": 605,
@@ -172,6 +256,12 @@
     "w": 605,
     "h": 960,
     "portrait": true
+  },
+  "hdfc-titanium-edge": {
+    "src": "/cards/hdfc-titanium-edge.webp",
+    "w": 960,
+    "h": 605,
+    "portrait": false
   },
   "icici-emeralde-private-metal": {
     "src": "/cards/icici-emeralde-private-metal.webp",
@@ -219,6 +309,12 @@
     "src": "/cards/sbi-air-india-signature.webp",
     "w": 300,
     "h": 189,
+    "portrait": false
+  },
+  "sbi-card-aurum": {
+    "src": "/cards/sbi-card-aurum.webp",
+    "w": 960,
+    "h": 605,
     "portrait": false
   },
   "sbi-card-miles": {

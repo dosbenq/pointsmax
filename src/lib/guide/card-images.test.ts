@@ -63,4 +63,11 @@ describe('card images', () => {
       expect(have.has(slug), `${slug}: image listed but research says ${bySlug.get(slug)}`).toBe(bySlug.get(slug) !== 'missing')
     }
   })
+
+  it('has no card left without a picture', () => {
+    const research = JSON.parse(readFileSync(path.join(ROOT, 'research', 'card-images.json'), 'utf8')) as { slug: string; kind: string }[]
+    expect(research.filter((r) => r.kind === 'missing').map((r) => r.slug)).toEqual([])
+    const have = new Set(entries.map(([slug]) => slug))
+    for (const slug of realSlugs()) expect(have.has(slug), `${slug} has no card image`).toBe(true)
+  })
 })
