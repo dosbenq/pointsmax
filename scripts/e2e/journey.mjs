@@ -177,9 +177,18 @@ async function journey(browser, { width, height, label }) {
     await card.goto(`${BASE}/cards/axis-atlas`)
     await hydrated(card)
     await card.getByLabel('Your EDGE Miles').fill('100000')
-    const row = card.locator('tr', { hasText: 'Air Canada Aeroplan' })
-    await card.waitForFunction(() => [...document.querySelectorAll('tr')].find((r) => r.textContent.includes('Air Canada Aeroplan'))?.lastElementChild?.textContent.includes('60,000'), null, { timeout: 5000 })
+    const row = card.locator('.cp-table tr', { hasText: 'Air Canada Aeroplan' })
+    await card.waitForFunction(() => [...document.querySelectorAll('.cp-table tr')].find((r) => r.textContent.includes('Air Canada Aeroplan'))?.lastElementChild?.textContent.includes('60,000'), null, { timeout: 5000 })
     check(await row.count() === 1, `${label}: no Aeroplan row`)
+  })
+  // Card review: a monthly spend fills the yearly picture (24,000 EDGE Miles + 5,000 from milestones at Rs 1 lakh).
+  await step('card review: a monthly spend fills the year', async () => {
+    const field = card.getByLabel('Your spend a month, in rupees')
+    await field.fill('')
+    await field.pressSequentially('100000')
+    await card.waitForFunction(() => document.querySelector('.cr-year__total')?.textContent.includes('29,000'), null, { timeout: 5000 })
+    await field.fill('300000')
+    await card.waitForFunction(() => document.querySelector('.cr-year__total')?.textContent.includes('82,000'), null, { timeout: 5000 })
   })
   card.done()
 

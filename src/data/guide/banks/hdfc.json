@@ -4016,5 +4016,3246 @@
       "cap_terms": null,
       "min_terms": null
     }
+  ],
+  "card_facts": [
+    {
+      "slug": "hdfc-infinia",
+      "fees": {
+        "joining": {
+          "amount": 12500,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 12500,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 1000000,
+          "period": "year before the renewal date",
+          "text": "Spend ₹10 lakh or more in a year before the renewal date to get the renewal fee waived."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: Infinia Metal Edition card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+            "quote": "Joining Fee: ₹12,500 plus Applicable Taxes",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 5,
+          "per_rupees": 150,
+          "text": "5 Reward Points on every Rs 150 of retail spends, including insurance, utilities and education"
+        },
+        "accelerated": [
+          {
+            "where": "SmartBuy (the page says \"up to 10X\"; the SmartBuy Infinia page shows hotels 10X, flights 5X, buses 5X, trains 3X)",
+            "points": 50,
+            "per_rupees": 150,
+            "cap": "15,000 accelerated Reward Points a month across SmartBuy; SmartBuy brand vouchers within that are capped at 3,000 accelerated points a month from 1 Jul 2026",
+            "text": "Up to 10X Reward Points on SmartBuy spends"
+          }
+        ],
+        "excluded": [
+          "fuel",
+          "EasyEMI and e-wallet loading",
+          "rent and property-management payments",
+          "government payments",
+          "education paid through third-party apps (CRED, Cheq, MobiKwik)",
+          "transactions converted to SmartEMI (points reversed)"
+        ],
+        "earn_caps": "Insurance: 10,000 points a month. Grocery: 2,000 points a month. Utilities: 2,000 a month. Telecom: 2,000 a month. At most 2,00,000 points in a statement cycle. SmartBuy flights, hotels and airmiles redemption capped at 1,50,000 points a month; statement-credit redemption capped at 50,000 points a month.",
+        "redemption": [
+          {
+            "use": "SmartBuy flights and hotel bookings",
+            "rupees_per_point": 1.0
+          },
+          {
+            "use": "Apple products and Tanishq vouchers on SmartBuy",
+            "rupees_per_point": 1.0
+          },
+          {
+            "use": "Airmiles conversion",
+            "rupees_per_point": null,
+            "text": "up to 1 airmile per point"
+          },
+          {
+            "use": "Products and vouchers",
+            "rupees_per_point": 0.5,
+            "text": "up to"
+          },
+          {
+            "use": "Cashback against statement balance",
+            "rupees_per_point": 0.3,
+            "text": "up to"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: Infinia Metal Edition card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+            "quote": "Earn 5 Reward Points on every Rs.150 retail* spends including Insurance, Utilities and Education",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: Infinia reward points terms and conditions",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/rewards-points-program-terms-and-conditions.pdf",
+            "quote": "The maximum reward points that can be earned in a statement cycle for Infinia/Infinia Metal is 2,00,000.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC SmartBuy: Infinia home",
+            "url": "https://offers.smartbuy.hdfc.bank.in/v2/infinia/home",
+            "quote": "Get Up to 10X Reward Points",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": true,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "By invitation only; the bank assesses eligibility and informs the customer.",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: Infinia Metal Edition card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+            "quote": "HDFC Bank Infinia Metal Credit Card is offered to select customers by invitation only.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "Unlimited, primary and add-on cardholders",
+        "lounge_international": "Unlimited via Priority Pass (1,000+ lounges), primary and add-on cardholders",
+        "forex_markup_percent": 2.0,
+        "other": [
+          "Complimentary Club Marriott membership for the first year",
+          "12,500 Reward Points on fee realisation and card activation (welcome and renewal benefit)",
+          "Unlimited complimentary golf lessons and games; 24x7 concierge",
+          "Accidental air death cover Rs 3 crore"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-infinia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+            "quote": "Unlimited complimentary global airport lounge access for primary and add-on cardholders.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-infinia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+            "quote": "Foreign Currency Markup : Lowest markup fee of 2% on all foreign currency transactions.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "Reported by CardExpert (6 Apr 2026, https://www.cardexpert.in/hdfc-infinia-2026-spend-requirement/; not on the bank page): from 1 Apr 2026 existing holders must spend Rs 18 lakh on the card in the financial year or keep Rs 50 lakh relationship value with HDFC Bank, or risk losing the card. Page covers \"Infinia Metal Edition\". Fees above are for cards sourced after 18 Oct 2021; cards sourced before that date: joining and renewal Rs 10,000 plus taxes, renewal waived at Rs 8 lakh annual spend (bank page). The page also lists 1% markup on INR transactions at overseas merchants (reward T&C item 12e). Redemption caps and the 15,000 SmartBuy accelerated cap come from the reward T&C PDF, whose item 18c says the 3,000 voucher limit is part of an unchanged 15,000 monthly SmartBuy cap. SmartBuy multipliers are read from the SmartBuy Infinia page (https://offers.smartbuy.hdfc.bank.in/v2/infinia/home, fetched 2026-12-11), which is a script-rendered page."
+    },
+    {
+      "slug": "hdfc-diners-club-black",
+      "fees": {
+        "joining": {
+          "amount": 10000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 10000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 500000,
+          "period": "year",
+          "text": "On annual spends of ₹5 lakh, get ₹10,000 renewal fee waived off on your Diners Club Black Credit Card"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-club-black card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+            "quote": "Joining/Renewal Membership Fee: ₹10,000 plus Applicable Taxes",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 5,
+          "per_rupees": 150,
+          "text": "5 Reward Points for every Rs 150 spent"
+        },
+        "accelerated": [
+          {
+            "where": "SmartBuy hotel and flight bookings",
+            "points": 50,
+            "per_rupees": 150,
+            "cap": null,
+            "text": "Up to 10X Reward Points on hotels and flight bookings on SmartBuy"
+          },
+          {
+            "where": "Weekend dining at standalone restaurants",
+            "points": 10,
+            "per_rupees": 150,
+            "cap": "1000 RP a day (bank T&C)",
+            "text": "2X Reward Points on weekend dining"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "SmartBuy flights and hotel bookings",
+            "rupees_per_point": 1.0
+          },
+          {
+            "use": "Airmiles conversion",
+            "rupees_per_point": null,
+            "text": "up to 1.0 airmile per point"
+          },
+          {
+            "use": "Products and vouchers",
+            "rupees_per_point": 0.5,
+            "text": "up to"
+          },
+          {
+            "use": "Cashback",
+            "rupees_per_point": 0.3,
+            "text": "up to"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-club-black card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+            "quote": "Earn 5 Reward Points for every ₹150/- spent",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: T%20and%20C%20Diners%20Club%20Black.pdf",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-credit-card/pdfs/T%20and%20C%20Diners%20Club%20Black.pdf",
+            "quote": "be capped at 1000 RP per day.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": "Unlimited, primary and add-on members",
+        "lounge_international": "Unlimited (1,300+ lounges in India and abroad), primary and add-on members",
+        "forex_markup_percent": 2.0,
+        "other": [
+          "6 complimentary golf games every quarter",
+          "Welcome: Club Marriott, Swiggy One (3 months), MakeMyTrip Black Gold, Amazon Prime and Times Prime on Rs 1.5 lakh spend within 90 days or joining-fee realisation (T&C PDF, 26 Jun 2025)",
+          "Global Value Program: 1% cashback on international spends up to Rs 1,000 per statement cycle; registration fee Rs 199 + GST",
+          "Accidental air death, emergency overseas hospitalisation and baggage-delay insurance"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-club-black card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+            "quote": "Unlimited lounge access to 1,300+ lounges in India and abroad for primary and add-on card members.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-diners-club-black card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+            "quote": "2% on all your foreign currency spends.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 800000,
+          "period": "anniversary year",
+          "reward": "Complimentary annual memberships of Club Marriott, Times Prime, Amazon Prime, Swiggy One (3 months) and MMT Black",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+              "quote": "Complimentary Annual memberships of Club Marriott, Times Prime, Amazon Prime, Swiggy One (3 months), MMT BLACK on 8 Lac spends in anniversary year.",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 80000,
+          "period": "calendar month",
+          "reward": "Choose 2 monthly benefits from cult.fit Live 1-month subscription, BookMyShow, Tata CLiQ or Uber vouchers worth Rs 500 each",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+              "quote": "Spend INR 80,000 or more to avail 2 voucher worth INR 500 from Tata Cliq, Uber, Book My Show or Cult Fit.",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "Separate entry from the Metal Edition. The page lists no eligibility criteria and says nothing on invitation, so eligibility is null. The page gives no earn exclusions; the Metal Edition T&C lists fuel but that is not copied here. The page does not say whether the non-metal card is still issued."
+    },
+    {
+      "slug": "hdfc-diners-club-black-metal",
+      "fees": {
+        "joining": {
+          "amount": 10000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 10000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 800000,
+          "period": "12 months",
+          "text": "Spend ₹ 8 lakh in 12 Months and get Renewal Fee waived for next renewal year"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-club-black-metal card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+            "quote": "Joining/Renewal Membership Fee – ₹10,000/- plus Applicable Taxes .",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 5,
+          "per_rupees": 150,
+          "text": "Not stated on the card page. Implied by the T&C: 2X on weekend dining is 10 points per Rs 150. Tracker sites report 5 per Rs 150 for the Diners Black cards."
+        },
+        "accelerated": [
+          {
+            "where": "SmartBuy hotel bookings",
+            "points": 50,
+            "per_rupees": 150,
+            "cap": null,
+            "text": "10X reward points via SmartBuy on hotels (page calculator)"
+          },
+          {
+            "where": "SmartBuy flight bookings",
+            "points": 25,
+            "per_rupees": 150,
+            "cap": null,
+            "text": "5X reward points via SmartBuy on flights (page calculator)"
+          },
+          {
+            "where": "Weekend dining at standalone restaurants (Sat and Sun, MCC 5812-5814)",
+            "points": 10,
+            "per_rupees": 150,
+            "cap": null,
+            "text": "2X Reward Points on weekend dining"
+          }
+        ],
+        "excluded": [
+          "fuel",
+          "cash advances",
+          "payment of outstanding balances",
+          "card fees and other charges",
+          "Smart EMI / Dial an EMI transactions"
+        ],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "SmartBuy flights and hotel bookings",
+            "rupees_per_point": 1.0,
+            "text": "up to 70% of booking value can be paid with points"
+          },
+          {
+            "use": "Airmiles conversion",
+            "rupees_per_point": null,
+            "text": "up to 1.0 airmile per point"
+          },
+          {
+            "use": "Products and vouchers",
+            "rupees_per_point": 0.5,
+            "text": "up to"
+          },
+          {
+            "use": "Cashback",
+            "rupees_per_point": 0.3,
+            "text": "up to"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: Diners Club Black Metal Edition terms and conditions (1 Jun 2026)",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-metal-edition-credit-card/diners-club-metal-tandc.pdf",
+            "quote": "2X Reward Points i.e. 10 Reward points per Rs. 150 spend at standalone restaurants during weekend",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: Diners Club Black Metal Edition terms and conditions (1 Jun 2026)",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-metal-edition-credit-card/diners-club-metal-tandc.pdf",
+            "quote": "Reward Points shall not be eligible for select Merchant category following spends on the card,",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": 250000,
+          "self_employed_itr_annual": 3000000,
+          "text": "Salaried: net monthly income above Rs 2.5 lakh. Self-employed: net income above Rs 30 lakh per annum."
+        },
+        "age": {
+          "min": 21,
+          "max": 60,
+          "max_self_employed": 65
+        },
+        "other": "Indian nationals only",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-club-black-metal card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+            "quote": "Net Income (Monthly) > ₹2.5 lakh per month",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "Unlimited, primary and add-on members",
+        "lounge_international": "Unlimited (1,300+ lounges in India and abroad), primary and add-on members",
+        "forex_markup_percent": 2.0,
+        "other": [
+          "6 complimentary golf games per quarter, up to 24 rounds a year",
+          "Dedicated 24x7 concierge desk",
+          "Global Value Program: 1% cashback on international spends up to Rs 1,000 per statement cycle; registration fee Rs 199 + GST",
+          "Air accident cover Rs 2 crore and emergency overseas hospitalisation Rs 50 lakh"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-club-black-metal card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+            "quote": "Unlimited lounge access to 1,300+ lounges in India and abroad for primary and add-on card members.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-diners-club-black-metal card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+            "quote": "2% on all your foreign currency spends*",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 400000,
+          "period": "calendar quarter",
+          "reward": "10,000 bonus Reward Points",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+              "quote": "Get 10,000 Bonus Reward Points on spends of ₹ 4 lakhs every calendar quarter.",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 150000,
+          "period": "first 90 days",
+          "reward": "Annual memberships of Club Marriott, Amazon Prime and Swiggy One",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+              "quote": "Annual memberships of Club Marriott, Amazon Prime and Swiggy One on 1.5 Lakh spends in first 90 days",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "Metal Edition is separate from the Diners Club Black entry. Page FAQ calls the fee \"annual fee/renewal of ₹10000\". The base rate is the weakest item here: it is not written on this page."
+    },
+    {
+      "slug": "hdfc-regalia-gold",
+      "fees": {
+        "joining": {
+          "amount": 2500,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 2500,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 400000,
+          "period": "year",
+          "text": "Fee waiver on annual spends of ₹ 4,00,000"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia-gold card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+            "quote": "Joining/ Renewal Membership Fee of Rs. 2500 + Applicable Taxes.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-regalia-gold card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+            "quote": "You can also get a renewal fee waiver by spending ₹4 lakh annually.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 5,
+          "per_rupees": 200,
+          "text": "5 Reward Points on every Rs 200 spent on retail. The page calculator also says \"4RPs on daily and retail spends\" without a denominator; the 5 per Rs 200 line is the explicit one."
+        },
+        "accelerated": [
+          {
+            "where": "Myntra, Nykaa, Reliance Digital and Marks & Spencer (5X)",
+            "points": 25,
+            "per_rupees": 200,
+            "cap": "5,000 RP a month across all four brands combined; minimum transaction Rs 200",
+            "text": "5X Reward Points at select merchants"
+          },
+          {
+            "where": "SmartBuy hotel and flight bookings (up to 10X); SmartBuy instant vouchers 5X",
+            "points": null,
+            "per_rupees": null,
+            "cap": null,
+            "text": "Upto 10X rewards on Hotels and Flight bookings; 5X rewards on Instant Vouchers"
+          }
+        ],
+        "excluded": [
+          "fuel",
+          "EasyEMI and e-wallet loading",
+          "rent, maintenance and other property-management payments",
+          "government transactions",
+          "transactions converted to SmartEMI (points reversed)"
+        ],
+        "earn_caps": "Maximum 50,000 points earned in a statement cycle. Grocery: 2,000 points a month. Insurance: 2,000 points a month (T&C dated 2026; an older T&C copy on the same page says per day). Redemption: flights and hotels on SmartBuy and miles transfers capped at 50,000 points a month; statement-balance redemption capped at 50,000 points a month; up to 70% of travel bookings payable with points.",
+        "redemption": [
+          {
+            "use": "Exclusive Gold catalogue",
+            "rupees_per_point": 0.65
+          },
+          {
+            "use": "Flights and hotel bookings (SmartBuy)",
+            "rupees_per_point": 0.5
+          },
+          {
+            "use": "Airmiles conversion",
+            "rupees_per_point": null,
+            "text": "up to 0.5 airmile per point"
+          },
+          {
+            "use": "Products and vouchers",
+            "rupees_per_point": 0.35,
+            "text": "up to"
+          },
+          {
+            "use": "Statement balance",
+            "rupees_per_point": null,
+            "text": "Page gives up to Rs 0.20 in the benefits list and up to Rs 0.15 in the redemption table; not resolved"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia-gold card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+            "quote": "5 Reward Points on every Rs. 200 spent (On retail spends)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: Regalia Gold reward points T&Cs",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/pdfs/regalia-gold-credit-card-reward-points-t-and-cs.pdf",
+            "quote": "5X Reward points will be capped at 5000 RP per month across all brands combined.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: Regalia Gold reward points T&Cs",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/pdfs/regalia-gold-credit-card-reward-points-t-and-cs.pdf",
+            "quote": "The maximum reward points that can be earned in a statement cycle for Regalia Gold is 50,000.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": 150000,
+          "self_employed_itr_annual": 1800000,
+          "text": "Salaried: net monthly income above Rs 1,00,000 (government) or Rs 1,50,000 (non-government). Self-employed: ITR above Rs 18 lakh per annum."
+        },
+        "age": {
+          "min": 21,
+          "max": 60,
+          "max_self_employed": 65
+        },
+        "other": "Indian nationals only",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia-gold card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+            "quote": "Net Monthly Income> Rs 1,50,000 (For Non Govt.)",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "3 visits per calendar quarter (12 a year), only if the previous quarter spend was Rs 60,000 or more",
+        "lounge_international": "6 a year via Priority Pass, no spend condition stated",
+        "forex_markup_percent": 2.0,
+        "other": [
+          "Boarding Edge: any 2 of complimentary spa, buffet, hotel room upgrade or airport transfer per calendar quarter, by uploading a boarding pass on SmartBuy",
+          "Welcome: Swiggy One and MMT Black Gold on Rs 1 lakh spend in the first 90 days",
+          "Global Value Program: 1% cashback on international spends up to Rs 1,000 per statement cycle; registration fee Rs 199 + GST",
+          "Accidental air death cover Rs 1 crore"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia-gold card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+            "quote": "3 Lounge visits within India per calendar quarter on spends of ₹60,000 or more in the preceding calendar quarter",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-regalia-gold card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+            "quote": "6 Complimentary Lounge Access per calendar year outside India using Priority Pass",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-regalia-gold card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+            "quote": "2% on all your foreign currency spends.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "CardExpert: HDFC Regalia Gold lounge update (Apr 2026)",
+            "url": "https://www.cardexpert.in/hdfc-regalia-gold-2026-lounge-access-update/",
+            "quote": "Regalia Gold cardholders will get 3 domestic lounge visits per quarter (instead of 12/Yr)",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 500000,
+          "period": "year",
+          "reward": "Rs 5,000 worth flight vouchers",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+              "quote": "Rs. 5,000 worth flight vouchers on spends of Rs. 5 lakh and Rs. 7.5 lakh",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 750000,
+          "period": "year",
+          "reward": "a second Rs 5,000 worth flight voucher (up to Rs 10,000 a year)",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+              "quote": "Rs. 5,000 worth flight vouchers on spends of Rs. 5 lakh and Rs. 7.5 lakh",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 150000,
+          "period": "calendar quarter",
+          "reward": "Rs 1,500 worth Myntra/Nykaa vouchers",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+              "quote": "Rs 1500 worth Myntra/Nykaa vouchers on quarterly spends of Rs 1.5 lakhs.",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 100000,
+          "period": "first 90 days",
+          "reward": "Complimentary Swiggy One and MMT Black Gold membership (welcome)",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+              "quote": "On spends of 1 lakh in first 90 days,",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "Domestic lounge access moved from 12 a year to 3 per quarter with a Rs 60,000 previous-quarter spend condition from July 2026 (bank page; CardExpert reported the change in April 2026). A 2026 T&C item says Indian-currency transactions at overseas merchants carry a 1.75% markup from 15 May 2026. One in-page FAQ mentions a Rs 2,500 gift voucher welcome benefit that the benefits section does not; not recorded."
+    },
+    {
+      "slug": "hdfc-bizpower",
+      "fees": {
+        "joining": {
+          "amount": 2500,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 2500,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 400000,
+          "period": "anniversary year (12 billing cycles)",
+          "text": "Spend ₹4 lakhs in an anniversary year (12 billing cycles) to get the renewal fee waived for the next year."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-bizpower card page",
+            "url": "https://www.hdfc.bank.in/business-credit-cards/biz-power-credit-card",
+            "quote": "Joining/Renewal Membership Fee: ₹2,500 plus applicable taxes.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 5,
+          "per_rupees": 200,
+          "text": "5 Reward Points on every Rs 200 spent for business needs; 1 Reward Point = up to Rs 0.65"
+        },
+        "accelerated": [
+          {
+            "where": "Income tax and GST payments, bill payments (PayZapp, SmartPay), Google Ads, Meta Ads, Reliance Digital, MMT MyBiz hotels and flights, business software",
+            "points": 25,
+            "per_rupees": 200,
+            "cap": "7,500 RP a statement cycle on accelerated spends; applies on minimum Rs 25,000 spend a cycle; only the first 2 income-tax and first 2 GST transactions a cycle earn",
+            "text": "5X Reward Points on select business spends"
+          },
+          {
+            "where": "SmartBuy (Apple, Myntra, MakeMyTrip, hotels)",
+            "points": null,
+            "per_rupees": null,
+            "cap": "4,000 Reward Points a month",
+            "text": "Up to 10X Reward Points on SmartBuy"
+          }
+        ],
+        "excluded": [
+          "petrol",
+          "wallet",
+          "rent",
+          "education",
+          "EMI"
+        ],
+        "earn_caps": "Insurance 2,000 points a month; UPI 500 a month; grocery 2,000 a month (T&C).",
+        "redemption": [
+          {
+            "use": "Cashback against statement",
+            "rupees_per_point": 0.15
+          },
+          {
+            "use": "SmartBuy flights and hotels",
+            "rupees_per_point": 0.5,
+            "text": "up to"
+          },
+          {
+            "use": "Product catalogue",
+            "rupees_per_point": 0.35,
+            "text": "up to"
+          },
+          {
+            "use": "Business catalogue",
+            "rupees_per_point": 0.65,
+            "text": "up to"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-bizpower card page",
+            "url": "https://www.hdfc.bank.in/business-credit-cards/biz-power-credit-card",
+            "quote": "Earn 5 Reward Points on every ₹200 spent for your business needs",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: BizPower rewards programme T&Cs (28 Oct 2026)",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/biz-power/pdfs/biz-power-rewards-programme-tnc-28-10-26.pdf",
+            "quote": "Accelerated Reward Points on Business Essential spends is capped at 7,500 RP per statement",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": 1200000,
+          "text": "Self-employed Indian citizens aged 21 to 65 with annual ITR above Rs 12 lakh; ITR, GST returns, bank statements and merchant payment reports are accepted."
+        },
+        "age": {
+          "min": 21,
+          "max": 65
+        },
+        "other": "Business card for self-employed applicants",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-bizpower card page",
+            "url": "https://www.hdfc.bank.in/business-credit-cards/biz-power-credit-card",
+            "quote": "Annual ITR above Rs 12 Lakhs",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "2 per calendar quarter on Rs 75,000 spend in the previous quarter (bank page)",
+        "lounge_international": "6 a year via Priority Pass",
+        "forex_markup_percent": null,
+        "other": [
+          "Welcome: Amazon Prime or Rs 1,500 Amazon voucher on a tax, travel or ads transaction in the first 30 days (first-time cardholders)",
+          "1 zero-cancellation MakeMyTrip domestic flight voucher per quarter on Rs 75,000 spend",
+          "Instant discounts on business software via Nuclei",
+          "Business insurance package from Rs 3,785 a year"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-bizpower card page",
+            "url": "https://www.hdfc.bank.in/business-credit-cards/biz-power-credit-card",
+            "quote": "Get 2 domestic lounge access on spends of Rs. 75,000 in the previous calendar quarter.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "CardExpert: HDFC Regalia Gold lounge update (Apr 2026)",
+            "url": "https://www.cardexpert.in/hdfc-regalia-gold-2026-lounge-access-update/",
+            "quote": "BizPower cardholders will get 2 domestic lounge visits per quarter (instead of 16/Yr). There’s no minimum spend needed",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 250000,
+          "period": "calendar quarter",
+          "reward": "Rs 5,000 MakeMyTrip or Reliance Digital voucher (from 1 Jul 2026; Rs 2,500 until 30 Jun 2026)",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/business-credit-cards/biz-power-credit-card",
+              "quote": "Get a ₹5,000 MakeMyTrip/Reliance Digital voucher on quarterly retail spends of ₹2.5 Lakh (excluding petrol, IT, GST, EMI spends)",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "The card page says the 2 domestic lounge visits need Rs 75,000 spend in the previous quarter; CardExpert (Apr 2026) says no minimum spend. The bank page is used. Forex markup not stated. No URL was in the data, so https://www.hdfc.bank.in/business-credit-cards/biz-power-credit-card was used."
+    },
+    {
+      "slug": "hdfc-bizblack",
+      "fees": {
+        "joining": {
+          "amount": 10000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 10000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 750000,
+          "period": "anniversary year (12 billing cycles)",
+          "text": "Spend ₹7.5 lakh in an anniversary year (12 billing cycles) and get Renewal Fee waived for next renewal year."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-bizblack card page",
+            "url": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card",
+            "quote": "Joining/Renewal Membership Fee – ₹10,000/- plus Applicable Taxes",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 5,
+          "per_rupees": 150,
+          "text": "5 Reward Points on every Rs 150 spent; 1 Reward Point = up to Re 1"
+        },
+        "accelerated": [
+          {
+            "where": "Bill payments (PayZapp, SmartPay), income tax and GST payments, MMT MyBiz hotels and flights, business software (Tally, Office 365, AWS, Google, Azure)",
+            "points": 25,
+            "per_rupees": 150,
+            "cap": "7,500 RP a statement cycle; needs Rs 50,000 spend in the cycle",
+            "text": "5X Reward Points on select business spends"
+          },
+          {
+            "where": "SmartBuy travel, apparel, electronics",
+            "points": null,
+            "per_rupees": null,
+            "cap": "10,000 Reward Points a month",
+            "text": "Up to 10X Reward Points on SmartBuy purchases"
+          }
+        ],
+        "excluded": [
+          "petrol",
+          "wallet",
+          "rent",
+          "education",
+          "EMI"
+        ],
+        "earn_caps": "Maximum 1,50,000 Reward Points in a statement cycle. Insurance 5,000 points a month; utilities 2,000 a month; telecom and cable 2,000 a month (T&C).",
+        "redemption": [
+          {
+            "use": "Statement cashback",
+            "rupees_per_point": 0.3
+          },
+          {
+            "use": "SmartBuy flights and hotels",
+            "rupees_per_point": 1.0
+          },
+          {
+            "use": "Product catalogue (NetBanking, SmartBuy)",
+            "rupees_per_point": 0.5,
+            "text": "up to"
+          },
+          {
+            "use": "Business catalogue",
+            "rupees_per_point": 1.0,
+            "text": "up to"
+          },
+          {
+            "use": "Airmiles conversion",
+            "rupees_per_point": null,
+            "text": "up to 1 airmile per point"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-bizblack card page",
+            "url": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card",
+            "quote": "Earn 5 Reward Points on every Rs.150 spends* (1 Reward point = Up to 1Re/-)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: BizBlack reward points T&Cs",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/biz-black/pdfs/biz-black-rp-t-and-c-updated.pdf",
+            "quote": "Accelerated 5X Reward Points on Business Essential spends is capped at 7,500 RP per",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": 4500000,
+          "text": "Self-employed Indian citizen aged 21 to 65 with annual ITR (business income) above Rs 45 lakh and a mandatory liability relationship with the bank."
+        },
+        "age": {
+          "min": 21,
+          "max": 65
+        },
+        "other": "Liability relationship with HDFC Bank required.",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-bizblack card page",
+            "url": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card",
+            "quote": "Annual ITR above Rs. 45 Lakhs(Business Income) with mandatory liability relationship",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "Unlimited for active cardholders (at least 1 transaction in the previous month), primary and add-on",
+        "lounge_international": "Unlimited for active cardholders, via the Diners card, no Priority Pass needed",
+        "forex_markup_percent": null,
+        "other": [
+          "6 complimentary golf games per quarter at top courses worldwide, with concierge booking",
+          "24x7 concierge",
+          "Up to 40% savings on business travel and software via SmartBuy BizDeals",
+          "Business insurance package from Rs 3,785 a year"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-bizblack card page",
+            "url": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card",
+            "quote": "Enjoy Unlimited access to 1,000+ airport lounges worldwide for both primary and add-on holders.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-bizblack card page",
+            "url": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card",
+            "quote": "Unlimited Airport lounge access valid for only Active cardholders.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 500000,
+          "period": "every Rs 5 lakh, up to Rs 20 lakh a calendar year",
+          "reward": "SmartBuy flight or Taj stay voucher worth Rs 5,000 (up to Rs 20,000 a calendar year)",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card",
+              "quote": "Enjoy SmartBuy Flight / Taj Stay Voucher worth ₹ 5000 on every ₹ 5 Lakhs spends(excluding EMI, rent, petrol).",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 150000,
+          "period": "first 90 days",
+          "reward": "Accor+ Explorer membership (cards set up from 15 Sep 2026); earlier Club Marriott membership and Rs 5,000 Taj voucher",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card",
+              "quote": "Get All Accor+ Explorer Membership on spends of ₹1.5 lakh within first 90 days.(effective for cards set up from 15th September 2026) T&C Apply.",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "The bank page is titled BizBlack METAL; it is the single page for \"BizBlack / BizBlack Metal\" and no separate non-metal page was found, so the entry may describe the Metal edition only. The bank page does not state a forex markup (null); CardExpert reports 2% + GST (https://www.cardexpert.in/hdfc-bizblack-credit-card-review/). CardExpert also reported eligibility of ITR above Rs 21 lakh in an older review; the bank page figure is used. No URL was in the data, so https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card was used."
+    },
+    {
+      "slug": "hdfc-regalia",
+      "fees": {
+        "joining": {
+          "amount": 2500,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 2500,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 300000,
+          "period": "anniversary year",
+          "text": "Membership fee will be waived on spends of ₹3 lakh in the anniversary year"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card",
+            "quote": "Joining/renewal membership fee of ₹2,500 plus applicable taxes.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-regalia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card",
+            "quote": "Membership fee will be waived on spends of ₹3 lakh in the anniversary year",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 4,
+          "per_rupees": 200,
+          "text": "4 Reward Points on every Rs 200 spent"
+        },
+        "accelerated": [
+          {
+            "where": "SmartBuy flights, hotels and vouchers",
+            "points": null,
+            "per_rupees": null,
+            "cap": null,
+            "text": "Earn up to 5x Reward Points on booking flight tickets, hotel stays, gift vouchers and more via SmartBuy"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "Flights and hotel bookings",
+            "rupees_per_point": 0.5
+          },
+          {
+            "use": "Airmiles conversion",
+            "rupees_per_point": null,
+            "text": "up to 0.5 airmile per point"
+          },
+          {
+            "use": "Products and vouchers",
+            "rupees_per_point": 0.35,
+            "text": "up to"
+          },
+          {
+            "use": "Cashback",
+            "rupees_per_point": 0.15,
+            "text": "up to"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card",
+            "quote": "Earn 4 Reward Points on every ₹200 spent",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": "Up to 2 vouchers per quarter on Rs 1 lakh spend in the calendar quarter",
+        "lounge_international": "Up to 6 a year via Priority Pass, after 4 uses of the card",
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Welcome and renewal benefit of 2,500 Reward Points (renewal one not applicable when the fee is waived)",
+          "Accidental air death cover Rs 1 crore"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card",
+            "quote": "Foreign Currency Markup: 3.5% on all your foreign currency spends..",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-regalia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card",
+            "quote": "Up to 2 complimentary lounge access vouchers every quarter for Self and Addon member based on spends of minimum ₹ 1 lakh per calendar quarter.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "No longer issued: the bank page says \"Sourcing of this Credit Card has been stopped. Existing customers of this card will continue to enjoy the benefits.\" Eligibility is not on the page. The page does not describe any change to the 3.5% markup."
+    },
+    {
+      "slug": "hdfc-doctors-regalia",
+      "fees": {
+        "joining": {
+          "amount": 2500,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 2500,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 300000,
+          "period": "12 months",
+          "text": "Spend ₹ 3L in 12 Months and get Renewal Fee waived for next renewal year."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-doctors-regalia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+            "quote": "First Year Membership Fee – ₹ 2500/- + Applicable Taxes, Renewal Membership Fee – ₹ 2500/- + Applicable Taxes",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 4,
+          "per_rupees": 150,
+          "text": "4 reward points on Rs 150 on retail spends, including insurance, utilities, education and rent pay (page wording)"
+        },
+        "accelerated": [],
+        "excluded": [
+          "fuel"
+        ],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "Flights and hotels",
+            "rupees_per_point": null,
+            "text": "up to 70% of booking value payable with points; rupee value not recorded"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-doctors-regalia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+            "quote": "4 reward points on ₹ 150, on all retail* spends including Insurance, Utilities, Education and Rent Pay.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": "12 a year, at domestic and international terminals in India",
+        "lounge_international": "6 a year via Priority Pass, shared with the add-on member",
+        "forex_markup_percent": 2.0,
+        "other": [
+          "Professional indemnity protection up to Rs 20 lakh",
+          "1% fuel surcharge waiver on Rs 400 to Rs 5,000",
+          "Accidental air death cover Rs 1 crore and emergency overseas hospitalisation Rs 15 lakh"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-doctors-regalia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+            "quote": "12 complimentary access per calendar year within India (both at domestic and international terminals)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-doctors-regalia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+            "quote": "Enjoy foreign currency mark up of 2% on all your foreign currency spends.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 500000,
+          "period": "anniversary year",
+          "reward": "10,000 bonus Reward Points",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+              "quote": "Earn Bonus 10,000 Reward Points when you spend ₹ 5 lakhs in the anniversary year.",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 800000,
+          "period": "anniversary year",
+          "reward": "a further 5,000 Reward Points",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+              "quote": "Earn additional 5,000 Reward Points when you spend ₹ 8 lakhs in the anniversary year",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "No longer issued: the bank page says sourcing has been stopped. Eligibility, including the professional requirement, is not stated on the page. The page still lists a Dineout Passport benefit that its own note says ended 31 Dec 2021; not recorded."
+    },
+    {
+      "slug": "hdfc-diners-premium",
+      "fees": {
+        "joining": {
+          "amount": 2500,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 2500,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 300000,
+          "period": "year before the renewal date",
+          "text": "Renewal fee waiver on spending ₹3 lakh or more in a year before renewal date."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-premium card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-premium-credit-card",
+            "quote": "Joining/renewal membership fee: ₹2,500 plus applicable taxes.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 4,
+          "per_rupees": 200,
+          "text": "4 Reward Points for every Rs 200 spent"
+        },
+        "accelerated": [],
+        "excluded": [],
+        "earn_caps": "Reward points earned are capped at 50,000 in a statement cycle.",
+        "redemption": [
+          {
+            "use": "SmartBuy flights and hotels",
+            "rupees_per_point": 0.5
+          },
+          {
+            "use": "AirMiles conversion",
+            "rupees_per_point": null,
+            "text": "0.50 airmile per point"
+          },
+          {
+            "use": "Products catalogue and vouchers",
+            "rupees_per_point": 0.35,
+            "text": "up to"
+          },
+          {
+            "use": "Cashback",
+            "rupees_per_point": 0.2,
+            "text": "up to"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-premium card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-premium-credit-card",
+            "quote": "Earn 4 Reward Points for every ₹200 spent.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": null,
+        "forex_markup_percent": 2.0,
+        "other": [
+          "2,500 Reward Points on card activation",
+          "Accidental air death cover Rs 1 crore; emergency overseas hospitalisation up to Rs 25 lakh"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-premium card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-premium-credit-card",
+            "quote": "Lowest markup on foreign currency transactions of just 2%.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "No longer issued: \"Sourcing of this Credit Card has been stopped.\" Lounge access and eligibility are not on the page. One line on the page refers to a \"World MasterCard\", so the page may carry copy from another card; the figures above are from the Diners Club Premium sections. The page names Jet Airways as an airmiles partner, which no longer flies."
+    },
+    {
+      "slug": "hdfc-diners-clubmiles",
+      "fees": {
+        "joining": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 100000,
+          "period": "year",
+          "text": "Renewal fee waiver on spending ₹1lakh or more in a year."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-clubmiles card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-miles-credit-card",
+            "quote": "Joining/renewal membership fee : ₹1,000 plus applicable taxes.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 4,
+          "per_rupees": 200,
+          "text": "4 Reward Points for every Rs 200 spent"
+        },
+        "accelerated": [],
+        "excluded": [],
+        "earn_caps": "Reward points earned are capped at 50,000 in a statement cycle.",
+        "redemption": [
+          {
+            "use": "SmartBuy flights and hotels",
+            "rupees_per_point": 0.5
+          },
+          {
+            "use": "Airmiles conversion",
+            "rupees_per_point": null,
+            "text": "1.0 airmile per point"
+          },
+          {
+            "use": "Products catalogue",
+            "rupees_per_point": 0.35,
+            "text": "up to"
+          },
+          {
+            "use": "Cashback",
+            "rupees_per_point": 0.2,
+            "text": "up to"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-clubmiles card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-miles-credit-card",
+            "quote": "4 Reward Points for every ₹200 spent, redeem them for flight tickets and hotel stays, and cover up to 70% of purchase value.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": null,
+        "forex_markup_percent": null,
+        "other": [
+          "6 complimentary lounge visits a year (the page does not say domestic or international)",
+          "Air accident cover up to Rs 1 crore; emergency medical expenses up to Rs 25 lakh"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-clubmiles card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-miles-credit-card",
+            "quote": "6 complimentary lounge access annually and access to concierge services.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "No longer issued: \"Sourcing of this Credit Card has been stopped\" and new applications are not accepted. Eligibility and forex markup are not on the page."
+    },
+    {
+      "slug": "hdfc-diners-rewardz",
+      "fees": {
+        "joining": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 100000,
+          "period": "year",
+          "text": "On annual spends of ₹1 Lakh, get ₹1,000 renewal fee waived off on your Diners Club Rewardz Credit Card"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-rewardz card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-rewardz-credit-card",
+            "quote": "Joining/Renewal Membership Fee: ₹1,000 plus Applicable Taxes",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 3,
+          "per_rupees": 200,
+          "text": "3 Reward Points for every Rs 200 spent"
+        },
+        "accelerated": [
+          {
+            "where": "SmartBuy",
+            "points": null,
+            "per_rupees": null,
+            "percent_back": 5,
+            "cap": null,
+            "text": "Earn up to 5% CashBack for spends via SmartBuy"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": "Reward points earned are capped at 15,000 in a statement cycle.",
+        "redemption": [
+          {
+            "use": "SmartBuy flights and hotels",
+            "rupees_per_point": 0.3
+          },
+          {
+            "use": "AirMiles conversion",
+            "rupees_per_point": null,
+            "text": "0.30 airmile per point"
+          },
+          {
+            "use": "Products catalogue and vouchers",
+            "rupees_per_point": 0.25,
+            "text": "up to"
+          },
+          {
+            "use": "Cashback",
+            "rupees_per_point": 0.15,
+            "text": "up to"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-rewardz card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-rewardz-credit-card",
+            "quote": "3 Reward Points for every ₹200 spent.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": null,
+        "forex_markup_percent": 3.0,
+        "other": [
+          "1,000 Reward Points on card activation and renewal"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-rewardz card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-club-rewardz-credit-card",
+            "quote": "Low markup on foreign currency transactions of just 3%.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "No longer issued. The page names Jet Airways (JPMiles) as an airmiles partner, which no longer flies. Eligibility and lounge access are not on the page."
+    },
+    {
+      "slug": "hdfc-regalia-first",
+      "fees": {
+        "joining": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 100000,
+          "period": "year before the renewal date",
+          "text": "Spend ₹1,00,000 or more in a year, before your Credit Card renewal date and get your renewal fee waived off."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia-first card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+            "quote": "Joining/Renewal Membership Fee: ₹ 1,000/- plus Applicable Taxes",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "CardExpert: HDFC Regalia First review (updated Nov 2023)",
+            "url": "https://www.cardexpert.in/hdfc-bank-regalia-first-credit-card-review/",
+            "quote": "1 Reward Point = 0.30 INR (when redeemed on regalia portal)",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": null,
+          "per_rupees": null,
+          "text": "Page conflict: the headline says 3 Reward Points per Rs 200; the detail says 3 per Rs 150 from 1 Sep 2024 (earlier 4 per Rs 150). Not resolved."
+        },
+        "accelerated": [],
+        "excluded": [
+          "wallet",
+          "EMI",
+          "petrol",
+          "rent payments and education payments (page, from 1 Jan 2023)"
+        ],
+        "earn_caps": "Grocery points capped at 2,000 a month; travel redemption capped at 50,000 points a month; maximum 25,000 points in a statement cycle (the page text names the Business Regalia First card here).",
+        "redemption": [
+          {
+            "use": "Flights and hotels on SmartBuy",
+            "rupees_per_point": null,
+            "text": "up to 70% of booking value payable with points; rupee value not stated on the page"
+          }
+        ],
+        "confidence": "unconfirmed",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia-first card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+            "quote": "Effective September 1st, 2024, Earn 3 Reward Points on every ₹150 spent on all retail spends excluding wallet, EMI and petrol.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-regalia-first card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+            "quote": "Earn 3 Reward points per 200 spent",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": "None: the bank says the lounge benefit was discontinued from 1 Dec 2023",
+        "lounge_international": "None: discontinued from 1 Dec 2023",
+        "forex_markup_percent": 2.0,
+        "other": [
+          "1% fuel surcharge waiver on Rs 400 to Rs 5,000",
+          "Up to 20% savings on dining via Swiggy Dineout (Good Food Trail)"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia-first card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+            "quote": "However, from December 1, 2023, the lounge benefit has been discontinued.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-regalia-first card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+            "quote": "Foreign Currency Markup: Lowest foreign currency mark up of 2% on all your foreign currency spends.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 600000,
+          "period": "anniversary year",
+          "reward": "7,500 bonus Reward Points",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+              "quote": "7,500 Bonus RP on ₹6 lakh spends & 5,000 Bonus RP on ₹9 lakh spends per anniversary year",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 900000,
+          "period": "anniversary year",
+          "reward": "a further 5,000 bonus Reward Points",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/regalia-first-credit-card",
+              "quote": "7,500 Bonus RP on ₹6 lakh spends & 5,000 Bonus RP on ₹9 lakh spends per anniversary year",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "No longer issued: \"Currently, new applications for the Regalia First Credit Card are not being accepted.\" Caution: several lines on this page, including its fees and charges links, say \"Business Regalia First\", so the page appears to mix copy from the business card. The Rs 1,000 fee and 2% markup are consistent with the CardExpert review (Nov 2023), but the review shows the milestone at Rs 3 and 6 lakh; the bank page now says Rs 6 and 9 lakh, which is used."
+    },
+    {
+      "slug": "hdfc-millennia",
+      "fees": {
+        "joining": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 100000,
+          "period": "year before renewal",
+          "text": "Spend over ₹1,00,000 in a year before renewal to get your Credit Card fee waived."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-millennia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+            "quote": "Joining/Renewal Membership Fee – ₹1,000/- + Applicable Taxes",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "CashPoints (1 CashPoint = Rs 1)",
+        "base": {
+          "points": 1,
+          "per_rupees": 100,
+          "percent_back": 1,
+          "text": "1% CashBack on other spends, paid as CashPoints"
+        },
+        "accelerated": [
+          {
+            "where": "Amazon, BookMyShow, Cult.fit, Flipkart, Myntra, Sony LIV, Swiggy, Tata CLiQ, Uber and Zomato (non-EMI online spends)",
+            "points": 5,
+            "per_rupees": 100,
+            "percent_back": 5,
+            "cap": "1,000 CashPoints a calendar month on the 5% category",
+            "text": "5% CashBack on 10 online merchants"
+          }
+        ],
+        "excluded": [
+          "fuel",
+          "EMI transactions",
+          "wallet loads (MCC 6540)",
+          "rent payments",
+          "government-related transactions",
+          "education paid through third-party apps",
+          "cash advances, outstanding-balance payments, card fees"
+        ],
+        "earn_caps": "The T&C table shows a maximum of 1,000 CashPoints per cycle on each of the 5% and 1% categories.",
+        "redemption": [
+          {
+            "use": "Cashback against statement balance",
+            "rupees_per_point": 1.0,
+            "text": "minimum 500 points; capped at 3,000 points a calendar month"
+          },
+          {
+            "use": "Flights and hotels",
+            "rupees_per_point": null,
+            "text": "capped at 50% with points; 50,000 points a calendar month"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-millennia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+            "quote": "1% CashBack on other Spends",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: Millennia terms and conditions (20 Jul 2026)",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf",
+            "quote": "The Cardholder can earn up to 1,000 CashPoints under the 5% CashBack on 10 online merchants in a calendar month.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: Millennia terms and conditions (20 Jul 2026)",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf",
+            "quote": "at the rate of 1 CashPoint = ₹1 for Millennia Credit Card Holders.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": 35000,
+          "self_employed_itr_annual": 600000,
+          "text": "Salaried: net monthly income above Rs 35,000. Self-employed: ITR above Rs 6 lakh per annum."
+        },
+        "age": {
+          "min": 21,
+          "max": 40
+        },
+        "other": "Indian nationals only; maximum age 40 for both salaried and self-employed",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-millennia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+            "quote": "Income: Net Monthly Income > ₹35,000",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "None as a standing benefit. 1 domestic lounge access per calendar quarter is one option for the Rs 1,00,000 quarterly spend milestone",
+        "lounge_international": "None stated",
+        "forex_markup_percent": null,
+        "other": [
+          "Up to 10% additional CashBack via SmartBuy / PayZapp Shop",
+          "1% fuel surcharge waiver on Rs 400 to Rs 5,000 transactions, maximum Rs 250 per statement cycle",
+          "Global Value Program: 1% cashback on international spends up to Rs 1,000 per statement cycle; registration fee applies",
+          "Pay the membership fee and get Reward Points equal to the fee amount"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: Millennia terms and conditions (20 Jul 2026)",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf",
+            "quote": "Effective 1st December 2023, complimentary lounge access on domestic airports will no longer be available on Millennia Credit Card",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 100000,
+          "period": "calendar quarter",
+          "reward": "Either a Rs 1,000 gift voucher or 1 domestic lounge access",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+              "quote": "Get either ₹1,000 worth gift voucher or 1 domestic lounge access on spends of ₹1,00,000 and above in each calendar quarter",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "Foreign-currency markup is not stated on the page; null. Cashback is credited as CashPoints at 1 CashPoint = Rs 1."
+    },
+    {
+      "slug": "hdfc-superia",
+      "fees": {
+        "joining": null,
+        "annual": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 75000,
+          "period": "year",
+          "text": "On annual spends of ₹75,000 or more, get ₹1,000 renewal fee waived off on your HDFC Bank Superia Credit Card."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-superia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/superia-credit-card",
+            "quote": "Membership Renewal Fee: ₹1,000 + Applicable Taxes per year",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-superia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/superia-credit-card",
+            "quote": "On annual spends of ₹75,000 or more, get ₹1,000 renewal fee waived off on your HDFC Bank Superia Credit Card.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 3,
+          "per_rupees": 200,
+          "text": "3 Reward Points for every Rs 200 spent"
+        },
+        "accelerated": [
+          {
+            "where": "Dining at select premium restaurants",
+            "points": null,
+            "per_rupees": null,
+            "cap": null,
+            "text": "50% more Reward Points on Dining expenses at select premium restaurants"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "Airmiles conversion",
+            "rupees_per_point": null,
+            "text": "1 Reward Point = 0.7 AirMiles"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-superia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/superia-credit-card",
+            "quote": "3 Reward Points for every ₹200 spent.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": "Complimentary Priority Pass membership; number of visits not stated",
+        "forex_markup_percent": null,
+        "other": [
+          "1,000 Reward Points welcome benefit and 1,000 Reward Points renewal benefit",
+          "1% fuel surcharge waiver, maximum Rs 500 per cycle"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-superia card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/superia-credit-card",
+            "quote": "Complimentary Priority Pass Membership.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "No longer issued: \"Sourcing of this Credit Card has been stopped. Existing customers of this card will continue to enjoy the benefits.\" Joining fee amount is not stated on the page (first year free on Rs 15,000 spend in 90 days per the FAQ). Eligibility, lounge counts and forex markup are not on the page."
+    },
+    {
+      "slug": "hdfc-all-miles",
+      "fees": {
+        "joining": null,
+        "annual": null,
+        "waiver": {
+          "spend": 100000,
+          "period": "year",
+          "text": "Free membership renewal if you spend ₹1,00,000 in a year."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-all-miles card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/all-miles-credit-card",
+            "quote": "Free membership renewal if you spend ₹1,00,000 in a year.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 3,
+          "per_rupees": 150,
+          "text": "The page says \"3X Reward Points for every ₹150\"; read as 3 points per Rs 150"
+        },
+        "accelerated": [
+          {
+            "where": "Hotel bookings, mobile recharge and shopping",
+            "points": null,
+            "per_rupees": null,
+            "cap": null,
+            "text": "2X Reward Points for hotel bookings, mobile recharge and shopping"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-all-miles card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/all-miles-credit-card",
+            "quote": "3X Reward Points for every ₹150 you spend.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": null,
+        "forex_markup_percent": null,
+        "other": [
+          "First-year membership fee free if you spend Rs 15,000 within the first 90 days",
+          "1% fuel surcharge waiver"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-all-miles card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/all-miles-credit-card",
+            "quote": "1% Fuel Surcharge waived off on fuel transactions*",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "No longer issued: \"Sourcing of this Credit Card has been stopped. Existing customers of this card will continue to enjoy the benefits.\" The fee amounts are not on the page. The \"3X\" wording is the bank's; whether 3X means 3 points per Rs 150 is read from context, so treat the base rate as low confidence."
+    },
+    {
+      "slug": "hdfc-moneyback",
+      "fees": {
+        "joining": {
+          "amount": 500,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 500,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 50000,
+          "period": "year",
+          "text": "Get ₹500 renewal fee waived on ₹50,000+ annual spends on your MoneyBack Card."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-moneyback card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card",
+            "quote": "Joining Membership Fee: ₹500 plus applicable taxes.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": null,
+          "per_rupees": null,
+          "text": "Base rate not stated on the page; it says 2X Reward Points on every Rs 200 spent online"
+        },
+        "accelerated": [
+          {
+            "where": "Online spends",
+            "points": null,
+            "per_rupees": 200,
+            "cap": "Reward points are capped at 500 per statement cycle, starting 15th July 2020",
+            "text": "2X Reward Points on every Rs 200 spent online"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": "Reward points capped at 500 per statement cycle (from 15 Jul 2020).",
+        "redemption": [
+          {
+            "use": "Product catalogue",
+            "rupees_per_point": 0.25,
+            "text": "up to"
+          },
+          {
+            "use": "SmartBuy flights and hotels",
+            "rupees_per_point": 0.2
+          },
+          {
+            "use": "Cashback",
+            "rupees_per_point": 0.15
+          },
+          {
+            "use": "Airmiles",
+            "rupees_per_point": null,
+            "text": "0.25 airmile per point"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-moneyback card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card",
+            "quote": "2X Reward Points on every ₹200 spent online.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": null,
+        "forex_markup_percent": null,
+        "other": [
+          "500 reward points on card activation after the joining fee is paid",
+          "Up to 20% off on Swiggy Dineout (Good Food Trail)"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-moneyback card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card",
+            "quote": "1% fuel surcharge waiver on ₹400-₹5,000 transaction amount.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 50000,
+          "period": "calendar quarter",
+          "reward": "Gift voucher worth Rs 500",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card",
+              "quote": "On crossing spends of ₹50,000 every quarter, get a gift voucher worth ₹500.",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "No longer issued: \"Sourcing of this Credit Card has been stopped. Existing customers of this card will continue to enjoy the benefits.\" "
+    },
+    {
+      "slug": "hdfc-solitaire",
+      "fees": {
+        "joining": null,
+        "annual": {
+          "amount": 500,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 50000,
+          "period": "year",
+          "text": "Membership fee waiver for next year on spending ₹50,000 within a year."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-solitaire card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/solitaire-credit-card",
+            "quote": "Annual charges: ₹500 plus GST annually.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 3,
+          "per_rupees": 200,
+          "text": "3 Reward Points for every Rs 200 spent"
+        },
+        "accelerated": [
+          {
+            "where": "Dining and grocery",
+            "points": null,
+            "per_rupees": null,
+            "cap": null,
+            "text": "50% more Reward Points on dining and grocery expenses"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "Cashback against outstanding amount",
+            "rupees_per_point": 0.2,
+            "text": "100 Reward Points = Rs 20"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-solitaire card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/solitaire-credit-card",
+            "quote": "3 Reward Points for every ₹200 spent.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": null,
+        "forex_markup_percent": null,
+        "other": [
+          "1% fuel surcharge waiver, maximum Rs 250 per statement cycle"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-solitaire card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/solitaire-credit-card",
+            "quote": "Enjoy 1% fuel surcharge waiver on transactions ₹400-₹5,000.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 75000,
+          "period": "6 months",
+          "reward": "Gift voucher worth Rs 1,000, up to 2 vouchers a year",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/solitaire-credit-card",
+              "quote": "On crossing spends of ₹75,000 in 6 months, get a Gift Voucher worth ₹1,000.",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "No longer issued: \"Sourcing of this Credit Card has been stopped. Existing customers of this card will continue to enjoy the benefits.\" Joining fee, eligibility, lounge and forex markup are not on the page."
+    },
+    {
+      "slug": "hdfc-titanium-edge",
+      "fees": {
+        "joining": null,
+        "annual": null,
+        "waiver": {
+          "spend": 50000,
+          "period": "year",
+          "text": "Membership renewal fee waiver on spending Rs 50,000 within a year."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-titanium-edge card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/titanium-edge-credit-card",
+            "quote": "Annual fee : Membership renewal fee waiver on spending ₹50,000 within a year.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 2,
+          "per_rupees": 200,
+          "text": "2 Reward Points for every Rs 200 spent"
+        },
+        "accelerated": [
+          {
+            "where": "Dining",
+            "points": null,
+            "per_rupees": null,
+            "cap": null,
+            "text": "50% more Reward Points on Dining expenses"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "Cashback against outstanding amount",
+            "rupees_per_point": 0.1,
+            "text": "100 Reward Points = Rs 10"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-titanium-edge card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/titanium-edge-credit-card",
+            "quote": "2 Reward Points for every ₹ 200 spent",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": null,
+        "forex_markup_percent": null,
+        "other": [
+          "Fuel surcharge waiver, maximum Rs 250 per statement cycle"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-titanium-edge card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/titanium-edge-credit-card",
+            "quote": "100% fuel surcharge waiver",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "No longer issued: \"Sourcing of this Credit Card has been stopped. Existing customers of this card will continue to enjoy the benefits.\" The fee amounts, eligibility, lounge and forex markup are not on the page."
+    },
+    {
+      "slug": "hdfc-platinum-edge",
+      "fees": {
+        "joining": null,
+        "annual": null,
+        "waiver": {
+          "spend": 50000,
+          "period": "year",
+          "text": "On annual spends of Rs 50,000 or more, the renewal fee is waived."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-platinum-edge card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/platinum-edge-credit-card",
+            "quote": "On annual spends of ₹50,000 or more, get the renewal fee waived off on your HDFC Bank Platinum Edge Credit Card.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 2,
+          "per_rupees": 200,
+          "text": "2 Reward Points for every Rs 200 spent"
+        },
+        "accelerated": [
+          {
+            "where": "Premium restaurants",
+            "points": null,
+            "per_rupees": null,
+            "cap": null,
+            "text": "50% more reward points at premium restaurants"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-platinum-edge card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/platinum-edge-credit-card",
+            "quote": "2 Reward Points for every ₹200 spent",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": null,
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": null,
+        "forex_markup_percent": null,
+        "other": [
+          "Fuel surcharge waiver up to Rs 250 per month"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-platinum-edge card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/platinum-edge-credit-card",
+            "quote": "Fuel Surcharge waiver up to ₹250 per month",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "No longer issued: \"Sourcing of this Credit Card has been stopped. Existing customers of this card will continue to enjoy the benefits.\" The fee amounts, redemption values, eligibility, lounge and forex markup are not on the page."
+    },
+    {
+      "slug": "hdfc-diners-privilege",
+      "fees": {
+        "joining": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 300000,
+          "period": "year before the renewal date",
+          "text": "Spend ₹3,00,000 or more in a year, before your Credit Card renewal date and get your renewal fee waived off."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-privilege card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+            "quote": "Joining/Renewal Membership Fee – ₹1,000/- + Applicable Taxes",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 4,
+          "per_rupees": 200,
+          "text": "4 Reward Points on every Rs 200 of retail spends"
+        },
+        "accelerated": [
+          {
+            "where": "Swiggy and Zomato online food orders",
+            "points": 20,
+            "per_rupees": 200,
+            "cap": "additional 4X capped at 2,500 Reward Points per calendar month",
+            "text": "Earn 20 Reward Points on every Rs. 200 spent on Swiggy and Zomato online food delivery orders"
+          },
+          {
+            "where": "SmartBuy",
+            "points": null,
+            "per_rupees": null,
+            "cap": null,
+            "text": "Up to 10X Reward Points on spends via SmartBuy"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "SmartBuy flights and hotel bookings",
+            "rupees_per_point": 0.5
+          },
+          {
+            "use": "Exclusive reward catalogue",
+            "rupees_per_point": 0.35,
+            "text": "up to"
+          },
+          {
+            "use": "Cashback",
+            "rupees_per_point": 0.2
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-privilege card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+            "quote": "Earn 4 Reward Points on every Rs.200 retail* spends",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": 35000,
+          "self_employed_itr_annual": 600000,
+          "text": "Salaried: net monthly salary Rs 35,000. Self-employed: annual ITR above Rs 6,00,000."
+        },
+        "age": {
+          "min": 21,
+          "max": 60,
+          "max_self_employed": 65
+        },
+        "other": "Indian nationals only",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-privilege card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+            "quote": "Net Salary (Monthly) - ₹35,000",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "From 1 Jul 2026: 3 lounge vouchers per calendar quarter (the page headline says 2 domestic and 1 international) on Rs 60,000 spend in the previous quarter",
+        "lounge_international": "Part of the same 3 vouchers a quarter: 1 international per quarter per the page headline",
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Buy 1 Get 1 on weekend movie tickets via BookMyShow, up to 2 free tickets a month, up to Rs 250 a ticket",
+          "Extra 10% off Dineout bills at participating restaurants",
+          "Global Value Program: 1% cashback on international spends up to Rs 1,000 per statement cycle; registration fee Rs 199 + GST",
+          "Air accident cover $125,000"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-diners-privilege card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+            "quote": "Starting 01 July 2026, customer will be able to avail 3 Airport Lounge Access Vouchers in a calendar quarter on Rs. 60,000 eligible spends in previous calendar quarter.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-diners-privilege card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+            "quote": "Foreign Currency Markup: Nominal 3.5% on all your foreign currency spends.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 150000,
+          "period": "calendar quarter",
+          "reward": "Rs 1,500 worth of vouchers (Marriott Experience, Barbeque Nation, Lakme Salon, O2 Spa, Decathlon or Dominos)",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+              "quote": "Rs. 1500 worth of voucher of top brands like Marriott Experience, Barbeque Nation, Lakme Salon, O2 Spa, Decathlon or Dominos on quarterly milestone spend of Rs. 1.5 Lakhs",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 75000,
+          "period": "first 90 days",
+          "reward": "Complimentary annual memberships of Swiggy One and Times Prime (welcome)",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+              "quote": "Avail Complimentary Annual memberships of Swiggy One and Times Prime on spending Rs 75,000 within the first 90 days of card issuance.",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "Page footnote: HDFC lists no airmiles option. Lounge wording: headline says \"2 domestic and 1 international lounge visits per calendar quarter by spending Rs. 60,000 in the previous quarter\"; the detail section says 3 airport lounge vouchers from 1 Jul 2026."
+    },
+    {
+      "slug": "hdfc-regalia-activ",
+      "fees": {
+        "joining": {
+          "amount": 2500,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 2500,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 300000,
+          "period": "anniversary year",
+          "text": "Annual Membership Fee: Waived on spends of ₹3 lakh or more in an anniversary year."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia-activ card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+            "quote": "Joining/ Renewal Membership Fee: ₹2,500/- + Applicable Taxes.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 4,
+          "per_rupees": 200,
+          "text": "4 Reward Points on every Rs 200 of retail spends including insurance"
+        },
+        "accelerated": [],
+        "excluded": [],
+        "earn_caps": "Maximum 500 Reward Points a calendar month on UPI spends.",
+        "redemption": [
+          {
+            "use": "Flights and hotels via SmartBuy",
+            "rupees_per_point": 0.5
+          },
+          {
+            "use": "Airmiles conversion",
+            "rupees_per_point": null,
+            "text": "1 RP = 0.5 airmile"
+          },
+          {
+            "use": "Products and vouchers",
+            "rupees_per_point": 0.35,
+            "text": "up to"
+          },
+          {
+            "use": "Cashback",
+            "rupees_per_point": 0.15
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia-activ card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+            "quote": "Earn 4 Reward Points on every ₹200 retail* spends including Insurance.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": 25000,
+          "self_employed_itr_annual": null,
+          "text": "Net income of at least Rs 25,000 a month (page FAQ)"
+        },
+        "age": null,
+        "other": null,
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia-activ card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+            "quote": "The customer should have a net income of at least ₹25,000/month.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "12 a year, at domestic and international terminals in India",
+        "lounge_international": "6 a year via Priority Pass, shared with the add-on member (after 4 retail transactions)",
+        "forex_markup_percent": null,
+        "other": [
+          "1% fuel surcharge waiver on Rs 400 to Rs 5,000",
+          "Accidental air death cover Rs 1 crore and emergency overseas hospitalisation Rs 15 lakh"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-regalia-activ card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+            "quote": "12 complimentary access within India (both at domestic and international terminals) using the HDFC Bank Regalia Activ Credit Card.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-regalia-activ card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+            "quote": "Using Priority Pass, you and your add-on member can together avail up to 6 Complimentary Lounge Access per calendar year, outside India.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 500000,
+          "period": "anniversary year",
+          "reward": "10,000 Reward Points",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+              "quote": "Earn 10,000 Reward Points on annual spends of ₹5 lakh.",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 800000,
+          "period": "anniversary year",
+          "reward": "a further 5,000 Reward Points",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/regalia-activ-credit-card",
+              "quote": "Earn additional 5,000 Reward Points on annual spends of ₹8 lakh.",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "No longer issued: \"Sourcing of this Credit Card has been stopped. Existing customers of this card will continue to enjoy the benefits.\" Foreign-currency markup not stated on the page."
+    },
+    {
+      "slug": "hdfc-shoppers-stop-black",
+      "fees": {
+        "joining": {
+          "amount": 4500,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 4500,
+          "plus_gst": true
+        },
+        "waiver": null,
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-shoppers-stop-black card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+            "quote": "Joining/Renewal Membership Fee – ₹4,500/- + Applicable Taxes",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": null,
+          "per_rupees": null,
+          "percent_back": 2,
+          "text": "2% Reward Points on every non-Shoppers Stop purchase"
+        },
+        "accelerated": [
+          {
+            "where": "Shoppers Stop",
+            "points": null,
+            "per_rupees": null,
+            "percent_back": 7,
+            "cap": null,
+            "text": "7% Reward Points on every Shoppers Stop purchase"
+          }
+        ],
+        "excluded": [
+          "rental and government payments (no points)"
+        ],
+        "earn_caps": "Grocery accrual capped at 1,000 points a month per customer.",
+        "redemption": [
+          {
+            "use": "Shoppers Stop vouchers (NetBanking)",
+            "rupees_per_point": 1.0
+          },
+          {
+            "use": "Unified SmartBuy flights and hotels",
+            "rupees_per_point": 0.5
+          },
+          {
+            "use": "Product catalogue",
+            "rupees_per_point": 0.35
+          },
+          {
+            "use": "Cash back",
+            "rupees_per_point": 0.2
+          },
+          {
+            "use": "Airmiles",
+            "rupees_per_point": null,
+            "text": "up to 0.5 airmile per point"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-shoppers-stop-black card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+            "quote": "7% Reward Points on every Shoppers Stop purchase and 2% Reward Points on every non-Shoppers Stop purchase",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": 70000,
+          "self_employed_itr_annual": 840000,
+          "text": "Salaried: monthly income Rs 70,000. Self-employed: annual income above Rs 8,40,000."
+        },
+        "age": {
+          "min": 21,
+          "max": 60,
+          "max_self_employed": 65
+        },
+        "other": "Indian nationals only",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-shoppers-stop-black card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+            "quote": "Income (Monthly): ₹70,000",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "16 a year (4 per quarter)",
+        "lounge_international": "8 a year (2 per quarter)",
+        "forex_markup_percent": null,
+        "other": [
+          "Shoppers Stop voucher worth Rs 1,500 as welcome benefit",
+          "Complimentary Shoppers Stop Black membership worth Rs 4,500",
+          "1% fuel surcharge waiver",
+          "Accidental air death cover Rs 3 crore"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-shoppers-stop-black card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+            "quote": "16 domestic lounge accesses (4 per quarter) and 8 international lounge accesses (2 per quarter) per calendar year.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 50000,
+          "period": "single weekend purchase at Shoppers Stop, each month",
+          "reward": "Reward Points worth Rs 2,000",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+              "quote": "Reward Points worth ₹2,000 per month for a purchase of ₹50,000 or above on Shoppers Stop on weekends",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "No renewal fee waiver is stated on the page. The page also says a 1% mark-up applies to international DCC transactions (that is not a forex markup rate); no forex markup rate is stated, so null."
+    },
+    {
+      "slug": "hdfc-marriott-bonvoy",
+      "fees": {
+        "joining": {
+          "amount": 3000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 3000,
+          "plus_gst": true
+        },
+        "waiver": null,
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-marriott-bonvoy card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+            "quote": "Joining/ Renewal Membership Fee of ₹3,000 + Applicable Taxes",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Marriott Bonvoy Points",
+        "base": {
+          "points": 2,
+          "per_rupees": 150,
+          "text": "2 Marriott Bonvoy Points per Rs 150 on all other eligible non-EMI spends"
+        },
+        "accelerated": [
+          {
+            "where": "Hotels participating in Marriott Bonvoy (non-EMI)",
+            "points": 8,
+            "per_rupees": 150,
+            "cap": "up to Rs 10 lakh monthly spend; 2 points per Rs 150 above that",
+            "text": "8 Marriott Bonvoy Points per Rs 150"
+          },
+          {
+            "where": "Travel, dining and entertainment (non-EMI)",
+            "points": 4,
+            "per_rupees": 150,
+            "cap": "up to Rs 5 lakh monthly spend; 2 points per Rs 150 above that",
+            "text": "4 Marriott Bonvoy Points per Rs 150"
+          }
+        ],
+        "excluded": [
+          "fuel",
+          "online gaming",
+          "Smart EMI / Dial an EMI",
+          "wallet loads, gift or prepaid card loads, voucher purchases",
+          "cash advances",
+          "payment of outstanding balances",
+          "card fees and other charges",
+          "government and rental transactions"
+        ],
+        "earn_caps": "On the 2-point category the bank says a monthly spend threshold of Rs 1.5 lakh applies, after which no points are earned for the rest of the month (the PDF table wording mentions grocery spends).",
+        "redemption": [
+          {
+            "use": "Marriott Bonvoy redemptions (stays, Free Night Awards, experiences)",
+            "rupees_per_point": null,
+            "text": "HDFC states no rupee value. A Free Night Award is valued at up to 15,000 Marriott Bonvoy points"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: Marriott Bonvoy card product feature related queries (28 Sep 2026)",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/marriott-bonvoy-credit/product-feature-related-queries.pdf",
+            "quote": "Earn 2 Marriott Bonvoy Point on every Rs.150 spent for all other eligible spends",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": 100000,
+          "self_employed_itr_annual": 1500000,
+          "text": "Salaried: net monthly income above Rs 1,00,000. Self-employed: annual ITR above Rs 15 lakh."
+        },
+        "age": {
+          "min": 21,
+          "max": 60,
+          "max_self_employed": 65
+        },
+        "other": "Indian nationals only",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-marriott-bonvoy card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+            "quote": "Net Monthly Income > Rs 1,00,000",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "12 a year, at domestic and international terminals in India",
+        "lounge_international": "12 a year (stated in the product feature PDF; the card page says \"every year\" without a number)",
+        "forex_markup_percent": null,
+        "other": [
+          "Welcome: 1 Free Night Award (valued at 15,000 points), 10 Elite Night Credits and Silver Elite status",
+          "2 complimentary golf lessons and 2 golf course accesses per quarter",
+          "Anniversary offer 1 Oct to 30 Nov 2026: 15,000 points on Rs 1.5 lakh spend or 30,000 points on Rs 2.5 lakh spend (enrolment required)",
+          "Insurance including flight delay and baggage cover up to $250 each"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-marriott-bonvoy card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+            "quote": "12 Complimentary access within India (both at domestic and international terminals) using the Marriott Bonvoy® HDFC Bank Credit Card each year",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: Marriott Bonvoy card product feature related queries (28 Sep 2026)",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/marriott-bonvoy-credit/product-feature-related-queries.pdf",
+            "quote": "12 Complimentary access outside India using the Marriott Bonvoy® HDFC Bank Credit Card each year.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 600000,
+          "period": "anniversary year",
+          "reward": "1 Free Night Award (up to 15,000 points redemption level)",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+              "quote": "1 Free Night Award on Eligible Spend of INR 6 lakhs in an Anniversary Year*",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 900000,
+          "period": "anniversary year",
+          "reward": "1 more Free Night Award",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+              "quote": "1 Free Night Award on Eligible Spend of INR 9 lakhs in an Anniversary Year*",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 1500000,
+          "period": "anniversary year",
+          "reward": "1 more Free Night Award",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+              "quote": "1 Free Night Award on Eligible Spend of INR 15 lakhs in an Anniversary Year*",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "No renewal fee waiver: the bank says the programme has no fee waiver. Welcome benefit rule changes for cards onboarded on or after 1 Oct 2026 (needs the fee to be levied; before it a single Rs 500 transaction in 90 days also qualified). Foreign-currency markup not stated on the page; null."
+    },
+    {
+      "slug": "hdfc-tata-neu-infinity",
+      "fees": {
+        "joining": {
+          "amount": 1499,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 1499,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 300000,
+          "period": "year before the renewal date",
+          "text": "Spend ₹3,00,000 or more in a year, before your Credit Card renewal date and get your renewal fee waived off."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-tata-neu-infinity card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+            "quote": "Joining/Renewal Membership Fee – ₹1,499/- + Applicable Taxes",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-tata-neu-infinity card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+            "quote": "Spend ₹3,00,000 or more in a year, before your Credit Card renewal date and get your renewal fee waived off.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "NeuCoins",
+        "base": {
+          "points": null,
+          "per_rupees": null,
+          "percent_back": 1.5,
+          "text": "1.5% back as NeuCoins on non-Tata brand spends and merchant EMI spends"
+        },
+        "accelerated": [
+          {
+            "where": "Tata Neu and partner Tata brands (non-EMI)",
+            "points": null,
+            "per_rupees": null,
+            "percent_back": 5,
+            "cap": "fair usage policy applies; Bill Payment (Tata Pay), Tanishq, Cult.fit, Air India and Tata Play are not eligible for the additional 5%",
+            "text": "5% back as NeuCoins on Non-EMI spends on Tata Neu and partner Tata brands"
+          },
+          {
+            "where": "Eligible UPI spends (RuPay variant)",
+            "points": null,
+            "per_rupees": null,
+            "percent_back": 1.5,
+            "cap": "500 NeuCoins a month; 0.5% on any UPI ID, up to 1.5% with the Tata Neu UPI ID",
+            "text": "Earn up to 1.5% back as NeuCoins on eligible UPI spends"
+          }
+        ],
+        "excluded": [
+          "fuel",
+          "wallet loads, gift or prepaid card loads, voucher purchases",
+          "cash advances",
+          "payment of outstanding balances",
+          "card fees and other charges",
+          "Smart EMI / Dial an EMI",
+          "rental and government transactions",
+          "education paid through third-party apps (CRED, Cheq, MobiKwik)",
+          "online skill-based gaming (MCC 5816)"
+        ],
+        "earn_caps": "Grocery, insurance, utility and telecom/cable spends each earn at most 2,000 NeuCoins a month.",
+        "redemption": [
+          {
+            "use": "Tata Neu and partner Tata brands",
+            "rupees_per_point": null,
+            "text": "HDFC states earn as a percentage back and does not give a NeuCoin rupee value. From 25 Nov 2026 NeuCoins must be claimed by the primary cardholder in the Tata Neu app"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-tata-neu-infinity card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+            "quote": "1.5% back as NeuCoins on Non-Tata Brand Spends and any Merchant EMI Spends",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: Tata Neu Infinity terms and conditions (24 Oct 2026)",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-infinity-credit-card/pdf/tata_neu_infinity_card_tnc.pdf",
+            "quote": "Exclusion Categories for Any type of NeuCoins",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: Tata Neu Infinity terms and conditions (24 Oct 2026)",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-infinity-credit-card/pdf/tata_neu_infinity_card_tnc.pdf",
+            "quote": "Grocery Transactions: - 2,000 NeuCoins per month",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": 100000,
+          "self_employed_itr_annual": 1200000,
+          "text": "Salaried: monthly income Rs 1,00,000. Self-employed: annual ITR above Rs 12,00,000."
+        },
+        "age": {
+          "min": 21,
+          "max": 60,
+          "max_self_employed": 65
+        },
+        "other": "Indian nationals only",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-tata-neu-infinity card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+            "quote": "Income (Monthly) - ₹1,00,000",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "2 vouchers per calendar quarter (up to 8 a year), on Rs 50,000 or more spend in the quarter",
+        "lounge_international": "4 a year (1 per quarter) outside India via Priority Pass, issued on request (VISA variant)",
+        "forex_markup_percent": null,
+        "other": [
+          "1,499 NeuCoins on the first transaction within 30 days (reversal of first-year fee)",
+          "1% fuel surcharge waiver on Rs 400 to Rs 5,000, maximum Rs 500 per statement cycle",
+          "Accidental air death cover Rs 1 crore"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-tata-neu-infinity card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+            "quote": "4 Complimentary Lounge Access per calendar year (1 per Quarter), outside India.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: hdfc-tata-neu-infinity card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+            "quote": "2 Complimentary Domestic Lounge Voucher per calendar quarter (up to 8 per calendar year) can be availed on spends of Rs 50,000 or more in a calendar quarter.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 50000,
+          "period": "calendar quarter",
+          "reward": "2 complimentary domestic lounge vouchers (up to 8 a year)",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+              "quote": "2 Complimentary Domestic Lounge Voucher per calendar quarter (up to 8 per calendar year) can be availed on spends of Rs 50,000 or more in a calendar quarter.",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "Foreign-currency markup is not stated on the page; null. Page also lists RuPay and Visa variants; UPI earn applies to the RuPay variant. An earlier extra 3.5% on partner brands was posted monthly until 25 Dec 2025 and next day after."
+    },
+    {
+      "slug": "hdfc-tata-neu-plus",
+      "fees": {
+        "joining": {
+          "amount": 499,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 499,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 100000,
+          "period": "year before the renewal date",
+          "text": "Spend ₹1,00,000 or more in a year, before your Credit Card renewal date and get your renewal fee waived off."
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-tata-neu-plus card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+            "quote": "Joining/Renewal Membership Fee – ₹499/- + Applicable Taxes",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "NeuCoins",
+        "base": {
+          "points": null,
+          "per_rupees": null,
+          "percent_back": 1,
+          "text": "1% back as NeuCoins on non-Tata brand spends and merchant EMI spends"
+        },
+        "accelerated": [
+          {
+            "where": "Tata Neu and partner Tata brands (non-EMI)",
+            "points": null,
+            "per_rupees": null,
+            "percent_back": 2,
+            "cap": "fair usage policy applies",
+            "text": "2% back as NeuCoins on Non-EMI spends on Tata Neu and partner Tata brands"
+          },
+          {
+            "where": "Eligible UPI spends (RuPay variant)",
+            "points": null,
+            "per_rupees": null,
+            "percent_back": 1,
+            "cap": "500 NeuCoins a month; 0.25% on any UPI ID",
+            "text": "Earn up to 1% back as NeuCoins on eligible UPI spends"
+          }
+        ],
+        "excluded": [
+          "fuel",
+          "wallet loads, gift or prepaid card loads, voucher purchases",
+          "cash advances",
+          "payment of outstanding balances",
+          "card fees and other charges",
+          "Smart EMI / Dial an EMI",
+          "rental and government transactions",
+          "education paid through third-party apps (CRED, Cheq, MobiKwik)",
+          "online skill-based gaming (MCC 5816)"
+        ],
+        "earn_caps": "Grocery: 1,000 NeuCoins a month. Insurance, utility and telecom/cable: 2,000 NeuCoins a month each.",
+        "redemption": [
+          {
+            "use": "Tata Neu and partner Tata brands",
+            "rupees_per_point": null,
+            "text": "HDFC states earn as a percentage back and does not give a NeuCoin rupee value"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-tata-neu-plus card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+            "quote": "1% back as NeuCoins on Non-Tata Brand Spends and any Merchant EMI Spends",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "HDFC Bank: Tata Neu Plus terms and conditions (24 Oct 2026)",
+            "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-plus-hdfc-bank-credit-card/pdfs/tata_neu_plus_card_tnc.pdf",
+            "quote": "Grocery Transactions: - 1,000 NeuCoins per month",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": 25000,
+          "self_employed_itr_annual": 600000,
+          "text": "Salaried: monthly income Rs 25,000. Self-employed: annual ITR above Rs 6,00,000."
+        },
+        "age": {
+          "min": 21,
+          "max": 60,
+          "max_self_employed": 65
+        },
+        "other": "Indian nationals only",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-tata-neu-plus card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+            "quote": "Income (Monthly) - ₹25,000",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "1 voucher per calendar quarter (up to 4 a year), on Rs 50,000 or more spend in the quarter",
+        "lounge_international": "None stated",
+        "forex_markup_percent": null,
+        "other": [
+          "1% fuel surcharge waiver on Rs 400 to Rs 5,000, maximum Rs 250 per statement cycle"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "HDFC Bank: hdfc-tata-neu-plus card page",
+            "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+            "quote": "you can access 1 Complimentary Domestic Lounge Vouchers per calendar quarter (up to 4 per calendar year)",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 50000,
+          "period": "calendar quarter",
+          "reward": "1 complimentary domestic lounge voucher (up to 4 a year)",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "HDFC Bank: card page",
+              "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+              "quote": "you can access 1 Complimentary Domestic Lounge Vouchers per calendar quarter (up to 4 per calendar year)",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "Foreign-currency markup is not stated on the page; null. Welcome benefit exists for eligible customers (not for lifetime-free or first-year-free cards) but its size was not recorded."
+    }
   ]
 }

@@ -9,12 +9,15 @@ import { AddToWallet } from '@/components/ui/AddToWallet'
 import { CardPic } from '@/components/ui/CardPic'
 import { TransitionLink } from '@/components/ui/view-transitions'
 import { vtStyle } from '@/components/ui/vt-names'
+import { SORTS, sortCards, type IndexFacts, type SortKey } from './card-sort'
 
 export interface IndexCard {
   card: ClientCard
   bankName: string
   /** Programmes it reaches with a stated rate today (from the engine, on the server). */
   reach: number
+  /** Rating, annual fee and miles per Rs 100, worked out on the server. */
+  facts: IndexFacts
 }
 
 /**
@@ -26,12 +29,22 @@ export interface IndexCard {
 export function CardsIndex({ cards, banks }: { cards: IndexCard[]; banks: { slug: string; name: string }[] }) {
   const hydrated = useHydrated()
   const search = useSearch()
-  const fromUrl = new URLSearchParams(search).get('bank')
+  const params = new URLSearchParams(search)
+  const fromUrl = params.get('bank')
+  const sortParam = params.get('sort')
+  const sort: SortKey = SORTS.some((x) => x.key === sortParam) ? (sortParam as SortKey) : 'suggested'
   const bank = fromUrl && banks.some((b) => b.slug === fromUrl) ? fromUrl : null
   const [q, setQ] = useState('')
   const words = q.toLowerCase().split(/\s+/).filter(Boolean)
-  const shown = cards.filter((e) => (!bank || e.card.bank === bank) && words.every((w) => `${e.card.name} ${e.bankName} ${e.card.pointsName}`.toLowerCase().includes(w)))
-  const setBank = (slug: string | null) => replaceSearch(slug ? `?bank=${slug}` : '')
+  const shown = sortCards(cards, sort).filter((e) => (!bank || e.card.bank === bank) && words.every((w) => `${e.card.name} ${e.bankName} ${e.card.pointsName}`.toLowerCase().includes(w)))
+  const go = (b: string | null, o: SortKey) => {
+    const q = new URLSearchParams()
+    if (b) q.set('bank', b)
+    if (o !== 'suggested') q.set('sort', o)
+    const str = q.toString()
+    replaceSearch(str ? `?${str}` : '')
+  }
+  const setBank = (slug: string | null) => go(slug, sort)
 
   return (
     <>
@@ -49,17 +62,24 @@ export function CardsIndex({ cards, banks }: { cards: IndexCard[]; banks: { slug
           <input id="ci-q" type="search" className="pm-input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Card, bank or points name" autoComplete="off" />
         </div>
       </div>
+      <div className="ci-sort">
+        <label htmlFor="ci-sort" className="pm-fieldlabel">Sort by</label>
+        <select id="ci-sort" className="pm-input ci-sort__select" value={hydrated ? sort : 'suggested'} onChange={(e) => go(bank, e.target.value as SortKey)}>
+          {SORTS.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
+        </select>
+      </div>
       <p className="ci-count pm-muted" role="status">
         {hydrated ? `${formatNumber(shown.length)} ${shown.length === 1 ? 'card' : 'cards'}` : `${formatNumber(cards.length)} cards`}
       </p>
       <ul className="ci-grid" {...(hydrated ? { 'data-hydrated': '' } : {})}>
-        {(hydrated ? shown : cards).map(({ card, bankName, reach }) => (
-          <li key={card.slug} data-bank={card.bank} className="ci-tile">
+        {(hydrated ? shown : cards).map(({ card, bankName, reach, facts }) => (
+          <li key={card.slug} data-bank={card.bank} data-card={card.slug} className="ci-tile">
             <TransitionLink href={`/cards/${card.slug}`} className="ci-tile__link pm-grow">
               <span className="pm-well ci-tile__well"><CardPic card={card} style={vtStyle('card', card.slug)} /></span>
               <span className="ci-tile__name">{card.name}</span>
             </TransitionLink>
             <p className="ci-tile__meta">{bankName} · {card.pointsName}</p>
+            <p className="ci-tile__meta ci-tile__facts">{facts.line}</p>
             <p className="ci-tile__reach" data-none={reach ? undefined : ''}>{reach ? `Reaches ${formatNumber(reach)} ${reach === 1 ? 'programme' : 'programmes'}` : 'No airline or hotel transfers'}</p>
             <AddToWallet card={card.slug} name={card.name} size="sm" className="ci-tile__add" />
           </li>

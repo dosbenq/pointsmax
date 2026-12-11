@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { SiteShell } from '@/components/shell/SiteShell'
 import { CardsIndex, type IndexCard } from '@/components/cards/CardsIndex'
+import { indexFacts, sortPrepaint } from '@/components/cards/CardReviewIndex'
 import { bankShortName } from '@/lib/guide/calc'
 import { formatNumber } from '@/lib/guide/calc/format'
 import { data } from '@/lib/guide/client-data'
@@ -29,7 +30,8 @@ function bankFilterPrepaint(banks: string[]): { script: string; css: string } {
 }
 
 export default function CardsIndexPage() {
-  const cards: IndexCard[] = data.cards.map((card) => ({ card, bankName: data.bank(card.bank)?.name ?? card.bank, reach: reachedProgrammes(data, card.slug).length }))
+  const cards: IndexCard[] = data.cards.map((card) => ({ card, bankName: data.bank(card.bank)?.name ?? card.bank, reach: reachedProgrammes(data, card.slug).length, facts: indexFacts(card.slug) }))
+  const sortPre = sortPrepaint(cards)
   const banks = data.banks.map((b) => ({ slug: b.slug, name: bankShortName(b.name) }))
   const pre = bankFilterPrepaint(banks.map((b) => b.slug))
   return (
@@ -37,6 +39,8 @@ export default function CardsIndexPage() {
       <JsonLd data={itemList(siteOrigin(), 'Cards', lists.cards(data))} />
       <script dangerouslySetInnerHTML={{ __html: pre.script }} />
       <style dangerouslySetInnerHTML={{ __html: pre.css }} />
+      <script dangerouslySetInnerHTML={{ __html: sortPre.script }} />
+      <style dangerouslySetInnerHTML={{ __html: sortPre.css }} />
       <div className="pm-page">
         <div className="pm-pagehead">
           <h1 className="pm-display">Cards</h1>

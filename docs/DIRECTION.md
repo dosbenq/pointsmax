@@ -63,15 +63,21 @@ suggestions, goals, walls of cards or programmes, guides or countdowns.
 
 ## Cards
 
-- **Index:** every card as its image with its name, bank, points currency and how many
-  programmes it reaches. Chips to filter by bank (`?bank=`), one search field, an "Add to
-  wallet" control on each tile.
-- **Card page:** the image, name, bank, points currency, "Add to wallet". One table,
+- **Index:** every card as its image with its name, bank, points currency, rating, annual
+  fee and how many programmes it reaches. Chips to filter by bank (`?bank=`), one search
+  field, a sort control (rating, miles per Rs 100, annual fee, name), an "Add to wallet"
+  control on each tile.
+- **Card page:** the image, name, bank, points currency, "Add to wallet". Then the review:
+  a summary (the PointsMax rating, annual fee, earning per Rs 100, what the card is good
+  for), "What it earns" with a monthly-spend field and the year it gives, "Fees", "Who
+  can get it" and "Perks". The rating measures one thing, turning spend into miles and
+  hotel points; its method is on `/how-we-check`. A fact the bank does not state is said
+  to be not stated. Then one table,
   "Where {points} go": programme, rate, limit, transfer time, with a points field above
   it that fills a "You get" column. If the card has an announced change: one notice with
   a Today / From switch that changes the table. If the card is reported closed to new
   applicants, one line. One line of links: "Compare with another card" and "How {bank}
-  transfers work". Nothing else.
+  transfers work".
 
 ## Programmes
 

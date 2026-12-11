@@ -70,6 +70,23 @@ export function evidenceTokens(dataDir = path.join(process.cwd(), 'src', 'data',
       add(slice(c.source_quote))
     }
     for (const n of d.card_notices ?? []) add(n.source_url)
+    // Card facts (fees, earning, eligibility, perks): their sources, quotes, notes and the
+    // researchers' own wording, none of which may reach a page.
+    for (const f of d.card_facts ?? []) {
+      add(slice(f.notes, 30))
+      const blocks = [f.fees, f.earn, f.eligibility, f.perks, ...(f.milestones ?? [])].filter(Boolean)
+      for (const b of blocks) {
+        for (const s of b.sources ?? []) {
+          add(s.url)
+          add(slice(s.quote))
+          if (b.confidence === 'reported') addName(s.name)
+        }
+      }
+      add(slice(f.fees?.waiver?.text, 30))
+      add(slice(f.eligibility?.income?.text, 30))
+      add(slice(f.eligibility?.other, 30))
+      for (const r of f.earn?.redemption ?? []) add(slice(r.text, 30))
+    }
   }
   return [...tokens].sort((a, b) => b.length - a.length)
 }

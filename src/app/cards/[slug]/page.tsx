@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SiteShell } from '@/components/shell/SiteShell'
 import { CardRoutes } from '@/components/cards/CardRoutes'
+import { CardReview } from '@/components/cards/CardReview'
 import { AddToWallet } from '@/components/ui/AddToWallet'
 import { CardPic } from '@/components/ui/CardPic'
 import { StatusMark } from '@/components/ui/StatusMark'
@@ -66,6 +67,8 @@ export default async function CardPage({ params }: Props) {
             </p>
           </div>
         </div>
+
+        <CardReview card={slug} />
 
         <section aria-labelledby="cp-where" className="cp-where">
           <h2 id="cp-where" className="pm-h2">Where {card.pointsName} go</h2>

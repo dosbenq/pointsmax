@@ -25,6 +25,11 @@
   .ci-tile__add { width: 100%; justify-content: center; }
 }
 
+.ci-sort { display: flex; align-items: center; gap: 0.6rem; margin-top: 1rem; }
+.ci-sort .pm-fieldlabel { margin: 0; }
+.ci-sort__select { width: auto; min-width: 11rem; }
+.ci-tile__facts { color: rgb(var(--pm-fg-soft)); }
+
 /* ---- Card page ---- */
 .cp-head { display: grid; gap: 1.5rem; padding-block: clamp(1.5rem, 1rem + 2.5vw, 3.5rem) clamp(2rem, 1.4rem + 2vw, 3rem); }
 @media (min-width: 720px) { .cp-head { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 1rem + 3vw, 4rem); } }

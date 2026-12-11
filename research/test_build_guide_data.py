@@ -217,5 +217,95 @@ class ClientBundle(unittest.TestCase):
         self.assertEqual(b._client_text("A few hours to about 4 days, per trackers"), "A few hours to about 4 days")
 
 
+cf = b._card_facts_module()
+
+
+def _card(**over):
+    src = {"source_name": "Bank page", "source_url": "https://bank.example/card", "source_quote": "x", "source_date": "2026-12-11"}
+    card = {
+        "slug": "hdfc-infinia",
+        "fees": {"joining": {"amount": 12500, "plus_gst": True}, "annual": {"amount": 12500, "plus_gst": True},
+                 "waiver": {"spend": 1000000, "period": "year", "text": "w"}, "confidence": "official", **src},
+        "earn": {"points_name": "Reward Points", "base": {"points": 5, "per_rupees": 150, "text": "5 per 150"},
+                 "accelerated": [], "excluded": [], "earn_caps": None, "redemption": [], "confidence": "official", **src},
+        "milestones": [], "eligibility": None, "perks": None, "notes": "holders must spend Rs 18 lakh a year",
+    }
+    card.update(over)
+    return card
+
+
+class CardFacts(unittest.TestCase):
+    def errors_for(self, card):
+        errors = []
+        cf.validate_card(card, {"hdfc-infinia": "hdfc"}, errors)
+        return errors
+
+    def test_valid_card_passes(self):
+        self.assertEqual(self.errors_for(_card()), [])
+
+    def test_unknown_slug_fails(self):
+        self.assertTrue(any("unknown card slug" in e for e in self.errors_for(_card(slug="hdfc-nope"))))
+
+    def test_block_without_source_fails(self):
+        card = _card()
+        del card["fees"]["source_url"]
+        self.assertTrue(any("no source_url" in e for e in self.errors_for(card)))
+
+    def test_unconfirmed_block_needs_no_quote(self):
+        card = _card()
+        card["earn"].update({"confidence": "unconfirmed", "base": {"points": None, "per_rupees": None, "text": "?"}})
+        del card["earn"]["source_quote"]
+        self.assertEqual(self.errors_for(card), [])
+
+    def test_non_integer_amount_fails(self):
+        card = _card()
+        card["fees"]["annual"]["amount"] = 12500.5
+        self.assertTrue(any("whole number" in e for e in self.errors_for(card)))
+
+    def test_earn_rate_without_per_rupees_fails(self):
+        card = _card()
+        card["earn"]["base"] = {"points": 5, "per_rupees": None, "text": "5"}
+        self.assertTrue(any("no per_rupees" in e for e in self.errors_for(card)))
+
+    def test_unknown_milestone_period_fails(self):
+        card = _card(milestones=[{"spend": 100000, "period": "fortnight", "reward": "x"}])
+        self.assertTrue(any("MILESTONE_PERIODS" in e for e in self.errors_for(card)))
+
+    def test_reader_text_drops_research_asides_and_flags_the_rest(self):
+        errors = []
+        self.assertEqual(cf.reader_text("SmartBuy hotels (page calculator)", "x", "p", errors), "SmartBuy hotels")
+        self.assertEqual(cf.reader_text("Spend ₹2 lakh", "x", "p", errors), "Spend Rs 2 lakh")
+        self.assertEqual(errors, [])
+        cf.reader_text("the page says 2 a quarter", "x", "p", errors)
+        self.assertEqual(len(errors), 1)
+
+    def test_display_record_folds_tiers_and_hides_unconfirmed_figures(self):
+        errors = []
+        card = _card()
+        card["earn"]["confidence"] = "unconfirmed"
+        card["earn"]["base"] = {"points": None, "per_rupees": None, "text": "?"}
+        rec = cf.display_record(card, {"slug": "hdfc-infinia"}, errors)
+        self.assertEqual(rec["fees"]["tier"], "confirmed")
+        self.assertEqual(rec["earn"], {"tier": "unconfirmed", "base": None, "accelerated": [], "excluded": [], "limits": None, "values": []})
+        self.assertEqual(errors, [])
+
+    def test_milestone_bonus_points_are_read_only_from_leading_counts(self):
+        errors = []
+        card = _card(milestones=[
+            {"spend": 300000, "period": "year", "reward": "2,500 EDGE Miles on reaching Rs 3 lakh"},
+            {"spend": 750000, "period": "year", "reward": "a further 5,000 bonus Reward Points"},
+            {"spend": 500000, "period": "year", "reward": "Rs 5,000 worth flight vouchers"},
+            {"spend": 150000, "period": "first 90 days", "reward": "1,000 Reward Points"},
+        ])
+        ms = cf.display_record(card, {"slug": "hdfc-infinia"}, errors)["milestones"]
+        self.assertEqual([m["bonusPoints"] for m in ms], [2500, 5000, None, None])
+        self.assertEqual([m["period"] for m in ms], ["year", "year", "year", "once"])
+
+    def test_evidence_tokens_match_the_smoke_script_sampling(self):
+        self.assertEqual(cf._slice("short"), None)
+        long = "x" * 40 + "the middle part of a long quote is sampled here" + "y" * 10
+        self.assertEqual(cf._slice(long), long[40:72])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

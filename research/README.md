@@ -42,6 +42,22 @@ prints every problem and writes nothing, so `src/data` always holds the last val
 The build is deterministic: running it twice, or on a clean checkout, changes nothing
 (`npm run data:check`, run in CI, fails on any difference).
 
+## Card facts (fees, earning, eligibility, perks)
+
+`evidence/card-facts/<bank>.json` holds, for every card, its fees, earn rates, milestones,
+eligibility and perks, each block with its own source and `confidence` (`official`,
+`reported`, `unconfirmed`). `card_facts.py` (called once from `main()`) validates them
+(unknown slugs, a non-null block without a source, amounts that are not whole rupees, an
+earn rate without `per_rupees`, a milestone period with no rule), adds the full record with
+its sources to each bank file as `card_facts`, and writes `src/data/guide/card-facts.json`:
+display fields only, tiers folded like transfers (`official` -> confirmed, `reported` ->
+reported, `unconfirmed` -> no figures). Free text passes `reader_text()` (research asides in
+brackets dropped); text that still reads like research, or repeats a source's words, fails
+the build until `DISPLAY` gives our own wording. Every other judgement (`DIRECT_EARN`,
+`WAIVER_NOTE`, `ELIGIBILITY_NOTE`, `CAUTIONS`, ...) is a table in that file, checked against
+the evidence with `backed_by`. Pages read `card-facts.json` on the server; the rating and the
+yearly picture are computed in `src/lib/guide/calc/review.ts` and `rating.ts`.
+
 ## Confidence tiers
 
 Every transfer row carries one of these. The client bundle folds them into what the

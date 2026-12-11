@@ -1805,6 +1805,27 @@ def add_announced_changes(bank_outputs, errors):
         data["changes_checked_on"] = max(got["checked_on"])
 
 
+# ---------------------------------------------------------------------------
+# Card facts (fees, earning, eligibility, perks): research/card_facts.py
+# ---------------------------------------------------------------------------
+
+
+def _card_facts_module():
+    """research/card_facts.py, loaded by path (the build runs with -I, so not from sys.path)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("card_facts", os.path.join(HERE, "card_facts.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def add_card_facts(bank_outputs, client, errors):
+    """Validates the card facts and adds them to the bank files; returns a writer for card-facts.json."""
+    module = _card_facts_module()
+    facts = module.add_card_facts(bank_outputs, client, CLIENT_BANNED, errors)
+    return lambda: module.write_card_facts(OUT_DIR, facts)
+
+
 def main():
     research, all_quotes, bank_outputs, programs_out, dropped, errors = build()
     apply_conflicts(bank_outputs, all_quotes, errors)
@@ -1813,6 +1834,7 @@ def main():
     add_cap_terms(bank_outputs, errors)
     add_min_terms(bank_outputs, errors)
     client = build_client(bank_outputs, programs_out, errors)
+    write_card_facts = add_card_facts(bank_outputs, client, errors)
     errors = validate(research, all_quotes, bank_outputs, programs_out, dropped, errors)
     report(bank_outputs, programs_out, dropped)
     if errors:
@@ -1823,6 +1845,7 @@ def main():
         sys.exit(1)
     write_outputs(bank_outputs, programs_out)
     write_client(client)
+    write_card_facts()
     print("\nValidation passed.")
 
 

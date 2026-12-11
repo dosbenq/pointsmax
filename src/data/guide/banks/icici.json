@@ -116,5 +116,335 @@
       "cap_terms": null,
       "min_terms": null
     }
+  ],
+  "card_facts": [
+    {
+      "slug": "icici-emeralde-private-metal",
+      "fees": {
+        "joining": {
+          "amount": 12499,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 12499,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 1000000,
+          "period": "year",
+          "text": "Spend over ₹10 lakh and get your annual fee waived for the next year"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "ICICI Bank: icici-emeralde-private-metal card page",
+            "url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+            "quote": "Joining fee: ₹12,499 + GST Annual fee: ₹12,499 + GST (Spend over ₹10 lakh and get your annual fee waived for the next year)",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "ICICI Bank Reward Points",
+        "base": {
+          "points": 6,
+          "per_rupees": 200,
+          "text": "Earn points on every Rs 200 spent: 6 on retail spend"
+        },
+        "accelerated": [],
+        "excluded": [],
+        "earn_caps": "Grocery, utilities and education: at most 1,000 Reward Points per category per statement cycle. Insurance: at most 5,000 per statement cycle.",
+        "redemption": [],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "ICICI Bank: icici-emeralde-private-metal card page",
+            "url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+            "quote": "6 On Retail Spend*",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "ICICI Bank: icici-emeralde-private-metal card page",
+            "url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+            "quote": "Insurance payments: Max 5,000 Reward Points per category per statement cycle",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": true,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": {
+          "min": 21,
+          "max": 65
+        },
+        "other": "Applications are by invitation through the Relationship Manager; no income figure is published.",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "ICICI Bank: icici-emeralde-private-metal card page",
+            "url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+            "quote": "By invitation only, please get in touch with your Relationship Manager (No physical documents required)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "ICICI Bank: icici-emeralde-private-metal card page",
+            "url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+            "quote": "You must be between the age group of 21–65 years to be eligible to apply for the ICICI Bank Emeralde Private Metal Credit Card.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "Unlimited, primary and Plus cardholders",
+        "lounge_international": "Unlimited via complimentary Priority Pass (1,900+ lounges), primary and Plus cardholders",
+        "forex_markup_percent": 2.0,
+        "other": [
+          "Joining: Taj Epicure Plus and EazyDiner Prime memberships and 12,500 Reward Points",
+          "Unlimited complimentary golf rounds or lessons each month for the primary cardholder",
+          "BookMyShow buy-one-get-one up to Rs 750 off, twice a month",
+          "Air accident cover up to Rs 3 crore; 24x7 concierge"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "ICICI Bank: icici-emeralde-private-metal card page",
+            "url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+            "quote": "Unlimited complimentary Domestic airport lounge access for the Primary Cardholders and Plus Cardholders.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "ICICI Bank: icici-emeralde-private-metal card page",
+            "url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+            "quote": "Get Unlimited complimentary International airport lounge access for the Primary Cardholders and Plus Cardholders.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "ICICI Bank: icici-emeralde-private-metal card page",
+            "url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+            "quote": "Forex Markup | 2%",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 800000,
+          "period": "year",
+          "reward": "2 EaseMyTrip vouchers (worth up to Rs 6,000)",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "ICICI Bank: card page",
+              "url": "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+              "quote": "Get 2 EaseMyTrip vouchers on annual spends of ₹8 lakh",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "Invite-only; the page says \"By invitation only\". The bank page gives no redemption value, the earn exclusions or any earn multiplier; CardExpert reports (https://www.cardexpert.in/icici-emeralde-private-metal-card-review/) that tax, fuel and rent payments earn nothing and that flights and hotels redeem at 1 RP = Re 1; neither is on the bank page, so they are not in the fields. Name on the ICICI site: Emeralde Private Metal."
+    },
+    {
+      "slug": "icici-times-black",
+      "fees": {
+        "joining": {
+          "amount": 20000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 20000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 2500000,
+          "period": "year",
+          "text": "Spend over ₹25 lakh and get your annual fee waived off for the next year"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "ICICI Bank: icici-times-black card page",
+            "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+            "quote": "Annual fee- ₹20,000 + GST (Spend over ₹25 lakh and get your annual fee waived off for the next year)",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "ICICI Bank Reward Points",
+        "base": {
+          "points": null,
+          "per_rupees": null,
+          "percent_back": 2,
+          "text": "2% reward points on eligible domestic spends; the page also shows 2.5% on international spends"
+        },
+        "accelerated": [
+          {
+            "where": "International spends",
+            "points": null,
+            "per_rupees": null,
+            "percent_back": 2.5,
+            "cap": null,
+            "text": "2.5% on international spend (page graphic)"
+          }
+        ],
+        "excluded": [
+          "fuel",
+          "rent payments",
+          "transactions converted into EMIs"
+        ],
+        "earn_caps": "At most 5,000 reward points per statement cycle on utility, insurance, education and government payments.",
+        "redemption": [
+          {
+            "use": "Statement credit",
+            "rupees_per_point": 0.4
+          },
+          {
+            "use": "Best-case redemption",
+            "rupees_per_point": 1.0,
+            "text": "the bank says the value of 1 reward point can be up to Re 1; the redemption that reaches it is not stated"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "ICICI Bank: icici-times-black card page",
+            "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+            "quote": "You can earn 2% ICICI Bank reward points on all eligible domestic transactions.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "ICICI Bank: icici-times-black card page",
+            "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+            "quote": "However, when redeeming ICICI Bank reward points against your statement, the redemption rate is 1 Reward Point (RP) = ₹0.40.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": null,
+        "income": {
+          "salaried_net_monthly": 200000,
+          "self_employed_itr_annual": 2400000,
+          "text": "Indian citizen over 21 years. Salaried: monthly income of Rs 2,00,000. Self-employed: annual income of Rs 24,00,000."
+        },
+        "age": {
+          "min": 21,
+          "max": null
+        },
+        "other": null,
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "ICICI Bank: icici-times-black card page",
+            "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+            "quote": "A salaried individual with a monthly income of ₹2,00,000",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "ICICI Bank: icici-times-black card page",
+            "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+            "quote": "An Indian citizen over 21 years of age",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "Unlimited, primary and add-on cardholders",
+        "lounge_international": "Access for the primary and Plus cardholders (the page labels it \"Unlimited Access\"; terms not given on the page)",
+        "forex_markup_percent": 1.49,
+        "other": [
+          "Joining: luxury stay gift card (EaseMyTrip Rs 10,000 or Lohono Rs 12,000), Zomato Gold annual membership and lifestyle gift cards",
+          "Tata CLiQ Luxury Gift Card worth Rs 10,000 and Klook benefits worth Rs 10,000 as milestones",
+          "No cancellation charges on domestic flight and hotel bookings up to Rs 12,000",
+          "Quorum Club offers and CribLife lifestyle services"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "ICICI Bank: icici-times-black card page",
+            "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+            "quote": "For lounge visits within India, Primary and Add-on Cardholders can avail unlimited complimentary lounge access through Times Black ICICI Bank Credit Card.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "ICICI Bank: icici-times-black card page",
+            "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+            "quote": "Get access to International airport lounges for the Primary Cardholder and Plus Cardholders.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "ICICI Bank: icici-times-black card page",
+            "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+            "quote": "1.49% Forex Markup",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 200000,
+          "period": "milestone",
+          "reward": "Klook experiences worth Rs 10,000",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "ICICI Bank: card page",
+              "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+              "quote": "Discover Klook's unique international experiences and activities on spends of ₹2 lakh",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 500000,
+          "period": "milestone",
+          "reward": "WeWork day passes or airport transfers worth Rs 10,000",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "ICICI Bank: card page",
+              "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+              "quote": "WeWork day passes (India) or airport transfers from Thumby Aviation, Avis or Indian Travel House on spends of ₹5 lakh",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 1000000,
+          "period": "milestone",
+          "reward": "Tata CLiQ Luxury Gift Card worth Rs 10,000",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "ICICI Bank: card page",
+              "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+              "quote": "Indulge in high-end fashion with a Tata CLiQ Luxury Gift Card on spends of ₹10 lakh",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        {
+          "spend": 2000000,
+          "period": "milestone",
+          "reward": "One night luxury stay at Ayatana or Lohono worth Rs 20,000",
+          "confidence": "official",
+          "sources": [
+            {
+              "name": "ICICI Bank: card page",
+              "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+              "quote": "One night luxury stay at Ayatana or Lohono on spends of ₹20 lakh",
+              "date": "2026-12-11"
+            }
+          ]
+        }
+      ],
+      "notes": "Whether the card is invite-only is not stated on the page, so invite_only is null; the page publishes an income test and an Apply button. The fee text is \"Joining fee- ₹20,000 + GST\" and \"Annual fee- ₹20,000 + GST\". Milestone reward windows: the page says benefits stay available for six months after the cardholder is notified. Joining-benefit details beyond the headlines were not recorded."
+    }
   ]
 }

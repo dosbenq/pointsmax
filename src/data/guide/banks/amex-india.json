@@ -619,5 +619,909 @@
         "uncertain": false
       }
     }
+  ],
+  "card_facts": [
+    {
+      "slug": "amex-india-platinum-charge",
+      "fees": {
+        "joining": {
+          "amount": 66000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 66000,
+          "plus_gst": true
+        },
+        "waiver": null,
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Platinum Card page",
+            "url": "https://www.americanexpress.com/in/charge-cards/platinum-card/",
+            "quote": "Card Type Charge Card Annual fee INR 66,000 plus applicable taxes",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "American Express India: Schedule of Fees and Charges (updated 15 November 2026)",
+            "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+            "quote": "Annual Fees First Year Fee: ₹66,000 ₹1,000 (1st Year) ₹4,500 (2nd Year Onwards) Second Year onwards: ₹66,000",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Membership Rewards points",
+        "base": {
+          "points": 1,
+          "per_rupees": 40,
+          "text": "1 Membership Reward points for every INR 40 spent with your Card"
+        },
+        "accelerated": [
+          {
+            "where": "All overseas spending",
+            "points": 3,
+            "per_rupees": 40,
+            "cap": null,
+            "text": "3X Membership Reward points on everything, every time you spend abroad"
+          },
+          {
+            "where": "Rewards Xcelerator: 20+ luxury brands",
+            "points": null,
+            "per_rupees": null,
+            "cap": "terms apply",
+            "text": "up to 20X Rewards on 20+ luxury brands"
+          },
+          {
+            "where": "e-Vouchers from 200+ brands via ShopWise",
+            "points": 5,
+            "per_rupees": 40,
+            "cap": "T&Cs apply",
+            "text": "5X Membership Rewards on e-Vouchers from 200+ leading brands with ShopWise"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Platinum Card page",
+            "url": "https://www.americanexpress.com/in/charge-cards/platinum-card/",
+            "quote": "Get 3X Membership Reward points on everything, every time you spend abroad. Get up to 20X * Rewards on 20+ luxury brands with Rewards Xcelerator Also earn 1 Membership Reward points for every INR 40 spent with your Card",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": 1500000,
+          "salaried_net_annual": 2500000,
+          "self_employed_net_annual": 1500000,
+          "text": "Employed: personal annual income of INR 25 lakhs and above. Self employed: personal annual income of INR 15 lakhs and above."
+        },
+        "age": {
+          "min": 18,
+          "max": null
+        },
+        "other": "Over 18; Indian or multinational bank savings or current account in India; good credit history; self-employed: company trading for more than 12 months; resident Indian; cards are issued only to residents of listed cities. Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Platinum Card page",
+            "url": "https://www.americanexpress.com/in/charge-cards/platinum-card/",
+            "quote": "I am Employed and have a Personal Annual Income of INR 25 lakhs and above or Self Employed with a Personal Annual Income of INR 15 lakhs and above.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "Global Lounge Collection includes domestic partner lounges in India; visit limits not stated on the page",
+        "lounge_international": "Global Lounge Collection: 1,550+ lounges in over 500 airports (Centurion Lounges, Priority Pass, Delta Sky Club); visit limits not stated on the page",
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Welcome gift worth up to INR 60,000 in vouchers (Taj, Luxe or Postcard) on INR 50,000 spend within 60 days and payment of the annual fee",
+          "Fine Hotels & Resorts benefits worth INR 44,300 on bookings at 1000+ properties",
+          "Hotel elite status: Marriott Bonvoy Gold, Hilton Honors Gold, Radisson Premium, Taj Epicure",
+          "Air accident cover of INR 5 Cr and overseas medical cover of US$ 50,000"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Platinum Card page",
+            "url": "https://www.americanexpress.com/in/charge-cards/platinum-card/",
+            "quote": "With the American Express Global Lounge Collection ® , get access to more airport lounges than any other credit card company on the market , including 1,550+ airport lounges in over 500 airports around the world.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "American Express India: Schedule of Fees and Charges (updated 15 November 2026)",
+            "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+            "quote": "Foreign Currency Transactions - Currency Conversion Factor Assessment - 3.50%",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 2000000,
+          "period": "membership year",
+          "reward": "Renewal benefit worth up to INR 35,000 in vouchers, on spends of INR 20 Lakhs in the membership year and payment of the renewal fee"
+        }
+      ],
+      "notes": "A charge card with no pre-set limit. Amex's pages do not list excluded earn categories for this card; the Membership Rewards terms for it were not found, so excluded is empty rather than confirmed. No fee waiver is stated. Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'"
+    },
+    {
+      "slug": "amex-india-platinum-reserve",
+      "fees": {
+        "joining": {
+          "amount": 10000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 10000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 1000000,
+          "period": "preceding membership year",
+          "text": "The Annual Membership Renewal fee of Rs.10,000 will be 100% waived off if total spends in the immediately preceding membership year is Rs.10,00,000 and above"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Platinum Reserve Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/",
+            "quote": "First Year Fee: Rs. 10,000 plus applicable taxes (Second Year onwards: Rs. 10,000 plus applicable taxes)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "American Express India: Schedule of Fees and Charges (updated 15 November 2026)",
+            "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+            "quote": "Annual Fees ₹50,000 (Lifetime ₹10,000 (1st Year) ₹1,000 (1st Year) ₹495 (1st year) Foundation Fee) ₹10,000 ₹4,500 ₹495 ₹10,000 (Annual (2nd Year Onwards) (2nd Year Onwards) (2nd year onwards) Maintenance Fee)",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Membership Rewards points",
+        "base": {
+          "points": 1,
+          "per_rupees": 50,
+          "text": "1 Membership Rewards Point for every Rs. 50 spent"
+        },
+        "accelerated": [],
+        "excluded": [
+          "fuel",
+          "insurance",
+          "utilities (electricity, water and gas bills)",
+          "cash transactions",
+          "EMI options selected on a merchant's website or terminal (EMI conversions after purchase and SafeKey EMIs do earn)"
+        ],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "stated by the bank: none for this card",
+            "rupees_per_point": null,
+            "text": "The page says points can be redeemed for over 500 options across travel, dining and accessories, and for Pay with Points; it states no rupee value."
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Platinum Reserve Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/",
+            "quote": "Earn 1 Membership Rewards® Point for every 2 Rs. 50 spent except for spend on Fuel, Insurance, Utilities, Cash Transactions and EMI conversion at Point of Sale",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": 600000,
+          "salaried_net_annual": 600000,
+          "self_employed_net_annual": 600000,
+          "text": "Personal annual income of Rs. 6 Lacs and above (for both Salaried, Self Employed)"
+        },
+        "age": {
+          "min": 18,
+          "max": null
+        },
+        "other": "Over 18; Indian or multinational bank account in India; good credit history; self-employed: company trading for more than 12 months; resident Indian; issued only to residents of listed cities. Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Platinum Reserve Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/",
+            "quote": "I have a personal annual income of Rs. 6 Lacs and above (for both Salaried, Self Employed",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "complimentary access to domestic airport lounges across India (visit count not stated on the page)",
+        "lounge_international": "up to 2 complimentary Priority Pass visits a calendar year (enrolment based); further visits charged, currently US$35 a person",
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Welcome gift of 11,000 bonus Membership Rewards points on first-year fee and Rs. 30,000 spend within 90 days",
+          "Complimentary ALL Accor+ Explorer, Taj Epicure and EazyDiner Prime memberships",
+          "Complimentary Priority Pass membership (US$99 fee waived)",
+          "Complimentary golf on Rs. 50,000 monthly spend"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Platinum Reserve Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/",
+            "quote": "The Basic Cardmember can enjoy up to 2 complimentary visits to international lounges per year using Priority Pass.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "American Express India: Schedule of Fees and Charges (updated 15 November 2026)",
+            "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+            "quote": "Foreign Currency Transactions - Currency Conversion Factor Assessment - 3.50%",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 50000,
+          "period": "month",
+          "reward": "Movie or online shopping vouchers worth Rs.12,000 per year on spending Rs. 50,000 every month (enrolment based)"
+        },
+        {
+          "spend": 50000,
+          "period": "month",
+          "reward": "Complimentary golf access twice a month at 32+ courses in India on spends of Rs. 50,000 in the month"
+        }
+      ],
+      "notes": "Fee schedule shows two options: Option 1 is a Rs 50,000 lifetime foundation fee plus Rs 10,000 annual maintenance fee; Option 2 is Rs 10,000 in the first year and Rs 10,000 from the second year (the one shown on the card page). The Centurion Lounges in Delhi and Mumbai stopped for this card on 1 Sep 2023. The monthly milestone benefit enrolment page says enrolment is unavailable 11 to 18 Nov 2026. The income test of Rs 6 lakh is what the page says, and is low for a Rs 10,000 card, but it is the bank's own statement. Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'"
+    },
+    {
+      "slug": "amex-india-gold-charge",
+      "fees": {
+        "joining": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 4500,
+          "plus_gst": true
+        },
+        "waiver": null,
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Gold Card page",
+            "url": "https://www.americanexpress.com/in/charge-cards/gold-card/",
+            "quote": "Card Type Charge Card Card fee First Year fee : Rs. 1,000 plus applicable taxes Second Year onwards : Rs. 4,500 plus applicable taxes",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "American Express India: Schedule of Fees and Charges (updated 15 November 2026)",
+            "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+            "quote": "Annual Fees First Year Fee: ₹66,000 ₹1,000 (1st Year) ₹4,500 (2nd Year Onwards)",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Membership Rewards points",
+        "base": {
+          "points": 1,
+          "per_rupees": 50,
+          "text": "1 Membership Rewards Point for every Rs. 50 spent"
+        },
+        "accelerated": [
+          {
+            "where": "ShopWise purchases",
+            "points": 5,
+            "per_rupees": 50,
+            "cap": null,
+            "text": "Earn 5X Membership Reward points on every purchase through ShopWise"
+          }
+        ],
+        "excluded": [
+          "fuel (no points from 12 June 2025)",
+          "insurance",
+          "cash withdrawals"
+        ],
+        "earn_caps": "Utility spends earn 1 point per Rs. 50, capped at 10,000 Membership Rewards points in a calendar month",
+        "redemption": [
+          {
+            "use": "Gold Collection voucher: 24,000 MR points for a Taj voucher worth Rs. 14,000",
+            "rupees_per_point": 0.5833,
+            "text": "24,000 MR points / 24 Karat Gold Collection: (you can choose any of them) Taj voucher worth Rs. 14,000"
+          },
+          {
+            "use": "Gold Collection voucher: 18,000 MR points for a Taj voucher worth Rs. 9,000",
+            "rupees_per_point": 0.5,
+            "text": "18,000 MR points / 18 Karat Gold Collection: (you can choose any of them) Taj voucher worth Rs. 9,000"
+          },
+          {
+            "use": "Gold Collection voucher: 24,000 MR points for an Amazon voucher worth Rs. 8,000",
+            "rupees_per_point": 0.3333,
+            "text": "24,000 MR points / 24 Karat Gold Collection ... Amazon voucher worth Rs. 8,000"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Gold Card page",
+            "url": "https://www.americanexpress.com/in/charge-cards/gold-card/",
+            "quote": "Earn 1 Membership Rewards Point for every 1 Rs. 50 spent except for spends at Insurance, and Cash Transactions. You can also earn 1 Membership Rewards Point for every 1 Rs. 50 spent on utility. Effective 12 June 2025, you will not earn Membership Rewards ® point on Fuel payments.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": 600000,
+          "salaried_net_annual": 600000,
+          "self_employed_net_annual": 600000,
+          "text": "Personal Annual Income of INR 6 Lakhs and above"
+        },
+        "age": {
+          "min": 18,
+          "max": null
+        },
+        "other": "Over 18; Indian or multinational bank account in India; good credit history; self-employed: company trading for more than 12 months; resident Indian; issued only to residents of listed cities. Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Gold Card page",
+            "url": "https://www.americanexpress.com/in/charge-cards/gold-card/",
+            "quote": "I have a Personal Annual Income of INR 6 Lakhs and above.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": null,
+        "forex_markup_percent": 3.5,
+        "other": [
+          "No pre-set spending limit (not unlimited spending)",
+          "Welcome gift of 4,000 bonus Membership Rewards points",
+          "Up to 20% off dining at select restaurants",
+          "Fuel convenience fee waiver at HPCL"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Gold Card page",
+            "url": "https://www.americanexpress.com/in/charge-cards/gold-card/",
+            "quote": "Enjoy greater flexibility in spending with 'no pre-set' limit.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "American Express India: Schedule of Fees and Charges (updated 15 November 2026)",
+            "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+            "quote": "Foreign Currency Transactions - Currency Conversion Factor Assessment - 3.50%",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 6000,
+          "period": "month",
+          "reward": "1,000 bonus Membership Rewards points on 6 transactions of Rs. 1,000 each every calendar month"
+        },
+        {
+          "spend": null,
+          "period": "first renewal",
+          "reward": "5,000 Membership Rewards points when you renew in the first year and pay the annual membership fee"
+        }
+      ],
+      "notes": "Charge card. The card page lists no lounge access. The schedule of fees gives the Gold Card's first-year fee as Rs 1,000 and Rs 4,500 from the second year. Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'"
+    },
+    {
+      "slug": "amex-india-membership-rewards-credit-card",
+      "fees": {
+        "joining": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 4500,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 150000,
+          "period": "preceding membership year",
+          "text": "The Annual Membership Renewal fee of Rs.4500 will be 100% waived off if total spends on American Express Credit Card in the immediately preceding membership year is Rs.1,50,000 and above"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Membership Rewards Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+            "quote": "First Year Fee: Rs. 1,000 plus applicable taxes (Second Year onwards: Rs. 4,500 plus applicable taxes)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "American Express India: Schedule of Fees and Charges (updated 15 November 2026)",
+            "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+            "quote": "Annual Fees ₹50,000 (Lifetime ₹10,000 (1st Year) ₹1,000 (1st Year) ₹495 (1st year) Foundation Fee) ₹10,000 ₹4,500 ₹495 ₹10,000 (Annual (2nd Year Onwards) (2nd Year Onwards) (2nd year onwards) Maintenance Fee)",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Membership Rewards points",
+        "base": {
+          "points": 1,
+          "per_rupees": 50,
+          "text": "1 Membership Rewards Point for every Rs. 50 spent"
+        },
+        "accelerated": [],
+        "excluded": [
+          "fuel",
+          "insurance",
+          "utilities (electricity, water and gas bills)",
+          "cash transactions",
+          "EMI options selected on a merchant's website or terminal (EMI conversions after purchase and SafeKey EMIs do earn)"
+        ],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "Gold Collection voucher: 24,000 MR points for a Taj voucher worth Rs. 14,000",
+            "rupees_per_point": 0.5833,
+            "text": "24,000 MR points / 24 Karat Gold Collection: (you can choose any of them) Taj voucher worth Rs. 14,000"
+          },
+          {
+            "use": "Gold Collection voucher: 18,000 MR points for a Taj voucher worth Rs. 9,000",
+            "rupees_per_point": 0.5,
+            "text": "18,000 MR points / 18 Karat Gold Collection: (you can choose any of them) Taj voucher worth Rs. 9,000"
+          },
+          {
+            "use": "Gold Collection voucher: 24,000 MR points for an Amazon voucher worth Rs. 8,000",
+            "rupees_per_point": 0.3333,
+            "text": "24,000 MR points / 24 Karat Gold Collection ... Amazon voucher worth Rs. 8,000"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Membership Rewards Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+            "quote": "Earn 1 Membership Rewards® Point for every 2 Rs. 50 spent except for spend on Fuel, Insurance, Utilities, Cash Transactions and EMI conversion at Point of Sale",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": 600000,
+          "salaried_net_annual": 450000,
+          "self_employed_net_annual": 600000,
+          "text": "Employed: personal annual income of INR 4.5 lakhs and above. Self employed: INR 6 Lakhs and above."
+        },
+        "age": {
+          "min": 18,
+          "max": null
+        },
+        "other": "Over 18; Indian or multinational bank account in India; good credit history; self-employed: company trading for more than 12 months; resident Indian; issued only to residents of listed cities. Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Membership Rewards Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+            "quote": "I am Employed and have a Personal Annual Income of INR 4.5 lakhs and above or Self Employed with a Personal Annual Income of INR 6 Lakhs and above.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": null,
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Welcome gift of 4,000 bonus Membership Rewards points on joining fee and Rs. 15,000 spend within 90 days",
+          "Fuel convenience fee waiver at HPCL",
+          "EMI conversion and zero lost card liability"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Membership Rewards Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+            "quote": "Fine Dining Enjoy exciting discounts of up to 20% every time you dine at select restaurants.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "American Express India: Schedule of Fees and Charges (updated 15 November 2026)",
+            "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+            "quote": "Foreign Currency Transactions - Currency Conversion Factor Assessment - 3.50%",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 1500,
+          "period": "month",
+          "reward": "1,000 bonus Membership Rewards points for using the card 4 times on transactions of Rs. 1,500 or above in a calendar month"
+        },
+        {
+          "spend": 20000,
+          "period": "month",
+          "reward": "An additional 1,000 Membership Rewards points on spending INR 20,000 or more in a calendar month (enrolment based)"
+        },
+        {
+          "spend": null,
+          "period": "first renewal",
+          "reward": "5,000 Membership Rewards points on first-year renewal on payment of the annual fee (not given if the fee is 100% waived)"
+        }
+      ],
+      "notes": "No lounge access is listed on the card page. Reward redemption values are the Gold Collection voucher values the page states. Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'"
+    },
+    {
+      "slug": "amex-india-platinum-travel",
+      "fees": {
+        "joining": {
+          "amount": 5000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 5000,
+          "plus_gst": true
+        },
+        "waiver": null,
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Platinum Travel Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+            "quote": "First Year Fee: Rs. 5,000 plus applicable taxes (Second Year onwards: Rs. 5,000 plus applicable taxes)",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Membership Rewards points",
+        "base": {
+          "points": 1,
+          "per_rupees": 50,
+          "text": "1 Membership Rewards Point for every Rs. 50 spent"
+        },
+        "accelerated": [],
+        "excluded": [
+          "fuel",
+          "insurance",
+          "utilities (electricity, water and gas bills)",
+          "cash transactions",
+          "EMI options selected on a merchant's website or terminal (EMI conversions after purchase and SafeKey EMIs do earn)"
+        ],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "Platinum Travel Collection or Pay with Points (milestone points)",
+            "rupees_per_point": null,
+            "text": "Reaching spend threshold of ₹ 4 Lakhs entitles you to 10,000 Membership Rewards points that can be redeemed on Platinum Travel Collection or Pay with Points"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Platinum Travel Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+            "quote": "Earn 1 Membership Rewards® Point for every 2 Rs. 50 spent except for spend on Fuel, Insurance, Utilities, Cash Transactions and EMI conversion at Point of Sale",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": 600000,
+          "salaried_net_annual": 600000,
+          "self_employed_net_annual": 600000,
+          "text": "Personal annual income of Rs. 6 Lacs or above (for both Salaried, Self Employed)"
+        },
+        "age": {
+          "min": 18,
+          "max": null
+        },
+        "other": "Over 18; Indian or multinational bank account in India; good credit history; self-employed: company trading for more than 12 months; resident Indian; issued only to residents of listed cities. Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Platinum Travel Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+            "quote": "I have a personal annual income of Rs. 6 Lacs or above (for both Salaried, Self Employed)",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "2 a calendar quarter from 1 Oct 2026, after eligible spends in the preceding quarter (₹70,000 in Q3'26 for Q4'26 visits; ₹1 lakh a quarter from Q4'26 onwards)",
+        "lounge_international": "Priority Pass membership included, but the page says the cardmember or guest pays a usage fee at the retail rate",
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Welcome gift of 10,000 Membership Rewards points on first-year fee and ₹15,000 spend within 90 days",
+          "Taj Experiences E-Gift Card worth ₹20,000 at ₹7 lakh spends in a membership year",
+          "Fuel convenience fee waiver at HPCL"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: Platinum Travel Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+            "quote": "Effective 1 October 2026, enjoy 2 complimentary domestic lounge visits per calendar quarter upon reaching eligible spends in the preceding quarter",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "American Express India: Schedule of Fees and Charges (updated 15 November 2026)",
+            "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+            "quote": "Foreign Currency Transactions - Currency Conversion Factor Assessment - 3.50%",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 400000,
+          "period": "membership year",
+          "reward": "10,000 Membership Rewards points, redeemable on Platinum Travel Collection or Pay with Points"
+        },
+        {
+          "spend": 700000,
+          "period": "membership year",
+          "reward": "Taj stay voucher worth ₹20,000 from Taj, SeleQtions and Vivanta Hotels"
+        }
+      ],
+      "notes": "The Amex schedule of fees leaves the Platinum Travel annual fee cell blank; the card page states Rs 5,000 in both years and is used. Trackers report a 2026 milestone change (the Rs 4 lakh points now need about Rs 7 lakh); the page's milestones match the current state. No fee waiver is stated. Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'"
+    },
+    {
+      "slug": "amex-india-smartearn",
+      "fees": {
+        "joining": {
+          "amount": 495,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 495,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 40000,
+          "period": "previous year of Cardmembership",
+          "text": "Get a renewal fee waiver on eligible spends of Rs.40,000 and above in the previous year of Cardmembership"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: SmartEarn Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/smart-earn-credit-card/",
+            "quote": "Annual Fee of Rs. 495 plus applicable taxes",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "American Express India: Schedule of Fees and Charges (updated 15 November 2026)",
+            "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+            "quote": "Annual Fees ₹50,000 (Lifetime ₹10,000 (1st Year) ₹1,000 (1st Year) ₹495 (1st year) Foundation Fee) ₹10,000 ₹4,500 ₹495 ₹10,000 (Annual (2nd Year Onwards) (2nd Year Onwards) (2nd year onwards) Maintenance Fee)",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Membership Rewards points",
+        "base": {
+          "points": 1,
+          "per_rupees": 50,
+          "text": "1 Membership Rewards Point for every Rs. 50 spent except for spends on Fuel, Insurance, Utilites, Cash Transactions and EMI conversion at Point of Sale"
+        },
+        "accelerated": [
+          {
+            "where": "10X partners: Flipkart, Uber, BookMyShow and other merchants",
+            "points": 10,
+            "per_rupees": 50,
+            "cap": "500 points a month per Card Account jointly for these merchants",
+            "text": "10X Membership Rewards points"
+          },
+          {
+            "where": "10X partners: EaseMyTrip and Zomato",
+            "points": 10,
+            "per_rupees": 50,
+            "cap": "500 points a month per Card Account jointly",
+            "text": "10X Membership Rewards points"
+          },
+          {
+            "where": "5X partner: Amazon",
+            "points": 5,
+            "per_rupees": 50,
+            "cap": "250 points a month per Card Account",
+            "text": "5X Membership Rewards points"
+          }
+        ],
+        "excluded": [
+          "fuel",
+          "insurance",
+          "utilities (electricity, water and gas bills)",
+          "cash transactions",
+          "EMI options selected on a merchant's website or terminal"
+        ],
+        "earn_caps": "Accelerated earn capped per month as listed; partner list can change",
+        "redemption": [],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: SmartEarn Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/smart-earn-credit-card/",
+            "quote": "10X Membership Rewards ® Transact on Zomato, Ajio, Nykaa, BookMyShow, Uber and many more and get 10X rewards for every Rs. 50 spent 5X Membership Rewards ® Transact on Amazon and get 5X rewards for every Rs. 50 spent Earn 1 Membership Rewards Point for every Rs. 50 spent",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": 600000,
+          "salaried_net_annual": 450000,
+          "self_employed_net_annual": 600000,
+          "text": "Employed: personal annual income of INR 4.5 lakhs and above. Self employed: INR 6 lakhs and above."
+        },
+        "age": {
+          "min": 18,
+          "max": null
+        },
+        "other": "Over 18; Indian or multinational bank account in India; good credit history; self-employed: company trading for more than 12 months; resident Indian; issued only to residents of listed cities. Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: SmartEarn Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/smart-earn-credit-card/",
+            "quote": "I am Employed and have a Personal Annual Income of INR 4.5 lakhs and above or Self Employed with a Personal Annual Income of INR 6 lakhs and above.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": null,
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Welcome gift: Rs. 500 cashback on Rs. 10,000 spend in first 90 days",
+          "EMI at the point of sale from 14% p.a.",
+          "Fuel convenience fee waiver at HPCL"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "American Express India: SmartEarn Credit Card page",
+            "url": "https://www.americanexpress.com/in/credit-cards/smart-earn-credit-card/",
+            "quote": "Welcome Bonus Rs. 500 cashback as a Welcome Gift on eligible spends 1 of Rs. 10,000 in the first 90 days of Cardmembership",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "American Express India: Schedule of Fees and Charges (updated 15 November 2026)",
+            "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+            "quote": "Foreign Currency Transactions - Currency Conversion Factor Assessment - 3.50%",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 120000,
+          "period": "membership year",
+          "reward": "Gift voucher worth ₹500"
+        },
+        {
+          "spend": 180000,
+          "period": "membership year",
+          "reward": "Gift voucher worth ₹500"
+        },
+        {
+          "spend": 240000,
+          "period": "membership year",
+          "reward": "Gift voucher worth ₹500"
+        }
+      ],
+      "notes": "The page's '10X' means 9 additional points per Rs 50 on top of the regular 1; '5X' means 4 additional (page footnote). The page gives no lounge benefit. Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'"
+    },
+    {
+      "slug": "amex-india-centurion",
+      "fees": {
+        "joining": {
+          "amount": 700000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 275000,
+          "plus_gst": true
+        },
+        "waiver": null,
+        "confidence": "reported",
+        "sources": [
+          {
+            "name": "CardInsider: American Express Centurion Card",
+            "url": "https://cardinsider.com/american-express/american-express-centurion-card/",
+            "quote": "Invite Only Compare Joining Fee ₹7,00,000 + GST Renewal Fee ₹2,75,000 + GST",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Membership Rewards points",
+        "base": {
+          "points": 6,
+          "per_rupees": 200,
+          "text": "6 Membership Rewards Points for Every ₹200 Spent, Including Fuel, Insurance, and Utility Payments"
+        },
+        "accelerated": [
+          {
+            "where": "Fuel",
+            "points": 4,
+            "per_rupees": 200,
+            "cap": "capped at 10,000 additional points per calendar month",
+            "text": "4 additional bonus Membership Rewards points for every ₹200 spent on fuel transactions"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [],
+        "confidence": "reported",
+        "sources": [
+          {
+            "name": "CardInsider: American Express Centurion Card",
+            "url": "https://cardinsider.com/american-express/american-express-centurion-card/",
+            "quote": "Rewards Rate 6 Membership Rewards Points for Every ₹200 Spent, Including Fuel, Insurance, and Utility Payments, Plus Bonus Points on Fuel Spends.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": true,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "By invitation; relationship with American Express. No criteria published by Amex.",
+        "confidence": "reported",
+        "sources": [
+          {
+            "name": "CardInsider: American Express Centurion Card",
+            "url": "https://cardinsider.com/american-express/american-express-centurion-card/",
+            "quote": "it is invite-only and typically offered to high-net-worth individuals with significant spending and a relationship with American Express.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": null,
+        "lounge_international": "access to 1,550+ lounges across 130 countries including Centurion Lounges (visit limits not stated)",
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Complimentary Hilton Honors, Marriott Bonvoy Gold Elite and Radisson Rewards Premium status",
+          "Complimentary EazyDiner Prime membership",
+          "Golf at 30+ courses in India"
+        ],
+        "confidence": "reported",
+        "sources": [
+          {
+            "name": "CardInsider: American Express Centurion Card",
+            "url": "https://cardinsider.com/american-express/american-express-centurion-card/",
+            "quote": "International Lounge Enjoy Access to 1,550+ Airport Lounges Across 130 Countries, Including Centurion Lounges Worldwide and Meet & Greet Services at Select Airports.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "Amex's own India pages do not describe the Centurion card, so every block here is from CardInsider (updated 20 May 2026) and is 'reported'. Amex's schedule of fees lists no Centurion fee row, so the Rs 7,00,000 joining and Rs 2,75,000 renewal fees could not be checked against the bank. CardInsider says it has no spend-based waiver and a 3.5% forex markup (the bank's schedule gives 3.50% for all consumer cards). Amex's India card pages say: 'We are temporarily pausing the acceptance of new card applications in India as we make planned updates to our technology platforms for domestic card issuing operations.'"
+    }
   ]
 }

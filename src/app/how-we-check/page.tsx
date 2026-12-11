@@ -1,4 +1,5 @@
 import { LegalPage, LegalSection } from '@/components/LegalPage'
+import { CardReviewMethod } from '@/components/cards/CardReviewMethod'
 import { StatusMark } from '@/components/ui/StatusMark'
 import { CONTACT_EMAIL } from '@/config/site'
 import { formatDate, formatNumber } from '@/lib/guide/calc/format'
@@ -33,8 +34,9 @@ export default function HowWeCheckPage() {
       <LegalSection title="How the figures are worked out">
         <p>Every figure is what would arrive: points move in whole steps at the bank’s rate, within the yearly or monthly limit, and a limit shared by several partners is one allowance for all of them. Below the smallest transfer, nothing moves. Where a bank has announced a change, you can switch to the figures from its date; where the notice does not clearly cover a programme, we show no figure after that date.</p>
       </LegalSection>
+      <CardReviewMethod />
       <LegalSection title="Terms change">
-        <p>Banks change rates, limits and partners, sometimes without notice. Before a large transfer, check the rate in your bank’s app. We do not say what points are worth in rupees, and we do not show award prices or seat availability.</p>
+        <p>Banks change rates, limits and partners, sometimes without notice. Before a large transfer, check the rate in your bank’s app. We do not put our own rupee value on a point or a mile; where a bank states what its points are worth, we show the bank’s figure. We do not show award prices or seat availability.</p>
       </LegalSection>
       <LegalSection title="Seen something wrong?">
         <p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the card, the programme and what your bank shows. We check it against the bank’s own terms and correct the page.</p>

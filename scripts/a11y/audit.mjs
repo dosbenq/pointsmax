@@ -72,7 +72,7 @@ async function audit(browser, path, vp, opts) {
   await page.waitForTimeout(1500)
   if (opts.search) {
     await page.keyboard.press('/')
-    await page.getByRole('combobox').fill(opts.search)
+    await page.locator('#sr-q').fill(opts.search)
     await page.waitForTimeout(300)
   }
   await page.addScriptTag({ content: AXE })

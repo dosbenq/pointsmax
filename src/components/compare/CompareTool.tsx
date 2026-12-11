@@ -83,7 +83,7 @@ function Table({ c, filter, when }: { c: Comparison; filter: Filter; when: strin
  * The page is prerendered empty; a ?cards= link is hidden before paint until
  * this has read it (see app/compare/page.tsx), so nothing jumps.
  */
-export function CompareTool({ pairs }: { pairs: StartingPair[] }) {
+export function CompareTool({ pairs, review }: { pairs: StartingPair[]; /** Rating, fee and earning per card, from the server (card reviews). */ review?: Record<string, { term: string; detail: string }[]> }) {
   const hydrated = useHydrated()
   const search = useSearch()
   const today = useToday()
@@ -129,7 +129,7 @@ export function CompareTool({ pairs }: { pairs: StartingPair[] }) {
               <PointsField id={id} value={points[slug] ?? null} onChange={(n) => setPoints((p) => ({ ...p, [slug]: n }))} placeholder="Points" />
               {/* The card's facts: a definition list that cardFacts() (model.ts) fills; the card reviews add fees, earn rate and rating there. */}
               <dl className="cx-facts">
-                {cardFacts(data, slug, side, today).map((f) => (
+                {[...(review?.[slug] ?? []), ...cardFacts(data, slug, side, today)].map((f) => (
                   <div key={f.term}><dt>{f.term}</dt><dd>{f.detail}</dd></div>
                 ))}
               </dl>

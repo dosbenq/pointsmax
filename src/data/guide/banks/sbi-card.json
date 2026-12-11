@@ -1549,5 +1549,841 @@
         "uncertain": false
       }
     }
+  ],
+  "card_facts": [
+    {
+      "slug": "sbi-card-miles",
+      "fees": {
+        "joining": {
+          "amount": 1499,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 1499,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 600000,
+          "period": "membership year",
+          "text": "Annual fee reversed on spends of Rs. 6 lakhs in a membership year"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: SBI Card MILES page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles.html",
+            "quote": "Annual Fee: Rs. 1,499 + taxes Renewal Fee (per annum): Rs. 1,499 + taxes from second year onwards",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Most Important Terms and Conditions (PDF)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+            "quote": "SBI Card MILES 1,499 1,499 (Waived off on annual spends of Rs.6 Lakh or more in the preceding year)",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Travel Credits",
+        "base": {
+          "points": 1,
+          "per_rupees": 200,
+          "text": "1 Travel Credit for every Rs. 200 spent on other spends"
+        },
+        "accelerated": [
+          {
+            "where": "Travel spends (airlines, hotels, travel agencies and similar MCCs listed in SBI's rewards terms)",
+            "points": 2,
+            "per_rupees": 200,
+            "cap": null,
+            "text": "2 Travel Credits for every Rs. 200 spent on travel"
+          }
+        ],
+        "excluded": [
+          "fuel (petrol pumps and service stations)",
+          "wallet loading",
+          "rent and property management",
+          "school and educational services",
+          "utility transactions",
+          "insurance",
+          "quasi cash",
+          "balance transfers",
+          "cash advances",
+          "financial charges",
+          "flexipay and merchant EMI"
+        ],
+        "earn_caps": "Travel Credits can only be accumulated for 24 months from the date of accrual",
+        "redemption": [
+          {
+            "use": "Air Miles and Hotel Points (airline and hotel partners)",
+            "rupees_per_point": 1.0,
+            "text": "1 Travel Credit = ₹1 for Air Mile / Hotel Point"
+          },
+          {
+            "use": "travel bookings",
+            "rupees_per_point": 0.5,
+            "text": "1 Travel Credit = ₹0.50 for Travel Bookings"
+          },
+          {
+            "use": "Shop & Smile product catalogue",
+            "rupees_per_point": 0.25,
+            "text": "1 Travel Credit = ₹0.25 for Shop & Smile Product Catalogue"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: SBI Card MILES page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles.html",
+            "quote": "Miles Rewards Earn 2 Travel Credits per Rs. 200 spent on travel Earn 1 Travel Credit for every Rs. 200 on other spends",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Rewards programme terms (SBI Card MILES, MILES PRIME, MILES ELITE)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
+            "quote": "SBI Card Miles Spends Travel Credit Travel Spends 2 for every Rs. 200 spent Other Spends 1 for every Rs. 200 spent",
+            "date": null
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": null,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "SBI Card's card page, rewards terms and MITC do not state age or income criteria; no tracker source found.",
+        "confidence": "unconfirmed",
+        "sources": [
+          {
+            "name": "SBI Card: SBI Card MILES page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles.html",
+            "quote": null,
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "4 a year (max 2 a quarter); plus 1 extra visit per Rs. 1 lakh spent, capped at 8 a membership year",
+        "lounge_international": "none free: complimentary Priority Pass membership for the first 2 years, but a usage fee of $27 + taxes per lounge visit",
+        "forex_markup_percent": 3.0,
+        "other": [
+          "Welcome gift of 1,500 Travel Credits on spends of Rs. 30,000 within 60 days of card issuance",
+          "Complimentary Priority Pass membership worth $99 (first 2 years)"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: SBI Card MILES page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles.html",
+            "quote": "Domestic Travel Privileges 4 complimentary domestic airport lounge visits every year (max. 2 visits per quarter)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Most Important Terms and Conditions (PDF)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+            "quote": "3% for SBI Card Miles, 2.5% for SBI Card Miles Primeand 1.99% (For AURUM, Elite, Prime NRI secured, Tata Neu Infinity SBI Credit Card and SBI Card Miles Elite)",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 500000,
+          "period": "year",
+          "reward": "5,000 Bonus Travel Credits on annual spends of Rs. 5 lakhs"
+        },
+        {
+          "spend": 100000,
+          "period": "per Rs. 1 lakh spent",
+          "reward": "1 additional domestic airport lounge visit for every Rs. 1 lakh spent, capped at 8 per membership year"
+        },
+        {
+          "spend": 600000,
+          "period": "membership year",
+          "reward": "Annual fee reversed"
+        }
+      ],
+      "notes": "SBI's MITC also lists a Rs 99 reward redemption fee. The SBI page names the earn as 'Travel Credits' with 2 per Rs 200 on travel and 1 per Rs 200 on other spends; the travel MCCs are in SBI's rewards terms. 'Travel Credits do not have cash or any monetary value' per SBI's terms; the conversion values above are SBI's stated conversion ratios. Eligibility (age, income) is not published by SBI Card on the pages read."
+    },
+    {
+      "slug": "sbi-card-miles-prime",
+      "fees": {
+        "joining": {
+          "amount": 2999,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 2999,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 1000000,
+          "period": "membership year",
+          "text": "Annual Fee reversal on spends of Rs. 10 lakhs in a membership year"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: SBI Card MILES PRIME page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-prime.html",
+            "quote": "Annual Fee: Rs. 2,999 + taxes Renewal Fee (per annum): Rs. 2,999 + taxes",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Most Important Terms and Conditions (PDF)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+            "quote": "SBI Card MILES 2,999 2,999 (Waived off on annual PRIME spends of Rs.10 Lakh or more in the preceding year)",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Travel Credits",
+        "base": {
+          "points": 2,
+          "per_rupees": 200,
+          "text": "2 Travel Credits for every Rs. 200 spent on other spends"
+        },
+        "accelerated": [
+          {
+            "where": "Travel spends (airlines, hotels, travel agencies and similar MCCs listed in SBI's rewards terms)",
+            "points": 4,
+            "per_rupees": 200,
+            "cap": null,
+            "text": "4 Travel Credits for every Rs. 200 spent on travel"
+          }
+        ],
+        "excluded": [
+          "fuel (petrol pumps and service stations)",
+          "wallet loading",
+          "rent and property management",
+          "school and educational services",
+          "utility transactions",
+          "insurance",
+          "quasi cash",
+          "balance transfers",
+          "cash advances",
+          "financial charges",
+          "flexipay and merchant EMI"
+        ],
+        "earn_caps": "Travel Credits can only be accumulated for 24 months from the date of accrual",
+        "redemption": [
+          {
+            "use": "Air Miles and Hotel Points (airline and hotel partners)",
+            "rupees_per_point": 1.0,
+            "text": "1 Travel Credit = ₹1 for Air Mile / Hotel Point"
+          },
+          {
+            "use": "travel bookings",
+            "rupees_per_point": 0.5,
+            "text": "1 Travel Credit = ₹0.50 for Travel Bookings"
+          },
+          {
+            "use": "Shop & Smile product catalogue",
+            "rupees_per_point": 0.25,
+            "text": "1 Travel Credit = ₹0.25 for Shop & Smile Product Catalogue"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: SBI Card MILES PRIME page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-prime.html",
+            "quote": "Reward Benefits 4 Travel Credits for every Rs.200 spent on travel 2 Travel Credits for every Rs. 200 on all other spends",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Rewards programme terms (SBI Card MILES, MILES PRIME, MILES ELITE)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
+            "quote": "SBI Card Miles Prime Spends Travel Credit Travel Spends 4 for every Rs. 200 spent Other Spends 2 for every Rs. 200 spent",
+            "date": null
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": null,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "SBI Card's card page, rewards terms and MITC do not state age or income criteria; no tracker source found.",
+        "confidence": "unconfirmed",
+        "sources": [
+          {
+            "name": "SBI Card: SBI Card MILES PRIME page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-prime.html",
+            "quote": null,
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "8 a year (max 2 a quarter); plus 1 extra visit per Rs. 1 lakh spent, capped at 12 a membership year",
+        "lounge_international": "4 a year (max 2 a quarter) via Priority Pass, which is complimentary for the first 2 years",
+        "forex_markup_percent": 2.5,
+        "other": [
+          "Welcome benefit of 3,000 Travel Credits on spends of Rs. 60,000 within 60 days of card issuance",
+          "Insurance: up to 6 flight cancellations a year, each limited to Rs. 3,500; lost card liability up to Rs. 1 lakh",
+          "Loss of check-in baggage cover up to Rs. 72,000"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: SBI Card MILES PRIME page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-prime.html",
+            "quote": "International Travel Privileges 4 complimentary International Airport Lounge visits every year (max. 2 visits per quarter) Priority Pass Program is complimentary for the first 2 years",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Most Important Terms and Conditions (PDF)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+            "quote": "3% for SBI Card Miles, 2.5% for SBI Card Miles Primeand 1.99% (For AURUM, Elite, Prime NRI secured, Tata Neu Infinity SBI Credit Card and SBI Card Miles Elite)",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 800000,
+          "period": "year",
+          "reward": "10,000 Bonus Travel Credits on annual spends of Rs. 8 lakhs"
+        },
+        {
+          "spend": 100000,
+          "period": "per Rs. 1 lakh spent",
+          "reward": "1 additional domestic airport lounge visit for every Rs. 1 lakh spent, capped at 12 in a membership year"
+        },
+        {
+          "spend": 1000000,
+          "period": "membership year",
+          "reward": "Annual fee reversed"
+        }
+      ],
+      "notes": "Separate card from SBI Card MILES and MILES ELITE. Eligibility is not published by SBI Card on the pages read. Conversion values are SBI's stated Travel Credit ratios (same for all three Miles cards)."
+    },
+    {
+      "slug": "sbi-card-miles-elite",
+      "fees": {
+        "joining": {
+          "amount": 4999,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 4999,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 1500000,
+          "period": "membership year",
+          "text": "Annual Fee reversal on spends of Rs. 15 lakhs in a membership year"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: SBI Card MILES ELITE page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-elite.html",
+            "quote": "Annual Fee: Rs. 4,999 + taxes Renewal Fee (per annum): Rs. 4,999 + taxes",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Most Important Terms and Conditions (PDF)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+            "quote": "SBI Card MILES 4,999 4,999 (Waived off on annual ELITE spends of Rs.15 Lakh or more in the preceding year)",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Travel Credits",
+        "base": {
+          "points": 2,
+          "per_rupees": 200,
+          "text": "2 Travel Credits for every Rs. 200 spent on other spends"
+        },
+        "accelerated": [
+          {
+            "where": "Travel spends (airlines, hotels, travel agencies and similar MCCs listed in SBI's rewards terms)",
+            "points": 6,
+            "per_rupees": 200,
+            "cap": null,
+            "text": "6 Travel Credits for every Rs. 200 spent on travel"
+          }
+        ],
+        "excluded": [
+          "fuel (petrol pumps and service stations)",
+          "wallet loading",
+          "rent and property management",
+          "school and educational services",
+          "utility transactions",
+          "insurance",
+          "quasi cash",
+          "balance transfers",
+          "cash advances",
+          "financial charges",
+          "flexipay and merchant EMI"
+        ],
+        "earn_caps": "Travel Credits can only be accumulated for 24 months from the date of accrual",
+        "redemption": [
+          {
+            "use": "Air Miles and Hotel Points (airline and hotel partners)",
+            "rupees_per_point": 1.0,
+            "text": "1 Travel Credit = ₹1 for Air Mile / Hotel Point"
+          },
+          {
+            "use": "travel bookings",
+            "rupees_per_point": 0.5,
+            "text": "1 Travel Credit = ₹0.50 for Travel Bookings"
+          },
+          {
+            "use": "Shop & Smile product catalogue",
+            "rupees_per_point": 0.25,
+            "text": "1 Travel Credit = ₹0.25 for Shop & Smile Product Catalogue"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: SBI Card MILES ELITE page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-elite.html",
+            "quote": "Reward Benefits 6 Travel Credits for every Rs. 200 spent on travel 2 Travel Credits for every Rs. 200 on all other spends",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Rewards programme terms (SBI Card MILES, MILES PRIME, MILES ELITE)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf",
+            "quote": "SBI Card Miles Elite Spends Travel Credit Travel Spends 6 for every Rs. 200 spent Other Spends 2 for every Rs. 200 spent",
+            "date": null
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": null,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "SBI Card's card page, rewards terms and MITC do not state age or income criteria; no tracker source found.",
+        "confidence": "unconfirmed",
+        "sources": [
+          {
+            "name": "SBI Card: SBI Card MILES ELITE page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-elite.html",
+            "quote": null,
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "8 a year (max 2 a quarter); plus 1 extra visit per Rs. 1 lakh spent, capped at 15 a membership year",
+        "lounge_international": "6 a year (max 2 a quarter) via Priority Pass, which is complimentary for the first 2 years",
+        "forex_markup_percent": 1.99,
+        "other": [
+          "Welcome benefit of 5,000 Travel Credits on spends of Rs. 1 lakh within 60 days of card issuance",
+          "Insurance: up to 6 flight cancellations a year, each limited to Rs. 3,500; loss of travel documents cover up to Rs. 12,500",
+          "Loss of check-in baggage cover up to Rs. 72,000"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: SBI Card MILES ELITE page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-elite.html",
+            "quote": "International Travel Privileges 6 complimentary International Airport Lounge visits every year (max. 2 visits per quarter) Priority Pass Program is complimentary for the first 2 years",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Most Important Terms and Conditions (PDF)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+            "quote": "3% for SBI Card Miles, 2.5% for SBI Card Miles Primeand 1.99% (For AURUM, Elite, Prime NRI secured, Tata Neu Infinity SBI Credit Card and SBI Card Miles Elite)",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 1200000,
+          "period": "year",
+          "reward": "20,000 Bonus Travel Credits on annual spends of Rs. 12 lakhs"
+        },
+        {
+          "spend": 100000,
+          "period": "per Rs. 1 lakh spent",
+          "reward": "1 additional domestic airport lounge visit for every Rs. 1 lakh spent, capped at 15 in a membership year"
+        },
+        {
+          "spend": 1500000,
+          "period": "membership year",
+          "reward": "Annual fee reversed"
+        }
+      ],
+      "notes": "Separate card from SBI Card MILES and MILES PRIME. Eligibility is not published by SBI Card on the pages read."
+    },
+    {
+      "slug": "sbi-air-india-signature",
+      "fees": {
+        "joining": {
+          "amount": 4999,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 4999,
+          "plus_gst": true
+        },
+        "waiver": null,
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: Air India SBI Signature Card page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/travel/air-india-sbi-signature-card.page",
+            "quote": "Annual Fee: Rs.4,999 + taxes Renewal Fee (per annum): Rs. 4,999 + taxes",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Most Important Terms and Conditions (PDF)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+            "quote": "Air India SBI Signature 4,999 4,999",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 4,
+          "per_rupees": 100,
+          "text": "4 Reward points for every Rs. 100 spent"
+        },
+        "accelerated": [
+          {
+            "where": "Air India tickets booked via website, app, booking offices or call centres",
+            "points": 10,
+            "per_rupees": 100,
+            "cap": null,
+            "text": "10 Reward Points per Rs.100 spent on Air India tickets"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "Air India Maharaja Points",
+            "rupees_per_point": null,
+            "text": "1 Reward = 1 Air India Maharaja point"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: Air India SBI Signature Card page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/travel/air-india-sbi-signature-card.page",
+            "quote": "Reward Benefits 4 Reward points for every Rs. 100 spent Reward Benefits 10 Reward Points per Rs.100 spent on Air India tickets booked via website, app, booking offices, or call centres (including Super Saver tickets for self and others).",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": null,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "SBI Card's page does not state age or income criteria; the card is no longer issued.",
+        "confidence": "unconfirmed",
+        "sources": [
+          {
+            "name": "SBI Card: Air India SBI Signature Card page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/travel/air-india-sbi-signature-card.page",
+            "quote": null,
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "8 a year (max 2 a quarter)",
+        "lounge_international": "none free: complimentary Priority Pass membership but a usage fee of $27 is charged for Priority Pass lounges",
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Welcome gift of 20,000 Reward Points on payment of joining fee, and complimentary Air India Maharaja Club membership",
+          "Anniversary gift of 5,000 Reward points every year",
+          "1% fuel surcharge waiver on Rs. 500 to Rs. 4,000, max Rs. 250 a statement cycle"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: Air India SBI Signature Card page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/travel/air-india-sbi-signature-card.page",
+            "quote": "Lounge Benefits 8 Complimentary domestic lounge visits per year (max. 2 per quarter).",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Most Important Terms and Conditions (PDF)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+            "quote": "Foreign Currency Transaction Fee: 3.5% (For all cards except AURUM, Elite, Prime NRI secured, Tata Neu Infinity SBI Credit Card, SBI Card Miles Elite/ Miles Prime/ Miles).",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 500000,
+          "period": "year",
+          "reward": "20,000 bonus Reward points"
+        },
+        {
+          "spend": 1000000,
+          "period": "year",
+          "reward": "30,000 bonus Reward points"
+        },
+        {
+          "spend": 2000000,
+          "period": "year",
+          "reward": "50,000 bonus Reward points"
+        }
+      ],
+      "notes": "No longer issued since 10 Oct 2024 (SBI's page). The MITC lists no spend-based waiver for it. Excluded earn categories for this reward-points card were not found in the pages read, so excluded is empty rather than confirmed. Forex markup 3.5% is SBI's default for cards not named in its exceptions list; it is not stated for this card by name."
+    },
+    {
+      "slug": "sbi-air-india-platinum",
+      "fees": {
+        "joining": {
+          "amount": 1499,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 1499,
+          "plus_gst": true
+        },
+        "waiver": null,
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: Air India SBI Platinum Card page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/air-india-sbi-platinum-card.html",
+            "quote": "Annual Fee: Rs. 1,499 + taxes Renewal fee (per annum): Rs. 1,499 + taxes",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Most Important Terms and Conditions (PDF)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+            "quote": "Air India SBI Platinum 1,499 1,499",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 2,
+          "per_rupees": 100,
+          "text": "2 Reward points for every Rs. 100 spent"
+        },
+        "accelerated": [
+          {
+            "where": "Air India tickets booked via website, app, booking offices or call centers",
+            "points": 5,
+            "per_rupees": 100,
+            "cap": null,
+            "text": "5 Reward Points per Rs. 100 spent on Air India tickets"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": "Conversion to Air India Maharaja Points: minimum 5,000 points, in multiples of 5,000",
+        "redemption": [
+          {
+            "use": "Air India Maharaja Points",
+            "rupees_per_point": null,
+            "text": "Reward points are converted to Air India Maharaja Points within 7 working days of request receipt"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: Air India SBI Platinum Card page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/air-india-sbi-platinum-card.html",
+            "quote": "Reward Benefits 2 Reward points for every Rs. 100 spent Reward Benefits 5 Reward Points per Rs. 100 spent on Air India tickets booked via website, app, booking offices, or call centers (including Super Saver tickets for self and others).",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": null,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "SBI Card's page does not state age or income criteria; the card is no longer issued.",
+        "confidence": "unconfirmed",
+        "sources": [
+          {
+            "name": "SBI Card: Air India SBI Platinum Card page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/air-india-sbi-platinum-card.html",
+            "quote": null,
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "4 a year (max 1 a quarter)",
+        "lounge_international": null,
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Welcome gift of 5,000 Reward points on payment of joining fee, and complimentary Air India Maharaja Club membership",
+          "1% fuel surcharge waiver on Rs. 500 to Rs. 4,000, max Rs. 250 a statement cycle"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: Air India SBI Platinum Card page",
+            "url": "https://www.sbicard.com/en/personal/credit-cards/air-india-sbi-platinum-card.html",
+            "quote": "Lounge Benefits 4 complimentary domestic lounge visits( max. 1 per quarter).",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Most Important Terms and Conditions (PDF)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+            "quote": "Foreign Currency Transaction Fee: 3.5% (For all cards except AURUM, Elite, Prime NRI secured, Tata Neu Infinity SBI Credit Card, SBI Card Miles Elite/ Miles Prime/ Miles).",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 200000,
+          "period": "year",
+          "reward": "5,000 bonus Reward points"
+        },
+        {
+          "spend": 300000,
+          "period": "year",
+          "reward": "10,000 bonus Reward points"
+        }
+      ],
+      "notes": "No longer issued since 10 Oct 2024 (SBI's page). The MITC lists no spend-based waiver for it. Excluded earn categories were not found in the pages read, so excluded is empty rather than confirmed. Forex markup 3.5% is SBI's default for cards not named in its exceptions list; it is not stated for this card by name."
+    },
+    {
+      "slug": "sbi-card-aurum",
+      "fees": {
+        "joining": {
+          "amount": 9999,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 9999,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 1200000,
+          "period": "preceding year",
+          "text": "Waived off on annual spends of Rs.12 Lakh or more in the preceding year"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "SBI Card: Most Important Terms and Conditions (PDF)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+            "quote": "AURUM 9,999 9,999 (Waived off on annual spends of Rs.12 Lakh or more in the preceding year)",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Reward Points",
+        "base": {
+          "points": 4,
+          "per_rupees": 100,
+          "text": "4 Reward Points per Rs. 100 spent"
+        },
+        "accelerated": [],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "AURUM rewards portal (reported)",
+            "rupees_per_point": 0.25,
+            "text": "40,000 Reward Points as a Welcome Benefit (4 Reward Points = Re. 1)"
+          }
+        ],
+        "confidence": "reported",
+        "sources": [
+          {
+            "name": "CardInsider: SBI AURUM Credit Card",
+            "url": "https://cardinsider.com/sbi-card/sbi-aurum-credit-card/",
+            "quote": "You earn 4 Reward Points per Rs. 100 was spent with the SBI AURUM Credit Card (Reward rate = 1%).",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": true,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "No criteria on any SBI Card page read; invite-only is reported by CardInsider only.",
+        "confidence": "reported",
+        "sources": [
+          {
+            "name": "CardInsider: SBI AURUM Credit Card",
+            "url": "https://cardinsider.com/sbi-card/sbi-aurum-credit-card/",
+            "quote": "Invite Only Compare Joining Fee Rs. 9,999 + GST Renewal Fee Rs. 9,999 + GST",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "4 a quarter for primary and add-on cardholders (reported)",
+        "lounge_international": "unlimited (reported)",
+        "forex_markup_percent": 1.99,
+        "other": [
+          "40,000 Reward Points welcome benefit and complimentary Club Marriott, Wall Street Journal and Mint memberships (reported)",
+          "16 complimentary golf rounds a year (reported)"
+        ],
+        "confidence": "reported",
+        "sources": [
+          {
+            "name": "CardInsider: SBI AURUM Credit Card",
+            "url": "https://cardinsider.com/sbi-card/sbi-aurum-credit-card/",
+            "quote": "Domestic Lounge 4 Free Visits Each Quarter (For Both Primary and Add-On Cardholders) International Lounge Unlimited International Airport Lounge Access",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "SBI Card: Most Important Terms and Conditions (PDF)",
+            "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+            "quote": "3% for SBI Card Miles, 2.5% for SBI Card Miles Primeand 1.99% (For AURUM, Elite, Prime NRI secured, Tata Neu Infinity SBI Credit Card and SBI Card Miles Elite)",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 500000,
+          "period": "year",
+          "reward": "Tata CLiQ Luxury vouchers worth Rs. 5,000 (reported)"
+        },
+        {
+          "spend": 1000000,
+          "period": "year",
+          "reward": "Rs. 10,000 Taj voucher (reported)"
+        },
+        {
+          "spend": 2000000,
+          "period": "year",
+          "reward": "Apple vouchers worth Rs. 20,000 (reported)"
+        }
+      ],
+      "notes": "SBI Card's own pages for AURUM sit on aurumcreditcard.com, which this lane could not reach; only the MITC (fees, waiver, 1.99% forex) is from SBI. Earn, milestones, lounges and invite-only status are from CardInsider (page updated 29 June 2026) and are 'reported'. The Aurum fee and 1.99% forex are official (SBI MITC)."
+    }
   ]
 }

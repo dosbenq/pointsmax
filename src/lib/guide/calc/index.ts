@@ -24,3 +24,10 @@ export {
 } from './relations'
 export { PROSE_TOKEN, ProseError, fillProse, hasLooseDigits } from './prose'
 export { HEADLINE_LABEL, headlineRank, reachCount, reachPhrase, unstatedNote, type HeadlineRole, type ReachCount } from './reach'
+export { CardFactsError, factsFor, parseCardFacts, type AcceleratedRate, type CardEarn, type CardEligibility, type CardFacts, type CardFactsFile, type CardFees, type CardPerks, type Caution, type EarnRate, type FeeAmount, type FeeWaiver, type Milestone, type MilestonePeriod, type PointValue } from './facts'
+export {
+  EXAMPLE_MONTHLY_SPEND, GOOD_FOREX, GOOD_PER_HUNDRED, GOOD_WAIVER, HEAVY_MONTHLY_SPEND, REVIEW_GROUPS, bankValues, basePointsFor, baseRate, byRate, feeAt, goodFor, groupOf,
+  milesPer100, milestonesAt, oneDecimal, perHundredText, pointsPer100, programmeRates, watchOut, worseTier, yearOfTransfers, yearPicture,
+  type FeeAtSpend, type MilesPer100, type MilestoneReached, type ProgrammeRate, type ReviewGroup, type Statement, type ValueBack, type YearPicture, type YearRow,
+} from './review'
+export { RATING, RATING_PART_KEYS, REACH_COUNT_FULL, REACH_WEIGHT, countShare, isAllianceAirline, notRatedReason, onScale, rateAll, rateCard, ratingWhen, scoreText, type Rating, type RatingPart, type RatingPartKey, type Scale } from './rating'

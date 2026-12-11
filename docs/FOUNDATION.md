@@ -65,6 +65,15 @@ transfer(data, 'axis-atlas', 'air-canada-aeroplan', 100000, '2027-01-01').miles 
   engine's, not the interface's. `fillProse`, `overlap`, `bankStats`, `reachTarget` and
   `allowancesForCard` are used by the restored pages.
 
+- Card reviews (`calc/review.ts`, `calc/rating.ts`, facts typed in `calc/facts.ts`):
+  `pointsPer100`, `milesPer100` (best alliance airline, best per group, hotels),
+  `bankValues` (percentage back only at the bank's own stated point values), `yearPicture`
+  (a year at a monthly spend: base points, milestones, a year of `transfer()`s within monthly
+  and yearly limits, the fee waiver), `goodFor`, `watchOut`, and `rateCard` (the PointsMax
+  rating: `RATING` holds the parts, weights and scales; /how-we-check reads it). The facts
+  come from `src/data/guide/card-facts.json` through `src/lib/guide/card-facts-data.ts`,
+  server code only: pages pass one card's facts to the `CardReviewSpend` island.
+
 **Words** (`src/lib/guide/words.ts`, tested): `limitSentences` ("Only 30,000 of your
 1,00,000 EDGE Miles can go to Group A partners this year."), `limitTerms` (the "Limit"
 cell), `minimumTerms`, `arrivalText` (transfer time in plain words, the bank's words

@@ -1281,5 +1281,555 @@
         "uncertain": false
       }
     }
+  ],
+  "card_facts": [
+    {
+      "slug": "kotak-air",
+      "fees": {
+        "joining": {
+          "amount": 999,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 999,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 250000,
+          "period": "year",
+          "text": "Key Fact Statement: annual fee waiver on ₹2.5 Lakh retail spends per annum (rent, wallet, utility, education and transportation excluded); the card page says 'Condition for waiver of Annual Fees Not Available'"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html",
+            "quote": "Kotak Air Credit Card Joining fee ₹999 + GST Annual fees ₹999 + GST",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Kotak Mahindra Bank: Key Fact Statement, Kotak Air Credit Card",
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/Key-fact-statement-kfs-kotak-air-cc.pdf",
+            "quote": "Kotak Air Credit Card ₹999 ₹999 NA NA",
+            "date": null
+          },
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air Credit Card page (waiver line)",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html",
+            "quote": "Condition for waiver of Annual Fees Not Available",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Air Miles",
+        "base": {
+          "points": 1,
+          "per_rupees": 100,
+          "text": "Earn unlimited 1 Air Mile per ₹100 on all other purchases"
+        },
+        "accelerated": [
+          {
+            "where": "Flight and hotel bookings through Kotak Unbox",
+            "points": 3,
+            "per_rupees": 100,
+            "cap": "5,000 Air Miles per statement cycle (equivalent to ₹2.5 lakh in spends); 1 Air Mile per ₹100 after that",
+            "text": "3 Air Miles per ₹100 spent on flight & hotel booking through Kotak Unbox"
+          }
+        ],
+        "excluded": [
+          "utility and telecom",
+          "insurance",
+          "education",
+          "government",
+          "rent",
+          "fuel",
+          "wallet loading",
+          "EMI",
+          "online gaming",
+          "cash advance"
+        ],
+        "earn_caps": "No cap on base earn; Air Miles expire 3 years after they are earned",
+        "redemption": [
+          {
+            "use": "flights and hotels on Kotak Unbox (up to 80% of booking value)",
+            "rupees_per_point": 1.0,
+            "text": "Flights & Hotels: 1 Air Mile = ₹1"
+          },
+          {
+            "use": "instant vouchers on Kotak Unbox",
+            "rupees_per_point": 0.5,
+            "text": "Instant Vouchers: 1 Air Mile = ₹0.5"
+          },
+          {
+            "use": "airline and hotel transfer partners (minimum 1,000 Air Miles; 1 lakh a calendar year)",
+            "rupees_per_point": null,
+            "text": "Transfer Air Miles to preferred Airline & Hotel Partners"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html",
+            "quote": "Earn 3 Air Miles per ₹100 spent on flight & hotel booking through Kotak Unbox Accelerated Air Miles on flights & hotel bookings are capped at 5,000 per statement cycle (equivalent to ₹2.5 lakh in spends)",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": null,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "Kotak's card page, Key Fact Statement and Air T&C PDF give no age or income criteria.",
+        "confidence": "unconfirmed",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html",
+            "quote": null,
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "4 a year (2 a calendar quarter) for primary cardholders, needs ₹60,000 spend in the previous calendar quarter",
+        "lounge_international": "none",
+        "forex_markup_percent": 3.5,
+        "other": [
+          "1,000 bonus Air Miles as welcome benefit (on payment of joining fee) and 1,000 as renewal benefit",
+          "1% fuel surcharge waiver on ₹500 to ₹5,000, capped at ₹3,500 in an anniversary year"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-credit-card.html",
+            "quote": "Domestic Lounge Access 4 complimentary domestic lounge access annually (Primary Cardholders) Subject to customer spending ₹60,000 or more in previous calendar quarter, he/she will be able to enjoy complimentary lounge access in next quarter.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Kotak Mahindra Bank: Key Fact Statement, Kotak Air Credit Card",
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/Key-fact-statement-kfs-kotak-air-cc.pdf",
+            "quote": "Foreign Currency Transaction Markup fee 3.5%",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "The Kotak page banner reads 'No Joining Fee!' but its own fee table, FAQ and the Key Fact Statement all say ₹999 + GST joining and annual fee; the table is recorded. Kotak's Key Fact Statement gives the annual-fee waiver as ₹2.5 Lakh retail spends per annum, but the card page says no waiver condition is available; the two bank sources disagree. No international lounge benefit on this card. Eligibility is not published by Kotak for this card."
+    },
+    {
+      "slug": "kotak-air-plus",
+      "fees": {
+        "joining": {
+          "amount": 3000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 3000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 400000,
+          "period": "year",
+          "text": "Key Fact Statement: annual fee waiver on ₹4 Lakh retail spends per annum (rent, wallet, utility, education and transportation excluded); the card page says 'Condition for waiver of Annual Fees Not Available'"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air+ Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html",
+            "quote": "Kotak Air+ Credit Card Joining fee ₹ 3,000 + GST Annual fees ₹ 3,000 + GST",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Kotak Mahindra Bank: Key Fact Statement, Kotak Air+ Credit Card",
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/Key-fact-statement-kfs-kotak-air-plus-cc.pdf",
+            "quote": "Kotak Air+ Credit Card ₹3,000 ₹3,000 NA NA",
+            "date": null
+          },
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air+ Credit Card page (waiver line)",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html",
+            "quote": "Condition for waiver of Annual Fees Not Available",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Air Miles",
+        "base": {
+          "points": 2,
+          "per_rupees": 100,
+          "text": "2 Air Miles for every ₹100 spent for other purchases"
+        },
+        "accelerated": [
+          {
+            "where": "Flight and hotel bookings through Kotak Unbox",
+            "points": 5,
+            "per_rupees": 100,
+            "cap": "15,000 Air Miles per statement cycle; 2 Air Miles per ₹100 after that",
+            "text": "5 Air Miles for every ₹100 spent on Flight & Hotel Booking through Kotak Unbox"
+          }
+        ],
+        "excluded": [
+          "utility and telecom",
+          "insurance",
+          "education and government",
+          "rent",
+          "fuel",
+          "wallet loading",
+          "EMI",
+          "online gaming",
+          "cash advance",
+          "international transactions"
+        ],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "flights and hotels on Kotak Unbox (up to 80% of booking value)",
+            "rupees_per_point": 1.0,
+            "text": "1 Air Mile = ₹1 when redeemed for Flight and Hotel Booking through Kotak Unbox"
+          },
+          {
+            "use": "airline and hotel transfer partners (minimum 1,000 Air Miles)",
+            "rupees_per_point": null,
+            "text": "Transfer Air Miles to preferred Airline & Hotel Partners"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air+ Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html",
+            "quote": "Earn 5 Air Miles for every ₹100 spent on Flight & Hotel Booking through Kotak Unbox Earn 2 Air Miles for every ₹100 spent for other purchases",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": null,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "Kotak's card page and Key Fact Statement give no age or income criteria.",
+        "confidence": "unconfirmed",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air+ Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html",
+            "quote": null,
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "4 a year (2 a calendar quarter) for primary cardholders",
+        "lounge_international": "2 a year for primary cardholders (Priority Pass)",
+        "forex_markup_percent": 2.0,
+        "other": [
+          "2,500 Air Miles welcome benefit (on payment of joining fee) and 2,500 renewal benefit",
+          "1% fuel surcharge waiver on ₹400 to ₹7,500, capped at ₹4,500 in an anniversary year"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air+ Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html",
+            "quote": "Lounge in Luxury 2 Complimentary International lounge access annually (Primary Cardholders)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Kotak Mahindra Bank: Key Fact Statement, Kotak Air+ Credit Card",
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/Key-fact-statement-kfs-kotak-air-plus-cc.pdf",
+            "quote": "Foreign Currency Transaction Markup fee 2%",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "Kotak's ratio document for this card does not list Air India, but other sources say it transfers to it (see banks file). CardInsider (updated 28 May 2026) shows the joining fee as 'Nil (LIMITED TIME OFFER)'; Kotak's page and Key Fact Statement show ₹3,000. Kotak's Key Fact Statement gives an annual-fee waiver of ₹4 Lakh retail spends per annum, but the card page says none is available; the bank sources disagree. Eligibility is not published by Kotak for this card."
+    },
+    {
+      "slug": "kotak-air-plus-prime",
+      "fees": {
+        "joining": {
+          "amount": 3000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 3000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 400000,
+          "period": "year",
+          "text": "Annual retail spends of ₹4,00,000"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air+ Prime Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-prime-credit-card.html",
+            "quote": "Kotak Air+ Prime Credit Card Joining fee ₹3,000 + GST Annual fees ₹3,000 + GST Condition for waiver of Joining Fees Not Available Condition for waiver of Annual Fees Annual retail spends of ₹4,00,000",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Air Miles",
+        "base": {
+          "points": 2,
+          "per_rupees": 100,
+          "text": "Earn unlimited 2 Air Miles per ₹100 spent on other eligible spends"
+        },
+        "accelerated": [
+          {
+            "where": "Flights, flight add-ons, hotels and hotel add-ons via Kotak Unbox",
+            "points": 5,
+            "per_rupees": 100,
+            "cap": "15,000 Air Miles per statement cycle; 2 Air Miles per ₹100 after that",
+            "text": "5 Air Miles per ₹100"
+          },
+          {
+            "where": "Auto Dealer merchants",
+            "points": 5,
+            "per_rupees": 100,
+            "cap": "1,500 Air Miles per statement cycle; 2 Air Miles per ₹100 after that",
+            "text": "5 Air Miles per ₹100 spent on Auto Dealer Merchants"
+          }
+        ],
+        "excluded": [
+          "utility",
+          "telecom",
+          "insurance (MCCs 5960, 6381, 6399)",
+          "education",
+          "government",
+          "rent",
+          "fuel",
+          "wallet loading",
+          "EMI",
+          "online gaming",
+          "cash advance",
+          "international spends"
+        ],
+        "earn_caps": "Everyday earn on Insurance MCC 6300 is capped at 25k Air Miles per billing cycle",
+        "redemption": [
+          {
+            "use": "flights, hotels and add-ons on Kotak Unbox (up to 80% of booking value)",
+            "rupees_per_point": 1.0,
+            "text": "Flight and flight add-ons booking & Hotel and hotel add-ons booking: 1 Air Mile =₹1"
+          },
+          {
+            "use": "instant vouchers on Kotak Unbox (page prints ₹5, which looks like a typo)",
+            "rupees_per_point": null,
+            "text": "Instant Voucher Purchase: 1 Air Mile =₹5"
+          },
+          {
+            "use": "airline and hotel transfer partners (minimum 1,000 Air Miles)",
+            "rupees_per_point": null,
+            "text": "Transfer Air Miles to preferred Airline & Hotel Partners"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air+ Prime Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-prime-credit-card.html",
+            "quote": "Earn 5 Air Miles per ₹100 spent on flight and flight add-ons booking & hotel and hotel add-ons booking via Kotak Unbox Earn extra Air Miles on Auto ancillary spends Earn 5 Air Miles per ₹100 spent on Auto Dealer Merchants Rewarding Everyday Spends Earn unlimited 2 Air Mile per ₹100 on other eligible spends.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": null,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "Kotak's card page gives no age or income criteria; no Key Fact Statement for this variant was found on Kotak's site.",
+        "confidence": "unconfirmed",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air+ Prime Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-prime-credit-card.html",
+            "quote": null,
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "4 a year, capped at 2 a calendar quarter, for primary cardholders",
+        "lounge_international": "2 a year for primary cardholders (Priority Pass)",
+        "forex_markup_percent": 2.0,
+        "other": [
+          "3,000 bonus Air Miles as welcome benefit (on payment of joining fee) and 3,000 as renewal benefit",
+          "1% fuel surcharge waiver on ₹400 to ₹7,500, capped at ₹4,500 in an anniversary year"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Air+ Prime Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-prime-credit-card.html",
+            "quote": "Complimentary Lounge Access globally Enjoy 2 complimentary International and 4 complimentary domestic lounge access, annually.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "A separate card from Kotak Air+: higher welcome and renewal miles, auto-dealer earn, and an annual-fee waiver at ₹4,00,000 retail spends stated on this page. The page prints 'Instant Voucher Purchase: 1 Air Mile =₹5', which is out of line with ₹0.5 on Air and Solitaire, so no rupee value is recorded for vouchers. Forex markup is from this page ('2% on international transactions'). Eligibility is not published by Kotak for this card."
+    },
+    {
+      "slug": "kotak-solitaire",
+      "fees": {
+        "joining": {
+          "amount": 0,
+          "plus_gst": null
+        },
+        "annual": {
+          "amount": 0,
+          "plus_gst": null
+        },
+        "waiver": {
+          "spend": null,
+          "period": null,
+          "text": "No joining or annual fee for members of the Kotak Solitaire Program; if downgraded from the program, an annual fee of ₹25,000 + GST is charged"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Solitaire Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html",
+            "quote": "there is no Joining or Annual fee for you. However, if you are downgraded from the Solitaire program, an annual fee of ₹25,000 + GST will be charged.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Kotak Mahindra Bank: Key Fact Statement, Kotak Solitaire Credit Card",
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/key-fact-statement-kfs-solitaire.pdf",
+            "quote": "Kotak Solitaire Credit Card NIL ₹25000 NIL NA Solitaire Program",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "Air Miles",
+        "base": {
+          "points": 3,
+          "per_rupees": 100,
+          "text": "3 Air Miles for every ₹100 spent on all other Spends (barring exclusions)"
+        },
+        "accelerated": [
+          {
+            "where": "Flight, hotel and add-on bookings on Kotak Unbox",
+            "points": 10,
+            "per_rupees": 100,
+            "cap": "1,00,000 Air Miles per statement cycle; 3 Air Miles per ₹100 after that",
+            "text": "10 Air Miles for every ₹100 spent on Kotak Unbox travel bookings"
+          }
+        ],
+        "excluded": [
+          "rent",
+          "wallet loads",
+          "fuel",
+          "utility and telecom",
+          "insurance",
+          "education",
+          "government (except tax payments)",
+          "digital gaming",
+          "international spends",
+          "EMI"
+        ],
+        "earn_caps": "Air Miles expire 3 years after credit; transaction amount rounded down to a multiple of ₹100",
+        "redemption": [
+          {
+            "use": "flights, hotels and add-ons on Kotak Unbox",
+            "rupees_per_point": 1.0,
+            "text": "1 Air Mile = ₹1 redemption value on Flight, Hotel, and Add-on Bookings on Kotak Unbox"
+          },
+          {
+            "use": "vouchers and gift cards on Kotak Unbox",
+            "rupees_per_point": 0.5,
+            "text": "1 Air Miles = ₹0.5 redemption value"
+          },
+          {
+            "use": "airline and hotel transfer partners (minimum 2,000 Air Miles)",
+            "rupees_per_point": null,
+            "text": "Airline/Hotel Partner Air Miles: Partner Miles Air India 1:1 British Airways 2:1"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Solitaire Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html",
+            "quote": "Solitaire cardholders will earn: 10 Air Miles for every ₹100 spent on Kotak Unbox Platform across following categories: A. Flight & Flight Add-on Booking B. Hotel & Hotel Add-on Booking 3 Air Miles for every ₹100 spent on all other Spends (barring exclusions)",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": true,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "Cardholder should be part of the Kotak Solitaire Program (Key Fact Statement). CardInsider (not Kotak) reports a total relationship value of ₹75 lakh at family level for the Solitaire account.",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Solitaire Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html",
+            "quote": "An invite-only Credit Card crafted exclusively for the select few.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "CardInsider: Kotak Solitaire Credit Card (reported, not Kotak)",
+            "url": "https://cardinsider.com/kotak-mahindra-bank/kotak-solitaire-credit-card/",
+            "quote": "The total relationship value needed for the Kotak Solitaire account at a family level is ₹75 lakh.",
+            "date": null
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "unlimited for primary and add-on cardholders",
+        "lounge_international": "unlimited (Priority Pass) for primary and add-on cardholders; 4 guest visits a year for the primary holder, limited to 2 domestic and 2 international",
+        "forex_markup_percent": 0.0,
+        "other": [
+          "Stay privileges from Visa at ITC Hotels and Elivaas Villas: 3rd night free or 50% off 2nd night",
+          "1% cash withdrawal fee with no interest till the due date",
+          "1% fuel surcharge waiver on ₹400 to ₹7,500, capped at ₹10,000 in an anniversary year",
+          "Metal card; concierge service"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Kotak Mahindra Bank: Kotak Solitaire Credit Card page",
+            "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html",
+            "quote": "Unlimited International lounge access for primary and add-on card holders",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Kotak Mahindra Bank: Key Fact Statement, Kotak Solitaire Credit Card",
+            "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/key-fact-statement-kfs-solitaire.pdf",
+            "quote": "Foreign Currency Transaction Markup fee NIL",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "Invite only. Etihad Airways was named in a Jul-Sep 2026 bonus campaign for this card but is not in Kotak's ratio list (see banks file). The 1 July to 30 Sep 2026 accelerated voucher earn and 30% transfer bonus on the page have ended. Fee waiver depends on staying in the Solitaire Program; the Key Fact Statement lists the annual fee as ₹25,000 with the program membership as the waiver condition."
+    }
   ]
 }

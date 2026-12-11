@@ -12038,5 +12038,1448 @@
       "source_url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card"
     }
   ],
-  "changes_checked_on": "2026-12-10"
+  "changes_checked_on": "2026-12-10",
+  "card_facts": [
+    {
+      "slug": "axis-atlas",
+      "fees": {
+        "joining": {
+          "amount": 5000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 5000,
+          "plus_gst": true
+        },
+        "waiver": null,
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Atlas Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+            "quote": "Standard joining fee ₹5,000 Standard annual fee (2nd year onwards) ₹5,000",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "EDGE Miles",
+        "base": {
+          "points": 2,
+          "per_rupees": 100,
+          "text": "2 EDGE Miles per ₹100 spent"
+        },
+        "accelerated": [
+          {
+            "where": "Travel EDGE portal, direct airline and direct hotel spends",
+            "points": 5,
+            "per_rupees": 100,
+            "cap": "5 EDGE Miles per ₹100 is capped at ₹2 lakh of spends a month; 2 EDGE Miles per ₹100 after that (features T&C PDF)",
+            "text": "5 EDGE Miles per ₹100 spent on TRAVEL EDGE portal, direct airlines and direct hotel spends"
+          }
+        ],
+        "excluded": [
+          "gold and jewellery",
+          "rent",
+          "wallet loads",
+          "government institutions",
+          "insurance",
+          "fuel",
+          "utilities and telecom",
+          "gift cards",
+          "tolls, bridges and road fees"
+        ],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "1 EDGE Mile, as stated by the bank",
+            "rupees_per_point": 1.0,
+            "text": "Each EDGE Mile worth of ₹1/-"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Atlas Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+            "quote": "Each tier comes with base earn of 2 EDGE Miles per ₹100 spent and accelerated earn of 5 EDGE Miles per ₹100 spent on TRAVEL EDGE portal, direct airlines and direct hotel spends.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Atlas features terms and conditions (PDF)",
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-of-features-of-axis-bank-atlas-credit-card.pdf",
+            "quote": "5 EDGE Miles per INR 100 spent will be capped at 2 lakh spends per month",
+            "date": null
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "salaried_net_annual": 1200000,
+          "self_employed_net_annual": 1500000,
+          "text": "Salaried: Net annual income of ₹12 lakh and above. Self employed: Net annual income of ₹15 lakh and above. Resident of India."
+        },
+        "age": {
+          "min": 18,
+          "max": 70
+        },
+        "other": "Axis says the criteria are only indicative. Trackers report the card is closed to new applicants; Axis's page still shows the eligibility box.",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Atlas Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+            "quote": "Primary cardholder should be between the age of 18-70 years",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "8 a year at Silver tier, 12 at Gold, 18 at Platinum (guest visits count within these)",
+        "lounge_international": "4 a year at Silver tier, 6 at Gold, 12 at Platinum (guest visits count within these)",
+        "forex_markup_percent": 3.5,
+        "other": [
+          "2,500 EDGE Miles welcome benefit on first transaction within 37 days (cards sourced from 20 April 2024)",
+          "1% fuel surcharge waiver, up to ₹400 per statement cycle",
+          "Tiers: Silver, Gold (₹7.5 lakh annual spends), Platinum (₹15 lakh)"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Atlas Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+            "quote": "4 International lounge visits - - 8,100 8 Domestic lounge visits",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Atlas Credit Card page (fees table)",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+            "quote": "Foreign currency transaction fee 3.50% of the transaction value",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 300000,
+          "period": "year",
+          "reward": "2,500 EDGE Miles on reaching ₹3,00,000 annual spends"
+        },
+        {
+          "spend": 750000,
+          "period": "year",
+          "reward": "a further 2,500 EDGE Miles at ₹7,50,000 (Gold tier), taking the milestone total to 5,000; Gold tier also gets 2,500 EDGE Miles on payment of the annual fee"
+        },
+        {
+          "spend": 1500000,
+          "period": "year",
+          "reward": "a further 5,000 EDGE Miles at ₹15,00,000 (Platinum tier), taking the milestone total to 10,000; Platinum tier also gets 5,000 EDGE Miles on payment of the annual fee"
+        }
+      ],
+      "notes": "Reported closed to new applicants by trackers; the Axis page is still live. Announced by Axis: from 1 Jan 2027 transfer ratios become 2 EDGE Miles = 1 partner mile (Group A) and 1:1 (Group B); from 1 Jul 2027 the annual fee rises to ₹10,000 plus taxes for renewals on or after that date. Today's values are recorded above. Page states no spend-based waiver of the annual fee. Lounge counts are by tier; the Silver figures are shown on the page as the starting tier. Earn rates for cards sourced before 20 April 2024 may differ."
+    },
+    {
+      "slug": "axis-magnus",
+      "fees": {
+        "joining": {
+          "amount": 12500,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 12500,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 2500000,
+          "period": "previous card anniversary year",
+          "text": "Annual fee waived on eligible spends of INR 25,00,000 in the preceding card anniversary year; excludes rent, wallet, utilities, government, insurance, gold and fuel"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Most Important Terms and Conditions (credit cards)",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/mitc-credit-cards.pdf",
+            "quote": "12,500 (Waived on eligible MAGNUS Credit spends* of INR Card 12,500 25,00,000 in Nil the preceding card anniversary year)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Magnus Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+            "quote": "Annual fee of ₹12,500 + Taxes waived off* on spend of ₹25 Lakhs in preceding year",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "EDGE Reward Points",
+        "base": {
+          "points": 12,
+          "per_rupees": 200,
+          "text": "12 EDGE Reward Points per ₹200 on spends up to ₹1.50 lakh in a calendar month"
+        },
+        "accelerated": [
+          {
+            "where": "Spends above ₹1.50 lakh a month, up to credit limit plus ₹1.50 lakh a month",
+            "points": 35,
+            "per_rupees": 200,
+            "cap": "up to spends equal to credit limit + ₹1.5 lakh per calendar month; 12 per ₹200 after that",
+            "text": "35 EDGE Reward Points per ₹200 on spends above ₹1.5 lakh in a calendar month"
+          },
+          {
+            "where": "Travel EDGE bookings (5X)",
+            "points": 60,
+            "per_rupees": 200,
+            "cap": "cap not stated on the page: the 2027 notice says 5X continues on Travel EDGE bookings of up to ₹50,000 a month; an older FAQ says ₹2 lakh a month",
+            "text": "5X EDGE Reward Points (60 points per ₹200) on Travel EDGE bookings"
+          }
+        ],
+        "excluded": [
+          "utility and telecom",
+          "rent (earn capped at ₹50,000 a month)",
+          "wallet loads",
+          "government spends",
+          "insurance",
+          "gold and jewellery",
+          "fuel",
+          "cash advances",
+          "repayments"
+        ],
+        "earn_caps": "35 points per ₹200 applies only up to credit limit + ₹1.5 lakh a month; 12 per ₹200 beyond that",
+        "redemption": [
+          {
+            "use": "Axis EDGE portal (catalogue)",
+            "rupees_per_point": 0.2,
+            "text": "If any Magnus or Magnus Credit Card for Burgundy cardholder redeems EDGE reward points at EDGE portal, then 1 EDGE Reward point = Rs. 0.20"
+          },
+          {
+            "use": "airline and hotel transfer partners",
+            "rupees_per_point": null,
+            "text": "Earn 2 partner# miles for every 5 EDGE Reward points across 20 travel partners (Magnus); the bank states no rupee value for transfers"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Magnus Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+            "quote": "Earn 12 EDGE Reward points per ₹200 on spends up to ₹1.50 Lakhs and 35 EDGE Reward points per ₹200 on incremental spends above ₹1.50 lakhs in a calendar month.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Magnus Credit Card T&C revision (20 June 2025)",
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card-tnc/terms-and-conditions-for-magnus-credit-card.pdf",
+            "quote": "Excluded spend categories for reward earn / spend based fee waiver: Transactions made on Utility & Telecom, Rent (capped at INR 50,000 per month), Wallet, Government spends, Insurance, Gold & Jewellery, Fuel, Cash advances and Repayments.",
+            "date": null
+          },
+          {
+            "name": "Axis Bank: Magnus for Burgundy FAQ (EDGE Rewards redemption value)",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/magnus-credit-card-for-burgundy-faq.pdf",
+            "quote": "1 EDGE Reward point = Rs. 0.20",
+            "date": null
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": 2400000,
+          "salaried_net_annual": 2400000,
+          "text": "Net Salary of ₹24 lakhs per annum or Net Annual Income Tax Return filed for ₹24 Lakhs. Resident of India."
+        },
+        "age": {
+          "min": 18,
+          "max": 70
+        },
+        "other": "Zero joining/annual fee arrangement for Burgundy Salary Account holders (account opened on or after 1 July 2026) with net monthly salary of INR 2 lakh or more. Axis says the criteria are only indicative.",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Magnus Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+            "quote": "Primary cardholder should be between the age of 18-70 years Add-on cardholder should be over 18 years Net Salary of ₹24 lakhs per annum or Net Annual Income Tax Return filed for ₹24 Lakhs.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "unlimited at select Indian lounges (needs ₹50,000 eligible spend in the previous 3 calendar months); 4 guest visits a calendar year",
+        "lounge_international": "unlimited Priority Pass visits; 4 guest visits per card anniversary year",
+        "forex_markup_percent": 2.0,
+        "other": [
+          "Welcome benefit: one voucher worth ₹12,500 (Luxe, Postcard Hotels or Yatra)",
+          "1% fuel surcharge waiver on fuel transactions of ₹400 to ₹4,000, capped at ₹400 a month",
+          "Lowered interest rate of 3% a month on extended credit"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Magnus Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+            "quote": "Avail unlimited complimentary international lounge visits and 4 additional guest visits per card anniversary year with the priority pass card",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Most Important Terms and Conditions",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/mitc-credit-cards.pdf",
+            "quote": "2% of the transaction value for MAGNUS Credit Card and MAGNUS FOR BURGUNDY Credit Card",
+            "date": null
+          },
+          {
+            "name": "Axis Bank: Magnus Credit Card revision notice (domestic lounge spend condition)",
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/magnus-credit-card-terms-and-conditions.pdf",
+            "quote": "minimum spends required will be as follows, Credit Card Min. spends (Rs.) Min. spend period MAGNUS 50,000 Previous 3 calendar months",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "Axis has announced changes (notice PDF 'Important updates to your MAGNUS Credit Card'): from 1 Jan 2027 the accelerated rate drops to 24 EDGE Reward Points per ₹200 above ₹1.5 lakh a month, with accelerated points capped at 20,000 a month (or credit limit plus ₹1.5 lakh, whichever is lower), and Travel EDGE 5X limited to ₹50,000 a month; from 1 Apr 2027 points cannot be combined with other Axis cards; from 1 Jul 2027 the annual fee becomes ₹15,000 plus taxes, waived on a Total Relationship Value of ₹30 lakh for 9 of 12 months. Values above are today's. The monthly milestone benefit was discontinued from 1 Sep 2023. The Axis page also says 'Magnus Credit Card for Burgundy holders ... earn up to 4 partner miles for every 5 EDGE Reward points'. The Leela Palace offer was discontinued 1 Oct 2026. Axis T&C were updated again on 1 July 2026 (notice PDF not read separately). Domestic lounge condition (₹50,000 spend in previous 3 months) is from the 2024 revision notice and the Axis lounge-programme PDF."
+    },
+    {
+      "slug": "axis-magnus-for-burgundy",
+      "fees": {
+        "joining": {
+          "amount": 30000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 30000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 3000000,
+          "period": "previous card anniversary year",
+          "text": "Annual fee of Rs. 30,000 + Taxes waived off on spend of Rs. 30 Lakhs in preceding year"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Most Important Terms and Conditions (credit cards)",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/mitc-credit-cards.pdf",
+            "quote": "30,000# (Waived on eligible MAGNUS FOR spends* of INR BURGUNDY 30,000# Nil# 30,00,000 in Credit Card# preceding card anniversary year)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Magnus Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+            "quote": "Magnus Credit Card for Burgundy holders Annual Fee of Rs. 30,000 + Taxes waived off on spend of Rs. 30 Lakhs in preceding year",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "EDGE Reward Points",
+        "base": {
+          "points": 12,
+          "per_rupees": 200,
+          "text": "12 EDGE Reward Points per ₹200 on spends up to ₹1.50 lakh in a calendar month"
+        },
+        "accelerated": [
+          {
+            "where": "Spends above ₹1.50 lakh a month, up to credit limit plus ₹1.50 lakh a month",
+            "points": 35,
+            "per_rupees": 200,
+            "cap": "up to spends equal to credit limit + ₹1.5 lakh per calendar month; 12 per ₹200 after that",
+            "text": "35 EDGE Reward Points per ₹200 on spends above ₹1.5 lakh in a calendar month"
+          },
+          {
+            "where": "Travel EDGE bookings (5X)",
+            "points": 60,
+            "per_rupees": 200,
+            "cap": "cap not stated on the page: the 2027 notice says 5X continues on Travel EDGE bookings of up to ₹1 lakh a month; an older FAQ says ₹2 lakh a month",
+            "text": "5X EDGE Reward Points (60 points per ₹200) on Travel EDGE bookings"
+          }
+        ],
+        "excluded": [
+          "utility and telecom",
+          "rent (earn capped at ₹50,000 a month)",
+          "wallet loads",
+          "government spends",
+          "insurance",
+          "gold and jewellery",
+          "fuel",
+          "cash advances",
+          "repayments"
+        ],
+        "earn_caps": "35 points per ₹200 applies only up to credit limit + ₹1.5 lakh a month; 12 per ₹200 beyond that",
+        "redemption": [
+          {
+            "use": "Axis EDGE portal (catalogue)",
+            "rupees_per_point": 0.2,
+            "text": "If any Magnus or Magnus Credit Card for Burgundy cardholder redeems EDGE reward points at EDGE portal, then 1 EDGE Reward point = Rs. 0.20"
+          },
+          {
+            "use": "airline and hotel transfer partners",
+            "rupees_per_point": null,
+            "text": "Customers holding new Magnus Credit Card for Burgundy will earn up to 4 partner miles for every 5 EDGE Reward points across 20 travel partners; the bank states no rupee value for transfers"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Magnus Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+            "quote": "Earn 12 EDGE Reward points per ₹200 on spends up to ₹1.50 Lakhs and 35 EDGE Reward points per ₹200 on incremental spends above ₹1.50 lakhs in a calendar month.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Magnus for Burgundy FAQ (reward structure is same as Magnus; redemption value)",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/magnus-credit-card-for-burgundy-faq.pdf",
+            "quote": "The reward structure on new Magnus Credit Card for Burgundy is same as existing Magnus.",
+            "date": null
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": 300000,
+          "self_employed_itr_annual": null,
+          "text": "No separate income test; relationship test at individual customer ID: average monthly balance of ₹10 lakh in savings (or savings plus current), OR Total Relationship Value of ₹30 lakh, OR TRV of ₹1 crore including demat, OR net salary credit above ₹3 lakh a month in an Axis salary account, OR (NRIs) foreign inward remittance of at least ₹40 lakh in 12 months."
+        },
+        "age": null,
+        "other": "Needs an Axis Burgundy account with the relationship above; if it is not maintained the bank may replace the card with a regular Magnus (₹12,500 fee). The FAQ is from the 2024 change; the Magnus page's eligibility link points to the same Burgundy criteria. From 1 Jul 2027 the fee waiver needs TRV of ₹75 lakh.",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Magnus for Burgundy FAQ",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/magnus-credit-card-for-burgundy-faq.pdf",
+            "quote": "All Burgundy Account holders meeting the requisite ‘Burgundy Relationship Eligibility Criteria’, as depicted in the latest One Glance Statement of the Burgundy account, will be eligible for the new Magnus Credit Card for Burgundy.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "unlimited at select Indian lounges (needs ₹50,000 eligible spend in the previous 3 calendar months); 4 guest visits a calendar year",
+        "lounge_international": "unlimited Priority Pass visits; 4 guest visits per card anniversary year",
+        "forex_markup_percent": 2.0,
+        "other": [
+          "Welcome benefit: one voucher worth ₹5,000 for new cards (Luxe, Postcard Hotels or Yatra); not for upgrades from Magnus",
+          "4 complimentary airport meet and assist services a calendar year (revised from 8 in April 2024)",
+          "1% fuel surcharge waiver on fuel transactions of ₹400 to ₹4,000, capped at ₹400 a month"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Magnus Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+            "quote": "Avail unlimited complimentary international lounge visits and 4 additional guest visits per card anniversary year with the priority pass card",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Most Important Terms and Conditions",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/mitc-credit-cards.pdf",
+            "quote": "2% of the transaction value for MAGNUS Credit Card and MAGNUS FOR BURGUNDY Credit Card",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "No separate card page: described on the Axis Magnus page and in a separate FAQ and notice PDF. Announced by Axis (notice PDF 'Important updates to your MAGNUS for BURGUNDY Credit Card'): from 1 Jan 2027 accelerated earn becomes 24 EDGE Reward Points per ₹200 above ₹1.5 lakh a month, capped at 40,000 accelerated points a month (or credit limit plus ₹1.5 lakh, whichever is lower), Travel EDGE 5X limited to ₹1 lakh a month, and transfer ratios 5 points = 2 partner miles (Group A, 1.5 lakh points a year) and 5 = 3 (Group B, 6 lakh a year); from 1 Apr 2027 points cannot be pooled with other Axis cards; from 1 Jul 2027 the annual fee becomes ₹40,000 plus taxes, waived at TRV of ₹75 lakh for 9 of 12 months, including customers now paying ₹0. Values above are today's. Some Burgundy customers hold the card lifetime free (offer closed Jan 2024), so their annual fee is Nil today. Fee amounts come from Axis's MITC table, which shows the card with a # for Burgundy relationship."
+    },
+    {
+      "slug": "axis-reserve",
+      "fees": {
+        "joining": {
+          "amount": 50000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 50000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 3500000,
+          "period": "previous card anniversary year",
+          "text": "Customers on-boarded from 1 Sep 2023: annual fee of INR 50,000 waived on spends of INR 35,00,000 in the preceding card anniversary year; earlier customers have a lower threshold of INR 25,00,000 (per the same notice)"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Reserve Credit Card terms revision (1 Sep 2023)",
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/rstc.pdf",
+            "quote": "Customers on-boarded from 1st September 2023, will receive fee waiver of INR 50,000 on spends of INR 35,00,000 in the preceding card anniversary year*",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Most Important Terms and Conditions",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/mitc-credit-cards.pdf",
+            "quote": "50,000 (Waived on eligible RESERVE Credit spends* of INR Card 50,000 35,00,000 in Nil the preceding card anniversary year)",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "EDGE Reward Points",
+        "base": {
+          "points": 15,
+          "per_rupees": 200,
+          "text": "15 EDGE REWARD Points per INR 200 on domestic spends (the revision notice's illustrations show 15 per INR 200 on domestic transactions)"
+        },
+        "accelerated": [
+          {
+            "where": "International spends",
+            "points": 30,
+            "per_rupees": 200,
+            "cap": "up to your credit limit per calendar month; 15 per INR 200 after that",
+            "text": "2X EDGE REWARD Points on international spends i.e. 30 EDGE REWARD Points per INR 200"
+          }
+        ],
+        "excluded": [
+          "utility and telecom",
+          "rent (earn capped at ₹1,00,000 a month)",
+          "wallet loads",
+          "government spends",
+          "insurance",
+          "gold and jewellery",
+          "fuel",
+          "cash advances",
+          "repayments"
+        ],
+        "earn_caps": "international 2X earn limited to credit limit a month",
+        "redemption": [
+          {
+            "use": "airline and hotel transfer partners",
+            "rupees_per_point": null,
+            "text": "Transfer ratio 5 EDGE Reward Points = 2 partner points/miles (Sept 2023 notice); bank states no rupee value"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Reserve Credit Card terms revision (20 June 2025)",
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/tncs-reserve-13th-may.pdf",
+            "quote": "You will earn 2X EDGE REWARD Points on international spends i.e. 30 EDGE REWARD Points per INR 200, on international spends^ upto your credit limit per calendar month.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": true,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "Axis's Reserve page states no eligibility criteria; invite-only is reported by CardInsider only.",
+        "confidence": "reported",
+        "sources": [
+          {
+            "name": "CardInsider: Axis Bank Reserve Credit Card",
+            "url": "https://cardinsider.com/axis-bank/axis-bank-reserve-credit-card/",
+            "quote": "Invite Only Compare Joining Fee ₹50,000 + GST Renewal Fee ₹50,000 + GST",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "unlimited for primary and add-on cardholders; 12 guest visits a year",
+        "lounge_international": "unlimited Priority Pass visits for primary cardholders; 12 guest visits in a calendar year",
+        "forex_markup_percent": 1.5,
+        "other": [
+          "Complimentary Priority Pass membership with unlimited visits",
+          "Memberships: Club ITC Culinaire, Accorplus, Club Marriott Asia Pacific, Swiggy One",
+          "Complimentary golf rounds and EazyDiner Prime membership (numbers not read)"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Reserve Credit Card terms revision (1 Sep 2023)",
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/rstc.pdf",
+            "quote": "you are eligible for unlimited complimentary domestic lounge visits in a year for both Primary and Add-on card holders using your Reserve Credit Card. Along with it 12 visits in a year are also complimentary for accompanying guests.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Most Important Terms and Conditions",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/mitc-credit-cards.pdf",
+            "quote": "1.5% of the transaction value for Transaction Fee1 RESERVE Credit Card; Nil for BURGUNDY PRIVATE Credit Card; 3.50% of the transaction value for all other cards",
+            "date": null
+          },
+          {
+            "name": "Axis Bank: Reserve terms revision (Priority Pass)",
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/rstc.pdf",
+            "quote": "Reserve Credit Card holders will be eligible for unlimited complimentary international lounge visits for Primary card holders and 12 guest visits in a calendar year",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "Axis's Reserve page says its terms were updated w.e.f. 28 August 2026, but the notice is hosted on campaign.axis.bank.in, which this lane could not reach, so changes in that notice (if any) are not reflected. The 50,000 EDGE Reward Points annual benefit was discontinued 20 April 2024. The Axis Reserve page itself does not list the earn rate; the 15 per INR 200 base is read from the 20 June 2025 revision notice illustrations and CardInsider (about 1.5% effective). Shares its EDGE Reward Points currency; the bank states no rupee value for Reserve points (the 0.20 rupee value is stated only for Magnus and Magnus for Burgundy)."
+    },
+    {
+      "slug": "axis-burgundy-private",
+      "fees": {
+        "joining": {
+          "amount": 0,
+          "plus_gst": null
+        },
+        "annual": {
+          "amount": 100000,
+          "plus_gst": null
+        },
+        "waiver": {
+          "spend": null,
+          "period": null,
+          "text": "Complimentary for Burgundy Private clients; the ₹1 lakh fee applies only if Total Relationship Value of ₹5 crore is not maintained in the month before the anniversary month"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Burgundy Private The One Card page",
+            "url": "https://www.axis.bank.in/burgundy-private/the-one-card",
+            "quote": "Burgundy Private - The One Card is complimentary for Burgundy Private clients. A fee of ₹1 Lac will be applicable on your Burgundy Private - The One Card if the required TRV (Total Relationship Value)^ of ₹5cr. is not maintained in the month preceding your anniversary month.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "EDGE Reward Points",
+        "base": {
+          "points": 15,
+          "per_rupees": 200,
+          "text": "15 EDGE REWARD points for every INR 200 spent on your card"
+        },
+        "accelerated": [],
+        "excluded": [
+          "government institutions",
+          "gold and jewellery",
+          "fuel",
+          "utilities and telecom",
+          "rent",
+          "wallet loads"
+        ],
+        "earn_caps": null,
+        "redemption": [],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Burgundy Private The One Card page",
+            "url": "https://www.axis.bank.in/burgundy-private/the-one-card",
+            "quote": "15 EDGE REWARD points for every INR 200 spent on your card",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Burgundy Private credit card terms and conditions (PDF)",
+            "url": "https://www.axis.bank.in/docs/default-source/250microsite/terms-and-conditions-for-burgundy-private-credit-card-v1.pdf",
+            "quote": "Utility & Telecom, Rent, Jewelry, fuel Wallet, etc.",
+            "date": null
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": null,
+        "income": {
+          "salaried_net_monthly": 1000000,
+          "self_employed_itr_annual": null,
+          "text": "Relationship test for Burgundy Private: Total Relationship Value of ₹5 crore (excluding demat), or net monthly salary credit of Rs. 10 lakhs or more (average of last 3 months, individual)"
+        },
+        "age": null,
+        "other": "The One Card can be availed only by a Burgundy Private client upon meeting the Total Relationship Value requirement of Rs. 5 crore (excluding Demat).",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Burgundy Private eligibility criteria",
+            "url": "https://www.axis.bank.in/burgundy-private/eligibility-criteria",
+            "quote": "Savings Account: Maintenance of a minimum Total Relationship Value (TRV) of ₹ 5 crore* by 12 months of account/relationship initiation. Salary Account: Net monthly Salary Credit** of Rs. 10 lakhs or more",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "unlimited for primary and add-on cardholders; 12 guest visits",
+        "lounge_international": "unlimited for primary and add-on cardholders; 12 guest visits",
+        "forex_markup_percent": 0.0,
+        "other": [
+          "50 domestic and 4 international complimentary golf rounds or lessons a year",
+          "Up to 8 complimentary airport meet and assist services a year",
+          "Memberships: Club Marriott, Accor+ Explorer, Taj Epicure, EazyDiner",
+          "1% fuel surcharge waiver on ₹400 to ₹4,000 transactions, capped at ₹400 a month"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Burgundy Private The One Card page",
+            "url": "https://www.axis.bank.in/burgundy-private/the-one-card",
+            "quote": "Unlimited domestic and International lounge access for primary and add-on card holders with 12 guest visits.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Burgundy Private The One Card page",
+            "url": "https://www.axis.bank.in/burgundy-private/the-one-card",
+            "quote": "Enjoy zero forex markup on international transactions",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "Burgundy Private clients only (private banking relationship). The card page says the card is complimentary for Burgundy Private clients and a ₹1 lakh fee applies if TRV of ₹5 crore is not kept; Axis's MITC table shows ₹50,000 for the card (Nil for Burgundy Private account holders). The page is used since it is the card's own page; the two disagree on the fee a non-qualifying holder pays. Page says the terms were to be updated w.e.f. 28 August 2026; that notice is on a blocked host and was not read. Annual benefit conditions for tolls etc. not checked."
+    },
+    {
+      "slug": "axis-olympus",
+      "fees": {
+        "joining": {
+          "amount": 20000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 20000,
+          "plus_gst": true
+        },
+        "waiver": null,
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Olympus Credit Card terms and conditions (PDF)",
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-olympus-credit-card.pdf",
+            "quote": "There is a joining fee of INR 20,000+GST along with an annual fee of INR 20, 000+ GST to be levied on the card.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "EDGE Miles",
+        "base": {
+          "points": 1,
+          "per_rupees": 100,
+          "text": "1 EDGE Mile on every Rs. 100 spent on domestic transactions"
+        },
+        "accelerated": [
+          {
+            "where": "International transactions",
+            "points": 2,
+            "per_rupees": 100,
+            "cap": null,
+            "text": "2 EDGE Miles on every Rs. 100 spent on international transactions"
+          }
+        ],
+        "excluded": [
+          "bridge fees, road fees and tolls",
+          "utilities",
+          "insurance",
+          "educational institutions",
+          "government institutions",
+          "wallet loads",
+          "gift cards",
+          "rent",
+          "fuel"
+        ],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "1 EDGE Mile, as stated by the bank",
+            "rupees_per_point": 1.0,
+            "text": "2500 EDGE Miles worth Rs.2500"
+          },
+          {
+            "use": "airline and hotel transfer partners",
+            "rupees_per_point": null,
+            "text": "Dynamic conversion ratios with the Miles Transfer program (minimum 500 EDGE Miles); no rupee value stated"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Olympus Credit Card terms and conditions (PDF)",
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-olympus-credit-card.pdf",
+            "quote": "The customer shall earn 1 EDGE Mile on every Rs. 100 spent on domestic transactions. • The customer shall earn 2 EDGE Miles on every Rs. 100 spent on international transactions.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": true,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": null,
+        "other": "No income or age criteria found on any Axis page; invite-only is reported by CardInsider only.",
+        "confidence": "reported",
+        "sources": [
+          {
+            "name": "CardInsider: Axis Bank Olympus Credit Card",
+            "url": "https://cardinsider.com/axis-bank/axis-bank-olympus-credit-card/",
+            "quote": "Invite Only Compare Joining Fee ₹20,000 + GST Renewal Fee ₹20,000 + GST",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "unlimited for primary and add-on cardholders; 10 guest visits a calendar year",
+        "lounge_international": "unlimited Priority Pass visits per card anniversary year (1500+ lounges); 10 guest visits per anniversary year",
+        "forex_markup_percent": 1.8,
+        "other": [
+          "Welcome and annual benefit: Taj/ITC hotel vouchers worth Rs.10,000",
+          "Welcome and annual benefit: 2500 EDGE Miles worth Rs.2500",
+          "Complimentary golf rounds and lessons; BookMyShow offer"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Olympus Credit Card terms and conditions (PDF)",
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-olympus-credit-card.pdf",
+            "quote": "All Olympus cardholders, primary and add-on, are eligible for unlimited domestic lounges at select airports in India. The cardholders are eligible for 10 complimentary guest visits per calendar year.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Most Important Terms and Conditions",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/mitc-credit-cards.pdf",
+            "quote": "1.8% of the transaction value for OLYMPUS Credit Card;",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "No Axis card web page was found; the T&C PDF is the source and says it was updated w.e.f. 28 August 2026 (that notice is on a blocked host and was not read). From 28 Aug 2026 the Priority Pass card is not valid for domestic lounges (domestic access is by swiping the card). Axis's PDF names no milestone benefits; CardInsider says none exist. No waiver of the annual fee is stated."
+    },
+    {
+      "slug": "axis-horizon",
+      "fees": {
+        "joining": {
+          "amount": 3000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 3000,
+          "plus_gst": true
+        },
+        "waiver": null,
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Horizon Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+            "quote": "Joining fee 3000 (Nil* for customers with a Burgundy Savings Account opened on or after 1st July 2026) Annual Fee 3000 (Nil* for customers with a Burgundy Savings Account opened on or after 1st July 2026)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Most Important Terms and Conditions",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/mitc-credit-cards.pdf",
+            "quote": "GST, as notified by the Government of India, is applicable on all fees",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "EDGE Miles",
+        "base": {
+          "points": 2,
+          "per_rupees": 100,
+          "text": "2 EDGE Miles per ₹100 on all other spends"
+        },
+        "accelerated": [
+          {
+            "where": "Axis Travel EDGE portal and direct airline websites",
+            "points": 5,
+            "per_rupees": 100,
+            "cap": null,
+            "text": "5 EDGE Miles on every ₹100 spent on Axis Bank Travel EDGE portal and direct airline websites"
+          }
+        ],
+        "excluded": [
+          "transportation and tolls",
+          "utilities",
+          "insurance",
+          "educational institutions",
+          "government institutions",
+          "wallet loads",
+          "rent",
+          "fuel",
+          "gift cards"
+        ],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "1 EDGE Mile, as stated by the bank",
+            "rupees_per_point": 1.0,
+            "text": "1 EDGE Mile = ₹1"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Horizon Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+            "quote": "Accelerated Rewards 5 EDGE Miles on every ₹100 spent on Axis Bank Travel EDGE portal and direct airline websites.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Horizon terms revision (20 June 2025)",
+            "url": "https://www.axis.bank.in/docs/default-source/default-document-library/revision-terms-and-conditions-horizon-credit-card.pdf",
+            "quote": "Excluded spend categories for reward earns / spend based fee waiver: Transactions made on Transportation & Tolls, Utilities, Insurance, Educational Institutions, Govt. Institutions, Wallet, Rent, Fuel",
+            "date": null
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": {
+          "min": 18,
+          "max": 70
+        },
+        "other": "Indian resident (the page's wording is garbled: 'should either be a Resident of India'). No income criterion stated. Axis says the criteria are only indicative.",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Horizon Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+            "quote": "Primary Cardholder should be 18-70 years of age",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "8 a calendar quarter on Visa, 6 a quarter on Mastercard",
+        "lounge_international": "2 a calendar quarter",
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Welcome: 5000 EDGE Miles on first transaction of ₹1,000 or more within 30 days (not for lifetime-free cards)",
+          "Renewal: 1500 EDGE Miles worth ₹1,500 on completing the anniversary year",
+          "1% fuel surcharge waiver on ₹400 to ₹5,000, capped at ₹400 a statement month",
+          "Lost card liability cover of ₹10 lakh"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Horizon Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+            "quote": "Lounge Access 2 International airport lounge access per calendar quarter 8 Complimentary domestic airport lounge visits per calendar quarter (VISA) and 6 complimentary visits per calendar quarter (Mastercard)",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "Fee is Nil for customers with a Burgundy Savings Account opened on or after 1 July 2026 (one lifetime-free Axis card per Burgundy customer). Axis's lounge programme PDF waives the ₹50,000 spend condition for Horizon. The page's T&C notice (w.e.f. 1 September 2026) only changes welcome-miles crediting to within 60 days; the DCC markup rose from 1.5% to 3.5% on 21 Aug 2026. 'No earn' categories are also listed in the page's value chart. The page lists the lost card cover and the foreign currency fee but no spend-based waiver."
+    },
+    {
+      "slug": "axis-select",
+      "fees": {
+        "joining": {
+          "amount": 3000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 3000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 800000,
+          "period": "card anniversary year",
+          "text": "Complete annual fee waiver on spending of ₹8 lakhs in a card anniversary year"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Select Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+            "quote": "Standard Joining Fee ₹3000 (NIL for Burgundy) Standard Annual Fee (2nd year onwards) ₹3000 (NIL for Burgundy)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Select Credit Card page (milestone benefits)",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+            "quote": "Complete annual fee waiver on spending of ₹8 lakhs in a card anniversary year.",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "EDGE Reward Points",
+        "base": {
+          "points": 10,
+          "per_rupees": 200,
+          "text": "10 Axis EDGE points on every ₹200 spent"
+        },
+        "accelerated": [
+          {
+            "where": "Retail shopping (department, grocery, clothing and accessory stores)",
+            "points": 20,
+            "per_rupees": 200,
+            "cap": "2X up to cumulative transactions of ₹20,000 per month; 10 per ₹200 above that",
+            "text": "Earn 2X EDGE REWARD Points upto cumulative transactions of ₹20,000 per month"
+          }
+        ],
+        "excluded": [
+          "insurance",
+          "rent",
+          "fuel",
+          "educational services",
+          "utilities and telecom",
+          "wallet loads",
+          "gold and jewellery",
+          "government services",
+          "gift cards",
+          "bridge fees, road fees and tolls"
+        ],
+        "earn_caps": "2X on retail shopping only up to ₹20,000 of spends a month",
+        "redemption": [
+          {
+            "use": "EDGE catalogue (welcome points)",
+            "rupees_per_point": 0.2,
+            "text": "10,000 EDGE REWARD Points worth ₹2000"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Select Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+            "quote": "Earn 10 Axis EDGE points on every ₹200 spent*. Earn 2X per ₹200 on ‘Retail Shopping*’ spends.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "salaried_net_annual": 600000,
+          "self_employed_net_annual": 600000,
+          "text": "Your net income should be a minimum of ₹6 lakhs per annum."
+        },
+        "age": {
+          "min": 18,
+          "max": 70
+        },
+        "other": "Axis says the criteria are only indicative. Fee is Nil for Burgundy customers.",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Select Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+            "quote": "Eligibility for Axis Bank Select Credit Card You should be between 18 and 70 years of age to apply as the primary cardholder. Your net income should be a minimum of ₹6 lakhs per annum.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "2 a quarter on spending ₹50,000 in the last 3 months",
+        "lounge_international": "up to 12 a year through Priority Pass (the Priority Pass renews on ₹3 lakh annual spends)",
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Welcome: 10,000 EDGE REWARD Points worth ₹2000 on first transaction (not for lifetime-free or Burgundy)",
+          "6 complimentary golf rounds a year (6 more on ₹3 lakh spends)",
+          "Buy one get one on movie tickets via District app (subject to spends from 1 Nov 2026)",
+          "Purchase protection of up to ₹1 lakh"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Select Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+            "quote": "Get up to 12 complimentary international airport lounge access through Priority Pass membership.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Most Important Terms and Conditions",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/mitc-credit-cards.pdf",
+            "quote": "3.50% of the transaction value for all other cards",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 300000,
+          "period": "year",
+          "reward": "5000 EDGE REWARDS points, and Priority Pass membership renewal; 6 additional golf rounds and 6 additional lounge visits are unlocked at ₹3 lakh"
+        },
+        {
+          "spend": 800000,
+          "period": "year",
+          "reward": "Complete annual fee waiver"
+        }
+      ],
+      "notes": "Select page says its T&C will be updated w.e.f. 28 August 2026 (notice on a blocked host, not read). From 1 Oct 2026 the spend counted towards the extra lounge visits, golf rounds and Priority Pass renewal excludes insurance, utilities, gold, education, government, rent, fuel, wallets and gift cards. The Axis fee table for this card lists a Rs 99 reward redemption fee (earlier crawl); it was not confirmed to apply to miles transfers. Forex markup is taken from Axis's MITC table (the page's fee table was not read for this line)."
+    },
+    {
+      "slug": "axis-privilege",
+      "fees": {
+        "joining": {
+          "amount": 1500,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 1500,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 500000,
+          "period": "preceding card anniversary year",
+          "text": "Annual fee of ₹1500 will be reversed on achieving spending of ₹5 lakhs in the previous card anniversary year"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Most Important Terms and Conditions (credit cards)",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/mitc-credit-cards.pdf",
+            "quote": "1,500 (Waived on spends of PRIVILEGE INR 5 lakhs in Credit Card 1,500 the preceding Nil card anniversary year)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Privilege Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
+            "quote": "Annual fees of ₹1500 will be reversed on achieving spending* of ₹5 lakhs in the previous card anniversary year.",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "EDGE Reward Points",
+        "base": {
+          "points": 10,
+          "per_rupees": 200,
+          "text": "10 points on every ₹200 spent on the credit card domestically/internationally"
+        },
+        "accelerated": [],
+        "excluded": [
+          "insurance",
+          "rent",
+          "fuel",
+          "educational services",
+          "utilities and government MCCs",
+          "wallet loads",
+          "gold and jewellery",
+          "gift cards",
+          "bridge fees, road fees and tolls"
+        ],
+        "earn_caps": null,
+        "redemption": [
+          {
+            "use": "EDGE catalogue (milestone points)",
+            "rupees_per_point": 0.2,
+            "text": "10,000 EDGE REWARDS points worth ₹2000"
+          }
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Privilege Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
+            "quote": "10 points on every ₹200 spent on the credit card domestically/internationally.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": {
+          "min": 18,
+          "max": 70
+        },
+        "other": "No income criterion on the page; Axis says the criteria are only indicative.",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Privilege Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
+            "quote": "As a primary cardholder, you should be between 18 and 70 years of age. Add on cardholders should be over 18 years. You should be an Indian resident.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "2 a calendar quarter, needs ₹50,000 spends in the prior 3 months",
+        "lounge_international": null,
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Activation: 12500 EDGE REWARD points worth ₹2500 on levy of joining fee and first transaction within 30 days",
+          "Purchase protection plan of up to ₹1 lakh",
+          "1% fuel surcharge refund on ₹400 to ₹4,000, up to ₹400 a statement cycle",
+          "Buy one get one on movie tickets via District app (spend condition applies)"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Privilege Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
+            "quote": "2 Complimentary access per calendar quarter to select domestic lounges with Axis Bank Privilege credit card. 50K spends in prior 3 months to be eligible for access",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Most Important Terms and Conditions",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/mitc-credit-cards.pdf",
+            "quote": "3.50% of the transaction value for all other cards",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 250000,
+          "period": "year",
+          "reward": "an additional 10,000 EDGE REWARDS points worth ₹2000"
+        },
+        {
+          "spend": 500000,
+          "period": "year",
+          "reward": "annual fee of ₹1500 reversed"
+        }
+      ],
+      "notes": "The Axis Privilege page shows joining and annual fee 'NIL (Limited period offer on Visa Network)'; the MITC table shows ₹1,500 for both. The MITC standard fee is recorded. The page says T&C will be updated w.e.f. 28 August 2026 (notice not read). No international lounge benefit is stated on the page. The card's fee table lists a reward redemption fee without an amount (earlier crawl)."
+    },
+    {
+      "slug": "axis-rewards",
+      "fees": {
+        "joining": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 200000,
+          "period": "preceding card anniversary year",
+          "text": "Waived on spends of INR 2,00,000 in the preceding card anniversary year; applies to customers issued the card on or after 1 March 2023 (MITC)"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Most Important Terms and Conditions (credit cards)",
+            "url": "https://www.axis.bank.in/docs/default-source/magnus-card/mitc-credit-cards.pdf",
+            "quote": "1,000 (Waived on spends of INR 2,00,000 in the preceding card REWARDS 1000 anniversary Nil Credit Card year*)",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Rewards Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+            "quote": "Joining Fee ₹1,000 Standard annual Fee (2nd year Onwards) ₹1,000",
+            "date": null
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "EDGE Reward Points",
+        "base": {
+          "points": 2,
+          "per_rupees": 125,
+          "text": "Unlimited 2 EDGE REWARD Points earned on every ₹125 spend"
+        },
+        "accelerated": [
+          {
+            "where": "apparel and departmental stores",
+            "points": 20,
+            "per_rupees": 125,
+            "cap": "accelerated points for spends up to ₹7,000 per statement month on specific categories",
+            "text": "Earn 10X reward points on every ₹125 spent on apparel and departmental stores"
+          }
+        ],
+        "excluded": [
+          "fuel (no reward points are earned on fuel transactions)"
+        ],
+        "earn_caps": null,
+        "redemption": [],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Rewards Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+            "quote": "Reward points Unlimited 2 EDGE REWARD Points earned on every ₹125 spend. Earn 10X reward points on every ₹125 spent on apparel and departmental stores. Customers will receive accelerated points for spend upto ₹7,000 per statement month on specific categories.",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": {
+          "min": 18,
+          "max": 70
+        },
+        "other": "No income criterion on the page.",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Rewards Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+            "quote": "Primary cardholder should be between 18 to 70 years of age Applicant should be a Resident of India",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "2 a quarter, needs ₹50,000 eligible spend in the previous 3 calendar months",
+        "lounge_international": null,
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Welcome: 5,000 EDGE REWARD Points on net spends of ₹1,000 within 30 days (not for lifetime-free or migrated cards)",
+          "Memberships worth up to ₹1,000 every anniversary year",
+          "₹150 instant discount on Swiggy on minimum ₹500, twice a month",
+          "1% fuel surcharge waiver on ₹400 to ₹5,000, up to ₹400 a statement cycle"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: Rewards Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+            "quote": "Enjoy 2 complimentary lounge access per quarter at select domestic airports with your REWARDS Credit Card.",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: Rewards Credit Card page (fees table)",
+            "url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+            "quote": "Foreign currency transaction fee 3.50% of the Transaction Value",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "spend": 30000,
+          "period": "statement cycle",
+          "reward": "1,500 EDGE REWARD points on net spends of ₹30,000 per statement cycle"
+        },
+        {
+          "spend": 200000,
+          "period": "year",
+          "reward": "Annual fee waiver (cards issued on or after 1 March 2023)"
+        }
+      ],
+      "notes": "The bank's page states the base and 10X earn but not the rupee value of a point, so redemption is left empty. Reward redemption fee is shown as 'Waived' on the page. Page text names the 10X categories only as 'apparel and departmental stores'; the exact category list is in the T&C PDF, which was not read for it."
+    },
+    {
+      "slug": "axis-indianoil-premium",
+      "fees": {
+        "joining": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "annual": {
+          "amount": 1000,
+          "plus_gst": true
+        },
+        "waiver": {
+          "spend": 30000,
+          "period": "anniversary year",
+          "text": "Annual fee waived off on spends of ₹30,000 and above in an anniversary year"
+        },
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: IndianOil Axis Bank Premium Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
+            "quote": "Joining/Annual Fee ₹1000 + GST Annual fee waived off on spends of ₹30,000 and above",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "earn": {
+        "points_name": "EDGE Miles",
+        "base": {
+          "points": 1,
+          "per_rupees": 150,
+          "text": "Uncapped base earn of 1 EDGE MILE on every ₹150 spent"
+        },
+        "accelerated": [
+          {
+            "where": "IndianOil fuel outlets",
+            "points": 6,
+            "per_rupees": 150,
+            "cap": "up to ₹15,000 of spends a month",
+            "text": "Earn 6 EDGE MILES on every ₹150 spent at any IOCL fuel outlet in India"
+          },
+          {
+            "where": "grocery and supermarket spends",
+            "points": 2,
+            "per_rupees": 150,
+            "cap": "up to ₹5,000 of spends a month",
+            "text": "Earn 2 EDGE MILES on every ₹150 spent on Grocery & Supermarket spends"
+          }
+        ],
+        "excluded": [],
+        "earn_caps": null,
+        "redemption": [],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: IndianOil Axis Bank Premium Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
+            "quote": "Earn 6 EDGE MILES on every ₹150 spent at any IOCL fuel outlet in India Transact up to ₹15,000 per month to avail the offer Continue to earn 1 EDGE MILE on every ₹150 spent for spends above ₹15,000 per month",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "eligibility": {
+        "invite_only": false,
+        "income": {
+          "salaried_net_monthly": null,
+          "self_employed_itr_annual": null,
+          "text": null
+        },
+        "age": {
+          "min": 18,
+          "max": 70
+        },
+        "other": "Indian resident (page wording: 'should either be a Resident of India'). No income criterion stated.",
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: IndianOil Axis Bank Premium Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
+            "quote": "Eligibility for IndianOil Axis Bank Premium Credit Card Primary Cardholder should be 18-70 years of age",
+            "date": "2026-12-11"
+          }
+        ]
+      },
+      "perks": {
+        "lounge_domestic": "2 a quarter at select domestic airports",
+        "lounge_international": null,
+        "forex_markup_percent": 3.5,
+        "other": [
+          "Welcome: 500 EDGE MILES on first spend within 30 days of card issuance",
+          "1% unlimited fuel surcharge waiver at IOCL fuel outlets",
+          "30% off food delivery on Zomato, capped at ₹150 an order, twice a month"
+        ],
+        "confidence": "official",
+        "sources": [
+          {
+            "name": "Axis Bank: IndianOil Axis Bank Premium Credit Card page",
+            "url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
+            "quote": "Lounge Access Enjoy 2 complimentary lounge access per quarter at select domestic airports with your IndianOil Axis Bank Premium Credit Card",
+            "date": "2026-12-11"
+          },
+          {
+            "name": "Axis Bank: IndianOil Axis Bank Premium Credit Card page (fees table)",
+            "url": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
+            "quote": "Foreign currency transactions 3.50% of Transaction value",
+            "date": null
+          }
+        ]
+      },
+      "milestones": [],
+      "notes": "The page does not state the value of an EDGE Mile or list excluded categories (the T&C PDF was fetched but not read in full for exclusions). The MITC shows ₹1,000 with waiver at ₹30,000 of spends, which matches the page. The page says T&C were to be updated w.e.f. 20 June 2025."
+    },
+    {
+      "slug": "axis-other-eligible-cards",
+      "fees": null,
+      "earn": null,
+      "eligibility": null,
+      "perks": null,
+      "milestones": null,
+      "notes": "Not a card: this slug is the bucket for the 'All Eligible Debit/Other Credit Cards' column of Axis's miles-transfer list (My Zone, Neo, Aura, Buzz and many others). It has no fees, earn, eligibility or perks of its own, so every block is null by design."
+    }
+  ]
 }
