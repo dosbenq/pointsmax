@@ -307,5 +307,80 @@ class CardFacts(unittest.TestCase):
         self.assertEqual(cf._slice(long), long[40:72])
 
 
+pp = b._programme_profiles_module()
+AIRLINE = {"slug": "singapore-krisflyer", "kind": "airline", "alliance": "Star Alliance"}
+
+
+def _evidence(**over):
+    d = {"slug": "singapore-krisflyer", "checked_on": "2026-12-11",
+         "operator": {"name": "X", "alliance": "Star Alliance", "summary": "s", "source_url": "https://x"},
+         "awards": {"confidence": "official", "source_name": "chart",
+                    "chart": [{"from": "India (Zone 6)", "to": "Zone 1 (Singapore)", "cabin": "economy",
+                               "miles_one_way": 19000, "level": "saver", "on": "own flights"}]}}
+    d.update(over)
+    return d
+
+
+class ProgrammeProfiles(unittest.TestCase):
+    def test_chart_rows_need_a_cabin_and_whole_miles(self):
+        errors = []
+        d = _evidence()
+        d["awards"]["chart"].append({"from": "India (Zone 6)", "to": "Zone 1 (Singapore)", "miles_one_way": 1.5})
+        pp.validate_evidence("singapore-krisflyer", d, AIRLINE, errors)
+        self.assertTrue(any("no cabin" in e for e in errors))
+        self.assertTrue(any("not a whole number" in e for e in errors))
+
+    def test_a_block_that_says_something_needs_a_source(self):
+        errors = []
+        d = _evidence(rules={"miles_expire": "Three years.", "source_name": "not read"})
+        pp.validate_evidence("singapore-krisflyer", d, AIRLINE, errors)
+        self.assertTrue(any("rules says something but names no source" in e for e in errors))
+
+    def test_only_official_charts_become_figures(self):
+        errors = []
+        d = _evidence()
+        d["awards"]["confidence"] = "reported"
+        self.assertEqual(pp.build_tables("air-india-maharaja-club", d, errors), [])
+        self.assertEqual(errors, [])
+
+    def test_every_official_row_lands_in_one_table_with_explicit_places(self):
+        errors = []
+        evidence = pp.load_evidence(errors)
+        tables = pp.build_tables("singapore-krisflyer", evidence["singapore-krisflyer"], errors)
+        self.assertEqual(errors, [])
+        saver = next(t for t in tables if t["id"] == "saver")
+        sin = next(r for r in saver["rows"] if r["to"] == "Singapore")
+        self.assertEqual(sin["prices"], {"economy": 19000, "premium": 36000, "business": 45000, "first": 61500})
+        self.assertEqual(sin["places"], ["singapore"])
+
+    def test_miles_and_more_is_published_round_trip(self):
+        errors = []
+        evidence = pp.load_evidence(errors)
+        [t] = pp.build_tables("miles-and-more", evidence["miles-and-more"], errors)
+        self.assertEqual(t["trip"], "round-trip")
+        europe = next(r for r in t["rows"] if "Europe" in r["to"])
+        self.assertEqual(europe["prices"]["economy"], 50000)
+
+    def test_a_destination_without_a_mapping_fails(self):
+        errors = []
+        d = _evidence()
+        d["awards"]["chart"][0]["to"] = "Zone 99 (Atlantis)"
+        pp.build_tables("singapore-krisflyer", d, errors)
+        self.assertTrue(any("no TO entry" in e for e in errors))
+
+    def test_reader_text_rejects_research_words(self):
+        for s in ("Wikipedia lists these cities", "via search", "the first pass said", "reported 12 months"):
+            self.assertTrue(pp.READER_BANNED.search(s), s)
+        self.assertIsNone(pp.READER_BANNED.search("Miles last three years."))
+
+    def test_air_india_shows_no_invented_chart(self):
+        errors = []
+        evidence = pp.load_evidence(errors)
+        rec = pp.display_record("air-india-maharaja-club", evidence["air-india-maharaja-club"],
+                                {"slug": "air-india-maharaja-club", "kind": "airline", "alliance": "Star Alliance"}, errors)
+        self.assertEqual(rec["awards"]["tables"], [])
+        self.assertEqual(rec["awards"]["chart"], "unread")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

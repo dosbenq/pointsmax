@@ -41,3 +41,7 @@ export {
   ALLIANCE_KEYS, NO_MARK, bestAirline, cardReach, cardYear, contest, loungeLevel, loungeValue, markBest, reachValue, soleWinner,
   type AllianceKey, type CardReach, type CardYear, type Contest, type LoungeLevel, type Mark,
 } from './head-to-head'
+export {
+  CABINS, CABIN_LABEL, ProfilesError, asOfText, cabinsIn, cheapestTo, coveredCabins, covers, entryPrice, parseProfiles, placeById, placesWithPrices, pricesTo, profileFor, walletIn, walletMiles,
+  type AwardRow, type AwardTable, type Cabin, type ChartState, type HotelNights, type Place, type PlacePrice, type ProfilesFile, type ProgrammeProfile, type Trip,
+} from './awards'

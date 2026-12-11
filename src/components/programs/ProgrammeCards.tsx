@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { setTarget, useTarget } from './target-store'
 import { perPoint, pointsNeeded, termsAt, transfer } from '@/lib/guide/calc'
 import { formatNumber, ratioText, unitWord } from '@/lib/guide/calc/format'
 import { data } from '@/lib/guide/client-data'
@@ -13,11 +14,15 @@ import { CardPic } from '@/components/ui/CardPic'
 import { LiveRegion } from '@/components/ui/live-region'
 import { StatusMark } from '@/components/ui/StatusMark'
 
+/** Rows shown before "Show all": the reader's own cards always show as well. */
+const FIRST_ROWS = 5
+
 /**
  * "Cards that transfer here": one row per card, with an "I need [ ] miles"
  * field that fills "Points needed" (pointsNeeded(), within every limit) and
  * sorts by it. Cards in the reader's wallet come first and say what their
- * balance gets (transfer()).
+ * balance gets (transfer()). The best few show; the rest are behind one control.
+ * A price tapped in the table above fills the field (target-store.ts).
  */
 export function ProgrammeCards({ programme }: { programme: string }) {
   const p = data.programme(programme)!
@@ -25,7 +30,8 @@ export function ProgrammeCards({ programme }: { programme: string }) {
   const { state, hydrated } = useWallet()
   // The reader's date: a change whose date has passed is in force.
   const today = useToday()
-  const [target, setTarget] = useState<number | null>(null)
+  const target = useTarget()
+  const [all, setAll] = useState(false)
   const mine = new Map(hydrated ? state.cards.map((c) => [c.card, c.balance] as const) : [])
 
   const rows = data.routesForProgramme(programme).flatMap((route) =>
@@ -46,6 +52,8 @@ export function ProgrammeCards({ programme }: { programme: string }) {
     || (a.route.tier === 'confirmed' ? 0 : 1) - (b.route.tier === 'confirmed' ? 0 : 1)
     || a.card.name.localeCompare(b.card.name))
   const best = rows.find((r) => r.need?.reachable)
+  const shown = all ? rows : rows.filter((r, i) => i < FIRST_ROWS || r.held)
+  const hidden = rows.length - shown.length
   const live = target && best?.need ? `${best.card.shortName} needs the fewest: ${formatNumber(best.need.pointsNeeded)} ${best.card.pointsName}.` : ''
 
   return (
@@ -69,7 +77,7 @@ export function ProgrammeCards({ programme }: { programme: string }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ route, card, t, need, held, balance, gets }) => (
+          {shown.map(({ route, card, t, need, held, balance, gets }) => (
             <tr key={card.slug} {...(held ? { 'data-mine': '' } : {})}>
               <td data-head="">
                 <Link href={`/cards/${card.slug}`} className="pp-card pm-grow">
@@ -86,7 +94,7 @@ export function ProgrammeCards({ programme }: { programme: string }) {
               </td>
               {t.status === 'ok' ? (
                 <>
-                  <td data-label="Rate"><span><span className="pm-ratio">{ratioText(t.ratio!)}</span>{route.tier === 'reported' ? <> <StatusMark tier="reported" /></> : null}</span></td>
+                  <td data-label="Rate"><span className="pm-ratio">{ratioText(t.ratio!)}</span></td>
                   <td data-label="Limit">{limitTerms(data, route, card.slug, today)}</td>
                   <td data-label="Arrives">{arrivalText(route.time)}</td>
                   <td data-label="Points needed" className="pm-table__num pm-table__big">
@@ -104,6 +112,13 @@ export function ProgrammeCards({ programme }: { programme: string }) {
           ))}
         </tbody>
       </table>
+      {hidden > 0 || all ? (
+        <p className="pp-more">
+          <button type="button" className="pm-btn pm-btn--sm pm-btn--quiet" aria-expanded={all} onClick={() => setAll(!all)}>
+            {all ? 'Show the best few' : `Show ${formatNumber(hidden)} more ${hidden === 1 ? 'card' : 'cards'}`}
+          </button>
+        </p>
+      ) : null}
     </>
   )
 }

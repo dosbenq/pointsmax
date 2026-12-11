@@ -98,6 +98,32 @@ export function evidenceTokens(dataDir = path.join(process.cwd(), 'src', 'data',
   } catch {
     // No news file (a fixture data dir): nothing to add.
   }
+  // Programme profiles (research/evidence/programmes): the same sampling as
+  // research/programme_profiles.py evidence_tokens(), so the build fails first.
+  const progDir = path.join(dataDir, '..', '..', '..', 'research', 'evidence', 'programmes')
+  let progFiles = []
+  try {
+    progFiles = readdirSync(progDir).filter((f) => f.endsWith('.json'))
+  } catch {
+    progFiles = []
+  }
+  for (const f of progFiles) {
+    const d = JSON.parse(readFileSync(path.join(progDir, f), 'utf8'))
+    add(slice(d.notes, 30))
+    for (const key of ['operator', 'from_india', 'in_india', 'network', 'awards', 'rules']) {
+      const b = d[key]
+      if (!b || typeof b !== 'object') continue
+      add(b.source_url)
+      add(b.chart_source_url)
+      add(slice(b.source_quote))
+      add(slice(b.chart_source_quote))
+      if ((b.confidence === 'reported' || b.confidence === 'unverified') && typeof b.source_name === 'string' && b.source_name.length >= 4 && b.source_name.trim().toLowerCase() !== 'not read') tokens.add(b.source_name)
+    }
+    for (const r of [...(d.awards?.chart ?? []), ...(d.awards?.starting_prices_cabin_not_stated ?? [])]) {
+      add(r.source_url)
+      add(slice(r.source_quote))
+    }
+  }
   return [...tokens].sort((a, b) => b.length - a.length)
 }
 

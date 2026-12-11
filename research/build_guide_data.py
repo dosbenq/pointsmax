@@ -1841,6 +1841,27 @@ def add_card_facts(bank_outputs, client, errors):
     return write
 
 
+# ---------------------------------------------------------------------------
+# Programme profiles (the airline or hotel group, routes, award prices): research/programme_profiles.py
+# ---------------------------------------------------------------------------
+
+
+def _programme_profiles_module():
+    """research/programme_profiles.py, loaded by path like card_facts.py."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("programme_profiles", os.path.join(HERE, "programme_profiles.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def add_programme_profiles(client, errors):
+    """Validates the programme evidence; returns a writer for programme-profiles.json."""
+    module = _programme_profiles_module()
+    content = module.add_programme_profiles(client, CLIENT_BANNED, errors)
+    return lambda: module.write_programme_profiles(OUT_DIR, content)
+
+
 def main():
     research, all_quotes, bank_outputs, programs_out, dropped, errors = build()
     apply_conflicts(bank_outputs, all_quotes, errors)
@@ -1850,6 +1871,7 @@ def main():
     add_min_terms(bank_outputs, errors)
     client = build_client(bank_outputs, programs_out, errors)
     write_card_facts = add_card_facts(bank_outputs, client, errors)
+    write_profiles = add_programme_profiles(client, errors)
     errors = validate(research, all_quotes, bank_outputs, programs_out, dropped, errors)
     report(bank_outputs, programs_out, dropped)
     if errors:
@@ -1861,6 +1883,7 @@ def main():
     write_outputs(bank_outputs, programs_out)
     write_client(client)
     write_card_facts()
+    write_profiles()
     print("\nValidation passed.")
 
 
