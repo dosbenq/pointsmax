@@ -77,7 +77,7 @@ async function audit(browser, path, vp, opts) {
     await page.locator('.wo-card').first().click()
     await page.waitForTimeout(400)
   }
-  if (opts.open) {
+  if (opts.open === true) {
     await page.locator('.nw-ba__toggle').first().click()
     await page.waitForTimeout(300)
   }
@@ -87,7 +87,7 @@ async function audit(browser, path, vp, opts) {
     await page.waitForTimeout(300)
   }
   // --- map (travel map lane): open a place so the card is audited too ---
-  if (opts.open) {
+  if (typeof opts.open === 'string') {
     await page.locator(`[data-open="${opts.open}"]`).click()
     await page.waitForTimeout(300)
   }
