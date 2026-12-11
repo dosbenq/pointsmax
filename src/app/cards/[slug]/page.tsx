@@ -9,7 +9,9 @@ import { vtStyle } from '@/components/ui/vt-names'
 import { data } from '@/lib/guide/client-data'
 import { reachedProgrammes } from '@/lib/seo/og-content'
 import { pageMetadata } from '@/lib/seo/meta'
+import { bankShortName } from '@/lib/guide/calc'
 import '@/components/cards/cards.css'
+import '@/components/banks/onward.css'
 
 export const dynamicParams = false
 
@@ -58,6 +60,10 @@ export default async function CardPage({ params }: Props) {
               </p>
             ) : null}
             <AddToWallet card={slug} name={card.name} className="cp-add" />
+            <p className="ow-line">
+              {hasRoutes ? <Link href={`/compare?cards=${slug}`} className="pm-link">Compare with another card</Link> : null}
+              <Link href={`/banks/${card.bank}`} className="pm-link">How {bankShortName(bank?.name ?? card.bank)} transfers work</Link>
+            </p>
           </div>
         </div>
 

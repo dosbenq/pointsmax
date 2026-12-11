@@ -1,0 +1,29 @@
+/* The search dialog (SearchDialog.tsx). The header control is styled by the shell (pm-searchbtn). */
+
+/* ---- Dialog ---- */
+.sr-dialog {
+  width: min(40rem, calc(100vw - 1.5rem));
+  max-height: min(40rem, calc(100dvh - 1.5rem));
+  margin: 8vh auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pm-r-md);
+  background: rgb(var(--pm-bg));
+  color: rgb(var(--pm-fg));
+  box-shadow: var(--pm-shadow);
+}
+.sr-dialog::backdrop { background: rgb(var(--pm-c-ink) / 0.4); }
+.sr-body { display: flex; flex-direction: column; max-height: inherit; padding: 0.75rem clamp(1rem, 0.5rem + 2vw, 1.5rem) 1rem; }
+.sr-head { display: flex; align-items: center; justify-content: space-between; }
+.sr-head .pm-fieldlabel { margin: 0; }
+.sr-close { width: 2.75rem; height: 2.75rem; margin-right: -0.6rem; border-radius: 50%; font-size: 1.5rem; color: rgb(var(--pm-fg-soft)); }
+.sr-close:hover { background: rgb(var(--pm-fg) / 0.06); }
+.sr-list { overflow-y: auto; margin-top: 0.75rem; min-height: 0; }
+.sr-group { margin: 0.75rem 0 0.25rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--pm-fg-muted)); }
+.sr-opt { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.55rem 0.75rem; border-radius: var(--pm-r-sm); cursor: pointer; }
+.sr-opt[aria-selected='true'] { background: rgb(var(--pm-accent-soft)); box-shadow: inset 3px 0 0 rgb(var(--pm-accent)); }
+.sr-opt__title { font-weight: 600; line-height: 1.3; }
+.sr-opt__sub { font-size: 0.8125rem; color: rgb(var(--pm-fg-muted)); }
+.sr-empty { padding: 0.75rem 0; color: rgb(var(--pm-fg-soft)); }
+.sr-keys { margin-top: 0.75rem; font-size: 0.75rem; color: rgb(var(--pm-fg-muted)); }
+@media (hover: none) { .sr-keys { display: none; } }

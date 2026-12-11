@@ -8,7 +8,11 @@
 //     an old /wallet?w= link with goals and material still opens
 //   card page: points fill the "You get" column
 //   programme page: a target fills "Points needed"; wallet cards first
-//   old URLs: each redirects permanently; /kit is gone
+//   compare: from empty with the picker, from a URL, with three cards
+//   changes: an Atlas wallet sees Atlas first; a new reader soonest first
+//   search: "/" and the header control find a card, a programme, a bank, a guide
+//   banks and guides: the explanation, the live reach table
+//   old URLs: /wallet redirects; the restored pages answer; /kit is gone
 //
 // Every page is also watched for uncaught errors, console errors and
 // Content-Security-Policy violations. At a phone width and a desktop width.
@@ -191,12 +195,102 @@ async function journey(browser, { width, height, label }) {
   })
   prog.done()
 
+  // Compare: from empty, by picking; from a URL; with three cards.
+  const cmp = await watched(context, `${label} compare`)
+  await step('compare: pick two cards from the empty state, type points, see miles', async () => {
+    await cmp.goto(`${BASE}/compare`)
+    await hydrated(cmp)
+    await cmp.getByRole('button', { name: 'Pick a card' }).click()
+    let dialog = cmp.getByRole('dialog')
+    await dialog.getByLabel('Search cards').fill('Atlas')
+    await dialog.getByRole('button', { name: /^Axis Atlas/ }).click()
+    await dialog.waitFor({ state: 'hidden' })
+    await cmp.getByRole('button', { name: 'Pick a second card' }).click()
+    dialog = cmp.getByRole('dialog')
+    await dialog.getByLabel('Search cards').fill('Infinia')
+    await dialog.getByRole('button', { name: /^HDFC Infinia/ }).click()
+    await dialog.waitFor({ state: 'hidden' })
+    check(new URL(cmp.url()).search === '?cards=axis-atlas,hdfc-infinia', `${label}: compare URL is ${cmp.url()}`)
+    await cmp.getByRole('heading', { name: 'In short' }).waitFor()
+    await cmp.getByLabel('Your EDGE Miles').fill('100000')
+    await cmp.waitForFunction(() => [...document.querySelectorAll('.cx-table tr')].find((r) => r.textContent.includes('Air Canada Aeroplan'))?.children[1]?.textContent.includes('60,000'), null, { timeout: 5000 })
+  })
+  await step('compare: a shared link with three cards', async () => {
+    await cmp.goto(`${BASE}/compare?cards=axis-atlas,hdfc-infinia,sbi-card-miles-elite`)
+    await hydrated(cmp)
+    await cmp.getByText(/reached by all three\./).waitFor()
+    check(await cmp.locator('.cx-table thead th').count() === 4, `${label}: three-card table does not have four columns`)
+    await cmp.getByRole('button', { name: 'Remove HDFC Infinia / Infinia Metal Edition' }).click()
+    check(new URL(cmp.url()).search === '?cards=axis-atlas,sbi-card-miles-elite', `${label}: removing a card left ${cmp.url()}`)
+  })
+  cmp.done()
+
+  // Changes: the wallet (Atlas and Infinia, from the home journey) puts Atlas's changes first.
+  const ch = await watched(context, `${label} changes`)
+  await step('changes: a wallet holding Axis Atlas sees its changes first', async () => {
+    await ch.goto(`${BASE}/changes`)
+    await hydrated(ch)
+    const ids = await ch.locator('.ch-item').evaluateAll((els) => els.map((e) => e.id))
+    check(ids[0] === 'axis-atlas-2027-01-01-transfer' && ids[1] === 'axis-atlas-2027-07-01-fee', `${label}: changes order for an Atlas wallet: ${ids.slice(0, 3).join(', ')}`)
+    await ch.getByLabel('Points on the card').fill('100000')
+    const row = ch.locator('#axis-atlas-2027-01-01-transfer tr', { hasText: 'KrisFlyer' })
+    await row.getByText('15,000').waitFor({ timeout: 5000 })
+    check((await row.textContent()).includes('60,000'), `${label}: Atlas KrisFlyer before is not 60,000`)
+  })
+  ch.done()
+  const fresh2 = await browser.newContext({ viewport: { width, height } })
+  const chNew = await watched(fresh2, `${label} changes (new reader)`)
+  await step('changes: a new reader sees them soonest first', async () => {
+    await chNew.goto(`${BASE}/changes`)
+    await hydrated(chNew)
+    const ids = await chNew.locator('.ch-item').evaluateAll((els) => els.map((e) => e.id))
+    check(ids[1] === 'axis-magnus-for-burgundy-2027-01-01-transfer', `${label}: default changes order: ${ids.slice(0, 3).join(', ')}`)
+  })
+  chNew.done()
+
+  // Search: "/" and the header control; a card, a programme, a bank and a guide.
+  const sr = await watched(fresh2, `${label} search`)
+  await step('search: finds a card, a programme, a bank and a guide', async () => {
+    for (const [how, q, path] of [['key', 'atlas', '/cards/axis-atlas'], ['click', 'krisflyer', '/programs/singapore-krisflyer'], ['key', 'hdfc bank', '/banks/hdfc'], ['click', 'before you transfer', '/guides/before-you-transfer']]) {
+      await sr.goto(`${BASE}/guides`)
+      await hydrated(sr)
+      if (how === 'key') {
+        await sr.locator('body').click({ position: { x: 5, y: 300 } })
+        await sr.keyboard.press('/')
+      } else await sr.getByRole('button', { name: 'Search' }).click()
+      const field = sr.getByRole('combobox')
+      await field.waitFor()
+      await field.fill(q)
+      await sr.keyboard.press('Enter')
+      await sr.waitForURL(`${BASE}${path}`, { timeout: 8000 })
+    }
+  })
+  sr.done()
+
+  // Banks and guides.
+  const bg = await watched(fresh2, `${label} banks and guides`)
+  await step('bank and guide pages: the explanation, the cards, a live table', async () => {
+    await bg.goto(`${BASE}/banks/axis`)
+    await bg.getByRole('heading', { name: 'How Axis transfers work' }).waitFor()
+    await bg.getByText('Partners sit in two groups').waitFor()
+    await bg.goto(`${BASE}/guides/cards-that-transfer-to-krisflyer`)
+    await hydrated(bg)
+    const field = bg.getByLabel('I need')
+    check((await field.inputValue()) === '50,000', `${label}: the guide's example target is ${await field.inputValue()}`)
+    await field.fill('20000')
+    await bg.waitForFunction(() => document.querySelector('.gd-table tbody tr td:last-child')?.textContent.match(/\d/), null, { timeout: 5000 })
+  })
+  bg.done()
+  await fresh2.close()
+
   // Old URLs.
-  await step('old URLs redirect', async () => {
-    for (const [from, to] of [['/compare', '/cards'], ['/banks', '/cards'], ['/banks/axis', '/cards?bank=axis'], ['/changes', '/cards'], ['/guides', '/'], ['/guides/which-axis-card', '/']]) {
-      const res = await fetch(`${BASE}${from}`, { redirect: 'manual' })
-      const loc = new URL(res.headers.get('location') ?? '', BASE)
-      check(res.status === 308 && loc.pathname + loc.search === to, `${label}: ${from} -> ${res.status} ${loc.pathname}${loc.search}`)
+  await step('old URLs redirect, restored pages answer', async () => {
+    const res = await fetch(`${BASE}/wallet?w=1~axis-atlas`, { redirect: 'manual' })
+    const loc = new URL(res.headers.get('location') ?? '', BASE)
+    check(res.status === 308 && loc.pathname + loc.search === '/?w=1~axis-atlas', `${label}: /wallet -> ${res.status} ${loc.pathname}${loc.search}`)
+    for (const path of ['/compare', '/changes', '/banks', '/banks/axis', '/guides', '/guides/which-axis-card']) {
+      const r = await fetch(`${BASE}${path}`, { redirect: 'manual' })
+      check(r.status === 200, `${label}: ${path} answers ${r.status}`)
     }
     const kit = await fetch(`${BASE}/kit`)
     check(kit.status === 404, `${label}: /kit answers ${kit.status}`)

@@ -38,6 +38,16 @@ const ROUTES = [
   ['card', '/cards/axis-atlas', { live: true }],
   ['programmes index', '/programs', {}],
   ['programme', '/programs/singapore-krisflyer', { live: true }],
+  ['compare (empty)', '/compare', {}],
+  ['compare (three cards)', '/compare?cards=axis-atlas,hdfc-infinia,sbi-card-miles-elite', { live: true }],
+  ['changes', '/changes', { live: true }],
+  ['banks index', '/banks', {}],
+  ['bank', '/banks/axis', {}],
+  ['guides index', '/guides', {}],
+  ['guide (reach)', '/guides/cards-that-transfer-to-krisflyer', { live: true }],
+  ['guide (change)', '/guides/axis-atlas-rate-change', { live: true }],
+  ['guide (how-to)', '/guides/before-you-transfer', {}],
+  ['search dialog (open, typed)', '/cards', { search: 'axis' }],
   ['how we check', '/how-we-check', {}],
   ['privacy', '/privacy', {}],
   ['404', '/not-a-real-page', {}],
@@ -60,6 +70,11 @@ async function audit(browser, path, vp, opts) {
   const page = await context.newPage()
   await page.goto(BASE + path, { waitUntil: 'load' })
   await page.waitForTimeout(1500)
+  if (opts.search) {
+    await page.keyboard.press('/')
+    await page.getByRole('combobox').fill(opts.search)
+    await page.waitForTimeout(300)
+  }
   await page.addScriptTag({ content: AXE })
   const axe = await page.evaluate(async () => {
     const r = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }, resultTypes: ['violations'] })
@@ -88,7 +103,7 @@ async function audit(browser, path, vp, opts) {
 
   // Focus: tab through the first stops; each must be visible and show an indicator.
   const focus = []
-  await page.mouse.click(1, 1).catch(() => undefined)
+  if (!opts.search) await page.mouse.click(1, 1).catch(() => undefined)
   for (let i = 0; i < 25; i++) {
     await page.keyboard.press('Tab')
     const f = await page.evaluate(() => {

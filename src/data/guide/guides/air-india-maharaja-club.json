@@ -1,0 +1,49 @@
+{
+  "slug": "cards-that-transfer-to-air-india-maharaja-club",
+  "title": "Which Indian cards reach Air India Maharaja Club, ranked by the points it takes",
+  "dek": "Every card that converts to Maharaja Club, worked out for a target you set: the points each needs, within its caps, today and after the announced changes.",
+  "category": "Programme guide",
+  "kind": "reach",
+  "group": "reach",
+  "reach": [
+    {
+      "programme": "air-india-maharaja-club",
+      "target": 50000,
+      "top": "axis-olympus"
+    }
+  ],
+  "short": [
+    "Axis Olympus takes the fewest points, at {{ratio:axis-olympus>air-india-maharaja-club}}, from a Group A allowance of {{cap:axis-olympus>air-india-maharaja-club}} that its other Group A partners share. Axis Atlas is at {{ratio:axis-atlas>air-india-maharaja-club}} until {{date:axis-atlas-2027-group-a}}, then {{ratio:axis-atlas>air-india-maharaja-club|after}}.",
+    "If you want no ceiling at all, SBI Card's MILES cards convert at {{ratio:sbi-card-miles-elite>air-india-maharaja-club}} with no maximum, as does Kotak Solitaire; SBI allows {{time:sbi-card-miles-elite>air-india-maharaja-club}} for the points to arrive."
+  ],
+  "intro": [
+    "Air India's programme takes points from all six banks we track, at rates that run from better than one for one to many points per mile. Set the number of Maharaja Club points you want below: each card is ranked by the points it needs, with the caps applied, and a card whose cap is smaller than the target is shown taking more than one year.",
+    "Every rate is worked out by the same engine as the rest of the site. HDFC, Amex and ICICI do not publish their Air India rates where we can read them, so those routes carry the Reported mark and never outrank a confirmed route at the same number."
+  ],
+  "sections": [
+    {
+      "heading": "Caps decide big targets",
+      "body": [
+        "For a small target the rate is all that matters. For a large one, the cap can matter more: Atlas's Group A allowance of {{cap:axis-atlas>air-india-maharaja-club}} makes at most {{full:axis-atlas>air-india-maharaja-club}} Maharaja Club points in a year, and every other Group A partner draws on the same allowance. SBI Card and Kotak Solitaire state no maximum, so any balance moves in one year, a step at a time."
+      ]
+    }
+  ],
+  "related": [
+    {
+      "slug": "cards-that-transfer-to-krisflyer",
+      "reason": "The other big Star Alliance programme, with a different set of strong cards."
+    },
+    {
+      "slug": "axis-atlas-rate-change",
+      "reason": "What Atlas's Air India rate becomes on {{date:axis-atlas-2027-group-a}}, and what to do before."
+    },
+    {
+      "slug": "before-you-transfer",
+      "reason": "Minimums, steps and arrival times to check before you move points to Air India."
+    },
+    {
+      "slug": "how-much-can-i-transfer",
+      "reason": "Why Atlas's small Group A allowance limits large Air India targets."
+    }
+  ]
+}

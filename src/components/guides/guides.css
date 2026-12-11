@@ -1,0 +1,57 @@
+/* Guides index and guide articles (app/guides, GuideBody.tsx, ReachTable.tsx, ChangeGuide.tsx). Tokens and shared patterns only. */
+
+/* ---- Index ---- */
+.gd-index { display: grid; gap: 2.5rem; max-width: 48rem; }
+.gd-index__title { font-family: var(--pm-font-display); font-size: 1.375rem; font-weight: 400; padding-bottom: 0.4rem; border-bottom: 1px solid rgb(var(--pm-rule-strong)); }
+.gd-link { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.9rem 0; border-bottom: 1px solid rgb(var(--pm-rule)); }
+.gd-link__title { font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+.gd-link:hover .gd-link__title { text-decoration: underline; text-decoration-color: rgb(var(--pm-accent) / 0.6); text-underline-offset: 0.2em; }
+.gd-link__dek { font-size: 0.875rem; line-height: 1.5; color: rgb(var(--pm-fg-muted)); max-width: var(--pm-measure); }
+
+/* ---- Article ---- */
+.gd-dateline { font-size: 0.875rem; margin-bottom: 0.75rem; }
+.gd-title { max-width: 48rem; font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.gd-text { max-width: var(--pm-measure); }
+.gd-text p { line-height: 1.7; color: rgb(var(--pm-fg-soft)); text-wrap: pretty; }
+.gd-text p + p { margin-top: 0.85rem; }
+.gd-text > p:first-of-type, .gd-short + p { margin-top: 1.5rem; }
+.gd-text > section { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.gd-text > section > .pm-h2 { font-size: 1.375rem; margin-bottom: 0.6rem; }
+.gd-short { padding: 1rem 1.25rem; border-radius: var(--pm-r-sm); border: 1px solid rgb(var(--pm-rule)); border-left: 3px solid rgb(var(--pm-accent)); background: rgb(var(--pm-raised)); }
+.gd-short__title { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--pm-fg-muted)); margin-bottom: 0.4rem; }
+.gd-short p { color: rgb(var(--pm-fg)); }
+
+.gd-live { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); padding-top: clamp(1.5rem, 1rem + 2vw, 2rem); border-top: 1px solid rgb(var(--pm-rule)); max-width: 56rem; }
+.gd-live > .pm-h2 { margin-bottom: 0.75rem; }
+.gd-live__title { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; font-family: var(--pm-font-display); font-size: var(--pm-t-h2); font-weight: 400; line-height: 1.15; }
+.gd-tools { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 1rem; }
+.gd-field { display: flex; align-items: center; gap: 0.6rem; }
+.gd-field .pm-input { max-width: 12rem; }
+.gd-note { margin-top: 0.35rem; font-size: 0.8125rem; line-height: 1.45; color: rgb(var(--pm-fg-muted)); max-width: var(--pm-measure); }
+.gd-live > .gd-note { margin: 0 0 1rem; }
+.gd-card { display: flex; align-items: center; gap: 0.75rem; border-radius: var(--pm-r-sm); }
+.gd-card__pic { flex: none; width: 4.5rem; }
+.gd-card__name { font-weight: 600; line-height: 1.3; }
+.gd-card:hover .gd-card__name { text-decoration: underline; text-decoration-color: rgb(var(--pm-accent) / 0.6); text-underline-offset: 0.2em; }
+.gd-table td[data-label='Limit'] { max-width: 18rem; }
+.gd-caps { display: grid; gap: 0.35rem; }
+.gd-caps strong { font-weight: 600; color: rgb(var(--pm-fg)); }
+.gd-after { max-width: 14rem; font-size: 0.875rem; }
+@media (max-width: 47.99rem) {
+  .gd-table td.gd-after { order: 5; flex-basis: 100%; max-width: none; }
+  .gd-table td[data-label='Limits'] { flex-basis: 100%; }
+  .gd-table td[data-label='Limits']::before { content: none; }
+}
+
+.gd-checks { display: grid; gap: 1.5rem; max-width: var(--pm-measure); counter-reset: check; }
+.gd-checks > li { counter-increment: check; }
+.gd-checks__title { font-weight: 600; font-size: 1.0625rem; line-height: 1.4; }
+.gd-checks__title::before { content: counter(check) '. '; color: rgb(var(--pm-accent)); }
+.gd-checks p { margin-top: 0.4rem; line-height: 1.65; color: rgb(var(--pm-fg-soft)); }
+.gd-rules { display: grid; gap: 1.5rem 3rem; }
+@media (min-width: 800px) { .gd-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gd-rules__bank { font-weight: 600; margin-bottom: 0.4rem; }
+.gd-rules ul { list-style: disc; padding-left: 1.25rem; display: grid; gap: 0.35rem; line-height: 1.6; color: rgb(var(--pm-fg-soft)); }
+
+.gd-next { margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); padding-top: clamp(1.5rem, 1rem + 2vw, 2rem); border-top: 1px solid rgb(var(--pm-rule)); max-width: 48rem; }
+.gd-next > .pm-h2 { font-size: 1.375rem; margin-bottom: 0.25rem; }

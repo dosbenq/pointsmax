@@ -17,14 +17,18 @@ The site is static: Next.js prerenders every page and Vercel serves it.
 | `/cards/<slug>` | The card, "Add to wallet", and one table: where its points go (rate, limit, transfer time) with a points field that fills "You get" |
 | `/programs` | Every programme by alliance, other airlines and hotels, with the number of cards |
 | `/programs/<slug>` | One table: cards that transfer here, with an "I need [ ] miles" field that fills "Points needed"; the reader's wallet cards first |
+| `/compare` | Two or three cards side by side (`?cards=a,b,c`): each card's picture, points field and facts, a short summary (reach, which is better where, what only one reaches, what they add together) and one table of programmes with each card's rate, limit and miles |
+| `/changes` | Every announced change to rates, limits and fees, soonest first: date, days away, cards, the bank's words and a before-and-after table filled by one points field; changes to the reader's wallet cards first |
+| `/banks`, `/banks/<slug>` | How each bank's transfers work, in sentences computed from the data; its cards and the programmes it reaches. Reached from the cards pages and the footer |
+| `/guides`, `/guides/<slug>` | Nine short articles; every figure in them is filled from the engine, and their tables are live |
+| Search | The header's search control (or "/") finds cards, programmes, banks and guides; it loads only when opened |
 | `/how-we-check`, `/privacy`, `/terms` | Short footer pages |
 | `/api/health` | `{ ok, version }` for the uptime check |
 | `/sitemap.xml`, `/robots.txt`, `*/opengraph-image` | Generated from the data |
 
 Removed pages redirect permanently (`src/config/redirects.ts`): `/wallet` to `/` (the
-query string is kept, so old share links open), `/compare`, `/banks` and `/changes` to
-`/cards`, `/banks/<slug>` to `/cards?bank=<slug>`, `/guides` and `/guides/<slug>` to `/`.
-`/kit` is gone. Older URLs (`/in/...`, `/us/...`, `/profile`, `/pricing`, retired v1
+query string is kept, so old share links open). `/kit` is gone. Compare, Changes, Banks
+and Guides, removed in v3, are back at their old paths in v4. Older URLs (`/in/...`, `/us/...`, `/profile`, `/pricing`, retired v1
 guides) still redirect too.
 
 ## How the data flows
@@ -94,7 +98,9 @@ npm run build && npm run e2e    # the main journey in a browser at phone and des
                                 # empty home, tap a card, type points, see miles, a second
                                 # card, open a row, the change switch, copy the share link and
                                 # open it in a fresh browser, an old /wallet?w= link, the card
-                                # and programme inputs, every removed URL's redirect; fails on
+                                # and programme inputs, compare (empty, linked, three cards),
+                                # changes for an Atlas wallet, search by "/" and by click, a
+                                # bank page and a guide table, every removed URL's redirect; fails on
                                 # any page error, console error or CSP violation.
                                 # E2E_BASE_URL=... runs it against a live site.
 npm run build && npm run a11y   # axe-core (WCAG 2.1 AA) on every route type at both widths,
@@ -110,6 +116,12 @@ src/app/                  pages, metadata routes (sitemap, robots, icons, Open G
 src/components/wallet/    the home page: Home, Picker, PointsField, Results
 src/components/cards/     cards index and the card page's table
 src/components/programs/  the programme page's table
+src/components/compare/   the compare page and its model (compareCards, cardFacts)
+src/components/changes/   the changes page, its model and the before-and-after table
+src/components/banks/     what a bank page says (bankHowItWorks), the onward-links line
+src/components/guides/    the guide loader and checks, their live tables
+src/components/search/    the header's search control, the dialog and its index
+src/data/guide/guides/    the nine guides as written (prose with tokens; no typed numbers)
 src/components/ui/        CardFace (the card picture), CardPic, Emblem, AddToWallet, StatusMark,
                           Toast, LiveRegion, view transitions
 src/components/shell/     header and footer

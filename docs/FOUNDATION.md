@@ -61,8 +61,9 @@ transfer(data, 'axis-atlas', 'air-canada-aeroplan', 100000, '2027-01-01').miles 
   `reachTarget`, and the format helpers (`formatNumber` with Indian grouping,
   `ratioText`, `unitWord`, `formatDate`, `daysBetween`, `daysText`, `TIER_TEXT`).
 - The engine also keeps functions no page uses at present (`walletInsights`,
-  `findGaps`, `planGoals`, `readWallet`, `similarCards`, `fillProse`, ...), each tested;
-  they are the engine's, not the interface's.
+  `findGaps`, `planGoals`, `readWallet`, `similarCards`, ...), each tested; they are the
+  engine's, not the interface's. `fillProse`, `overlap`, `bankStats`, `reachTarget` and
+  `allowancesForCard` are used by the restored pages.
 
 **Words** (`src/lib/guide/words.ts`, tested): `limitSentences` ("Only 30,000 of your
 1,00,000 EDGE Miles can go to Group A partners this year."), `limitTerms` (the "Limit"
@@ -138,7 +139,20 @@ addCardWithUndo(slug, name)                      // from any page: applies at on
 
 Page parts: `components/wallet/` (`Home`, `Picker`, `PointsField`, `Results`, `model.ts`),
 `components/cards/` (`CardsIndex`, `CardRoutes`), `components/programs/`
-(`ProgrammeCards`), `components/shell/` (`SiteShell`), `components/LegalPage.tsx`.
+(`ProgrammeCards`), `components/shell/` (`SiteShell`, `nav.ts`), `components/LegalPage.tsx`,
+and the restored pages (v4), each with a pure, tested model beside its components:
+
+| Folder | Model | Notes |
+| --- | --- | --- |
+| `compare/` | `model.ts`: `compareCards(index, cards, points, when)`, `decide`, `cardFacts`, `startingPairs`, `cardsFromSearch` | `cardFacts()` is the extension point for fees, earn rate and rating. Uses the wallet's `Picker` (props `title`, `heldNote`). |
+| `changes/` | `model.ts`: `announcedChanges`, `cardChange`, `bandRows`, `allowanceSentences`, `heldFirst` | `ChangeTable` is shared by /changes and the change guides. |
+| `banks/` | `model.ts`: `bankHowItWorks`, `bankCards`, `bankProgrammes`, `bankChanges` | `onward.css`: the one line of links on card and programme pages. |
+| `guides/` | `content.ts` (the loader: `GUIDE_SOURCES`, `checkGuide`, `fillGuide`, guide tokens), `rows.ts` (`reachRows`, `familyRows`, `capProfile`), `groups.ts` (plain list for the index and search) | Guide files in `src/data/guide/guides/*.json`; the data build also rejects process words in them. |
+| `search/` | `search-index.ts`: `buildSearchIndex`, `search`, `popular` | `SearchTrigger` is in the header; `SearchDialog` and the index load on first open. |
+
+Before paint: `/compare?cards=` hides the empty tool until hydration
+(`html[data-compare-pending]`); `/changes` hides its list for readers whose wallet holds an
+affected card (`html[data-held-change]`), as the programme page does.
 
 ## 6. Conventions
 

@@ -33,18 +33,13 @@ const RETIRED_GUIDES: [slug: string, destination: string][] = [
 ]
 
 /**
- * Pages removed in v3, when the wallet became the home page. Next keeps the
- * query string on a redirect, so an old share link /wallet?w=... opens the
- * same wallet at /?w=....
+ * Removed in v3, when the wallet became the home page. Next keeps the query
+ * string on a redirect, so an old share link /wallet?w=... opens the same
+ * wallet at /?w=.... (Compare, Changes, Banks and Guides, also removed in v3,
+ * came back in v4 at their old paths.)
  */
 const V3_REMOVED: Redirect[] = [
   { source: '/wallet', destination: '/', permanent: true },
-  { source: '/compare', destination: '/cards', permanent: true },
-  { source: '/banks', destination: '/cards', permanent: true },
-  { source: '/banks/:slug', destination: '/cards?bank=:slug', permanent: true },
-  { source: '/changes', destination: '/cards', permanent: true },
-  { source: '/guides', destination: '/', permanent: true },
-  { source: '/guides/:slug', destination: '/', permanent: true },
 ]
 
 export const LEGACY_REDIRECTS: Redirect[] = [

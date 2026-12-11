@@ -14,7 +14,14 @@ export interface PickerHandle {
  * The grid is only rendered while the dialog is open, so the home page does
  * not load every card's picture.
  */
-export const Picker = forwardRef<PickerHandle, { held: string[]; onPick: (slug: string) => void }>(function Picker({ held, onPick }, ref) {
+export const Picker = forwardRef<PickerHandle, {
+  held: string[]
+  onPick: (slug: string) => void
+  /** The dialog's heading (the compare page says "Add a card to compare"). */
+  title?: string
+  /** The note under a card already in `held`. */
+  heldNote?: string
+}>(function Picker({ held, onPick, title = 'Add a card', heldNote = 'In your wallet' }, ref) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
@@ -42,7 +49,7 @@ export const Picker = forwardRef<PickerHandle, { held: string[]; onPick: (slug: 
       {open ? (
         <div className="wl-picker__body">
           <div className="wl-picker__head">
-            <h2 id="wl-picker-title" className="pm-h2">Add a card</h2>
+            <h2 id="wl-picker-title" className="pm-h2">{title}</h2>
             <button type="button" className="wl-picker__close" onClick={close} aria-label="Close">×</button>
             <div className="wl-picker__search">
               <label htmlFor="wl-picker-q" className="pm-fieldlabel pm-sr">Search cards</label>
@@ -70,7 +77,7 @@ export const Picker = forwardRef<PickerHandle, { held: string[]; onPick: (slug: 
                         >
                           <span className="pm-well"><CardPic card={c} /></span>
                           <span className="wl-pick__name">{c.name}</span>
-                          {isHeld ? <span className="wl-pick__note">In your wallet</span> : null}
+                          {isHeld ? <span className="wl-pick__note">{heldNote}</span> : null}
                         </button>
                       </li>
                     )

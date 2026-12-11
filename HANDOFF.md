@@ -13,11 +13,15 @@ programme with the miles the cards get there within every limit (the most first)
 opens to say what held it back. A change notice with a Today / From switch appears when a
 held card has an announced rate change. The wallet stays in the browser and is shared by
 link. Besides the home page there are the cards index and card pages, the programmes
-index and programme pages (one table and one input each), and three short footer pages.
+index and programme pages (one table and one input each), three short footer pages, and
+(back in v4) Compare, Changes, Banks, Guides and a search control in the header, each
+rebuilt in the plain look with one job (see `docs/DIRECTION.md`).
 Data: 6 banks, 56 cards, 36 programmes, rates checked 10 Dec 2026.
 
-v3 removed `/wallet`, `/compare`, `/banks`, `/changes`, `/guides` and `/kit` (all but
-`/kit` redirect permanently; old `/wallet?w=` share links open on the home page), the
+v3 removed `/wallet`, `/compare`, `/banks`, `/changes`, `/guides` and `/kit` (old
+`/wallet?w=` share links open on the home page). After using v3 the owner asked for the
+other pages back, so v4 restores Compare, Changes, Banks, Guides and search, without the
+v2 look and without touching the home page. v3 also removed the
 dark "Night" surface and its art (dusk sky, card backs, wallet materials, photos), goals,
 insights, suggestions, the departures board and boarding passes, and every component,
 style, asset and test that only they used.
@@ -61,6 +65,11 @@ style, asset and test that only they used.
   (`src/components/ui/CardFace.tsx`, `public/cards/**`). Every page prints the card's name
   beside its picture, so nothing depends on text inside the image. The card Open Graph
   images still draw `public/card-art/<slug>.svg`.
+- Restored pages (v4): the guides are static articles whose wording is written for the
+  dates in the data (for example "until 1 January 2027"); once a change date passes, the
+  data and the guide prose need a pass together. The header gained three links and a
+  search control; the small phone wrap rule for the header lives in
+  `src/components/search/search.css` until the header redesign absorbs it.
 - The card and programme tables repeat long limit text ("30,000 EDGE Miles a year, shared
   by all Group A partners") on many rows; a grouped layout could say it once.
 - The results list shows the combined figure for each programme as if all the points

@@ -22,13 +22,17 @@ const PAGES = {
   '/privacy': { title: 'Privacy', h1: /^Privacy$/ },
   '/terms': { title: 'Terms', h1: /^Terms$/ },
   '/how-we-check': { title: 'How we check', h1: /./ },
+  '/compare': { title: 'Compare', h1: /^Compare cards$/ },
+  '/changes': { title: 'changes', h1: /^Changes$/ },
+  '/banks': { title: 'banks', h1: /^Banks$/ },
+  '/guides': { title: 'Guides', h1: /^Guides$/ },
 }
 
 // Pages that exist but are not in the sitemap (none since /kit went).
 const UNLISTED = []
 
 // Query-string states of static pages: the same page, canonical to the bare path.
-const STATES = ['/?w=1~hdfc-infinia.150000_axis-atlas', '/?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand', '/?card=axis-atlas&points=50000', '/cards?bank=hdfc']
+const STATES = ['/?w=1~hdfc-infinia.150000_axis-atlas', '/?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand', '/?card=axis-atlas&points=50000', '/cards?bank=hdfc', '/compare?cards=axis-atlas,hdfc-infinia']
 
 // Old app URLs: permanent redirect to the closest page of the guide.
 const REDIRECTS = {
@@ -49,22 +53,16 @@ const REDIRECTS = {
   '/cards/': '/cards',
   // Removed in v3, when the wallet became the home page.
   '/wallet': '/',
-  '/compare': '/cards',
-  '/banks': '/cards',
-  '/banks/hdfc': '/cards',
-  '/changes': '/cards',
-  '/guides': '/',
-  '/guides/which-axis-card': '/',
+  // Guides retired in v2.
   '/guides/hdfc-infinia-transfer-partners': '/cards/hdfc-infinia',
 }
 
-// Redirects whose query string must arrive intact (old share links, the bank filter).
+// Redirects whose query string must arrive intact (old share links).
 const REDIRECT_QUERIES = {
   '/wallet?w=1~axis-atlas.100000~g:singapore-krisflyer.80000': '/?w=1~axis-atlas.100000~g:singapore-krisflyer.80000',
-  '/banks/hdfc': '/cards?bank=hdfc',
 }
 
-const MUST_404 = ['/not-a-real-page', '/kit', '/cards/not-a-real-card', '/programs/not-a-real-programme']
+const MUST_404 = ['/not-a-real-page', '/kit', '/cards/not-a-real-card', '/programs/not-a-real-programme', '/banks/not-a-real-bank', '/guides/not-a-real-guide']
 
 const failures = []
 function check(ok, message) {
@@ -132,7 +130,11 @@ async function checkPage(path, expect = {}) {
     }
   }
   check(types.includes('WebSite'), `${path}: no WebSite JSON-LD`)
-  if (/^\/(cards|programs)\/[^/?]+$/.test(path)) check(types.includes('BreadcrumbList'), `${path}: no BreadcrumbList JSON-LD`)
+  if (/^\/(cards|programs|banks|guides)\/[^/?]+$/.test(path)) check(types.includes('BreadcrumbList'), `${path}: no BreadcrumbList JSON-LD`)
+  if (/^\/guides\/[^/?]+$/.test(path)) check(types.includes('Article'), `${path}: no Article JSON-LD`)
+  // The restored pages are reachable from every page: header links and the search control.
+  for (const href of ['/compare', '/changes', '/guides', '/banks']) check(html.includes(`href="${href}"`), `${path}: no link to ${href} in the header or footer`)
+  check(/aria-keyshortcuts="\/"/.test(html), `${path}: no search control`)
   // No evidence in the page: not in the text, not in the React payload.
   const text = decodeHtml(html)
   const leaks = EVIDENCE.filter((t) => text.includes(t))
@@ -145,7 +147,7 @@ async function sitemapPaths() {
   const xml = await res.text()
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
   for (const path of Object.keys(PAGES)) check(paths.includes(path), `/sitemap.xml: missing ${path}`)
-  for (const kind of ['cards', 'programs']) {
+  for (const kind of ['cards', 'programs', 'banks', 'guides']) {
     check(paths.some((p) => p.startsWith(`/${kind}/`)), `/sitemap.xml: no /${kind}/<slug> page listed`)
   }
   return paths

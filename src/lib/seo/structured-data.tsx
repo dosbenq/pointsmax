@@ -54,6 +54,21 @@ export function itemList(origin: string, name: string, items: Crumb[]): Thing {
   }
 }
 
+/** A guide: an Article dated by the rates it is worked out from. */
+export function article(origin: string, a: { title: string; description: string; path: string; dateModified: string }): Thing {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: a.title,
+    description: a.description,
+    url: url(origin, a.path),
+    dateModified: a.dateModified,
+    inLanguage: 'en-IN',
+    author: { '@type': 'Organization', name: SITE_NAME, url: origin },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: origin },
+  }
+}
+
 // Trails and lists for each route type, from the client bundle.
 
 export const crumbs = {
@@ -65,9 +80,17 @@ export const crumbs = {
     const p = index.programme(slug)
     return p ? [{ name: 'Programmes', path: '/programs' }, { name: p.name, path: `/programs/${slug}` }] : null
   },
+  bank(index: DataIndex, slug: string): Crumb[] | null {
+    const b = index.bank(slug)
+    return b ? [{ name: 'Banks', path: '/banks' }, { name: b.name, path: `/banks/${slug}` }] : null
+  },
+  guide(slug: string, title: string): Crumb[] {
+    return [{ name: 'Guides', path: '/guides' }, { name: title, path: `/guides/${slug}` }]
+  },
 }
 
 export const lists = {
   cards: (index: DataIndex) => index.cards.map((c) => ({ name: c.name, path: `/cards/${c.slug}` })),
   programmes: (index: DataIndex) => index.programmes.map((p) => ({ name: p.name, path: `/programs/${p.slug}` })),
+  banks: (index: DataIndex) => index.banks.map((b) => ({ name: b.name, path: `/banks/${b.slug}` })),
 }

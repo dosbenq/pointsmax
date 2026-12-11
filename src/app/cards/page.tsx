@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { SiteShell } from '@/components/shell/SiteShell'
 import { CardsIndex, type IndexCard } from '@/components/cards/CardsIndex'
 import { bankShortName } from '@/lib/guide/calc'
@@ -40,7 +41,7 @@ export default function CardsIndexPage() {
         <div className="pm-pagehead">
           <h1 className="pm-display">Cards</h1>
           <p className="pm-lead">
-            {formatNumber(data.cards.length)} Indian cards from {formatNumber(data.banks.length)} banks. Open one to see where its points go, or add the ones you hold to your wallet.
+            {formatNumber(data.cards.length)} Indian cards from {formatNumber(data.banks.length)} banks. Open one to see where its points go, or add the ones you hold to your wallet. <Link href="/banks" className="pm-link">How each bank’s transfers work</Link>.
           </p>
         </div>
         <CardsIndex cards={cards} banks={banks} />

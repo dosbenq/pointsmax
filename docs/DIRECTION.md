@@ -19,15 +19,22 @@ enter points, or read what they get, delete it. When unsure, delete.
 | `/` | The wallet. My cards, my points, where they can go. |
 | `/cards`, `/cards/[slug]` | Find a card; where one card's points go. |
 | `/programs`, `/programs/[slug]` | Find a programme; which cards reach it and how many points it takes. |
+| `/compare` | Which of these two or three cards is better for which programme, and what holding them together adds. |
+| `/changes` | What banks have announced, when, and what it does to my points. |
+| `/banks`, `/banks/[slug]` | How one bank's transfers work. |
+| `/guides`, `/guides/[slug]` | A short answer to one question, with live figures. |
+| Search (header, "/") | Take me to that card, programme, bank or guide. |
 | `/how-we-check`, `/privacy`, `/terms` | Footer links only. Short. |
 
-Header: the wordmark (links to `/`), then "Cards" and "Programmes". Nothing else: no
-search palette, no wallet button.
+Header: the wordmark (links to `/`), then Cards, Programmes, Compare, Changes, Guides and
+the search control. Banks is reached from the cards index, card pages and the footer. No
+wallet button.
 
-Removed, each with a permanent redirect: `/wallet` to `/` (the query string survives, so
-old share links keep working), `/compare` to `/cards`, `/banks` to `/cards`,
-`/banks/[slug]` to `/cards?bank=[slug]`, `/changes` to `/cards`, `/guides` and
-`/guides/[slug]` to `/`. `/kit` is deleted outright.
+`/wallet` redirects to `/` (the query string survives, so old share links keep working).
+`/kit` is deleted outright. v3 removed Compare, Changes, Banks and Guides; the owner asked
+for them back, and v4 restored them at their old paths, each in the plain look with one
+job. They are reached from the header and footer only: the home page does not link to
+them.
 
 ## Home (`/`): top to bottom, nothing else
 
@@ -63,7 +70,8 @@ suggestions, goals, walls of cards or programmes, guides or countdowns.
   "Where {points} go": programme, rate, limit, transfer time, with a points field above
   it that fills a "You get" column. If the card has an announced change: one notice with
   a Today / From switch that changes the table. If the card is reported closed to new
-  applicants, one line. Nothing else.
+  applicants, one line. One line of links: "Compare with another card" and "How {bank}
+  transfers work". Nothing else.
 
 ## Programmes
 
@@ -72,7 +80,34 @@ suggestions, goals, walls of cards or programmes, guides or countdowns.
 - **Programme page:** emblem, name, alliance. One table, "Cards that transfer here": card
   image, name, rate, limit, transfer time, with an "I need [ ] miles" field that fills a
   "Points needed" column and sorts by it. Cards in the reader's wallet come first and say
-  what the reader's balance gets. Nothing else.
+  what the reader's balance gets. A link to the guide that covers the programme, if one
+  does. Nothing else.
+
+## The restored pages (v4): one job each
+
+- **Compare** (`/compare?cards=a,b[,c]`): pick cards with the home page's picker (or start
+  from a suggested pair). Per card: picture, name, a points field, and a facts list
+  (bank, points, reach, alliances, usual limit; the card reviews add fees, earn rate and
+  rating to it). Then "In short", a few sentences generated from the table, and one
+  table: programme, then each card's rate, limit (where it differs from the card's usual
+  one) and miles. "Better" marks the card that does better in a row (more miles when
+  every card has points, else the better rate; never a reported rate over a confirmed
+  one at the same rate); "Only this card" where one card reaches it. Filters: all, both
+  reach, only each card.
+- **Changes**: every announced change, soonest first: date and days away, the cards, the
+  bank's words, and for rate changes a before-and-after table (partners grouped by rate,
+  today and from the date) with one points field that fills each. Readers with an
+  affected card in their wallet see those first. No countdowns.
+- **Banks**: a few sentences computed from the data (points currencies, partner groups and
+  shared limits, transfer times, how many rates are reported, announced changes), the
+  bank's cards, the programmes it reaches. `/cards?bank=` stays the filter.
+- **Guides**: nine articles. Headline, dated line, the short answer, text, the table the
+  guide calls for (before and after, a ranked reach table with a target field, a family
+  table, a limits table, or the checks), and where to read next. Prose may not type a
+  number: every figure is a token filled from the engine, so a guide cannot go stale
+  silently.
+- **Search**: one control in the header and the "/" key; a plain dialog with a field and a
+  list, keyboard first, loaded on first use.
 
 ## Look
 

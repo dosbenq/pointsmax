@@ -1534,6 +1534,7 @@ def validate(research, all_quotes, bank_outputs, programs_out, dropped, errors):
             hit = process_word(text)
             if hit:
                 errors.append(f"{where}: reads like an internal note ({hit!r})")
+    errors.extend(check_guides_prose())
 
     # round trip: every kept research row is covered card by card with an equivalent ratio
     dropped_keys = {(f, i) for _, f, i, _, _ in dropped}
@@ -1579,6 +1580,33 @@ def process_word(text):
         return None
     m = _PROCESS_RE.search(text)
     return m.group(0) if m else None
+
+
+def check_guides_prose():
+    """Guides are written by hand, outside this build, but they are reader-facing too."""
+    errs = []
+    gdir = os.path.join(OUT_DIR, "guides")
+    if not os.path.isdir(gdir):
+        return errs
+    for f in sorted(os.listdir(gdir)):
+        if not f.endswith(".json"):
+            continue
+        with open(os.path.join(gdir, f), encoding="utf-8") as fh:
+            g = json.load(fh)
+        texts = [g.get("title"), g.get("dek")] + list(g.get("intro", [])) + list(g.get("short", [])) + list(g.get("outro", []))
+        for pk in g.get("picks", []):
+            texts += [pk.get("label"), pk.get("body")]
+        for sec in g.get("sections", []):
+            texts += [sec.get("heading")] + list(sec.get("body", []))
+        for ck in g.get("checks", []):
+            texts += [ck.get("title")] + list(ck.get("body", []))
+        for rl in g.get("rules", []):
+            texts += list(rl.get("items", []))
+        for t in texts:
+            hit = process_word(t)
+            if hit:
+                errs.append(f"guide {f}: reads like an internal note ({hit!r})")
+    return errs
 
 
 def report(bank_outputs, programs_out, dropped):

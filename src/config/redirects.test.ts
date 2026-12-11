@@ -25,22 +25,16 @@ describe('legacy redirects', () => {
     ['/auth/callback', '/'],
     ['/how-it-works', '/how-we-check'],
     ['/wallet', '/'],
-    ['/compare', '/cards'],
-    ['/banks', '/cards'],
-    ['/changes', '/cards'],
-    ['/guides', '/'],
-    ['/guides/which-axis-card', '/'],
     ['/guides/hdfc-infinia-transfer-partners', '/cards/hdfc-infinia'],
   ])('%s -> %s', (from, to) => {
     expect(redirectFor(from)).toBe(to)
   })
 
-  it('sends a bank page to the cards index, filtered by that bank', () => {
-    const hit = LEGACY_REDIRECTS.find((r) => getPathMatch(r.source)('/banks/hdfc'))
-    expect(hit?.destination).toBe('/cards?bank=:slug')
-  })
-
-  it.each(['/', '/cards', '/programs', '/privacy', '/terms', '/india', '/cards/hdfc-infinia', '/programs/singapore-krisflyer', '/how-we-check', '/api/health', '/ingest/e/'])(
+  it.each([
+    '/', '/cards', '/programs', '/privacy', '/terms', '/india', '/cards/hdfc-infinia', '/programs/singapore-krisflyer', '/how-we-check', '/api/health', '/ingest/e/',
+    // Restored in v4.
+    '/compare', '/changes', '/banks', '/banks/hdfc', '/guides', '/guides/which-axis-card',
+  ])(
     'leaves %s alone',
     (path) => {
       expect(redirectFor(path)).toBeNull()
