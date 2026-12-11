@@ -1,0 +1,76 @@
+{
+  "slug": "emirates-skywards",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Emirates",
+    "country": "United Arab Emirates",
+    "hubs": [
+      "DXB"
+    ],
+    "alliance": null,
+    "summary": "Dubai's flag carrier, running a very large long-haul network from Dubai with a modern wide-body fleet and a strong reputation for premium cabins.",
+    "source_url": "https://en.wikipedia.org/wiki/Emirates_(airline)"
+  },
+  "from_india": {
+    "cities_served": [
+      "AMD",
+      "BLR",
+      "MAA",
+      "DEL",
+      "HYD",
+      "COK",
+      "CCU",
+      "BOM",
+      "TRV"
+    ],
+    "note": "Wikipedia lists these nine Indian cities to Dubai (Kozhikode terminated).",
+    "source_name": "Wikipedia: List of Emirates destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Emirates_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "Middle East",
+      "Europe",
+      "Africa",
+      "Asia-Pacific",
+      "North America"
+    ],
+    "partners_bookable": [
+      "Own flights and flydubai",
+      "Selected partners listed on emirates.com"
+    ],
+    "source_name": "Wikipedia: Emirates (airline)",
+    "source_url": "https://en.wikipedia.org/wiki/Emirates_(airline)",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "awards": {
+    "pricing": "mixed",
+    "how_it_works": "Rewards come in Saver, Flex and Flex Plus levels; Flex Plus gives more seats at high demand and is needed for one-way awards (Emirates says one-way Flex Plus between flight zones). Prices come from Emirates' online miles calculator and were not read.",
+    "chart": [],
+    "surcharges": "Not confirmed.",
+    "source_name": "Emirates Skywards program updates and FAQs (via search)",
+    "source_url": "https://www.emirates.com/in/english/skywards/emirates-skywards-program-updates/",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Three years, rounded to the end of the birth month; a change is scheduled for miles earned from 1 June 2027.",
+    "family_pooling": "Emirates' India page says pooling and spending from My Family accounts is temporarily unavailable; planned from Jan 2027, family miles move to the Family Head's account.",
+    "stopovers": "Not confirmed.",
+    "change_fees": "Not confirmed.",
+    "source_name": "Emirates Skywards program updates (via search)",
+    "source_url": "https://www.emirates.com/in/english/skywards/emirates-skywards-program-updates/",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Nine Indian cities with direct flights to Dubai"
+  ],
+  "watch_out": [
+    "Family pooling suspended",
+    "Scheduled expiry change from June 2027"
+  ],
+  "notes": "No chart rows; pricing unread."
+}

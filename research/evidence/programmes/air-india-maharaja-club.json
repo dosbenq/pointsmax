@@ -1,0 +1,117 @@
+{
+  "slug": "air-india-maharaja-club",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Air India",
+    "country": "India",
+    "hubs": [
+      "DEL",
+      "BOM",
+      "BLR"
+    ],
+    "alliance": "Star Alliance",
+    "summary": "India's flag-carrier, owned by the Tata group, with Delhi as its main hub and Mumbai and Bengaluru as secondary hubs. It absorbed Vistara in 2024 and has Singapore Airlines as a minority shareholder.",
+    "source_url": "https://en.wikipedia.org/wiki/Air_India"
+  },
+  "from_india": {
+    "cities_served": [
+      "DEL",
+      "BOM",
+      "BLR"
+    ],
+    "note": "Wikipedia says Air India serves 46 domestic and 43 international destinations, from Delhi, Mumbai and Bengaluru and other Indian cities, to Europe, North America, the Gulf, Southeast Asia, Australia and Japan. Air India Express is a separate subsidiary also earning Maharaja Points.",
+    "source_name": "Wikipedia: List of Air India destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Air_India_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "India (domestic)",
+      "Europe",
+      "North America",
+      "Gulf",
+      "Southeast Asia"
+    ],
+    "partners_bookable": [
+      "Star Alliance airlines (Singapore, Lufthansa group, Thai, Turkish, United and others), subject to the programme's own terms"
+    ],
+    "source_name": "Wikipedia: Air India",
+    "source_url": "https://en.wikipedia.org/wiki/Air_India",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "awards": {
+    "pricing": "mixed",
+    "how_it_works": "Maharaja Club says it revalued its award chart on 1 April 2026, cutting points for at least 90 percent of routes. It publishes 'starting from' one-way prices by destination region; CardAdvisor describes pricing in fixed bands rather than live fares. Exact cabin-by-cabin prices were not readable here.",
+    "chart": [
+      {
+        "from": "India",
+        "to": "Europe incl. UK",
+        "cabin": "not_stated_starting_price",
+        "miles_one_way": 35000,
+        "level": "from",
+        "on": "own flights",
+        "source_url": "https://www.airindia.com/in/en/newsroom/press-release/Air-India-announces-key-enhancements-to-Maharaja-Club.html",
+        "source_quote": "one-way Award Flights to anywhere in Europe (including the UK) start from 35,000 Maharaja Points (quoted in a search summary of the press release)",
+        "confidence": "reported"
+      },
+      {
+        "from": "India",
+        "to": "United States",
+        "cabin": "not_stated_starting_price",
+        "miles_one_way": 40000,
+        "level": "from",
+        "on": "own flights",
+        "source_url": "https://www.airindia.com/in/en/newsroom/press-release/Air-India-announces-key-enhancements-to-Maharaja-Club.html",
+        "source_quote": "U.S. and Australia from 40,000 Maharaja Points",
+        "confidence": "reported"
+      },
+      {
+        "from": "India",
+        "to": "Australia",
+        "cabin": "not_stated_starting_price",
+        "miles_one_way": 40000,
+        "level": "from",
+        "on": "own flights",
+        "source_url": "https://www.airindia.com/in/en/newsroom/press-release/Air-India-announces-key-enhancements-to-Maharaja-Club.html",
+        "source_quote": "U.S. and Australia from 40,000 Maharaja Points",
+        "confidence": "reported"
+      },
+      {
+        "from": "India",
+        "to": "Canada",
+        "cabin": "not_stated_starting_price",
+        "miles_one_way": 50000,
+        "level": "from",
+        "on": "own flights",
+        "source_url": "https://www.airindia.com/in/en/newsroom/press-release/Air-India-announces-key-enhancements-to-Maharaja-Club.html",
+        "source_quote": "Canada from 50,000 Maharaja Points",
+        "confidence": "reported"
+      }
+    ],
+    "surcharges": "Not confirmed from sources read.",
+    "source_name": "Air India press release, April 2026 (via search summary)",
+    "source_url": "https://www.airindia.com/in/en/newsroom/press-release/Air-India-announces-key-enhancements-to-Maharaja-Club.html",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Per Air India's Maharaja Club page, flying Air India or Air India Express extends the expiry of all points by 24 months. Points moved into a family pool stay valid for two years.",
+    "family_pooling": "Yes. Since 11 March 2026 a Family Pool can be created only through the member's logged-in account on airindia.com; pool points held are valid two years.",
+    "stopovers": "Not confirmed.",
+    "change_fees": "Not confirmed.",
+    "source_name": "Air India Maharaja Club terms and about page (via search summary)",
+    "source_url": "https://www.airindia.com/language-masters/en/maharaja-club/terms-conditions.html",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Many Indian travellers already hold these points through card transfers, and Air India flies from the major Indian cities",
+    "The April 2026 revaluation lowered award prices"
+  ],
+  "watch_out": [
+    "Prices are 'starting from'; the cabin and the actual price per route were not confirmed",
+    "Cabin prices before the April 2026 revaluation (for example 25,000 economy to Europe) are out of date"
+  ],
+  "notes": "Air India's chart page itself was not readable; the four rows are the official press-release 'from' prices as relayed by a search summary. A 'business to North America from 130,000' figure from AwardWallet is not recorded. A Book1A chart dated 8 Dec 2026 exists but was not readable. Chart changed 1 April 2026."
+}

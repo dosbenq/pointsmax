@@ -1,0 +1,75 @@
+{
+  "slug": "air-arabia-airrewards",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Air Arabia",
+    "country": "United Arab Emirates",
+    "hubs": [
+      "SHJ"
+    ],
+    "alliance": null,
+    "summary": "A low-cost airline based in Sharjah, with additional bases in Abu Dhabi, Egypt and Morocco, serving the Middle East, Africa, Asia and Europe.",
+    "source_url": "https://en.wikipedia.org/wiki/Air_Arabia"
+  },
+  "from_india": {
+    "cities_served": [
+      "AMD",
+      "BLR",
+      "MAA",
+      "CJB",
+      "DEL",
+      "HYD",
+      "JAI",
+      "COK",
+      "CCU",
+      "CCJ",
+      "BOM",
+      "NAG",
+      "TRV"
+    ],
+    "note": "Wikipedia lists these Indian cities to Sharjah.",
+    "source_name": "Wikipedia: List of Air Arabia destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Air_Arabia_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "Gulf",
+      "Indian subcontinent",
+      "Africa",
+      "Central Asia"
+    ],
+    "partners_bookable": [],
+    "source_name": "Wikipedia: Air Arabia",
+    "source_url": "https://en.wikipedia.org/wiki/Air_Arabia",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "dynamic",
+    "how_it_works": "Points work like money on Air Arabia fares and extras: a third party reports 100 AirRewards points per USD 1 and a 3,000-point minimum. No award chart.",
+    "chart": [],
+    "points_value": "100 points = USD 1 (third party, 2015 launch article agrees)",
+    "surcharges": "Taxes and fees paid separately.",
+    "source_name": "kredit.ae AirRewards page (via search)",
+    "source_url": "https://kredit.ae/loyalty/air-arabia-airrewards",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Not found.",
+    "family_pooling": "Not found.",
+    "stopovers": "Not applicable.",
+    "change_fees": "Not found.",
+    "source_name": "Air Arabia AirRewards FAQ (via search)",
+    "source_url": "https://meta.airarabia.com/en/node/5611",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Thirteen Indian cities with direct flights to Sharjah"
+  ],
+  "watch_out": [
+    "Value per point unverified; expiry not found"
+  ],
+  "notes": "No chart."
+}

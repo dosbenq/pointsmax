@@ -1,0 +1,59 @@
+{
+  "slug": "spicejet-spiceclub",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "SpiceJet",
+    "country": "India",
+    "hubs": [
+      "DEL"
+    ],
+    "alliance": null,
+    "summary": "An Indian low-cost airline, based at Delhi, that has been in serious financial trouble.",
+    "source_url": "https://en.wikipedia.org/wiki/SpiceJet"
+  },
+  "from_india": {
+    "cities_served": null,
+    "note": "Wikipedia (Dec 2026) reports scheduled operations paused until 10 Dec, a handful of daily flights on about six aircraft in late November, international flights suspended, six months of unpaid salaries and lessor insolvency petitions.",
+    "source_name": "Wikipedia: SpiceJet",
+    "source_url": "https://en.wikipedia.org/wiki/SpiceJet",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "India (domestic)"
+    ],
+    "partners_bookable": [],
+    "source_name": "Wikipedia: SpiceJet",
+    "source_url": "https://en.wikipedia.org/wiki/SpiceJet",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "dynamic",
+    "how_it_works": "SpiceClub points are cash-like, reported at INR 0.50 per point on SpiceJet's page (older articles said INR 1). Redeemable on flights, meals, upgrades and baggage, minimum 100 points (Silver and above) or 500 (Classic).",
+    "chart": [],
+    "points_value": "INR 0.50 per point",
+    "surcharges": "Not applicable.",
+    "source_name": "SpiceJet SpiceClub page (via search)",
+    "source_url": "https://corporate.spicejet.com/SpiceClub.aspx",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Not found.",
+    "family_pooling": "Not found.",
+    "stopovers": "Not applicable.",
+    "change_fees": "Not found.",
+    "source_name": "SpiceJet SpiceClub pages (via search)",
+    "source_url": "https://spiceclub.spicejet.com",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Points usable on flights, meals and baggage"
+  ],
+  "watch_out": [
+    "The airline is in crisis (Nov-Dec 2026): flights cut and international suspended",
+    "Do not hold large balances"
+  ],
+  "notes": "Airline in crisis; points value could be at risk. No chart."
+}

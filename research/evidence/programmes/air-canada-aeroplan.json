@@ -1,0 +1,71 @@
+{
+  "slug": "air-canada-aeroplan",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Air Canada",
+    "country": "Canada",
+    "hubs": [
+      "YYZ",
+      "YUL",
+      "YVR"
+    ],
+    "alliance": "Star Alliance",
+    "summary": "Canada's largest airline, flying from Toronto, Montreal and Vancouver to Canada, the United States, Europe, Asia and beyond. Its Aeroplan scheme is one of the most-used ways to book Star Alliance flights.",
+    "source_url": "https://en.wikipedia.org/wiki/Air_Canada"
+  },
+  "from_india": {
+    "cities_served": [
+      "DEL",
+      "BOM"
+    ],
+    "note": "Wikipedia lists Delhi year-round and Mumbai as seasonal, in both cases to Canada. Other Indian cities are reached by connecting on Air India or other partners.",
+    "source_name": "Wikipedia: List of Air Canada destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Air_Canada_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "Canada",
+      "United States",
+      "Europe",
+      "Asia-Pacific"
+    ],
+    "partners_bookable": [
+      "Star Alliance airlines (Air India, Singapore, Lufthansa group, Turkish, Thai, United, ANA and others)",
+      "Selected non-alliance partners such as Emirates and Etihad (reported, dynamic pricing)"
+    ],
+    "source_name": "Wikipedia: Air Canada; Air Canada Aeroplan notices (via search)",
+    "source_url": "https://en.wikipedia.org/wiki/Air_Canada",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "awards": {
+    "pricing": "mixed",
+    "how_it_works": "Aeroplan uses a fixed flight reward chart for most Star Alliance partner flights, priced by distance region and cabin, and dynamic pricing for Air Canada's own flights and for some partners reported to include United, Emirates and Etihad. Air Canada announced chart changes effective for tickets booked or reissued on or after 1 June 2026. Partner awards carry a booking fee and partner-imposed charges.",
+    "chart": [],
+    "surcharges": "Partner awards carry a partner booking fee and taxes; fuel surcharges depend on the operating airline.",
+    "source_name": "Air Canada: updates to flight reward chart (via search summary)",
+    "source_url": "https://www.aircanada.com/in/en/aco/home/aeroplan/news/2026-an-update-on-the-aeroplan-flight-reward-chart.html",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Air Canada's US site says points expire after 18 months with no activity in the account; one regional notice said expiry was paused until 30 Nov 2026 (now past). Another site said 36 months, so confirm.",
+    "family_pooling": "Not confirmed from sources read.",
+    "stopovers": "Not confirmed from sources read.",
+    "change_fees": "Not confirmed from sources read.",
+    "source_name": "Air Canada Aeroplan inactivity policy (via search summary)",
+    "source_url": "https://www.aircanada.com/in/en/aco/home/aeroplan/your-aeroplan/inactivity-policy.html",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Books many Star Alliance partners, including Air India and Singapore Airlines, from one account",
+    "Direct Delhi flights to Canada"
+  ],
+  "watch_out": [
+    "Own-flight prices move with demand",
+    "India's zone and the India price points were not confirmed; no prices recorded"
+  ],
+  "notes": "No India prices recorded: Air Canada's site and reference sites were not reachable. One summary placed India in an 'Atlantic' zone with Europe, Africa and the Middle East; not verified. Chart changed 1 June 2026 (published notice)."
+}

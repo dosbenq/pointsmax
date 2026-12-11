@@ -1,0 +1,67 @@
+{
+  "slug": "turkish-miles-smiles",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Turkish Airlines",
+    "country": "Turkey",
+    "hubs": [
+      "IST"
+    ],
+    "alliance": "Star Alliance",
+    "summary": "Turkey's flag carrier, flying from Istanbul Airport to more countries than almost any other airline and a popular route between India and Europe or North America.",
+    "source_url": "https://en.wikipedia.org/wiki/Turkish_Airlines"
+  },
+  "from_india": {
+    "cities_served": [
+      "DEL",
+      "BOM"
+    ],
+    "note": "Wikipedia lists passenger flights from Delhi and Mumbai; it shows Bengaluru, Chennai and Hyderabad as cargo (not verified; the airline may fly passengers there). Ahmedabad terminated.",
+    "source_name": "Wikipedia: List of Turkish Airlines destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Turkish_Airlines_destinations",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "network": {
+    "regions_strong": [
+      "Europe",
+      "Middle East",
+      "Africa",
+      "Asia",
+      "North America"
+    ],
+    "partners_bookable": [
+      "Star Alliance airlines"
+    ],
+    "source_name": "Wikipedia: Turkish Airlines",
+    "source_url": "https://en.wikipedia.org/wiki/Turkish_Airlines",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "fixed_chart",
+    "how_it_works": "Turkish publishes a chart by zone with promotional and standard award levels. From Turkiye it lists standard awards of 8,500 economy / 15,000 business, Europe 1 at 15,000 / 30,000, Europe 2 at 20,000 / 40,000 (one way); the India row was not found.",
+    "chart": [],
+    "surcharges": "Not confirmed.",
+    "source_name": "Turkish Airlines awards page (via search summary)",
+    "source_url": "https://www.turkishairlines.com/en-int/miles-and-smiles/awards/",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Three years, extendable for a fee; details unconfirmed.",
+    "family_pooling": "Not confirmed.",
+    "stopovers": "Not confirmed.",
+    "change_fees": "Not confirmed.",
+    "source_name": "Mainly Miles expiry comparison (via search summary)",
+    "source_url": "https://mainlymiles.com/2020/04/15/comparing-the-expiry-policies-of-all-your-frequent-flyer-miles/",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Direct flights from Delhi and Mumbai to Istanbul with connections to Europe and North America"
+  ],
+  "watch_out": [
+    "No India row found; do not quote prices"
+  ],
+  "notes": "No chart rows from India. The Turkey/Europe numbers are from a hard-to-read extracted table."
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "airasia-rewards",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "AirAsia",
+    "country": "Malaysia",
+    "hubs": [
+      "KUL"
+    ],
+    "alliance": null,
+    "summary": "A Malaysian low-cost group with affiliates across Southeast Asia, whose points scheme (formerly BIG) is now called AirAsia Rewards.",
+    "source_url": "https://en.wikipedia.org/wiki/AirAsia"
+  },
+  "from_india": {
+    "cities_served": null,
+    "note": "Wikipedia lists many Indian cities (for example Delhi, Mumbai, Bengaluru, Chennai, Hyderabad, Kolkata, Kochi) but statuses were not checked. AirAsia India is defunct, merged into Air India Express.",
+    "source_name": "Wikipedia: List of AirAsia destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_AirAsia_destinations",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "network": {
+    "regions_strong": [
+      "Southeast Asia",
+      "India",
+      "Australia"
+    ],
+    "partners_bookable": [],
+    "source_name": "Wikipedia: AirAsia",
+    "source_url": "https://en.wikipedia.org/wiki/AirAsia",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "dynamic",
+    "how_it_works": "Points are redeemed against flights, hotels and rides on the AirAsia app, with values varying by market. No chart.",
+    "chart": [],
+    "surcharges": "Not applicable.",
+    "source_name": "AirAsia Rewards pages (via search)",
+    "source_url": "https://www.airasia.com/rewards/earn-points",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Points earned since June 2019 reportedly expire 24 months after being earned.",
+    "family_pooling": "Not found.",
+    "stopovers": "Not applicable.",
+    "change_fees": "Not found.",
+    "source_name": "AwardWallet and RinggitPlus (via search)",
+    "source_url": "https://ringgitplus.com/en/blog/personal-finance-news/newly-earned-airasia-big-points-will-expire-after-24-months.html",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Southeast Asia low-cost flights"
+  ],
+  "watch_out": [
+    "India-specific redemption rules unconfirmed"
+  ],
+  "notes": "No chart."
+}

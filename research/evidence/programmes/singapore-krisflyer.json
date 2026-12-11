@@ -1,0 +1,124 @@
+{
+  "slug": "singapore-krisflyer",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Singapore Airlines",
+    "country": "Singapore",
+    "hubs": [
+      "SIN"
+    ],
+    "alliance": "Star Alliance",
+    "summary": "Singapore's flag carrier, flying from Changi Airport with a long-haul fleet and a reputation for cabin service, rated five stars by Skytrax. It is a Star Alliance member and part-owner of Air India, and its low-cost arm Scoot shares the KrisFlyer scheme.",
+    "source_url": "https://en.wikipedia.org/wiki/Singapore_Airlines"
+  },
+  "from_india": {
+    "cities_served": [
+      "DEL",
+      "BOM",
+      "BLR",
+      "MAA",
+      "HYD",
+      "CCU",
+      "AMD",
+      "COK"
+    ],
+    "note": "Wikipedia's destination list shows Singapore Airlines flying to these eight Indian cities (Amritsar and Pune are marked terminated). Singapore Airlines also owns 25.1 percent of Air India, so Air India flights are a natural onward connection.",
+    "source_name": "Wikipedia: List of Singapore Airlines destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Singapore_Airlines_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "Southeast Asia",
+      "Australia",
+      "Japan",
+      "Europe",
+      "North America"
+    ],
+    "partners_bookable": [
+      "Star Alliance airlines (for example Air India, Lufthansa, Thai, Turkish, United, Air Canada, ANA)",
+      "Scoot (subsidiary, separate fixed chart)",
+      "Virgin Atlantic (a chart for it exists on singaporeair.com)"
+    ],
+    "source_name": "Wikipedia: Singapore Airlines; award chart file names listed by singaporeair.com",
+    "source_url": "https://en.wikipedia.org/wiki/Singapore_Airlines",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "awards": {
+    "pricing": "fixed_chart",
+    "how_it_works": "KrisFlyer prices awards by zone from a published chart with Saver (lowest, limited seats) and Advantage (higher, wider availability) levels, and a hidden Access level reported by third parties. Prices were reported to move up on a chart effective 1 November 2025, and further rises were reported through 2026. Round trips cost twice the one-way miles. Seats are released by the airline, so a published price is not a promise of availability.",
+    "chart": [
+      {
+        "from": "India",
+        "to": "Singapore",
+        "cabin": "economy",
+        "miles_one_way": 19000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://suitesmile.com/blog/2026/03/28/krisflyer-award-charts-saver-advantage-access/",
+        "source_quote": "India (Zone 6) Saver: 19 | 36 | 45 | 61.5 (thousand miles) for economy, premium economy, business, first. Read through a web-search summary of the page, not the page itself (airline sites could not be fetched from this environment).",
+        "confidence": "reported"
+      },
+      {
+        "from": "India",
+        "to": "Singapore",
+        "cabin": "premium_economy",
+        "miles_one_way": 36000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://suitesmile.com/blog/2026/03/28/krisflyer-award-charts-saver-advantage-access/",
+        "source_quote": "India (Zone 6) Saver premium economy 36 (thousand). Read through a web-search summary of the page, not the page itself (airline sites could not be fetched from this environment).",
+        "confidence": "reported"
+      },
+      {
+        "from": "India",
+        "to": "Singapore",
+        "cabin": "business",
+        "miles_one_way": 45000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://suitesmile.com/blog/2026/03/28/krisflyer-award-charts-saver-advantage-access/",
+        "source_quote": "India (Zone 6) Saver business 45 (thousand); a second tracker (cardexpress.in) gave 19,000 economy and 45,000 business, same from every Indian city. Read through a web-search summary of the page, not the page itself (airline sites could not be fetched from this environment).",
+        "confidence": "reported"
+      },
+      {
+        "from": "India",
+        "to": "Singapore",
+        "cabin": "first",
+        "miles_one_way": 61500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://suitesmile.com/blog/2026/03/28/krisflyer-award-charts-saver-advantage-access/",
+        "source_quote": "India (Zone 6) Saver first/suites 61.5 (thousand). Read through a web-search summary of the page, not the page itself (airline sites could not be fetched from this environment).",
+        "confidence": "reported"
+      }
+    ],
+    "surcharges": "Not confirmed from the sources read; check the taxes and surcharges shown at booking.",
+    "source_name": "Third-party reproduction of the KrisFlyer chart (singaporeair.com not reachable)",
+    "source_url": "https://suitesmile.com/blog/2026/03/28/krisflyer-award-charts-saver-advantage-access/",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Three years after the end of the month they were credited; one paid extension is possible (about 1,200 miles or USD 12 per 10,000 miles, adding six months, twelve for Elite Silver and Gold). Oldest miles are used first.",
+    "family_pooling": "Not confirmed. KrisFlyer lets you name nominees to redeem for, but a pooling rule was not found.",
+    "stopovers": "Reported FAQ: Saver awards get one complimentary stopover on round trips and none on one-way awards.",
+    "change_fees": "Reported for Saver on Singapore Airlines flights: USD 25 to change dates, USD 75 to cancel; Advantage date changes free, cancel USD 50. Fees vary by market.",
+    "source_name": "Singapore Airlines KrisFlyer FAQ and service fees pages (via search summary)",
+    "source_url": "https://www.singaporeair.com/en_UK/gb/ppsclub-krisflyer/forms-and-fees/service-fees",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Business class India to Singapore at 45,000 miles one way from every Indian city on the reported Saver chart",
+    "Flights from eight Indian cities, so the miles can be used from most big cities",
+    "One scheme covers Singapore Airlines, Scoot and Star Alliance partners"
+  ],
+  "watch_out": [
+    "Chart prices have risen repeatedly (reported 1 Nov 2025 chart and 2026 increases)",
+    "India to Europe and North America prices were not confirmed here; do not quote them",
+    "Saver seats on Singapore Airlines are limited"
+  ],
+  "notes": "Official chart pages (singaporeair.com) could not be fetched. The four India to Singapore prices are from a third-party tracker confirmed by a second tracker. Reported by other sources: Suites SIN-LHR one-way up from 100,000 to 125,000 after 31 Mar 2026; 'up to 10.9 percent' Access-level rise; a mightytravels.com post (Aug 2026) about a further 25 percent Suites rise. None verified. India to London business was variously quoted (88,000-92,000 old; 108,500 SIN-LHR alone) and is deliberately left out."
+}

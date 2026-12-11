@@ -1,0 +1,70 @@
+{
+  "slug": "miles-and-more",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Lufthansa Group",
+    "country": "Germany",
+    "hubs": [
+      "FRA",
+      "MUC"
+    ],
+    "alliance": "Star Alliance",
+    "summary": "Germany's largest airline group: Lufthansa, with hubs at Frankfurt and Munich, plus Swiss, Austrian, Brussels and others who share the Miles & More scheme. Strong on Europe and long-haul to Asia and the Americas.",
+    "source_url": "https://en.wikipedia.org/wiki/Lufthansa"
+  },
+  "from_india": {
+    "cities_served": [
+      "DEL",
+      "BOM",
+      "BLR",
+      "MAA",
+      "PNQ"
+    ],
+    "note": "Wikipedia lists Lufthansa flying from these Indian cities (Hyderabad and Kolkata terminated). The group's Swiss and others also serve India.",
+    "source_name": "Wikipedia: List of Lufthansa destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Lufthansa_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "Europe",
+      "North America",
+      "Asia"
+    ],
+    "partners_bookable": [
+      "Star Alliance airlines",
+      "Lufthansa Group airlines (Swiss, Austrian, Brussels, Eurowings, others)"
+    ],
+    "source_name": "Wikipedia: Lufthansa Group",
+    "source_url": "https://en.wikipedia.org/wiki/Lufthansa",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "awards": {
+    "pricing": "mixed",
+    "how_it_works": "Since June 2025 Lufthansa-group flights are reported to be priced dynamically, while Star Alliance partner awards stay on a fixed region-based chart that was reported devalued in June 2025.",
+    "chart": [],
+    "surcharges": "Group flights carry carrier-imposed charges; confirm at booking.",
+    "source_name": "Miles & More flight awards (via search summary)",
+    "source_url": "https://www.miles-and-more.com/content/dam/mmg/touchpoint/web/pdf/Flight_Awards_EN.pdf",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Valid 36 months after earning, expiring at quarter end; frequent-traveller and higher status, or a Miles & More card in some countries, protects miles.",
+    "family_pooling": "Not confirmed.",
+    "stopovers": "Not confirmed.",
+    "change_fees": "Not confirmed.",
+    "source_name": "Miles & More mileage protection page (via search summary)",
+    "source_url": "https://www.miles-and-more.com/row/en/general-information/help-and-contact/help/mileage-protection.plain.html",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Direct flights from four Indian cities"
+  ],
+  "watch_out": [
+    "No India prices confirmed; chart changed June 2025"
+  ],
+  "notes": "No chart rows. Magnify.club reported India-Europe round trip as economy 50,000 (from 60,000), business 125,000 (from 112,000), first 215,000 (from 182,000); single unverified blog, not recorded."
+}

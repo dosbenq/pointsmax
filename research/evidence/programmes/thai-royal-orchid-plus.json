@@ -1,0 +1,72 @@
+{
+  "slug": "thai-royal-orchid-plus",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Thai Airways",
+    "country": "Thailand",
+    "hubs": [
+      "BKK"
+    ],
+    "alliance": "Star Alliance",
+    "summary": "Thailand's national airline, flying from Bangkok Suvarnabhumi across Asia, Europe and Australia.",
+    "source_url": "https://en.wikipedia.org/wiki/Thai_Airways"
+  },
+  "from_india": {
+    "cities_served": [
+      "DEL",
+      "BOM",
+      "BLR",
+      "MAA",
+      "HYD",
+      "CCU",
+      "AMD",
+      "COK"
+    ],
+    "note": "Wikipedia lists these eight Indian cities (Gaya seasonal, Varanasi terminated).",
+    "source_name": "Wikipedia: List of Thai Airways destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Thai_Airways_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "Southeast Asia",
+      "Japan",
+      "Europe",
+      "Australia",
+      "India"
+    ],
+    "partners_bookable": [
+      "Star Alliance airlines"
+    ],
+    "source_name": "Wikipedia: Thai Airways",
+    "source_url": "https://en.wikipedia.org/wiki/Thai_Airways",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "fixed_chart",
+    "how_it_works": "Thai uses a zone chart for its own and Star Alliance awards; India sits in Zone 4 with Nepal and Sri Lanka on one chart reading. Round trip is double the one-way figure.",
+    "chart": [],
+    "surcharges": "Not confirmed.",
+    "source_name": "Thai Airways air awards page (via search summary)",
+    "source_url": "https://www.thaiairways.com/no-no/content/spend-miles/air-awards/",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Three years, by quarter end per one source; another says end of the third calendar year (older). Unconfirmed.",
+    "family_pooling": "Not confirmed.",
+    "stopovers": "Not confirmed.",
+    "change_fees": "Not confirmed.",
+    "source_name": "FlyerTalk and Thai pages (via search summary)",
+    "source_url": "https://www.flyertalk.com/forum/6270732-post1.html",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Eight Indian cities with direct flights to Bangkok"
+  ],
+  "watch_out": [
+    "Chart figures conflict; none recorded"
+  ],
+  "notes": "No chart rows. A summary suggested Bangkok to Zone 4 on the Star chart at 17,500 economy / 22,500 premium / 27,500 business, but a second table conflicted (30,000 economy). Left out for accuracy; official PDF title: Royal Orchid Plus Mileage Chart 26 Sep 2024."
+}

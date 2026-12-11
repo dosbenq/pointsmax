@@ -1,0 +1,60 @@
+{
+  "slug": "indigo-bluchip",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "IndiGo",
+    "country": "India",
+    "hubs": [
+      "DEL"
+    ],
+    "alliance": null,
+    "summary": "India's largest airline by passengers, a low-cost carrier based at Delhi with a big domestic network and growing international routes.",
+    "source_url": "https://en.wikipedia.org/wiki/IndiGo"
+  },
+  "from_india": {
+    "cities_served": null,
+    "note": "Domestic network across India plus 128 destinations in total per Wikipedia; city list not extracted.",
+    "source_name": "Wikipedia: IndiGo",
+    "source_url": "https://en.wikipedia.org/wiki/IndiGo",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "India (domestic)",
+      "Southeast Asia",
+      "Middle East"
+    ],
+    "partners_bookable": [],
+    "source_name": "Wikipedia: IndiGo",
+    "source_url": "https://en.wikipedia.org/wiki/IndiGo",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "dynamic",
+    "how_it_works": "BluChips pay for IndiGo flights (economy or Stretch) with no blackouts up to the last seat, for you or a nominee, in full or in part; value per BluChip not confirmed here.",
+    "chart": [],
+    "points_value": null,
+    "surcharges": "Not applicable.",
+    "source_name": "IndiGo BluChip pages (via search)",
+    "source_url": "https://www.goindigo.in/loyalty/dashboard/how-to-burn-points.html",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Lifetime validity provided the account has an earn or redeem at least every 24 months (IndiGo's page; one blog describes it as 24 months of inactivity).",
+    "family_pooling": "Not found.",
+    "stopovers": "Not applicable.",
+    "change_fees": "Not found.",
+    "source_name": "IndiGo BluChip FAQ (via search)",
+    "source_url": "https://www.goindigo.in/loyalty/faq.html",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Points are usable on any seat on any IndiGo flight"
+  ],
+  "watch_out": [
+    "Cannot be used on other airlines"
+  ],
+  "notes": "No chart; value per point unverified."
+}

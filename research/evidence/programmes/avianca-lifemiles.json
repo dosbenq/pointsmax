@@ -1,0 +1,62 @@
+{
+  "slug": "avianca-lifemiles",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Avianca",
+    "country": "Colombia",
+    "hubs": [
+      "BOG"
+    ],
+    "alliance": "Star Alliance",
+    "summary": "Colombia's flag carrier and the largest airline in the country, with Bogota as its main hub and a network across Latin America, North America and Europe. Its LifeMiles scheme is popular for booking Star Alliance partner flights.",
+    "source_url": "https://en.wikipedia.org/wiki/Avianca"
+  },
+  "from_india": {
+    "cities_served": [],
+    "note": "Avianca does not fly to India. Indian travellers use LifeMiles to book partner flights, for example on Air India or Singapore Airlines.",
+    "source_name": "Wikipedia: Avianca",
+    "source_url": "https://en.wikipedia.org/wiki/Avianca",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "Latin America",
+      "North America",
+      "Europe"
+    ],
+    "partners_bookable": [
+      "Star Alliance airlines"
+    ],
+    "source_name": "Wikipedia: Avianca",
+    "source_url": "https://en.wikipedia.org/wiki/Avianca",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "mixed",
+    "how_it_works": "Sources disagree. One says LifeMiles no longer publishes a Star Alliance partner chart and prices vary by route; another describes dynamic pricing on Avianca and an unpublished chart on partners. Partner prices were reported to have risen by up to 50 percent in August 2024 on long-haul routes.",
+    "chart": [],
+    "surcharges": "A 2019 source said no fuel surcharges; unconfirmed for today.",
+    "source_name": "Search summaries of LifeMiles guides (nerdwallet, awardwallet, point.me)",
+    "source_url": "https://www.nerdwallet.com/article/travel/avianca-lifemiles-value",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Reported 12 months; one source says activity extends it, another says only buying or transferring miles does. Unconfirmed.",
+    "family_pooling": "Not confirmed.",
+    "stopovers": "Not confirmed.",
+    "change_fees": "Not confirmed.",
+    "source_name": "Milesopedia and PointHacks expiry comparisons (via search summary)",
+    "source_url": "https://milesopedia.com/en/guide/tutorials/expiration-points-miles/",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Books many Star Alliance partners without Avianca flying to India"
+  ],
+  "watch_out": [
+    "Pricing and rules unconfirmed; do not quote India prices",
+    "Miles may expire in 12 months"
+  ],
+  "notes": "No chart rows. Old figures (2019: India to Europe business 45,000; India to US business 78,000) are stale and not recorded."
+}

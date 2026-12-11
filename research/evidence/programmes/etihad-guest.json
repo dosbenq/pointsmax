@@ -1,0 +1,75 @@
+{
+  "slug": "etihad-guest",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "Etihad Airways",
+    "country": "United Arab Emirates",
+    "hubs": [
+      "AUH"
+    ],
+    "alliance": null,
+    "summary": "The national airline of Abu Dhabi, flying from Zayed International Airport to Europe, Asia, Africa and North America.",
+    "source_url": "https://en.wikipedia.org/wiki/Etihad_Airways"
+  },
+  "from_india": {
+    "cities_served": [
+      "AMD",
+      "BLR",
+      "MAA",
+      "DEL",
+      "HYD",
+      "JAI",
+      "COK",
+      "CCU",
+      "CCJ",
+      "BOM",
+      "TRV"
+    ],
+    "note": "Wikipedia lists passenger service to these eleven Indian cities.",
+    "source_name": "Wikipedia: List of Etihad Airways destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Etihad_Airways_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "Middle East",
+      "Europe",
+      "Indian subcontinent",
+      "Asia"
+    ],
+    "partners_bookable": [
+      "Selected partners"
+    ],
+    "source_name": "Wikipedia: Etihad Airways",
+    "source_url": "https://en.wikipedia.org/wiki/Etihad_Airways",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "awards": {
+    "pricing": "mixed",
+    "how_it_works": "Etihad offers Saver (fewer miles, limited seats) and Flex (more miles, better availability) awards. A third-party chart lists Abu Dhabi to the Indian subcontinent at 13,000-15,000 economy, 30,000-35,000 business, 55,000-80,000 first one way (unverified). The partner chart changed in 2024.",
+    "chart": [],
+    "surcharges": "Not confirmed.",
+    "source_name": "awardtravelfinder.com Etihad chart (via search)",
+    "source_url": "https://awardtravelfinder.com/etihad-guest-guides",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "18 months, extendable by earning or redeeming, for Bronze to Gold tiers; no expiry for Platinum (Etihad tier page).",
+    "family_pooling": "Family membership: each member keeps an own account; a free 50,000-mile annual pool was reported by a third party only.",
+    "stopovers": "Not confirmed.",
+    "change_fees": "Not confirmed.",
+    "source_name": "Etihad tiers and benefits (via search)",
+    "source_url": "https://www.etihad.com/en-dk/etihadguest/tiers-and-benefits",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Eleven Indian cities with direct flights to Abu Dhabi"
+  ],
+  "watch_out": [
+    "Chart changed in 2024; India prices not confirmed"
+  ],
+  "notes": "No chart rows. Third-party range is for Abu Dhabi origin, not India."
+}

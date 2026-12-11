@@ -1,0 +1,70 @@
+{
+  "slug": "united-mileageplus",
+  "checked_on": "2026-12-11",
+  "operator": {
+    "name": "United Airlines",
+    "country": "United States",
+    "hubs": [
+      "ORD",
+      "DEN",
+      "IAH",
+      "LAX",
+      "EWR",
+      "SFO",
+      "IAD"
+    ],
+    "alliance": "Star Alliance",
+    "summary": "One of the three biggest US airlines, with hubs including Chicago, Newark, San Francisco and Houston.",
+    "source_url": "https://en.wikipedia.org/wiki/United_Airlines"
+  },
+  "from_india": {
+    "cities_served": [
+      "DEL"
+    ],
+    "note": "Wikipedia lists Delhi as served; Mumbai is marked terminated.",
+    "source_name": "Wikipedia: List of United Airlines destinations",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_United_Airlines_destinations",
+    "source_date": "2026-12-11"
+  },
+  "network": {
+    "regions_strong": [
+      "United States",
+      "Latin America",
+      "Pacific",
+      "Europe"
+    ],
+    "partners_bookable": [
+      "Star Alliance airlines"
+    ],
+    "source_name": "Wikipedia: United Airlines",
+    "source_url": "https://en.wikipedia.org/wiki/United_Airlines",
+    "source_date": "2026-12-11"
+  },
+  "awards": {
+    "pricing": "dynamic",
+    "how_it_works": "United stopped publishing an award chart in 2019; award prices move with demand, route, partner and booking date. Partner awards have no published chart either.",
+    "chart": [],
+    "surcharges": "Not confirmed.",
+    "source_name": "United award travel updates (via search summary)",
+    "source_url": "https://united.com/ual/en/us/fly/mileageplus/awards/award-travel-updates.html",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "rules": {
+    "miles_expire": "Miles do not expire, per United's 2019 change; one terms page was reported to still mention 18 months, so check.",
+    "family_pooling": "Not confirmed.",
+    "stopovers": "Not confirmed.",
+    "change_fees": "Not confirmed.",
+    "source_name": "OMAAT and Afar coverage (via search summary)",
+    "source_url": "https://onemileatatime.com/united-miles-no-longer-expire/",
+    "source_date": "2026-12-11",
+    "confidence": "reported"
+  },
+  "good_for": [
+    "Miles do not expire"
+  ],
+  "watch_out": [
+    "Dynamic pricing, no fixed prices to plan with"
+  ],
+  "notes": "Dynamic; no prices recorded."
+}
