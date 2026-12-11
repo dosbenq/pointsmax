@@ -11,7 +11,7 @@ export const dynamic = 'force-static'
 export function generateMetadata() {
   return pageMetadata({
     title: 'How we check | PointsMax',
-    description: 'What the Reported and Unconfirmed marks mean on PointsMax, how the figures are worked out, when the rates were checked, and how to tell us about an error.',
+    description: 'Where the rates on PointsMax come from, how the figures and the card ratings are worked out, when the rates were checked, and how to tell us about an error.',
     path: '/how-we-check',
   })
 }
@@ -24,10 +24,10 @@ export default function HowWeCheckPage() {
       title="How we check"
       intro={<>Rates checked <time dateTime={RATES_CHECKED}>{formatDate(RATES_CHECKED)}</time>, across {formatNumber(data.banks.length)} banks, {formatNumber(data.cards.length)} cards and {formatNumber(total)} transfer routes.</>}
     >
-      <LegalSection title="No mark means the bank says so">
+      <LegalSection title="Where the rates come from">
         <ul>
-          <li><strong>No mark</strong> ({formatNumber(count('confirmed'))} of {formatNumber(total)} routes): we read the rate, the limit and the terms on the bank’s own pages.</li>
-          <li><StatusMark tier="reported" compact /> <strong>Reported</strong> ({formatNumber(count('reported'))}): the bank does not publish it, or not in full; independent trackers report it. We still work out the figures, and at the same figure a confirmed route always comes first.</li>
+          <li><strong>From the bank</strong> ({formatNumber(count('confirmed'))} of {formatNumber(total)} routes): we read the rate, the limit and the terms on the bank’s own pages.</li>
+          <li><strong>From card holders</strong> ({formatNumber(count('reported'))}): where a bank does not publish a rate, we use the rate that card holders and tracker sites report, and we check them on the date above. At the same figure, a rate the bank publishes always comes first.</li>
           <li><StatusMark tier="unconfirmed" compact /> <strong>Unconfirmed</strong> ({formatNumber(count('unconfirmed'))}): we could not confirm the route. We say it may exist, and show no rate and no figures.</li>
         </ul>
       </LegalSection>

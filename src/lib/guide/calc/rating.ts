@@ -43,7 +43,7 @@ export const RATING = {
     reach: {
       weight: 0.2,
       label: 'Where the points can go',
-      explain: 'One point for each airline alliance reached, one for hotels, and up to one more for the number of programmes (ten or more is full marks). A reported route counts 0.6 of a confirmed one.',
+      explain: 'One point for each airline alliance reached, one for hotels, and up to one more for the number of programmes (ten or more is full marks). A rate the bank does not publish counts 0.6 of one it does.',
       scale: [[0, 0], [5, 5]] as Scale,
     },
     room: {
@@ -141,7 +141,8 @@ export function rateCard(index: DataIndex, facts: CardFacts | null, card: string
   const best = counted[0]
   const earning: RatingPart = {
     key: 'earning', label: P.earning.label, weight: P.earning.weight, input: best.value, score: onScale(best.value, P.earning.scale),
-    detail: `${perHundredText(best.value)} miles per Rs 100 in ${best.r.programme.name}${ref.bonusPoints ? ', counting milestones' : ''}${countShare(best.r) < 1 ? ` (counted at ${Math.round(countShare(best.r) * 100)}%)` : ''}`,
+    // The reader sees what arrives (before the share a route counts at); the method page explains the shares.
+    detail: `${perHundredText(best.r.perHundred * lift)} ${best.r.programme.kind === 'hotel' ? 'points' : 'miles'} per Rs 100 in ${best.r.programme.name}${ref.bonusPoints ? ', with milestones' : ''}${isAllianceAirline(best.r) ? '' : best.r.programme.kind === 'hotel' ? '; hotel points count at half' : '; airlines outside the alliances count at half'}`,
   }
 
   // Reach: alliances, hotels and the number of programmes.
@@ -154,7 +155,7 @@ export function rateCard(index: DataIndex, facts: CardFacts | null, card: string
   const nAlliances = alliances.filter((w) => w > 0).length
   const reach: RatingPart = {
     key: 'reach', label: P.reach.label, weight: P.reach.weight, input: reachInput, score: onScale(reachInput, P.reach.scale),
-    detail: `${nAlliances === 0 ? 'No airline alliance' : `${nAlliances} of 3 alliances`}, ${hotels ? 'hotels' : 'no hotels'}, ${formatNumber(rates.length)} ${rates.length === 1 ? 'programme' : 'programmes'}`,
+    detail: `${nAlliances === 0 ? 'No airline alliance' : nAlliances === 3 ? 'All three alliances' : `${nAlliances === 1 ? 'One' : 'Two'} of three alliances`}, ${hotels ? 'hotels' : 'no hotels'}, ${formatNumber(rates.length)} ${rates.length === 1 ? 'programme' : 'programmes'}`,
   }
 
   // Room: what a heavy spender can move in a year within the limits.
@@ -163,7 +164,7 @@ export function rateCard(index: DataIndex, facts: CardFacts | null, card: string
   const roomInput = moved?.value ?? 0
   const room: RatingPart = {
     key: 'room', label: P.room.label, weight: P.room.weight, input: roomInput, score: onScale(roomInput, P.room.scale),
-    detail: `${formatNumber(roomInput)} miles a year at Rs 3 lakh a month${moved?.row.limitedBy ? ', cut short by a limit' : ''}`,
+    detail: moved ? `${formatNumber(moved.row.miles)} ${moved.row.rate.programme.kind === 'hotel' ? 'points' : 'miles'} a year into ${moved.row.rate.programme.name} at Rs 3 lakh a month${moved.row.limitedBy ? ', cut short by a limit' : ''}` : 'Nothing can move',
   }
 
   // Cost: the annual fee, or nothing when the reference spend reaches the waiver.
@@ -177,6 +178,30 @@ export function rateCard(index: DataIndex, facts: CardFacts | null, card: string
   const parts = [earning, reach, room, cost]
   const total = parts.reduce((n, p) => n + p.weight * p.score, 0)
   return { status: 'rated', card, score: Math.round(total * 10) / 10, parts, when, best: best.r }
+}
+
+export interface RatingRank {
+  /** 1 for the best; cards with the same score share a place. */
+  place: number
+  /** Rated cards in all. */
+  of: number
+  /** True when another card has the same score. */
+  shared: boolean
+}
+
+/** Where a rated card stands among every rated card; null when it is not rated. */
+export function ratingRank(all: Rating[], card: string): RatingRank | null {
+  const rated = all.filter((r): r is Extract<Rating, { status: 'rated' }> => r.status === 'rated')
+  const me = rated.find((r) => r.card === card)
+  if (!me) return null
+  return { place: 1 + rated.filter((r) => r.score > me.score).length, of: rated.length, shared: rated.some((r) => r.card !== card && r.score === me.score) }
+}
+
+/** "1st", "2nd", "23rd", "11th". */
+export function ordinal(n: number): string {
+  const t = n % 100
+  if (t >= 11 && t <= 13) return `${n}th`
+  return `${n}${n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th'}`
 }
 
 /** "4.3". */

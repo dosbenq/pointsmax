@@ -327,7 +327,7 @@ export const HEAVY_MONTHLY_SPEND = 3_00_000
  * One line, the most important that applies: an announced cut in transfer
  * rates, closed to new applicants, new applications paused, a cut in earning, a fee
  * rise, a condition for keeping the card, a yearly limit that stops a heavy
- * spender, or no transfer partner the bank confirms.
+ * spender.
  */
 export function watchOut(index: DataIndex, facts: CardFacts | null, card: string): Statement | null {
   const c = index.card(card)
@@ -356,7 +356,5 @@ export function watchOut(index: DataIndex, facts: CardFacts | null, card: string
     const who = a.group ? `Group ${a.group} partners` : a.counts === 'programme_units' ? top.rate.programme.name : 'transfers'
     return { text: `A limit of ${formatNumber(a.amount)} ${a.counts === 'programme_units' ? a.unit : c.pointsName} ${a.period === 'month' ? 'a month' : 'a year'} on ${who} stops a heavy spender moving every point.`, tier: top.rate.tier }
   }
-  const rates = programmeRates(index, facts, card)
-  if (rates.length && rates.every((r) => r.tier !== 'confirmed')) return { text: 'The bank publishes none of its transfer rates; every route here is reported.', tier: 'confirmed' }
   return null
 }

@@ -30,7 +30,13 @@ export {
   milesPer100, milestonesAt, oneDecimal, perHundredText, pointsPer100, programmeRates, watchOut, worseTier, yearOfTransfers, yearPicture,
   type FeeAtSpend, type MilesPer100, type MilestoneReached, type ProgrammeRate, type ReviewGroup, type Statement, type ValueBack, type YearPicture, type YearRow,
 } from './review'
-export { RATING, RATING_PART_KEYS, REACH_COUNT_FULL, REACH_WEIGHT, countShare, isAllianceAirline, notRatedReason, onScale, rateAll, rateCard, ratingWhen, scoreText, type Rating, type RatingPart, type RatingPartKey, type Scale } from './rating'
+export { RATING, RATING_PART_KEYS, REACH_COUNT_FULL, REACH_WEIGHT, countShare, isAllianceAirline, notRatedReason, onScale, ordinal, rateAll, rateCard, ratingRank, ratingWhen, scoreText, type Rating, type RatingPart, type RatingPartKey, type RatingRank, type Scale } from './rating'
+export {
+  ACCELERATED_MULTIPLE, HIGH_FEE, HIGH_FOREX, LOW_FEE, lowerFirst, TIP_MONTHLY, VERDICT_TOKEN, VerdictError, WEAK_PER_HUNDRED, acceleratedWorthIt, cardVerdict, consByRule, earnRateText,
+  fillVerdict, medianForex, milestoneValues, prosByRule, tipsByRule, tokenValue, verdictHasLooseDigits,
+  type CardVerdict, type VerdictContext, type VerdictLine, type WrittenVerdict, type WrittenVerdictFile,
+} from './review-verdict'
+export { NOT_STATED_BY_BANK, cardBenefits, milestoneTerm, type BenefitLine, type CardBenefits } from './review-benefits'
 export {
   ALLIANCE_KEYS, NO_MARK, bestAirline, cardReach, cardYear, contest, loungeLevel, loungeValue, markBest, reachValue, soleWinner,
   type AllianceKey, type CardReach, type CardYear, type Contest, type LoungeLevel, type Mark,

@@ -1,46 +1,11 @@
-/* The card review (CardReview.tsx, CardReviewSpend.tsx) and CardFactsSummary.
+/* The card review's sections (CardReview.tsx, CardReviewSpend.tsx) and CardFactsSummary.
    Built only from the shared tokens and primitives, so it follows the site's look. */
 
-.cr { border-top: 1px solid rgb(var(--pm-rule)); padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
-.cr > .pm-h2 { margin-bottom: 1.25rem; }
 .cr-note { font-size: 0.8125rem; line-height: 1.5; color: rgb(var(--pm-fg-muted)); }
-.cr-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(var(--pm-fg-muted)); }
-.cr-h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; margin-bottom: 0.75rem; }
 .cr-h4 { font-size: 0.9375rem; font-weight: 600; margin-bottom: 0.6rem; }
 .cr-line { display: block; }
 
-/* ---- Summary ---- */
-.cr-summary { display: grid; gap: 1.25rem; max-width: 56rem; }
-@media (min-width: 720px) {
-  .cr-summary { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: 2.5rem; align-items: start; }
-  .cr-summary > .cr-rating { grid-row: span 3; }
-}
-.cr-rating { min-width: 0; }
-.cr-rating__score { display: flex; align-items: baseline; gap: 0.4rem; margin-bottom: 0.35rem; }
-.cr-rating__num { font-family: var(--pm-font-display); font-size: 2.75rem; line-height: 1; font-weight: 400; color: rgb(var(--pm-fg)); }
-.cr-rating__of { font-size: 0.9375rem; color: rgb(var(--pm-fg-soft)); }
-.cr-rating__nr { font-family: var(--pm-font-display); font-size: 1.75rem; line-height: 1.1; color: rgb(var(--pm-fg-soft)); }
-.cr-parts { margin-top: 0.6rem; }
-.cr-parts > summary { cursor: pointer; font-size: 0.875rem; font-weight: 600; color: rgb(var(--pm-fg)); text-decoration: underline; text-decoration-color: rgb(var(--pm-accent) / 0.6); text-underline-offset: 0.2em; width: fit-content; }
-.cr-parts__table { margin-top: 0.6rem; border-collapse: collapse; font-size: 0.8125rem; width: 100%; }
-.cr-parts__table th, .cr-parts__table td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem 0.4rem 0; border-bottom: 1px solid rgb(var(--pm-rule)); font-weight: 400; }
-.cr-parts__table th { font-weight: 600; }
-.cr-parts__table td.pm-num { font-weight: 600; white-space: nowrap; }
-.cr-parts + .cr-note, .cr-parts > .cr-note { margin-top: 0.5rem; }
-
-.cr-key { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
-.cr-key > div { min-width: 0; }
-.cr-key dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(var(--pm-fg-muted)); }
-.cr-key dd { margin-top: 0.15rem; font-size: 1.0625rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
-.cr-key dd .cr-note { font-weight: 400; font-size: 0.8125rem; }
-
-.cr-good ul { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; list-style: none; padding: 0; }
-.cr-good li { display: inline-flex; align-items: center; gap: 0.15rem; padding: 0.3rem 0.7rem; border-radius: var(--pm-r-pill); box-shadow: inset 0 0 0 1px rgb(var(--pm-rule-strong)); font-size: 0.875rem; line-height: 1.35; }
-.cr-watch { font-size: 0.9375rem; line-height: 1.5; padding-left: 0.75rem; border-left: 3px solid rgb(var(--pm-accent)); max-width: 44rem; }
-.cr-watch .cr-label { display: block; margin-bottom: 0.15rem; }
-
 /* ---- Sections ---- */
-.cr-sections { display: grid; gap: 2rem; margin-top: 2rem; max-width: 56rem; }
 .cr-section { min-width: 0; padding-top: 1.25rem; border-top: 1px solid rgb(var(--pm-rule)); }
 .cr-section > p { max-width: var(--pm-measure); line-height: 1.55; }
 .cr-section > p + p { margin-top: 0.5rem; }

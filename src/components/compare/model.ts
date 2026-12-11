@@ -196,7 +196,7 @@ export function compareSummary(index: DataIndex, c: Comparison): string[] {
     const ties = contested.length - contested.filter((r) => r.better).length - held
     const what = c.byMiles ? 'gets more miles or points' : 'has the better rate'
     const scope = `of the ${formatNumber(contested.length)} ${contested.length === 1 ? 'programme' : 'programmes'} ${s.length === 2 ? 'both reach' : 'two or more reach'}`
-    const tail = [ties ? `${formatNumber(ties)} ${ties === 1 ? 'is a tie' : 'are ties'}` : '', held ? `in ${formatNumber(held)} the higher figure rests on a reported rate, so we call neither better` : ''].filter(Boolean).join('; ')
+    const tail = [ties ? `${formatNumber(ties)} ${ties === 1 ? 'is a tie' : 'are ties'}` : '', held ? `in ${formatNumber(held)} we call neither better` : ''].filter(Boolean).join('; ')
     if (winners.length === 0) out.push(`No card ${what} in any ${scope}${tail ? `: ${tail}` : ''}.`)
     else if (winners.length === 1 && winners[0].better === contested.length) out.push(`${name(winners[0].card)} ${what} in every one ${scope}.`)
     else out.push(`${listNames(winners.map((x, i) => `${name(x.card)} ${i === 0 ? `${what} in ` : ''}${formatNumber(x.better)}`))} ${scope}${tail ? `; ${tail}` : ''}.`)

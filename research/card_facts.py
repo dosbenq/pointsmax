@@ -206,6 +206,7 @@ DISPLAY = {
     ("hdfc-diners-club-black-metal", "earn.accelerated[0].where"): "SmartBuy hotel bookings",
     ("hdfc-diners-club-black-metal", "earn.accelerated[1].where"): "SmartBuy flight bookings",
     ("hdfc-diners-club-black-metal", "earn.accelerated[2].where"): "Weekend dining at standalone restaurants",
+    ("axis-reserve", "perks.other[2]"): "Complimentary golf rounds and EazyDiner Prime membership",
 }
 
 

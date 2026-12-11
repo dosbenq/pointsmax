@@ -1819,11 +1819,26 @@ def _card_facts_module():
     return module
 
 
+def _module(name):
+    """A sibling module in research/, loaded by path (the build runs with -I, so not from sys.path)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, f"{name}.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def add_card_facts(bank_outputs, client, errors):
-    """Validates the card facts and adds them to the bank files; returns a writer for card-facts.json."""
+    """Validates the card facts and the written verdicts that rest on them; returns a writer for both files."""
     module = _card_facts_module()
     facts = module.add_card_facts(bank_outputs, client, CLIENT_BANNED, errors)
-    return lambda: module.write_card_facts(OUT_DIR, facts)
+    verdicts_module = _module("card_verdicts")
+    verdicts = verdicts_module.build_verdicts(facts, client, errors)
+
+    def write():
+        module.write_card_facts(OUT_DIR, facts)
+        verdicts_module.write_verdicts(OUT_DIR, verdicts)
+    return write
 
 
 def main():

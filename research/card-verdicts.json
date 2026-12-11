@@ -1,0 +1,3317 @@
+{
+ "schema": 1,
+ "about": "Written lines of each card's review. Every figure is a {{token}} filled from the facts; every line names the facts it rests on (research/card_verdicts.py checks them in the data build).",
+ "cards": {
+  "hdfc-infinia": {
+   "best_for": {
+    "text": "People who spend {{fees.waiver.spend}} a year or more and book travel on SmartBuy",
+    "rests_on": [
+     {
+      "fact": "fees.waiver.spend",
+      "is": 1000000
+     },
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "SmartBuy"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Built for someone who puts {{fees.waiver.spend}} or more a year on one card and books flights and hotels through SmartBuy: ordinary spend becomes {{miles.singapore-krisflyer}} miles per Rs 100 in KrisFlyer at {{route.singapore-krisflyer}}, and SmartBuy bookings earn {{earn.accelerated.0}}.",
+     "rests_on": [
+      {
+       "fact": "fees.waiver.spend",
+       "is": 1000000
+      },
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 5
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 150
+      },
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 50
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "SmartBuy"
+      }
+     ]
+    },
+    {
+     "text": "The same points reach Flying Blue and Finnair Plus at the same rate, so one balance covers all three alliances.",
+     "rests_on": [
+      {
+       "fact": "route.flying-blue",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.finnair-plus",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "It comes by invitation, and HDFC Bank now asks holders for a yearly spend or a balance to keep it; if most of your spend is rent, fuel or government payments, those earn nothing here.",
+     "rests_on": [
+      {
+       "fact": "eligibility.inviteOnly",
+       "is": true
+      },
+      {
+       "fact": "cautions",
+       "has": "to keep the card"
+      },
+      {
+       "fact": "earn.excluded",
+       "has": "rent"
+      },
+      {
+       "fact": "earn.excluded",
+       "has": "fuel"
+      },
+      {
+       "fact": "earn.excluded",
+       "has": "government"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "text": "Use the points on SmartBuy flights and hotels at {{earn.values.0}} a point when that beats the miles you would get; transfer when an award seat is worth more to you.",
+     "rests_on": [
+      {
+       "fact": "earn.values.0.rupeesPerPoint",
+       "is": 1.0
+      },
+      {
+       "fact": "earn.values.0.use",
+       "has": "SmartBuy flights"
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-diners-club-black": {
+   "best_for": {
+    "text": "Big spenders who can use a Diners card for most bills and book on SmartBuy",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "SmartBuy"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "The Diners Black earns and transfers like the Infinia: {{earn.base}} on ordinary spend, moved {{route.singapore-krisflyer}} to KrisFlyer, Flying Blue and Finnair Plus.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 5
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 150
+      },
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.flying-blue",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.finnair-plus",
+       "is": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "The fee goes once you spend {{fees.waiver.spend}} in a year.",
+     "rests_on": [
+      {
+       "fact": "fees.waiver.spend",
+       "is": 500000
+      }
+     ]
+    },
+    {
+     "text": "Lounge visits are unlimited in India and abroad, for primary and add-on members alike.",
+     "rests_on": [
+      {
+       "fact": "perks.loungeDomestic",
+       "has": "Unlimited"
+      },
+      {
+       "fact": "perks.loungeInternational",
+       "has": "Unlimited"
+      }
+     ]
+    }
+   ],
+   "cons": [
+    {
+     "text": "Cashing points out pays only up to {{earn.values.2}} a point; their value is in SmartBuy bookings and transfers.",
+     "rests_on": [
+      {
+       "fact": "earn.values.2.rupeesPerPoint",
+       "is": 0.3
+      },
+      {
+       "fact": "earn.values.2.use",
+       "has": "Cashback"
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-regalia-gold": {
+   "best_for": {
+    "text": "Mid-level spenders who shop at Myntra, Nykaa and Reliance Digital and want lounges",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "Myntra"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A sensible everyday HDFC card that also reaches all three alliances, but at {{route.flying-blue}} ordinary spend becomes only {{miles.flying-blue}} miles per Rs 100.",
+     "rests_on": [
+      {
+       "fact": "route.flying-blue",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 5
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      }
+     ]
+    },
+    {
+     "text": "Its value is in the extras: {{earn.accelerated.0}} at four shopping brands, flight vouchers at {{milestones.0.spend}} and {{milestones.1.spend}} of yearly spend, and lounge visits.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 25
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "Myntra"
+      },
+      {
+       "fact": "milestones.0.spend",
+       "is": 500000
+      },
+      {
+       "fact": "milestones.1.spend",
+       "is": 750000
+      },
+      {
+       "fact": "milestones.0.reward",
+       "has": "flight vouchers"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "text": "Spend {{milestones.0.spend}} in the card year for the first flight voucher and {{milestones.1.spend}} for the second.",
+     "rests_on": [
+      {
+       "fact": "milestones.0.spend",
+       "is": 500000
+      },
+      {
+       "fact": "milestones.1.spend",
+       "is": 750000
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-diners-club-black-metal": {
+   "best_for": {
+    "text": "Diners holders who book hotels on SmartBuy and fly Air India",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "SmartBuy hotel"
+     },
+     {
+      "fact": "route.air-india-maharaja-club",
+      "is": [
+       2,
+       1
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Earns well on SmartBuy hotel bookings ({{earn.accelerated.0}}), but its points move to Air India alone, at {{route.air-india-maharaja-club}}.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 50
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "SmartBuy hotel"
+      },
+      {
+       "fact": "route.air-india-maharaja-club",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "routes.programmes",
+       "is": [
+        "air-india-maharaja-club"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "The quarterly bonus of {{milestones.0.bonusPoints}} {{points}} at {{milestones.0.spend}} a quarter adds a lot for a heavy spender.",
+     "rests_on": [
+      {
+       "fact": "milestones.0.bonusPoints",
+       "is": 10000
+      },
+      {
+       "fact": "milestones.0.spend",
+       "is": 400000
+      },
+      {
+       "fact": "milestones.0.period",
+       "is": "quarter"
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-bizpower": {
+   "best_for": {
+    "text": "Self-employed people who pay taxes, GST and business software on a card",
+    "rests_on": [
+     {
+      "fact": "eligibility.note",
+      "has": "self-employed"
+     },
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "GST"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A business card for the self-employed: tax, GST, ads and software spends earn {{earn.accelerated.0}}, within a monthly limit.",
+     "rests_on": [
+      {
+       "fact": "eligibility.note",
+       "has": "self-employed"
+      },
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 25
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "GST"
+      },
+      {
+       "fact": "earn.accelerated.0.limit",
+       "has": "7,500"
+      }
+     ]
+    },
+    {
+     "text": "Ordinary spend earns {{earn.base}}, which becomes {{miles.flying-blue}} miles per Rs 100 at {{route.flying-blue}}; the fee goes at {{fees.waiver.spend}} a year.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 5
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "route.flying-blue",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "fees.waiver.spend",
+       "is": 400000
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-bizblack": {
+   "best_for": {
+    "text": "Self-employed people with large business bills who fly Singapore Airlines",
+    "rests_on": [
+     {
+      "fact": "eligibility.note",
+      "has": "self-employed"
+     },
+     {
+      "fact": "route.singapore-krisflyer",
+      "is": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "For a business owner with large card spend: {{earn.base}} on ordinary spend and {{earn.accelerated.0}} on tax, GST, bills and software, all moving to KrisFlyer at {{route.singapore-krisflyer}}.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 5
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 150
+      },
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 25
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "GST"
+      },
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "KrisFlyer is the only programme its points reach, so it fits people who already fly Singapore Airlines or Star Alliance.",
+     "rests_on": [
+      {
+       "fact": "routes.programmes",
+       "is": [
+        "singapore-krisflyer"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "You need an HDFC Bank deposit or loan, and the fee goes at {{fees.waiver.spend}} a year.",
+     "rests_on": [
+      {
+       "fact": "eligibility.note",
+       "has": "deposit or loan"
+      },
+      {
+       "fact": "fees.waiver.spend",
+       "is": 750000
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-regalia": {
+   "best_for": {
+    "text": "Existing holders who move points to KrisFlyer now and then",
+    "rests_on": [
+     {
+      "fact": "route.singapore-krisflyer",
+      "is": [
+       2,
+       1
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "An older HDFC card whose points move only to KrisFlyer, at {{route.singapore-krisflyer}}: {{miles.singapore-krisflyer}} mile per Rs 100 of ordinary spend.",
+     "rests_on": [
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 4
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "routes.programmes",
+       "is": [
+        "singapore-krisflyer"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Foreign spends carry a {{perks.forexMarkup}} markup, and lounge vouchers in India depend on your spend in the quarter.",
+     "rests_on": [
+      {
+       "fact": "perks.forexMarkup",
+       "is": 3.5
+      },
+      {
+       "fact": "perks.loungeDomestic",
+       "has": "per quarter"
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-doctors-regalia": {
+   "best_for": {
+    "text": "Doctors who spend {{milestones.0.spend}} a year and fly Singapore Airlines",
+    "rests_on": [
+     {
+      "fact": "card.name",
+      "has": "Doctor"
+     },
+     {
+      "fact": "milestones.0.spend",
+      "is": 500000
+     },
+     {
+      "fact": "route.singapore-krisflyer",
+      "is": [
+       2,
+       1
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "For doctors: {{earn.base}} on ordinary spend, with {{milestones.0.bonusPoints}} bonus points at {{milestones.0.spend}} a year and {{milestones.1.bonusPoints}} more at {{milestones.1.spend}}.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 4
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 150
+      },
+      {
+       "fact": "milestones.0.bonusPoints",
+       "is": 10000
+      },
+      {
+       "fact": "milestones.0.spend",
+       "is": 500000
+      },
+      {
+       "fact": "milestones.1.bonusPoints",
+       "is": 5000
+      },
+      {
+       "fact": "milestones.1.spend",
+       "is": 800000
+      }
+     ]
+    },
+    {
+     "text": "Its points move only to KrisFlyer, at {{route.singapore-krisflyer}}, and it carries professional indemnity cover.",
+     "rests_on": [
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "routes.programmes",
+       "is": [
+        "singapore-krisflyer"
+       ]
+      },
+      {
+       "fact": "perks.other",
+       "has": "indemnity"
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-diners-premium": {
+   "best_for": {
+    "text": "Holders who use Air India or KrisFlyer and spend {{fees.waiver.spend}} a year",
+    "rests_on": [
+     {
+      "fact": "fees.waiver.spend",
+      "is": 300000
+     },
+     {
+      "fact": "route.air-india-maharaja-club",
+      "is": [
+       2,
+       1
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A low-fee Diners card whose points move to Air India and KrisFlyer, both at {{route.singapore-krisflyer}}: {{miles.singapore-krisflyer}} mile per Rs 100.",
+     "rests_on": [
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "route.air-india-maharaja-club",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 4
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      }
+     ]
+    },
+    {
+     "text": "The bank states no lounge access for it.",
+     "rests_on": [
+      {
+       "fact": "perks.loungeDomestic",
+       "is": null
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-diners-clubmiles": {
+   "best_for": {
+    "text": "Existing holders who fly Singapore Airlines",
+    "rests_on": [
+     {
+      "fact": "card.availability",
+      "is": "closed"
+     },
+     {
+      "fact": "route.singapore-krisflyer",
+      "is": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Closed to new applicants. For those who hold it, points move to KrisFlyer at {{route.singapore-krisflyer}}: {{miles.singapore-krisflyer}} miles per Rs 100 for a fee of {{fees.annual}}, waived at {{fees.waiver.spend}}.",
+     "rests_on": [
+      {
+       "fact": "card.availability",
+       "is": "closed"
+      },
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 4
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "fees.annual.amount",
+       "is": 1000
+      },
+      {
+       "fact": "fees.waiver.spend",
+       "is": 100000
+      }
+     ]
+    },
+    {
+     "text": "Keep it if KrisFlyer is your programme; it reaches no other.",
+     "rests_on": [
+      {
+       "fact": "routes.programmes",
+       "is": [
+        "singapore-krisflyer"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-diners-rewardz": {
+   "best_for": {
+    "text": "Low spenders who want a Diners card with a small fee",
+    "rests_on": [
+     {
+      "fact": "fees.annual.amount",
+      "is": 1000
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "An entry Diners card: ordinary spend becomes {{miles.singapore-krisflyer}} KrisFlyer miles per Rs 100, too few to build an award.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 3
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        333,
+        100
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Choose it for the low fee, not for miles.",
+     "rests_on": [
+      {
+       "fact": "fees.annual.amount",
+       "is": 1000
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-regalia-first": {
+   "best_for": {
+    "text": "Existing holders only: HDFC Bank has stopped new applications",
+    "rests_on": [
+     {
+      "fact": "cautions",
+      "has": "not taking new applications"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "HDFC Bank no longer takes applications for this card, and its lounge access stopped.",
+     "rests_on": [
+      {
+       "fact": "cautions",
+       "has": "not taking new applications"
+      },
+      {
+       "fact": "perks.loungeDomestic",
+       "has": "None"
+      }
+     ]
+    },
+    {
+     "text": "The bank's own figures for its earning rate disagree, so we do not rate it or show miles for it.",
+     "rests_on": [
+      {
+       "fact": "earn.tier",
+       "is": "unconfirmed"
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-millennia": {
+   "best_for": {
+    "text": "Online shoppers who want cashback at Amazon, Flipkart, Swiggy and similar sites",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "Amazon"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A cashback card: {{earn.accelerated.0}} on ten online brands and {{earn.base}} elsewhere, within monthly limits.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 5
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "Amazon"
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 1
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 100
+      }
+     ]
+    },
+    {
+     "text": "Points can go to KrisFlyer at {{route.singapore-krisflyer}}, which gives {{miles.singapore-krisflyer}} miles per Rs 100: take the cashback instead.",
+     "rests_on": [
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        333,
+        100
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 1
+      },
+      {
+       "fact": "earn.values.0.rupeesPerPoint",
+       "is": 1
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-superia": {
+   "best_for": {
+    "text": "Holders who want a low-fee card and do not chase miles",
+    "rests_on": [
+     {
+      "fact": "fees.annual.amount",
+      "is": 1000
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "An older low-fee HDFC card. Its points reach KrisFlyer at {{route.singapore-krisflyer}}, only {{miles.singapore-krisflyer}} miles per Rs 100, so miles are not a reason to hold it.",
+     "rests_on": [
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        667,
+        100
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 3
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-all-miles": {
+   "best_for": {
+    "text": "Existing holders only",
+    "rests_on": [
+     {
+      "fact": "card.availability",
+      "is": "closed"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Closed to new applicants, and the bank does not state its annual fee, so we do not rate it.",
+     "rests_on": [
+      {
+       "fact": "card.availability",
+       "is": "closed"
+      }
+     ]
+    },
+    {
+     "text": "Its points reach KrisFlyer at {{route.singapore-krisflyer}}: {{miles.singapore-krisflyer}} miles per Rs 100.",
+     "rests_on": [
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        667,
+        100
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 3
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 150
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-moneyback": {
+   "best_for": {
+    "text": "First-time card holders with small online spends",
+    "rests_on": [
+     {
+      "fact": "fees.annual.amount",
+      "is": 500
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "An entry card for small online spends, with a fee of {{fees.annual}} that goes at {{fees.waiver.spend}} a year.",
+     "rests_on": [
+      {
+       "fact": "fees.annual.amount",
+       "is": 500
+      },
+      {
+       "fact": "fees.waiver.spend",
+       "is": 50000
+      }
+     ]
+    },
+    {
+     "text": "The bank states no base earning rate and its points move to no airline or hotel, so it has no place in a miles plan.",
+     "rests_on": [
+      {
+       "fact": "earn.base",
+       "is": null
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-solitaire": {
+   "best_for": {
+    "text": "Holders who want a low-fee card for dining and groceries",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "Dining"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A low-fee card for everyday spends. Its points reach KrisFlyer at {{route.singapore-krisflyer}}, which gives {{miles.singapore-krisflyer}} miles per Rs 100: too few to matter.",
+     "rests_on": [
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        4,
+        1
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 3
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-titanium-edge": {
+   "best_for": {
+    "text": "Holders who need a basic card; not for miles",
+    "rests_on": [
+     {
+      "fact": "route.singapore-krisflyer",
+      "is": [
+       10,
+       1
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A basic card. Its points move to KrisFlyer at {{route.singapore-krisflyer}}, which leaves {{miles.singapore-krisflyer}} miles per Rs 100, and the bank does not state its annual fee.",
+     "rests_on": [
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        10,
+        1
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 2
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-platinum-edge": {
+   "best_for": {
+    "text": "Holders who need a basic card; not for miles",
+    "rests_on": [
+     {
+      "fact": "route.singapore-krisflyer",
+      "is": [
+       10,
+       1
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A basic card. Its points move to KrisFlyer at {{route.singapore-krisflyer}}, which leaves {{miles.singapore-krisflyer}} miles per Rs 100, and the bank does not state its annual fee.",
+     "rests_on": [
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        10,
+        1
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 2
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-diners-privilege": {
+   "best_for": {
+    "text": "People who order a lot on Swiggy and Zomato",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "Swiggy"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A food-delivery card: Swiggy and Zomato orders earn {{earn.accelerated.0}}, up to a monthly limit.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 20
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "Swiggy"
+      },
+      {
+       "fact": "earn.accelerated.0.limit",
+       "has": "2,500"
+      }
+     ]
+    },
+    {
+     "text": "Points move only to KrisFlyer, at {{route.singapore-krisflyer}}: {{miles.singapore-krisflyer}} mile per Rs 100 of ordinary spend.",
+     "rests_on": [
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "routes.programmes",
+       "is": [
+        "singapore-krisflyer"
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 4
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-regalia-activ": {
+   "best_for": {
+    "text": "Spenders who want lounges and milestone points, not transfers",
+    "rests_on": [
+     {
+      "fact": "milestones.0.spend",
+      "is": 500000
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Earns {{earn.base}} with {{milestones.0.bonusPoints}} bonus points at {{milestones.0.spend}} a year, and comes with lounge visits in India and abroad.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 4
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "milestones.0.bonusPoints",
+       "is": 10000
+      },
+      {
+       "fact": "milestones.0.spend",
+       "is": 500000
+      },
+      {
+       "fact": "perks.loungeDomestic",
+       "has": "12 a year"
+      }
+     ]
+    },
+    {
+     "text": "Its points move to no airline or hotel programme, so we do not rate it.",
+     "rests_on": [
+      {
+       "fact": "routes.programmes",
+       "is": []
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-shoppers-stop-black": {
+   "best_for": {
+    "text": "Regular Shoppers Stop customers",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "Shoppers Stop"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A store card for Shoppers Stop: its value is in the store's own rewards and membership, not in miles.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "Shoppers Stop"
+      },
+      {
+       "fact": "perks.other",
+       "has": "Shoppers Stop Black membership"
+      }
+     ]
+    },
+    {
+     "text": "Its points move to no airline or hotel, and the bank states its earning as a percentage back, so we do not rate it.",
+     "rests_on": [
+      {
+       "fact": "routes.programmes",
+       "is": []
+      },
+      {
+       "fact": "earn.base.percentBack",
+       "is": 2
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-marriott-bonvoy": {
+   "best_for": {
+    "text": "People who stay at Marriott hotels and want Bonvoy points and status",
+    "rests_on": [
+     {
+      "fact": "direct",
+      "is": "marriott-bonvoy"
+     },
+     {
+      "fact": "perks.other",
+      "has": "Silver Elite"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Earns Marriott Bonvoy points directly: {{earn.base}} on ordinary spend and {{earn.accelerated.0}} at Marriott hotels.",
+     "rests_on": [
+      {
+       "fact": "direct",
+       "is": "marriott-bonvoy"
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 2
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 150
+      },
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 8
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "Marriott"
+      }
+     ]
+    },
+    {
+     "text": "The Free Night Awards at {{milestones.0.spend}}, {{milestones.1.spend}} and {{milestones.2.spend}} of yearly spend are where most of its value lies.",
+     "rests_on": [
+      {
+       "fact": "milestones.0.spend",
+       "is": 600000
+      },
+      {
+       "fact": "milestones.1.spend",
+       "is": 900000
+      },
+      {
+       "fact": "milestones.2.spend",
+       "is": 1500000
+      },
+      {
+       "fact": "milestones.0.reward",
+       "has": "Free Night Award"
+      }
+     ]
+    },
+    {
+     "text": "It reaches no airline, so it is a second card for Marriott stays.",
+     "rests_on": [
+      {
+       "fact": "routes.programmes",
+       "is": []
+      }
+     ]
+    }
+   ],
+   "omit": [
+    "narrow"
+   ]
+  },
+  "hdfc-tata-neu-infinity": {
+   "best_for": {
+    "text": "People who shop with Tata Neu and its partner brands",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "Tata Neu"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A Tata Neu card: NeuCoins are spent inside Tata's own apps and brands.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "Tata Neu"
+      }
+     ]
+    },
+    {
+     "text": "NeuCoins move to no airline or hotel, so we do not rate it for miles.",
+     "rests_on": [
+      {
+       "fact": "routes.programmes",
+       "is": []
+      }
+     ]
+    }
+   ]
+  },
+  "hdfc-tata-neu-plus": {
+   "best_for": {
+    "text": "People who shop with Tata Neu and want a low fee",
+    "rests_on": [
+     {
+      "fact": "fees.annual.amount",
+      "is": 499
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "The low-fee Tata Neu card: NeuCoins are spent inside Tata's own apps and brands.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "Tata Neu"
+      }
+     ]
+    },
+    {
+     "text": "NeuCoins move to no airline or hotel, so we do not rate it for miles.",
+     "rests_on": [
+      {
+       "fact": "routes.programmes",
+       "is": []
+      }
+     ]
+    }
+   ]
+  },
+  "axis-atlas": {
+   "best_for": {
+    "text": "Existing holders who move EDGE Miles before {{notice.transfer.date}}",
+    "rests_on": [
+     {
+      "fact": "notice.transfer.date",
+      "has": "2027-01-01"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Until {{notice.transfer.date}}, {{earn.base}} becomes {{miles.air-canada-aeroplan}} miles per Rs 100 in Aeroplan at {{route.air-canada-aeroplan}}.",
+     "rests_on": [
+      {
+       "fact": "notice.transfer.date",
+       "has": "2027-01-01"
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 2
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 100
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "text": "From that date Axis moves Group A partners such as Aeroplan to {{route.air-canada-aeroplan.after}} and the fee rises from {{notice.fee.date}}; Axis is also not taking new applicants, so we rate it on the new rates.",
+     "rests_on": [
+      {
+       "fact": "route.air-canada-aeroplan.after",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "notice.fee.text",
+       "has": "Rs 10,000"
+      },
+      {
+       "fact": "notice.transfer.text",
+       "has": "Group A"
+      },
+      {
+       "fact": "card.availability",
+       "is": "closed"
+      }
+     ]
+    },
+    {
+     "text": "If you hold it, move the points you mean to use before the change, and keep reaching the {{milestones.0.spend}} milestone each year.",
+     "rests_on": [
+      {
+       "fact": "milestones.0.spend",
+       "is": 300000
+      },
+      {
+       "fact": "milestones.0.bonusPoints",
+       "is": 2500
+      }
+     ]
+    }
+   ]
+  },
+  "axis-magnus": {
+   "best_for": {
+    "text": "Very high spenders who pass the monthly threshold for the higher rate",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "Spends above"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Built for very high spenders: ordinary spend earns {{earn.base}}, which is {{miles.air-canada-aeroplan}} miles per Rs 100 at {{route.air-canada-aeroplan}}, and spend past the monthly threshold earns {{earn.accelerated.0}}.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 12
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        5,
+        2
+       ]
+      },
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 35
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "Spends above"
+      }
+     ]
+    },
+    {
+     "text": "Axis has announced lower earning above that threshold from the new year and a limit on combining Magnus points with other Axis cards from {{notice.pooling.date}}.",
+     "rests_on": [
+      {
+       "fact": "cautions",
+       "has": "lower earning"
+      },
+      {
+       "fact": "notice.pooling.text",
+       "has": "combining"
+      }
+     ]
+    },
+    {
+     "text": "The {{fees.annual}} fee is waived only at {{fees.waiver.spend}} a year; below that, count it as a cost.",
+     "rests_on": [
+      {
+       "fact": "fees.annual.amount",
+       "is": 12500
+      },
+      {
+       "fact": "fees.waiver.spend",
+       "is": 2500000
+      }
+     ]
+    }
+   ],
+   "cons": [
+    {
+     "text": "The bank states the fee changes from {{notice.fee.date}} but not the new amount.",
+     "rests_on": [
+      {
+       "fact": "notice.fee.text",
+       "has": "not stated"
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "text": "Push monthly spend past the threshold, where it earns {{earn.accelerated.0}} up to your credit limit plus the threshold, and book travel on Travel EDGE for {{earn.accelerated.1}}.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 35
+      },
+      {
+       "fact": "earn.accelerated.0.limit",
+       "has": "credit limit"
+      },
+      {
+       "fact": "earn.accelerated.1.points",
+       "is": 60
+      },
+      {
+       "fact": "earn.accelerated.1.where",
+       "has": "Travel EDGE"
+      }
+     ]
+    }
+   ],
+   "omit": [
+    "fee-change",
+    "pooling",
+    "accelerated"
+   ]
+  },
+  "axis-reserve": {
+   "best_for": {
+    "text": "Very high spenders who travel abroad often",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "International"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "For very high spenders who travel abroad: {{earn.base}} becomes {{miles.air-canada-aeroplan}} miles per Rs 100 at {{route.air-canada-aeroplan}}, and international spends earn {{earn.accelerated.0}}.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 15
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        5,
+        2
+       ]
+      },
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 30
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "International"
+      }
+     ]
+    },
+    {
+     "text": "Lounges are unlimited for you and your add-on holders, and the foreign-currency markup is {{perks.forexMarkup}}.",
+     "rests_on": [
+      {
+       "fact": "perks.loungeDomestic",
+       "has": "unlimited"
+      },
+      {
+       "fact": "perks.forexMarkup",
+       "is": 1.5
+      }
+     ]
+    },
+    {
+     "text": "The {{fees.annual}} fee is waived only at {{fees.waiver.spend}} a year, so the card pays its way only at that scale of spend.",
+     "rests_on": [
+      {
+       "fact": "fees.annual.amount",
+       "is": 50000
+      },
+      {
+       "fact": "fees.waiver.spend",
+       "is": 3500000
+      }
+     ]
+    }
+   ],
+   "cons": [
+    {
+     "text": "By invitation only.",
+     "rests_on": [
+      {
+       "fact": "eligibility.inviteOnly",
+       "is": true
+      }
+     ]
+    }
+   ]
+  },
+  "axis-magnus-for-burgundy": {
+   "best_for": {
+    "text": "Axis Burgundy clients who move points before {{notice.transfer.date}}",
+    "rests_on": [
+     {
+      "fact": "eligibility.note",
+      "has": "Burgundy"
+     },
+     {
+      "fact": "notice.transfer.date",
+      "has": "2027-01-01"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "For Axis Burgundy clients: today {{earn.base}} moves at {{route.air-canada-aeroplan}}, which is {{miles.air-canada-aeroplan}} miles per Rs 100 in Aeroplan.",
+     "rests_on": [
+      {
+       "fact": "eligibility.note",
+       "has": "Burgundy"
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 12
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        5,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "text": "From {{notice.transfer.date}} Group A partners such as Aeroplan drop to {{route.air-canada-aeroplan.after}}, the points stop pooling with other Axis cards from {{notice.pooling.date}}, and the fee changes from {{notice.fee.date}}.",
+     "rests_on": [
+      {
+       "fact": "notice.transfer.date",
+       "has": "2027-01-01"
+      },
+      {
+       "fact": "route.air-canada-aeroplan.after",
+       "is": [
+        5,
+        2
+       ]
+      },
+      {
+       "fact": "notice.pooling.text",
+       "has": "combined"
+      },
+      {
+       "fact": "notice.fee.text",
+       "has": "Rs 40,000"
+      }
+     ]
+    },
+    {
+     "text": "We rate it on the rates after the change. Move what you plan to use before the first date.",
+     "rests_on": [
+      {
+       "fact": "notice.transfer.date",
+       "has": "2027-01-01"
+      }
+     ]
+    }
+   ]
+  },
+  "axis-burgundy-private": {
+   "best_for": {
+    "text": "Axis Burgundy Private clients",
+    "rests_on": [
+     {
+      "fact": "eligibility.note",
+      "has": "Burgundy Private"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Only for Axis Burgundy Private clients, who keep the card without its {{fees.annual}} fee: {{earn.base}} becomes {{miles.air-canada-aeroplan}} miles per Rs 100 at {{route.air-canada-aeroplan}}.",
+     "rests_on": [
+      {
+       "fact": "eligibility.note",
+       "has": "Burgundy Private"
+      },
+      {
+       "fact": "fees.annual.amount",
+       "is": 100000
+      },
+      {
+       "fact": "fees.waiver.text",
+       "has": "No annual fee"
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 15
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        5,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "text": "It adds no foreign-currency markup and unlimited lounges for primary and add-on holders.",
+     "rests_on": [
+      {
+       "fact": "perks.forexMarkup",
+       "is": 0
+      },
+      {
+       "fact": "perks.loungeDomestic",
+       "has": "unlimited"
+      }
+     ]
+    },
+    {
+     "text": "Our rating counts the full fee, because the waiver depends on a relationship, not on spend.",
+     "rests_on": [
+      {
+       "fact": "fees.waiver.spend",
+       "is": null
+      }
+     ]
+    }
+   ],
+   "cons": [
+    {
+     "text": "You need an Axis Burgundy Private relationship to hold it.",
+     "rests_on": [
+      {
+       "fact": "eligibility.note",
+       "has": "Burgundy Private clients"
+      }
+     ]
+    }
+   ],
+   "omit": [
+    "fee"
+   ]
+  },
+  "axis-olympus": {
+   "best_for": {
+    "text": "Axis Burgundy customers who want EDGE Miles at a high transfer rate",
+    "rests_on": [
+     {
+      "fact": "route.air-canada-aeroplan",
+      "is": [
+       1,
+       4
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Its EDGE Miles move at {{route.air-canada-aeroplan}}: {{earn.base}} becomes {{miles.air-canada-aeroplan}} miles per Rs 100 in Aeroplan, and international spends earn {{earn.accelerated.0}}.",
+     "rests_on": [
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        1,
+        4
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 1
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 100
+      },
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 2
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "International"
+      }
+     ]
+    },
+    {
+     "text": "The {{fees.annual}} fee has no spend waiver, but each year brings EDGE Miles and Taj or ITC hotel vouchers.",
+     "rests_on": [
+      {
+       "fact": "fees.annual.amount",
+       "is": 20000
+      },
+      {
+       "fact": "perks.other",
+       "has": "Taj/ITC hotel vouchers"
+      },
+      {
+       "fact": "perks.other",
+       "has": "EDGE Miles"
+      }
+     ]
+    },
+    {
+     "text": "It comes by invitation; lounges are unlimited and the foreign-currency markup is {{perks.forexMarkup}}.",
+     "rests_on": [
+      {
+       "fact": "eligibility.inviteOnly",
+       "is": true
+      },
+      {
+       "fact": "perks.loungeDomestic",
+       "has": "unlimited"
+      },
+      {
+       "fact": "perks.forexMarkup",
+       "is": 1.8
+      }
+     ]
+    }
+   ],
+   "cons": [
+    {
+     "text": "By invitation only.",
+     "rests_on": [
+      {
+       "fact": "eligibility.inviteOnly",
+       "is": true
+      }
+     ]
+    }
+   ]
+  },
+  "axis-horizon": {
+   "best_for": {
+    "text": "People who want Axis's transfer partners for a small fee",
+    "rests_on": [
+     {
+      "fact": "fees.annual.amount",
+      "is": 3000
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A low-fee way into Axis's transfer partners: {{earn.base}} moves at {{route.air-canada-aeroplan}}, which is {{miles.air-canada-aeroplan}} miles per Rs 100, and travel bookings earn {{earn.accelerated.0}}.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 2
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 100
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 5
+      }
+     ]
+    },
+    {
+     "text": "The {{fees.annual}} fee has no spend waiver, and foreign spends carry a {{perks.forexMarkup}} markup, so use another card abroad.",
+     "rests_on": [
+      {
+       "fact": "fees.annual.amount",
+       "is": 3000
+      },
+      {
+       "fact": "fees.waiver",
+       "is": null
+      },
+      {
+       "fact": "perks.forexMarkup",
+       "is": 3.5
+      }
+     ]
+    }
+   ]
+  },
+  "axis-select": {
+   "best_for": {
+    "text": "People who want lounges, golf and shopping offers; not for miles",
+    "rests_on": [
+     {
+      "fact": "perks.other",
+      "has": "golf"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A lifestyle card with lounges, golf and shopping offers. Its points move at {{route.air-canada-aeroplan}}, only {{miles.air-canada-aeroplan}} miles per Rs 100.",
+     "rests_on": [
+      {
+       "fact": "perks.other",
+       "has": "golf"
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        10,
+        1
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 10
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      }
+     ]
+    },
+    {
+     "text": "Hold it for the benefits, and reach {{fees.waiver.spend}} a year to have the fee waived.",
+     "rests_on": [
+      {
+       "fact": "fees.waiver.spend",
+       "is": 800000
+      }
+     ]
+    }
+   ]
+  },
+  "axis-privilege": {
+   "best_for": {
+    "text": "Spenders who reach {{milestones.0.spend}} a year and want a low fee",
+    "rests_on": [
+     {
+      "fact": "milestones.0.spend",
+      "is": 250000
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A low-fee card with a yearly bonus of {{milestones.0.bonusPoints}} points at {{milestones.0.spend}}. Its points move at {{route.air-canada-aeroplan}}, which leaves {{miles.air-canada-aeroplan}} miles per Rs 100.",
+     "rests_on": [
+      {
+       "fact": "milestones.0.bonusPoints",
+       "is": 10000
+      },
+      {
+       "fact": "milestones.0.spend",
+       "is": 250000
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        10,
+        1
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 10
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      }
+     ]
+    },
+    {
+     "text": "Good value as an everyday card; slow as a miles card.",
+     "rests_on": [
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        10,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "axis-rewards": {
+   "best_for": {
+    "text": "Shoppers at apparel and department stores; not for miles",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "apparel"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A shopping card: apparel and department stores earn {{earn.accelerated.0}} up to a monthly limit.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 20
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "apparel"
+      }
+     ]
+    },
+    {
+     "text": "Its points move at {{route.air-canada-aeroplan}}, which leaves {{miles.air-canada-aeroplan}} miles per Rs 100 of ordinary spend.",
+     "rests_on": [
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        10,
+        1
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 2
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 125
+      }
+     ]
+    }
+   ]
+  },
+  "axis-indianoil-premium": {
+   "best_for": {
+    "text": "Drivers who fill up at IndianOil",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "IndianOil"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A fuel card: IndianOil fill-ups earn {{earn.accelerated.0}}, up to a monthly limit.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 6
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "IndianOil"
+      }
+     ]
+    },
+    {
+     "text": "Its EDGE Miles move at {{route.air-canada-aeroplan}}, which is {{miles.air-canada-aeroplan}} miles per Rs 100 of ordinary spend, so miles are a small extra.",
+     "rests_on": [
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 1
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 150
+      }
+     ]
+    }
+   ]
+  },
+  "axis-other-eligible-cards": {
+   "take": [
+    {
+     "text": "This entry stands for the other Axis cards whose EDGE Reward Points can move to partners. We hold no fee or earning facts for them, so there is nothing to rate.",
+     "rests_on": [
+      {
+       "fact": "card.bank",
+       "is": "axis"
+      }
+     ]
+    }
+   ]
+  },
+  "amex-india-platinum-travel": {
+   "best_for": {
+    "text": "People who spend {{milestones.0.spend}} a year and stay at Marriott or Hilton",
+    "rests_on": [
+     {
+      "fact": "milestones.0.spend",
+      "is": 400000
+     },
+     {
+      "fact": "route.marriott-bonvoy",
+      "is": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A card to use up to its milestones: {{milestones.0.spend}} in a year brings {{milestones.0.bonusPoints}} bonus points, and {{milestones.1.spend}} a Taj stay voucher.",
+     "rests_on": [
+      {
+       "fact": "milestones.0.spend",
+       "is": 400000
+      },
+      {
+       "fact": "milestones.0.bonusPoints",
+       "is": 10000
+      },
+      {
+       "fact": "milestones.1.spend",
+       "is": 700000
+      },
+      {
+       "fact": "milestones.1.reward",
+       "has": "Taj"
+      }
+     ]
+    },
+    {
+     "text": "Its points go furthest at hotels, {{route.marriott-bonvoy}} to Marriott Bonvoy and {{route.hilton-honors}} to Hilton; airlines pay less, such as Flying Club at {{route.virgin-atlantic-flying-club}} and KrisFlyer at {{route.singapore-krisflyer}}.",
+     "rests_on": [
+      {
+       "fact": "route.marriott-bonvoy",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.hilton-honors",
+       "is": [
+        2,
+        3
+       ]
+      },
+      {
+       "fact": "route.virgin-atlantic-flying-club",
+       "is": [
+        5,
+        4
+       ]
+      },
+      {
+       "fact": "route.singapore-krisflyer",
+       "is": [
+        2,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "American Express has paused new applications in India.",
+     "rests_on": [
+      {
+       "fact": "cautions",
+       "has": "paused new card applications"
+      }
+     ]
+    }
+   ]
+  },
+  "amex-india-membership-rewards-credit-card": {
+   "best_for": {
+    "text": "People who use one card for many small spends each month",
+    "rests_on": [
+     {
+      "fact": "milestones.0.period",
+      "is": "month"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A low-cost card that pays to be used every month: two monthly bonuses of {{milestones.0.bonusPoints}} points each come on top of {{earn.base}}.",
+     "rests_on": [
+      {
+       "fact": "milestones.0.period",
+       "is": "month"
+      },
+      {
+       "fact": "milestones.0.bonusPoints",
+       "is": 1000
+      },
+      {
+       "fact": "milestones.1.bonusPoints",
+       "is": 1000
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 1
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 50
+      }
+     ]
+    },
+    {
+     "text": "Points reach Marriott Bonvoy at {{route.marriott-bonvoy}} and Virgin Atlantic Flying Club at {{route.virgin-atlantic-flying-club}}; the fee goes at {{fees.waiver.spend}} a year.",
+     "rests_on": [
+      {
+       "fact": "route.marriott-bonvoy",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.virgin-atlantic-flying-club",
+       "is": [
+        5,
+        4
+       ]
+      },
+      {
+       "fact": "fees.waiver.spend",
+       "is": 150000
+      }
+     ]
+    },
+    {
+     "text": "American Express has paused new applications in India.",
+     "rests_on": [
+      {
+       "fact": "cautions",
+       "has": "paused new card applications"
+      }
+     ]
+    }
+   ]
+  },
+  "amex-india-gold-charge": {
+   "best_for": {
+    "text": "People who want a charge card and make several card payments each month",
+    "rests_on": [
+     {
+      "fact": "milestones.0.period",
+      "is": "month"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A charge card with no preset spending limit; completing the monthly set of transactions adds {{milestones.0.bonusPoints}} points a month on top of {{earn.base}}.",
+     "rests_on": [
+      {
+       "fact": "perks.other",
+       "has": "No pre-set spending limit"
+      },
+      {
+       "fact": "milestones.0.bonusPoints",
+       "is": 1000
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 1
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 50
+      }
+     ]
+    },
+    {
+     "text": "Points reach Marriott Bonvoy at {{route.marriott-bonvoy}} and Flying Club at {{route.virgin-atlantic-flying-club}}; the {{fees.annual}} fee has no spend waiver.",
+     "rests_on": [
+      {
+       "fact": "route.marriott-bonvoy",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.virgin-atlantic-flying-club",
+       "is": [
+        5,
+        4
+       ]
+      },
+      {
+       "fact": "fees.annual.amount",
+       "is": 4500
+      }
+     ]
+    },
+    {
+     "text": "American Express has paused new applications in India.",
+     "rests_on": [
+      {
+       "fact": "cautions",
+       "has": "paused new card applications"
+      }
+     ]
+    }
+   ]
+  },
+  "amex-india-platinum-charge": {
+   "best_for": {
+    "text": "Frequent travellers who will use hotel status, lounges and hotel credits",
+    "rests_on": [
+     {
+      "fact": "perks.other",
+      "has": "Hotel elite status"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A travel-perks card: hotel status at Marriott, Hilton and Radisson, wide lounge access and hotel benefits, for a {{fees.annual}} fee with no spend waiver.",
+     "rests_on": [
+      {
+       "fact": "perks.other",
+       "has": "Marriott Bonvoy Gold"
+      },
+      {
+       "fact": "perks.loungeInternational",
+       "has": "Global Lounge Collection"
+      },
+      {
+       "fact": "fees.annual.amount",
+       "is": 66000
+      }
+     ]
+    },
+    {
+     "text": "As a miles card it is ordinary: {{earn.base}} becomes {{miles.virgin-atlantic-flying-club}} miles per Rs 100 in Flying Club, so the perks you use must pay the fee.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 1
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 40
+      },
+      {
+       "fact": "route.virgin-atlantic-flying-club",
+       "is": [
+        5,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "text": "American Express has paused new applications in India.",
+     "rests_on": [
+      {
+       "fact": "cautions",
+       "has": "paused new card applications"
+      }
+     ]
+    }
+   ]
+  },
+  "amex-india-platinum-reserve": {
+   "best_for": {
+    "text": "People who spend {{fees.waiver.spend}} a year and use lounges in India",
+    "rests_on": [
+     {
+      "fact": "fees.waiver.spend",
+      "is": 1000000
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Earns {{earn.base}}, moving to Marriott Bonvoy at {{route.marriott-bonvoy}} and Flying Club at {{route.virgin-atlantic-flying-club}}; the fee goes at {{fees.waiver.spend}} a year.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 1
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 50
+      },
+      {
+       "fact": "route.marriott-bonvoy",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.virgin-atlantic-flying-club",
+       "is": [
+        5,
+        4
+       ]
+      },
+      {
+       "fact": "fees.waiver.spend",
+       "is": 1000000
+      }
+     ]
+    },
+    {
+     "text": "Lounges in India are included; abroad, Priority Pass gives only a few free visits a year.",
+     "rests_on": [
+      {
+       "fact": "perks.loungeDomestic",
+       "has": "domestic airport lounges"
+      },
+      {
+       "fact": "perks.loungeInternational",
+       "has": "up to 2"
+      }
+     ]
+    },
+    {
+     "text": "American Express has paused new applications in India.",
+     "rests_on": [
+      {
+       "fact": "cautions",
+       "has": "paused new card applications"
+      }
+     ]
+    }
+   ]
+  },
+  "amex-india-smartearn": {
+   "best_for": {
+    "text": "Online shoppers at Flipkart, Uber and Amazon who want a small fee",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "Flipkart"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A low-fee card for Flipkart, Uber, Amazon and similar merchants, where it earns {{earn.accelerated.0}} up to a small monthly limit.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 10
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "Flipkart"
+      },
+      {
+       "fact": "earn.accelerated.0.limit",
+       "has": "500 points a month"
+      }
+     ]
+    },
+    {
+     "text": "Its points still reach the Amex partners, such as Marriott Bonvoy at {{route.marriott-bonvoy}}.",
+     "rests_on": [
+      {
+       "fact": "route.marriott-bonvoy",
+       "is": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "American Express has paused new applications in India.",
+     "rests_on": [
+      {
+       "fact": "cautions",
+       "has": "paused new card applications"
+      }
+     ]
+    }
+   ]
+  },
+  "amex-india-centurion": {
+   "best_for": {
+    "text": "Existing American Express customers invited to hold it",
+    "rests_on": [
+     {
+      "fact": "eligibility.note",
+      "has": "invitation"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "By invitation for existing American Express customers, with a fee of {{fees.annual}}; nobody holds it for the miles.",
+     "rests_on": [
+      {
+       "fact": "eligibility.note",
+       "has": "invitation"
+      },
+      {
+       "fact": "fees.annual.amount",
+       "is": 275000
+      }
+     ]
+    },
+    {
+     "text": "Its points earn {{earn.base}} and move to the same partners as other Amex cards, such as Marriott Bonvoy at {{route.marriott-bonvoy}}.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 6
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "route.marriott-bonvoy",
+       "is": [
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sbi-card-miles-elite": {
+   "best_for": {
+    "text": "People who spend {{milestones.0.spend}} a year and want miles in all three alliances",
+    "rests_on": [
+     {
+      "fact": "milestones.0.spend",
+      "is": 1200000
+     },
+     {
+      "fact": "route.air-canada-aeroplan",
+      "is": [
+       1,
+       1
+      ]
+     },
+     {
+      "fact": "route.cathay-asia-miles",
+      "is": [
+       1,
+       1
+      ]
+     },
+     {
+      "fact": "route.vietnam-lotusmiles",
+      "is": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "SBI Card's travel card: {{earn.base}} on ordinary spend and {{earn.accelerated.0}} on travel, moving {{route.air-canada-aeroplan}} to Aeroplan, Air India, Asia Miles and others.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 2
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 6
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.air-india-maharaja-club",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.cathay-asia-miles",
+       "is": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "The real gain is the {{milestones.0.bonusPoints}} bonus Travel Credits at {{milestones.0.spend}} of yearly spend, which lifts earning for anyone who reaches it.",
+     "rests_on": [
+      {
+       "fact": "milestones.0.bonusPoints",
+       "is": 20000
+      },
+      {
+       "fact": "milestones.0.spend",
+       "is": 1200000
+      }
+     ]
+    },
+    {
+     "text": "Foreign spends carry a {{perks.forexMarkup}} markup, and Travel Credits expire, so move them within the period the bank sets.",
+     "rests_on": [
+      {
+       "fact": "perks.forexMarkup",
+       "is": 1.99
+      },
+      {
+       "fact": "earn.limits",
+       "has": "24 months"
+      }
+     ]
+    }
+   ],
+   "cons": [
+    {
+     "text": "Travel Credits expire if you do not use them within the period the bank sets.",
+     "rests_on": [
+      {
+       "fact": "earn.limits",
+       "has": "24 months"
+      }
+     ]
+    }
+   ]
+  },
+  "sbi-card-miles-prime": {
+   "best_for": {
+    "text": "People who spend {{milestones.0.spend}} a year and want SBI's partners for a smaller fee",
+    "rests_on": [
+     {
+      "fact": "milestones.0.spend",
+      "is": 800000
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "The middle SBI travel card: {{earn.base}}, {{earn.accelerated.0}} on travel, moving {{route.air-canada-aeroplan}} to Aeroplan, Air India and Asia Miles.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 2
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 4
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.air-india-maharaja-club",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.cathay-asia-miles",
+       "is": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "A bonus of {{milestones.0.bonusPoints}} Travel Credits at {{milestones.0.spend}} a year, and the fee goes at {{fees.waiver.spend}}.",
+     "rests_on": [
+      {
+       "fact": "milestones.0.bonusPoints",
+       "is": 10000
+      },
+      {
+       "fact": "milestones.0.spend",
+       "is": 800000
+      },
+      {
+       "fact": "fees.waiver.spend",
+       "is": 1000000
+      }
+     ]
+    }
+   ],
+   "cons": [
+    {
+     "text": "Travel Credits expire if you do not use them within the period the bank sets.",
+     "rests_on": [
+      {
+       "fact": "earn.limits",
+       "has": "24 months"
+      }
+     ]
+    },
+    {
+     "text": "The fee is waived only at {{fees.waiver.spend}} of spend a year.",
+     "rests_on": [
+      {
+       "fact": "fees.waiver.spend",
+       "is": 1000000
+      }
+     ]
+    }
+   ]
+  },
+  "sbi-card-miles": {
+   "best_for": {
+    "text": "People who want SBI's transfer partners for a small fee",
+    "rests_on": [
+     {
+      "fact": "fees.annual.amount",
+      "is": 1499
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "The entry SBI travel card: {{earn.base}}, which is {{miles.air-canada-aeroplan}} miles per Rs 100 at {{route.air-canada-aeroplan}}, plus {{milestones.0.bonusPoints}} bonus credits at {{milestones.0.spend}} a year.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 1
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "milestones.0.bonusPoints",
+       "is": 5000
+      },
+      {
+       "fact": "milestones.0.spend",
+       "is": 500000
+      }
+     ]
+    },
+    {
+     "text": "Its credits reach Aeroplan and Asia Miles at the same rate, but slowly at this earning rate.",
+     "rests_on": [
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        1,
+        1
+       ]
+      },
+      {
+       "fact": "route.cathay-asia-miles",
+       "is": [
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "cons": [
+    {
+     "text": "Travel Credits expire if you do not use them within the period the bank sets.",
+     "rests_on": [
+      {
+       "fact": "earn.limits",
+       "has": "24 months"
+      }
+     ]
+    }
+   ]
+  },
+  "sbi-air-india-signature": {
+   "best_for": {
+    "text": "Existing holders only",
+    "rests_on": [
+     {
+      "fact": "card.availability",
+      "is": "closed"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Closed to new applicants, and no rate for moving its points to Air India is confirmed, so we do not rate it.",
+     "rests_on": [
+      {
+       "fact": "card.availability",
+       "is": "closed"
+      },
+      {
+       "fact": "routes.programmes",
+       "is": []
+      }
+     ]
+    }
+   ]
+  },
+  "sbi-air-india-platinum": {
+   "best_for": {
+    "text": "Existing holders only",
+    "rests_on": [
+     {
+      "fact": "card.availability",
+      "is": "closed"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Closed to new applicants, and no rate for moving its points to Air India is confirmed, so we do not rate it.",
+     "rests_on": [
+      {
+       "fact": "card.availability",
+       "is": "closed"
+      },
+      {
+       "fact": "routes.programmes",
+       "is": []
+      }
+     ]
+    }
+   ]
+  },
+  "sbi-card-aurum": {
+   "best_for": {
+    "text": "People invited by SBI Card who value lounges and a low foreign-currency markup",
+    "rests_on": [
+     {
+      "fact": "eligibility.inviteOnly",
+      "is": true
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A premium SBI card valued for its lounges, low foreign-currency markup and milestone vouchers, not for miles: its points move only to Air India, at {{route.air-india-maharaja-club}}.",
+     "rests_on": [
+      {
+       "fact": "perks.loungeInternational",
+       "has": "unlimited"
+      },
+      {
+       "fact": "perks.forexMarkup",
+       "is": 1.99
+      },
+      {
+       "fact": "route.air-india-maharaja-club",
+       "is": [
+        5,
+        1
+       ]
+      },
+      {
+       "fact": "routes.programmes",
+       "is": [
+        "air-india-maharaja-club"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "It is by invitation, and the fee goes at {{fees.waiver.spend}} a year.",
+     "rests_on": [
+      {
+       "fact": "eligibility.inviteOnly",
+       "is": true
+      },
+      {
+       "fact": "fees.waiver.spend",
+       "is": 1200000
+      }
+     ]
+    }
+   ]
+  },
+  "kotak-air-plus": {
+   "best_for": {
+    "text": "People who book flights and hotels on Kotak Unbox",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.0.where",
+      "has": "Kotak Unbox"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "Kotak's mid-level miles card: {{earn.base}} moves to Aeroplan, Flying Blue and Asia Miles at {{route.air-canada-aeroplan}}, which is {{miles.air-canada-aeroplan}} mile per Rs 100.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 2
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 100
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "route.flying-blue",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "route.cathay-asia-miles",
+       "is": [
+        2,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Flights and hotels booked on Kotak Unbox earn {{earn.accelerated.0}}, and the fee goes at {{fees.waiver.spend}} a year.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 5
+      },
+      {
+       "fact": "earn.accelerated.0.where",
+       "has": "Kotak Unbox"
+      },
+      {
+       "fact": "fees.waiver.spend",
+       "is": 400000
+      }
+     ]
+    },
+    {
+     "text": "International spends earn nothing, so use another card abroad.",
+     "rests_on": [
+      {
+       "fact": "earn.excluded",
+       "has": "international"
+      }
+     ]
+    }
+   ],
+   "cons": [
+    {
+     "text": "Lounge visits are for the primary cardholder only.",
+     "rests_on": [
+      {
+       "fact": "perks.loungeDomestic",
+       "has": "primary cardholders"
+      },
+      {
+       "fact": "perks.loungeInternational",
+       "has": "primary cardholders"
+      }
+     ]
+    }
+   ]
+  },
+  "kotak-solitaire": {
+   "best_for": {
+    "text": "Members of Kotak's Solitaire banking programme who fly Air India",
+    "rests_on": [
+     {
+      "fact": "eligibility.note",
+      "has": "Solitaire"
+     },
+     {
+      "fact": "route.air-india-maharaja-club",
+      "is": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "For members of Kotak's Solitaire banking programme only: no fee, no foreign-currency markup, unlimited lounges, and {{earn.base}}, moving to Air India at {{route.air-india-maharaja-club}}.",
+     "rests_on": [
+      {
+       "fact": "eligibility.note",
+       "has": "Solitaire"
+      },
+      {
+       "fact": "fees.annual.amount",
+       "is": 0
+      },
+      {
+       "fact": "perks.forexMarkup",
+       "is": 0
+      },
+      {
+       "fact": "perks.loungeDomestic",
+       "has": "unlimited"
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 3
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 100
+      },
+      {
+       "fact": "route.air-india-maharaja-club",
+       "is": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Bookings on Kotak Unbox earn {{earn.accelerated.0}}; other partners such as Flying Blue take {{route.flying-blue}}.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 10
+      },
+      {
+       "fact": "route.flying-blue",
+       "is": [
+        2,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "International spends earn nothing, despite the zero markup.",
+     "rests_on": [
+      {
+       "fact": "earn.excluded",
+       "has": "international"
+      }
+     ]
+    }
+   ]
+  },
+  "kotak-air": {
+   "best_for": {
+    "text": "People who want Kotak's partners for a small fee",
+    "rests_on": [
+     {
+      "fact": "fees.annual.amount",
+      "is": 999
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "An entry miles card: {{earn.base}}, which becomes {{miles.flying-blue}} miles per Rs 100 at {{route.flying-blue}}.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 1
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 100
+      },
+      {
+       "fact": "route.flying-blue",
+       "is": [
+        2,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Fine for a low fee, slow for an award, and foreign spends carry a {{perks.forexMarkup}} markup.",
+     "rests_on": [
+      {
+       "fact": "fees.annual.amount",
+       "is": 999
+      },
+      {
+       "fact": "perks.forexMarkup",
+       "is": 3.5
+      }
+     ]
+    }
+   ]
+  },
+  "kotak-air-plus-prime": {
+   "best_for": {
+    "text": "People who book on Kotak Unbox and buy from auto dealers",
+    "rests_on": [
+     {
+      "fact": "earn.accelerated.1.where",
+      "has": "Auto Dealer"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "The Air+ with one more bonus category: {{earn.base}} moves at {{route.air-canada-aeroplan}} to Aeroplan, Air India and others, which is {{miles.air-canada-aeroplan}} mile per Rs 100.",
+     "rests_on": [
+      {
+       "fact": "earn.base.points",
+       "is": 2
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 100
+      },
+      {
+       "fact": "route.air-canada-aeroplan",
+       "is": [
+        2,
+        1
+       ]
+      },
+      {
+       "fact": "route.air-india-maharaja-club",
+       "is": [
+        2,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Kotak Unbox bookings and auto dealer spends earn {{earn.accelerated.0}}, each up to a limit a statement cycle.",
+     "rests_on": [
+      {
+       "fact": "earn.accelerated.0.points",
+       "is": 5
+      },
+      {
+       "fact": "earn.accelerated.1.points",
+       "is": 5
+      },
+      {
+       "fact": "earn.accelerated.1.where",
+       "has": "Auto Dealer"
+      }
+     ]
+    },
+    {
+     "text": "International spends earn nothing, so use another card abroad.",
+     "rests_on": [
+      {
+       "fact": "earn.excluded",
+       "has": "international"
+      }
+     ]
+    }
+   ]
+  },
+  "icici-emeralde-private-metal": {
+   "best_for": {
+    "text": "ICICI private banking clients who fly Air India",
+    "rests_on": [
+     {
+      "fact": "eligibility.note",
+      "has": "relationship manager"
+     },
+     {
+      "fact": "route.air-india-maharaja-club",
+      "is": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "For ICICI Bank clients invited through their relationship manager who fly Air India: {{earn.base}} becomes {{miles.air-india-maharaja-club}} miles per Rs 100 at {{route.air-india-maharaja-club}}.",
+     "rests_on": [
+      {
+       "fact": "eligibility.note",
+       "has": "relationship manager"
+      },
+      {
+       "fact": "earn.base.points",
+       "is": 6
+      },
+      {
+       "fact": "earn.base.perRupees",
+       "is": 200
+      },
+      {
+       "fact": "route.air-india-maharaja-club",
+       "is": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Air India is the only programme its points reach, so the card is worth as much as Air India's awards are worth to you.",
+     "rests_on": [
+      {
+       "fact": "routes.programmes",
+       "is": [
+        "air-india-maharaja-club"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Lounges are unlimited for primary and Plus cardholders, and the fee goes at {{fees.waiver.spend}} a year.",
+     "rests_on": [
+      {
+       "fact": "perks.loungeDomestic",
+       "has": "Unlimited"
+      },
+      {
+       "fact": "fees.waiver.spend",
+       "is": 1000000
+      }
+     ]
+    }
+   ]
+  },
+  "icici-times-black": {
+   "best_for": {
+    "text": "High spenders who want milestone vouchers and lounges, not transfers",
+    "rests_on": [
+     {
+      "fact": "perks.loungeDomestic",
+      "has": "Unlimited"
+     }
+    ]
+   },
+   "take": [
+    {
+     "text": "A lifestyle card with milestone vouchers, unlimited lounges in India and a {{perks.forexMarkup}} markup on foreign spends.",
+     "rests_on": [
+      {
+       "fact": "milestones.0.reward",
+       "has": "Klook"
+      },
+      {
+       "fact": "perks.loungeDomestic",
+       "has": "Unlimited"
+      },
+      {
+       "fact": "perks.forexMarkup",
+       "is": 1.49
+      }
+     ]
+    },
+    {
+     "text": "Its points can move to Air India at {{route.air-india-maharaja-club}}, but the bank states its earning as a percentage back, not as points per rupee, so we cannot work out the miles and do not rate it.",
+     "rests_on": [
+      {
+       "fact": "earn.base.percentBack",
+       "is": 2
+      },
+      {
+       "fact": "route.air-india-maharaja-club",
+       "is": [
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

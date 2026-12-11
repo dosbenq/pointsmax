@@ -14,14 +14,13 @@ import { SORTS, sortCards, type IndexFacts, type SortKey } from './card-sort'
 export interface IndexCard {
   card: ClientCard
   bankName: string
-  /** Programmes it reaches with a stated rate today (from the engine, on the server). */
-  reach: number
   /** Rating, annual fee and miles per Rs 100, worked out on the server. */
   facts: IndexFacts
 }
 
 /**
- * Every card as its picture with its name, bank, points currency and reach;
+ * Every card as its picture with its score, name, bank, points currency,
+ * annual fee and who it suits;
  * bank chips (?bank=) and one search field. The page is prerendered with
  * every card; a ?bank= link is applied before paint by the page's own script
  * (see app/cards/page.tsx), so the grid does not jump on load.
@@ -72,15 +71,20 @@ export function CardsIndex({ cards, banks }: { cards: IndexCard[]; banks: { slug
         {hydrated ? `${formatNumber(shown.length)} ${shown.length === 1 ? 'card' : 'cards'}` : `${formatNumber(cards.length)} cards`}
       </p>
       <ul className="ci-grid" {...(hydrated ? { 'data-hydrated': '' } : {})}>
-        {(hydrated ? shown : cards).map(({ card, bankName, reach, facts }) => (
+        {(hydrated ? shown : cards).map(({ card, bankName, facts }) => (
           <li key={card.slug} data-bank={card.bank} data-card={card.slug} className="ci-tile">
             <TransitionLink href={`/cards/${card.slug}`} className="ci-tile__link pm-grow">
-              <span className="pm-well ci-tile__well"><CardPic card={card} style={vtStyle('card', card.slug)} /></span>
+              <span className="pm-well ci-tile__well">
+                <CardPic card={card} style={vtStyle('card', card.slug)} />
+                <span className="ci-score" data-rated={facts.rating !== null ? '' : undefined}>
+                  {facts.rating !== null ? <><span className="ci-score__n">{facts.rating.toFixed(1)}</span><span className="pm-sr"> out of 5</span></> : <span className="ci-score__nr">Not rated</span>}
+                </span>
+              </span>
               <span className="ci-tile__name">{card.name}</span>
             </TransitionLink>
             <p className="ci-tile__meta">{bankName} · {card.pointsName}</p>
-            <p className="ci-tile__meta ci-tile__facts">{facts.line}</p>
-            <p className="ci-tile__reach" data-none={reach ? undefined : ''}>{reach ? `Reaches ${formatNumber(reach)} ${reach === 1 ? 'programme' : 'programmes'}` : 'No airline or hotel transfers'}</p>
+            <p className="ci-tile__fee">{facts.feeText}</p>
+            {facts.bestFor ? <p className="ci-tile__best"><span className="pm-sr">Best for: </span>{facts.bestFor}</p> : null}
             <AddToWallet card={card.slug} name={card.name} size="sm" className="ci-tile__add" />
           </li>
         ))}

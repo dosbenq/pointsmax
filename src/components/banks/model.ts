@@ -67,8 +67,8 @@ export function bankHowItWorks(index: DataIndex, bank: string): string[] {
 
   const reported = stats.reported / Math.max(1, stats.confirmed + stats.reported)
   if (stats.reported === 0 && stats.confirmed > 0) out.push('Every rate here is published by the bank.')
-  else if (reported > 0.5) out.push('Most of these rates are reported rather than published by the bank, and carry the Reported mark.')
-  else if (stats.reported > 0) out.push(`Most rates are published by the bank; ${formatNumber(stats.reported)} card-to-programme ${stats.reported === 1 ? 'route is' : 'routes are'} reported, and carry the Reported mark.`)
+  else if (reported > 0.5) out.push('Most of these rates are not published by the bank; we use the rates card holders report.')
+  else if (stats.reported > 0) out.push(`Most rates are published by the bank; for ${formatNumber(stats.reported)} card-to-programme ${stats.reported === 1 ? 'route' : 'routes'} we use the rate card holders report.`)
 
   const changes = bankChanges(index, bank)
   if (changes.length) {

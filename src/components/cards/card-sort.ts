@@ -8,8 +8,10 @@ export interface IndexFacts {
   fee: number | null
   /** Best miles (or hotel points) per Rs 100 today, or null. */
   miles: number | null
-  /** "Rated 4.3 · Rs 12,500 a year": the tile's one line. */
-  line: string
+  /** "Rs 12,500 a year", "No annual fee", "Fee not stated". */
+  feeText: string
+  /** One line on who the card suits, from the card's verdict; null when none. */
+  bestFor: string | null
 }
 
 export type SortKey = 'suggested' | 'rating' | 'miles' | 'fee' | 'name'

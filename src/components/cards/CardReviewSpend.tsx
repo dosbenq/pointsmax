@@ -33,7 +33,7 @@ export function CardReviewSpend({ card, facts, pointsName }: { card: string; fac
 
   return (
     <div className="cr-year">
-      <h4 className="cr-h4">A year on this card</h4>
+      <h3 className="cr-h4">A year on this card</h3>
       <div className="cr-year__field">
         <label htmlFor={`cr-spend-${card}`} className="pm-fieldlabel">Your spend a month, in rupees</label>
         <PointsField id={`cr-spend-${card}`} value={monthly} onChange={setMonthly} placeholder="Type a monthly spend" aria-describedby={`cr-spend-note-${card}`} />

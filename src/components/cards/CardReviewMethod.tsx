@@ -45,7 +45,7 @@ export function CardReviewMethod() {
         })}
       </ul>
       <p>
-        A route that the bank does not publish (Reported) counts at {Math.round(RATING.reportedFactor * 100)}% in earning and in how much can move, and {oneDecimal(REACH_WEIGHT.reported)} of a confirmed one in where the points can go
+        A rate the bank does not publish itself (one card holders report) counts at {Math.round(RATING.reportedFactor * 100)}% in earning and in how much can move, and {oneDecimal(REACH_WEIGHT.reported)} of a published one in where the points can go
         (programmes count up to {formatNumber(REACH_COUNT_FULL)}). Where a bank has announced a change to its transfer rates, we rate on the rates after the change.
         Earning counts ordinary spend at the base rate; higher rates in some categories are not in the score.
       </p>

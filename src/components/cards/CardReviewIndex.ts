@@ -1,9 +1,9 @@
 // The cards index's review figures: each card's rating, annual fee and miles per
 // Rs 100, worked out on the server (the index ships no data bundle), and the
 // prepaint for a sorted link. Server only: it reads the card facts.
-import { milesPer100, scoreText } from '@/lib/guide/calc'
+import { milesPer100 } from '@/lib/guide/calc'
 import { data } from '@/lib/guide/client-data'
-import { cardFacts, ratingOf } from '@/lib/guide/card-facts-data'
+import { cardFacts, ratingOf, verdictOf } from '@/lib/guide/card-facts-data'
 import { SORTS, sortCards, type Sortable } from './card-sort'
 
 export { sortCards }
@@ -20,8 +20,8 @@ export function indexFacts(slug: string): IndexFacts {
   const fee = f && f.tier !== 'unconfirmed' && f.annual ? f.annual.amount : null
   const m = milesPer100(data, facts, slug)
   const miles = (m.airline ?? m.hotel)?.perHundred ?? null
-  const line = [rating !== null ? `Rated ${scoreText(rating)}` : 'Not rated', fee === null ? 'fee not stated' : fee === 0 ? 'no annual fee' : `${rupees(fee)} a year`].join(' · ')
-  return { rating, fee, miles, line }
+  const feeText = fee === null ? 'Fee not stated' : fee === 0 ? 'No annual fee' : `${rupees(fee)} a year`
+  return { rating, fee, miles, feeText, bestFor: verdictOf(slug).bestFor }
 }
 
 /** Before paint: a ?sort= link shows the cards in that order (CSS order), so the grid does not jump when React reorders it. */
