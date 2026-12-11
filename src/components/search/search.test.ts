@@ -1,26 +1,28 @@
 import { describe, expect, it } from 'vitest'
 import { data } from '@/lib/guide/client-data'
-import { GUIDE_LIST } from '@/components/guides/groups'
+import { NEWS } from '@/components/news/data'
+import { buildFeed } from '@/components/news/model'
 import { buildSearchIndex, popular, search } from './search-index'
 
-const items = buildSearchIndex(data, GUIDE_LIST)
+const feed = buildFeed(data, NEWS).map((f) => ({ id: f.id, headline: f.headline, date: f.date, cards: f.cards }))
+const items = buildSearchIndex(data, feed)
 const first = (q: string) => search(items, q)[0]?.items[0]
 
 describe('site search', () => {
-  it('indexes every card, programme, bank and guide once, with a real link', () => {
+  it('indexes every card, programme, bank and news item once, with a real link', () => {
     expect(items.filter((i) => i.kind === 'card')).toHaveLength(data.cards.length)
     expect(items.filter((i) => i.kind === 'programme')).toHaveLength(data.programmes.length)
     expect(items.filter((i) => i.kind === 'bank')).toHaveLength(data.banks.length)
-    expect(items.filter((i) => i.kind === 'guide')).toHaveLength(GUIDE_LIST.length)
+    expect(items.filter((i) => i.kind === 'news')).toHaveLength(feed.length)
     expect(new Set(items.map((i) => i.href)).size).toBe(items.length)
-    for (const g of items.filter((i) => i.kind === 'guide')) expect(g.title).not.toMatch(/\{\{/)
+    for (const n of items.filter((i) => i.kind === 'news')) expect(n.href).toMatch(/^\/news#[a-z0-9-]+$/)
   })
 
-  it('finds a card, a programme, a bank and a guide by name', () => {
+  it('finds a card, a programme, a bank and a news item by name', () => {
     expect(first('atlas')).toMatchObject({ kind: 'card', href: '/cards/axis-atlas' })
     expect(first('krisflyer')).toMatchObject({ kind: 'programme', href: '/programs/singapore-krisflyer' })
     expect(search(items, 'hdfc').find((g) => g.kind === 'bank')?.items[0].href).toBe('/banks/hdfc')
-    expect(first('before you transfer')).toMatchObject({ kind: 'guide', href: '/guides/before-you-transfer' })
+    expect(first('leela palace')).toMatchObject({ kind: 'news', href: '/news#axis-magnus-leela-offer-ends' })
   })
 
   it('forgives a typo, and finds nothing for nonsense', () => {

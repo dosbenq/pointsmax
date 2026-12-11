@@ -1,65 +1,69 @@
-# PointsMax direction: less, and it works (December 2026)
+# PointsMax direction: travel first, and it works (v5, December 2026)
 
-This replaces the v2 direction. The v2 preview had too many pages and features that
-added little, and a first-time visitor could not tell what the site was for. The
-decisions: the wallet is the home page; only the core pages stay; cards are shown as
-the real card images from the banks' own websites.
+v5 follows the owner's use of v4. The home page was the wallet, and a first-time visitor
+saw cards that were not theirs and could not tell what the site was for; the wallet
+object (a shelf, modelled on thelastspritz.com/shelf) had been removed; Changes and
+Guides added little. The end goal is travel: what trip can my points pay for. Cards and
+programmes are the means, for those who have points.
 
-## The one job
+## The one job, and the pages that serve it
 
-> Add the cards you hold and your points. See the miles they become.
+> See how far your card points can take you.
 
-Every page must serve that sentence or go. If a block does not help someone add a card,
-enter points, or read what they get, delete it. When unsure, delete.
-
-## Site map (all of it)
+Each page has its own job (no page repeats another's):
 
 | Path | What it answers |
 | --- | --- |
-| `/` | The wallet. My cards, my points, where they can go. |
-| `/cards`, `/cards/[slug]` | Find a card; where one card's points go. |
-| `/programs`, `/programs/[slug]` | Find a programme; which cards reach it and how many points it takes. |
-| `/compare` | Which of these two or three cards is better for which programme, and what holding them together adds. |
-| `/changes` | What banks have announced, when, and what it does to my points. |
-| `/banks`, `/banks/[slug]` | How one bank's transfers work. |
-| `/guides`, `/guides/[slug]` | A short answer to one question, with live figures. |
-| Search (header, "/") | Take me to that card, programme, bank or guide. |
+| `/` | What is PointsMax, and where do I start? Nothing on it pretends to be the visitor's own data. |
+| `/wallet` | My cards and their points, as an object; what those points become. Kept in this browser, shared by link. |
+| `/cards`, `/cards/[slug]` | Should I get this card? Our rating, what it earns, fees, who can get it, where its points go. |
+| `/programs`, `/programs/[slug]` | What is this programme, and which cards reach it? |
+| `/compare` | Which of these two or three cards is better for me? |
+| `/news` | What is new and what is changing for my cards' points. |
+| `/banks`, `/banks/[slug]` | How one bank's transfers work. Footer and card pages. |
+| Search (header, "/") | Take me to that card, programme, bank or news item. |
 | `/how-we-check`, `/privacy`, `/terms` | Footer links only. Short. |
 
-Header: the wordmark (links to `/`), then Cards, Programmes, Compare, Changes, Guides and
-the search control. Banks is reached from the cards index, card pages and the footer. No
-wallet button.
+Header: the logo (to `/`), then Wallet, Cards, Programmes, Compare, News and the search
+control. Removed: `/changes` (to `/news`), `/guides` and its articles (to `/news`, or the
+programme a guide was about), `/kit`. Share links from v3 and v4 (`/?w=`) forward to
+`/wallet?w=` with nothing lost. Next round: a trip finder (where can I go, on which dates,
+for how many miles) replaces the home page's top block, and a map.
 
-`/wallet` redirects to `/` (the query string survives, so old share links keep working).
-`/kit` is deleted outright. v3 removed Compare, Changes, Banks and Guides; the owner asked
-for them back, and v4 restored them at their old paths, each in the plain look with one
-job. They are reached from the header and footer only: the home page does not link to
-them.
+## Home (`/`): top to bottom
 
-## Home (`/`): top to bottom, nothing else
+1. **The top block** (`HomeHero`, self-contained so a trip finder can replace it): "See
+   how far your card points can take you." One sentence: the points on Indian cards can
+   pay for flights and hotel stays; we show what they become, within each bank's limits.
+   Then a start panel: "Start your wallet" and "See an example" for a new visitor; for a
+   returning visitor, in the same box (same height, chosen before paint), their cards, the
+   biggest figure their points make, "Open your wallet". Promise nothing not built.
+2. **How it works**: three steps with small real pictures (card images, programme marks):
+   add the cards you hold; see what your points become; send them towards your trip.
+3. **Where to start**: the wallet (first, in jade), find or rate a card, explore the
+   programmes, compare two cards, what's new; one line each.
+4. **An example**, in a sunken dashed frame with an "Example" tag: 1,00,000 points on HDFC
+   Infinia and what they become in four programmes a traveller knows, from the engine;
+   "Try it with your own cards".
+5. **What's new**: the next announced change and the two newest news items.
 
-1. **One headline, one sentence.** "See where your card points can go." Then: "Add the
-   cards you hold and your points. We show the miles they become in every airline and
-   hotel programme, within each bank's limits. No account; it stays in this browser."
-2. **Your cards.** The cards as real images in a row; under each, its name and a points
-   field labelled with that card's points currency; a small remove control. The last
-   tile is "Add a card", which opens a picker: one search field and a grid of card images
-   grouped by bank. With an empty wallet the most common cards are shown inline so the
-   first action is one tap, plus "Try an example".
-3. **Where your points can go.** Appears once a card has points. A plain list: programme
-   emblem and name, alliance, the miles you get (the biggest thing in the row, right
-   aligned), and a small "from Axis Atlas at 1 : 2" line. Filter: All, Airlines, Hotels.
-   Sorted by miles. A row opens in place to show, per card, the rate, the limit that held
-   it back, the minimum and the transfer time, and a link to the programme page. When two
-   cards reach the same programme the row shows the combined figure from the engine.
-4. **A change notice, only when it applies.** If a held card has an announced change:
-   one line ("Axis Atlas rates change on 1 Jan 2027, in 22 days") with a Today / From
-   switch that recalculates the list.
-5. **Share.** One small "Copy link" control. A shared wallet opens with a one-line note
-   and "Make it mine".
+## The wallet (`/wallet`)
 
-No skies, decks, departure boards, boarding passes, materials, insight tiles,
-suggestions, goals, walls of cards or programmes, guides or countdowns.
+The object is the point of the page. The reader's cards (the banks' own images, at one
+scale: a landscape card as wide as a portrait one is tall) stand on ledges against a wall,
+each tucked a little behind the lip, with a contact shadow and a cast shadow tinted by the
+material. Three materials: oak ledges on a chalk wall (default), walnut with a brass edge
+on linen, brass rails on white marble; chosen with a small switch, kept in this browser
+and applied before paint. Two cards a row on phones, three or four as the shelf widens;
+the last row is completed with empty places, the first being "Add a card"; when the
+cards fill their rows, "Add a card" sits under the shelf. Each card has its name and
+points under the ledge. Picking a card lifts it and shows it in hand: large, its points
+field (focused), bank, reach, alliances, where its points go furthest, a link to its
+review, Remove, Put it back. Otherwise the panel lists the points on each card. Under
+the object: what the points can become (the results list, filters, the Today / From
+switch for an announced change, "Copy link"). Empty: the empty shelf, "Add your first
+card", and a labelled example to load. A shared wallet opens read-only with "Make it
+mine".
 
 ## Cards
 
@@ -86,8 +90,7 @@ suggestions, goals, walls of cards or programmes, guides or countdowns.
 - **Programme page:** emblem, name, alliance. One table, "Cards that transfer here": card
   image, name, rate, limit, transfer time, with an "I need [ ] miles" field that fills a
   "Points needed" column and sorts by it. Cards in the reader's wallet come first and say
-  what the reader's balance gets. A link to the guide that covers the programme, if one
-  does. Nothing else.
+  what the reader's balance gets. Nothing else.
 
 ## The restored pages (v4): one job each
 
@@ -100,18 +103,15 @@ suggestions, goals, walls of cards or programmes, guides or countdowns.
   every card has points, else the better rate; never a reported rate over a confirmed
   one at the same rate); "Only this card" where one card reaches it. Filters: all, both
   reach, only each card.
-- **Changes**: every announced change, soonest first: date and days away, the cards, the
-  bank's words, and for rate changes a before-and-after table (partners grouped by rate,
-  today and from the date) with one points field that fills each. Readers with an
-  affected card in their wallet see those first. No countdowns.
+- **News** (replaces Changes): "Coming up" (announced changes from the data, soonest
+  first: date and days away, the cards, the bank's words, and for rate changes a
+  before-and-after table opened in place, with a points field that starts from the
+  reader's balance) and "Recently" (dated news from `research/evidence/news.json`, newest
+  first, in our own words, linking to its cards and programmes; sources stay in the
+  file). Items about the reader's cards come first, under "For the cards in your wallet".
 - **Banks**: a few sentences computed from the data (points currencies, partner groups and
   shared limits, transfer times, how many rates are reported, announced changes), the
   bank's cards, the programmes it reaches. `/cards?bank=` stays the filter.
-- **Guides**: nine articles. Headline, dated line, the short answer, text, the table the
-  guide calls for (before and after, a ranked reach table with a target field, a family
-  table, a limits table, or the checks), and where to read next. Prose may not type a
-  number: every figure is a token filled from the engine, so a guide cannot go stale
-  silently.
 - **Search**: one control in the header and the "/" key; a plain dialog with a field and a
   list, keyboard first, loaded on first use.
 
@@ -120,8 +120,9 @@ suggestions, goals, walls of cards or programmes, guides or countdowns.
 Minimal, crisp and numerate; the full system is `docs/DESIGN.md`. A light chalk canvas,
 white panels for the things you use, ink text, jade as the one brand colour, Instrument
 Sans for everything with tabular figures, hairlines first. No dark bands, gradients,
-textures or ornaments. The card images are the only pictures apart from the programmes'
-logos. Motion only where it tells the reader something: a card grows a little on hover
+textures or ornaments, with one exception: the wallet object, whose wall, ledges and
+shadows are made to look like a material (and stay light). Otherwise the card images are
+the only pictures apart from the programmes' logos. Motion only where it tells the reader something: a card grows a little on hover
 and focus, a card image travels from a list to its page, a changed figure settles.
 Everything must be excellent at 390 px wide. On phones a table becomes stacked rows; no
 horizontal scrolling anywhere.

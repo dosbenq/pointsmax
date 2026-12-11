@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next'
 import { withSentryConfig } from '@sentry/nextjs/config'
 import { POSTHOG_ASSETS_HOST, POSTHOG_HOST, POSTHOG_PROXY_PATH } from './src/config/analytics'
-import { LEGACY_REDIRECTS, TRAILING_SLASH_REDIRECT } from './src/config/redirects'
+import { LEGACY_REDIRECTS, SHARE_REDIRECTS, TRAILING_SLASH_REDIRECT } from './src/config/redirects'
 import { PUBLIC_ASSET_CACHE, PUBLIC_ASSET_PATHS, securityHeaders } from './src/config/security-headers'
 
 const nextConfig: NextConfig = {
@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
   // is off; TRAILING_SLASH_REDIRECT does it for everything except /ingest.
   skipTrailingSlashRedirect: true,
   async redirects() {
-    return [TRAILING_SLASH_REDIRECT, ...LEGACY_REDIRECTS]
+    return [TRAILING_SLASH_REDIRECT, ...SHARE_REDIRECTS, ...LEGACY_REDIRECTS]
   },
   async rewrites() {
     // Serve PostHog from our own domain so ad blockers don't drop analytics.

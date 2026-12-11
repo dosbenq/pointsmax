@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type ComponentType } from 'react'
 import { SearchIcon } from '@/components/shell/icons'
 import type { SearchDialogProps } from './SearchDialog'
+import type { NewsEntry } from './search-index'
 import './search.css'
 
 type Dialog = ComponentType<SearchDialogProps>
@@ -26,9 +27,9 @@ function typing(el: Element | null): boolean {
 /**
  * The header's search control, and the "/" key (when not typing in a field
  * and no dialog is open). Opens a plain dialog that finds cards, programmes,
- * banks and guides by name. Focus returns here when it closes.
+ * banks and news by name. Focus returns here when it closes.
  */
-export function SearchTrigger() {
+export function SearchTrigger({ news = [] }: { news?: NewsEntry[] }) {
   const [SearchDialog, setDialog] = useState<Dialog | null>(null)
   const [open, setOpen] = useState(false)
 
@@ -57,7 +58,7 @@ export function SearchTrigger() {
         <SearchIcon />
         <span className="pm-searchbtn__label">Search</span>
       </button>
-      {SearchDialog ? <SearchDialog open={open} onClose={() => setOpen(false)} /> : null}
+      {SearchDialog ? <SearchDialog open={open} onClose={() => setOpen(false)} news={news} /> : null}
     </>
   )
 }

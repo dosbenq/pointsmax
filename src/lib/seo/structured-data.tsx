@@ -54,15 +54,15 @@ export function itemList(origin: string, name: string, items: Crumb[]): Thing {
   }
 }
 
-/** A guide: an Article dated by the rates it is worked out from. */
-export function article(origin: string, a: { title: string; description: string; path: string; dateModified: string }): Thing {
+/** A dated news item on /news: a NewsArticle at its anchor. */
+export function newsArticle(origin: string, a: { title: string; description: string; path: string; date: string }): Thing {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'NewsArticle',
     headline: a.title,
     description: a.description,
     url: url(origin, a.path),
-    dateModified: a.dateModified,
+    datePublished: a.date,
     inLanguage: 'en-IN',
     author: { '@type': 'Organization', name: SITE_NAME, url: origin },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: origin },
@@ -83,9 +83,6 @@ export const crumbs = {
   bank(index: DataIndex, slug: string): Crumb[] | null {
     const b = index.bank(slug)
     return b ? [{ name: 'Banks', path: '/banks' }, { name: b.name, path: `/banks/${slug}` }] : null
-  },
-  guide(slug: string, title: string): Crumb[] {
-    return [{ name: 'Guides', path: '/guides' }, { name: title, path: `/guides/${slug}` }]
   },
 }
 

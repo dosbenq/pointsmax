@@ -3,23 +3,24 @@
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { data } from '@/lib/guide/client-data'
-import { GUIDE_LIST } from '@/components/guides/groups'
-import { buildSearchIndex, popular, search, type SearchItem } from './search-index'
+import { buildSearchIndex, popular, search, type NewsEntry, type SearchItem } from './search-index'
 
 export interface SearchDialogProps {
   open: boolean
   onClose: () => void
+  /** The news headlines (passed down from the server: the news file is server-only). */
+  news: NewsEntry[]
 }
 
 /**
  * A plain dialog: one field and a list. Type to find a card, a programme, a
- * bank or a guide; the arrow keys move through the list, Enter opens the
+ * bank or a news item; the arrow keys move through the list, Enter opens the
  * result, Escape closes. Loaded by SearchTrigger only when first opened.
  */
-export function SearchDialog({ open, onClose }: SearchDialogProps) {
+export function SearchDialog({ open, onClose, news }: SearchDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const router = useRouter()
-  const items = useMemo(() => buildSearchIndex(data, GUIDE_LIST), [])
+  const items = useMemo(() => buildSearchIndex(data, news), [news])
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)
   const groups = q.trim() ? search(items, q) : popular(items)
@@ -67,7 +68,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
       <div className="sr-body">
         <div className="sr-head">
           <h2 id="sr-title" className="pm-sr">Search</h2>
-          <label htmlFor="sr-q" className="pm-fieldlabel">Find a card, programme, bank or guide</label>
+          <label htmlFor="sr-q" className="pm-fieldlabel">Find a card, programme, bank or news</label>
           <button type="button" className="sr-close" onClick={() => dialog.current?.close()} aria-label="Close">×</button>
         </div>
         <input

@@ -27,7 +27,7 @@ export function siteFacts(index: DataIndex): string {
 }
 
 export function homeOg(index: DataIndex): OgInput {
-  return { kicker: 'Your wallet', title: 'See where your card points can go', line: siteFacts(index) }
+  return { kicker: 'PointsMax', title: 'See how far your card points can take you', line: siteFacts(index) }
 }
 
 export function cardOg(index: DataIndex, slug: string): OgInput | null {
@@ -68,11 +68,6 @@ export function bankOg(index: DataIndex, slug: string): OgInput | null {
   }
 }
 
-/** A guide's image: its own title and summary (already filled from the data by the guide loader). */
-export function guideOg(guide: { title: string; dek: string }): OgInput {
-  return { kicker: 'Guide', title: guide.title, line: guide.dek.length > 140 ? `${guide.dek.slice(0, guide.dek.lastIndexOf(' ', 137))}…` : guide.dek }
-}
-
 export const INDEX_OG = {
   cards: (index: DataIndex): OgInput => ({ kicker: 'Cards', title: 'Every card, and where its points can go', line: `${plural(index.cards.length, 'card')} from ${plural(index.banks.length, 'bank')}.` }),
   programmes: (index: DataIndex): OgInput => ({
@@ -81,11 +76,11 @@ export const INDEX_OG = {
     line: `${plural(index.programmes.filter((p) => p.kind === 'airline').length, 'airline')} and ${plural(index.programmes.filter((p) => p.kind === 'hotel').length, 'hotel')}.`,
   }),
   compare: (index: DataIndex): OgInput => ({ kicker: 'Compare', title: 'Two or three cards, side by side', line: `Any of ${plural(index.cards.length, 'card')}: the programmes each reaches, the rate and the limit.` }),
-  changes: (index: DataIndex): OgInput => {
+  news: (index: DataIndex): OgInput => {
     const dates = [...new Set(index.data.notices.map((n) => n.effective))].sort()
-    return { kicker: 'Changes', title: 'What banks have announced, and when', line: dates.length ? `${plural(index.data.notices.length, 'announced change')}, the first on ${formatDate(dates[0])}.` : 'No announced change.' }
+    return { kicker: 'News', title: 'What is new and what is changing for card points', line: dates.length ? `${plural(index.data.notices.length, 'announced change')}, the first on ${formatDate(dates[0])}, and other card news.` : 'Dated news about Indian cards and their points.' }
   },
+  wallet: (index: DataIndex): OgInput => ({ kicker: 'Your wallet', title: 'Your cards on a shelf, and what their points become', line: siteFacts(index) }),
   banks: (index: DataIndex): OgInput => ({ kicker: 'Banks', title: 'How each bank’s points transfer', line: `${plural(index.banks.length, 'bank')}, ${plural(index.cards.length, 'card')}.` }),
-  guides: (): OgInput => ({ kicker: 'Guides', title: 'Short answers before a transfer', line: 'Every figure worked out from the banks’ terms.' }),
   howWeCheck: (index: DataIndex): OgInput => ({ kicker: 'How we check', title: 'Confirmed, reported, unconfirmed', line: `Rates checked ${formatDate(index.data.checkedOn)}. Terms change; check your bank before you transfer.` }),
 }

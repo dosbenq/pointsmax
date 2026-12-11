@@ -3,7 +3,7 @@ import { OG_CONTENT_TYPE, OG_SIZE, renderOg } from '@/lib/seo/og'
 import { homeOg } from '@/lib/seo/og-content'
 import { data } from '@/lib/guide/client-data'
 
-export const alt = 'What Indian credit card points can become, within every cap'
+export const alt = 'See how far your Indian credit card points can take you'
 export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
 

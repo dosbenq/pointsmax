@@ -1,0 +1,337 @@
+/*
+ * The wallet object (Shelf.tsx). A wall in one of four materials carries the light (a baked
+ * image, public/art/wallet/wall-*.webp, from scripts/art/wallet-walls.mjs); CSS draws the
+ * ledges, rails or pockets and the cards' shadows. One light everywhere: from the upper left,
+ * so highlights sit on top edges and shadows fall down and to the right, tinted by the
+ * material (--wo-cast, an "R G B" triplet), never black.
+ *
+ * Geometry by container query on the stage: 2 cards a row, 3 from 34rem, 4 from 46rem.
+ * --wo-l is a card's long side: a landscape card is --wo-l wide, a portrait one --wo-l tall.
+ */
+
+.wo-stage {
+  /* Per material: the tint of shadows, how deep a card sits behind the ledge (a share of its long side), the ledge's height, caption colours. */
+  --wo-cast: 72 60 44;
+  --wo-tuck-k: 0.06;
+  --wo-ledge-base: 0.8rem;
+  --wo-ledge-k: 0;
+  --wo-cap: var(--pm-fg);
+  --wo-cap-muted: var(--pm-fg-muted);
+  --wo-ghost: 92 84 72;
+  --wo-ledge-shadow: 0 0.35rem 0.5rem -0.15rem rgb(var(--wo-cast) / 0.35), 0 0.9rem 1.2rem -0.6rem rgb(var(--wo-cast) / 0.3);
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.25rem, 0.8rem + 2vw, 2.25rem) 0 clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  border-radius: var(--pm-r-lg);
+  background: #e8e6de url('/art/wallet/wall-chalk.webp') center top / cover no-repeat;
+  box-shadow: var(--pm-e-0), inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+/* Geometry lives on the shelf: container queries style the stage's descendants, not the stage. */
+.wo-shelf {
+  --wo-cols: 2;
+  --wo-padx: 0.75rem;
+  --wo-ledge-s: 1;
+  --wo-cell: calc((100cqw - 2 * var(--wo-padx)) / var(--wo-cols));
+  --wo-l: calc(var(--wo-cell) * 0.8);
+  --wo-tuck: calc(var(--wo-l) * var(--wo-tuck-k));
+  --wo-ledge-h: calc(var(--wo-ledge-base) * var(--wo-ledge-s) + var(--wo-l) * var(--wo-ledge-k));
+  display: grid;
+  grid-template-columns: repeat(var(--wo-cols), minmax(0, 1fr));
+  row-gap: clamp(0.5rem, 2cqw, 1.5rem);
+  padding: 0 var(--wo-padx);
+}
+@container (min-width: 34rem) { .wo-shelf { --wo-cols: 3; --wo-padx: 1.5rem; } }
+@container (min-width: 46rem) { .wo-shelf { --wo-cols: 4; --wo-padx: 2.25rem; --wo-ledge-s: 1.25; } }
+
+.wo-cell { position: relative; display: flex; flex-direction: column; min-width: 0; }
+
+/* The slot: room above for the lift, the card standing on the slot's floor. */
+.wo-slot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: calc(var(--wo-l) / 1.586 + var(--wo-l) * 0.14);
+  padding-top: calc(var(--wo-l) * 0.14);
+}
+
+/* ---- A card ---- */
+.wo-card {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: calc(var(--wo-l) * min(1, var(--wo-ar, 1.586)));
+  aspect-ratio: var(--wo-ar, 1.586);
+  margin-bottom: 0;
+  border-radius: 4.5% / 7%;
+  transition: translate var(--pm-dur-lift) var(--pm-ease), scale var(--pm-dur-lift) var(--pm-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.wo-card[data-portrait] { border-radius: 7% / 4.5%; }
+.wo-card__face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  background: transparent;
+}
+.wo-card__face > img {
+  filter:
+    drop-shadow(0.15rem 0.2rem 0.18rem rgb(var(--wo-cast) / 0.32))
+    drop-shadow(0.45rem 0.75rem 0.7rem rgb(var(--wo-cast) / 0.26));
+  transition: filter var(--pm-dur-lift) var(--pm-ease);
+}
+@media (hover: hover) {
+  .wo-card:hover { translate: 0 -7%; }
+  .wo-card:hover .wo-card__face > img { filter: drop-shadow(0.2rem 0.3rem 0.25rem rgb(var(--wo-cast) / 0.3)) drop-shadow(0.7rem 1.2rem 1.1rem rgb(var(--wo-cast) / 0.3)); }
+}
+.wo-card:focus-visible { outline: 2px solid rgb(var(--pm-brand)); outline-offset: 4px; translate: 0 -7%; }
+/* In hand: lifted out of its place, a little forward. */
+.wo-card[aria-pressed='true'] { translate: 0 -15%; scale: 1.04; }
+.wo-card[aria-pressed='true'] .wo-card__face > img { filter: drop-shadow(0.25rem 0.4rem 0.3rem rgb(var(--wo-cast) / 0.28)) drop-shadow(0.9rem 1.6rem 1.4rem rgb(var(--wo-cast) / 0.32)); }
+.wo-stage[data-picked] .wo-cell:not([data-picked]) .wo-card { opacity: 0.9; }
+
+/* Where the card meets the ledge: a soft contact shadow under the lip. */
+.wo-contact {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: calc(var(--wo-tuck) - 0.35rem);
+  width: calc(var(--wo-l) * 0.86);
+  height: 0.9rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(var(--wo-cast) / 0.42), transparent 100%);
+  pointer-events: none;
+}
+.wo-cell--add .wo-contact, .wo-cell--ghost .wo-contact { display: none; }
+
+/* ---- The ledge: one strip per cell, joined across the row; rounded ends at the row's ends ---- */
+.wo-ledge {
+  position: relative;
+  z-index: 2;
+  display: block;
+  height: var(--wo-ledge-h);
+  margin-top: calc(-1 * var(--wo-tuck));
+  pointer-events: none;
+}
+/* The ledge's shadow, a sibling under every ledge (z-index 1), so neighbouring cells' shadows never fall across a ledge and the joins stay invisible. */
+.wo-ledge-sh {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: var(--wo-ledge-h);
+  margin-top: calc(-1 * var(--wo-ledge-h));
+  box-shadow: var(--wo-ledge-shadow);
+  pointer-events: none;
+}
+@container (width < 34rem) {
+  .wo-cell:nth-child(2n + 1) :is(.wo-ledge, .wo-ledge-sh) { margin-left: -0.5rem; border-top-left-radius: 0.3rem; border-bottom-left-radius: 0.3rem; }
+  .wo-cell:nth-child(2n) :is(.wo-ledge, .wo-ledge-sh) { margin-right: -0.5rem; border-top-right-radius: 0.3rem; border-bottom-right-radius: 0.3rem; }
+}
+@container (34rem <= width < 46rem) {
+  .wo-cell:nth-child(3n + 1) :is(.wo-ledge, .wo-ledge-sh) { margin-left: -0.75rem; border-top-left-radius: 0.3rem; border-bottom-left-radius: 0.3rem; }
+  .wo-cell:nth-child(3n) :is(.wo-ledge, .wo-ledge-sh) { margin-right: -0.75rem; border-top-right-radius: 0.3rem; border-bottom-right-radius: 0.3rem; }
+}
+@container (width >= 46rem) {
+  .wo-cell:nth-child(4n + 1) :is(.wo-ledge, .wo-ledge-sh) { margin-left: -1rem; border-top-left-radius: 0.35rem; border-bottom-left-radius: 0.35rem; }
+  .wo-cell:nth-child(4n) :is(.wo-ledge, .wo-ledge-sh) { margin-right: -1rem; border-top-right-radius: 0.35rem; border-bottom-right-radius: 0.35rem; }
+}
+
+/* ---- Captions under the ledge: the card's short name and its points ---- */
+.wo-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.05rem;
+  padding: 0.55rem 0.25rem 0;
+  text-align: center;
+  line-height: 1.3;
+}
+.wo-cap__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgb(var(--wo-cap));
+}
+.wo-cap__pts { font-size: 0.75rem; color: rgb(var(--wo-cap-muted)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.wo-cap__pts .pm-num { font-weight: 600; color: rgb(var(--wo-cap)); }
+.wo-cap__pts[data-none] { color: rgb(var(--pm-brand)); font-weight: 600; }
+.wo-cell[data-picked] .wo-cap__name { text-decoration: underline; text-decoration-color: rgb(var(--pm-brand)); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+@container (min-width: 46rem) {
+  .wo-cap__name { font-size: 0.875rem; }
+  .wo-cap__pts { font-size: 0.8125rem; }
+}
+
+/* ---- Empty places and "Add a card": a card-shaped hollow in the material ---- */
+.wo-ghost, .wo-add {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--wo-l);
+  aspect-ratio: 1.586;
+  border-radius: 4.5% / 7%;
+  border: 1.5px dashed rgb(var(--wo-ghost) / 0.42);
+  background: rgb(var(--wo-ghost) / 0.05);
+  box-shadow: inset 0.12rem 0.2rem 0.5rem rgb(var(--wo-cast) / 0.14);
+}
+.wo-add {
+  align-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border-color: rgb(var(--pm-brand) / 0.55);
+  background: rgb(255 255 255 / 0.5);
+  color: rgb(var(--pm-fg));
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-align: center;
+  transition: background-color var(--pm-dur-ui) linear, border-color var(--pm-dur-ui) linear, translate var(--pm-dur-lift) var(--pm-ease);
+}
+.wo-add__plus {
+  display: grid; place-items: center;
+  width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  font-size: 1.2rem; line-height: 1; font-weight: 600;
+  background: rgb(var(--pm-brand)); color: rgb(var(--pm-c-white));
+  box-shadow: 0 2px 6px rgb(var(--pm-brand) / 0.35);
+}
+@media (hover: hover) { .wo-add:hover { background: rgb(255 255 255 / 0.8); border-color: rgb(var(--pm-brand)); translate: 0 -4%; } }
+.wo-add:focus-visible { outline: 2px solid rgb(var(--pm-brand)); outline-offset: 4px; }
+.wo-stage[data-empty] .wo-add { border-style: solid; border-width: 1.5px; background: rgb(255 255 255 / 0.72); }
+
+/* Empty places (data-f2/3/4: how many each layout needs, from rowFill): "Add a card" first, then plain ones.
+   When the cards fill their rows, "Add a card" moves under the shelf (.wo-more) instead of opening a new row.
+   The three ranges do not overlap, so no layout's rules leak into another. */
+.wo-cell--ghost, .wo-more { display: none; }
+@container (width < 34rem) {
+  .wo-shelf[data-f2='0'] .wo-cell--add { display: none; }
+  .wo-shelf:not([data-add])[data-f2='1'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf[data-add][data-f2='2'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf:not([data-add])[data-f2='2'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf:not([data-add])[data-f2='2'] .wo-cell--ghost[data-g='2'] { display: flex; }
+  .wo-more[data-f2='0'] { display: flex; }
+}
+@container (34rem <= width < 46rem) {
+  .wo-shelf[data-f3='0'] .wo-cell--add { display: none; }
+  .wo-shelf:not([data-add])[data-f3='1'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf[data-add][data-f3='2'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf:not([data-add])[data-f3='2'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf:not([data-add])[data-f3='2'] .wo-cell--ghost[data-g='2'],
+  .wo-shelf[data-add][data-f3='3'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf[data-add][data-f3='3'] .wo-cell--ghost[data-g='2'],
+  .wo-shelf:not([data-add])[data-f3='3'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf:not([data-add])[data-f3='3'] .wo-cell--ghost[data-g='2'],
+  .wo-shelf:not([data-add])[data-f3='3'] .wo-cell--ghost[data-g='3'] { display: flex; }
+  .wo-more[data-f3='0'] { display: flex; }
+}
+@container (width >= 46rem) {
+  .wo-shelf[data-f4='0'] .wo-cell--add { display: none; }
+  .wo-shelf:not([data-add])[data-f4='1'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf[data-add][data-f4='2'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf:not([data-add])[data-f4='2'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf:not([data-add])[data-f4='2'] .wo-cell--ghost[data-g='2'],
+  .wo-shelf[data-add][data-f4='3'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf[data-add][data-f4='3'] .wo-cell--ghost[data-g='2'],
+  .wo-shelf:not([data-add])[data-f4='3'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf:not([data-add])[data-f4='3'] .wo-cell--ghost[data-g='2'],
+  .wo-shelf:not([data-add])[data-f4='3'] .wo-cell--ghost[data-g='3'],
+  .wo-shelf[data-add][data-f4='4'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf[data-add][data-f4='4'] .wo-cell--ghost[data-g='2'],
+  .wo-shelf[data-add][data-f4='4'] .wo-cell--ghost[data-g='3'],
+  .wo-shelf:not([data-add])[data-f4='4'] .wo-cell--ghost[data-g='1'],
+  .wo-shelf:not([data-add])[data-f4='4'] .wo-cell--ghost[data-g='2'],
+  .wo-shelf:not([data-add])[data-f4='4'] .wo-cell--ghost[data-g='3'],
+  .wo-shelf:not([data-add])[data-f4='4'] .wo-cell--ghost[data-g='4'] { display: flex; }
+  .wo-more[data-f4='0'] { display: flex; }
+}
+.wo-more { justify-content: center; padding: 0.75rem 0 0.25rem; }
+.wo-more__btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 1rem 0 0.4rem;
+  border-radius: var(--pm-r-pill); font-size: 0.875rem; font-weight: 600;
+  background: rgb(255 255 255 / 0.7); box-shadow: inset 0 0 0 1px rgb(var(--pm-brand) / 0.45);
+  transition: background-color var(--pm-dur-ui) linear;
+}
+.wo-more__btn .wo-add__plus { width: 1.6rem; height: 1.6rem; font-size: 1.05rem; box-shadow: none; }
+@media (hover: hover) { .wo-more__btn:hover { background: rgb(255 255 255 / 0.95); } }
+
+
+/* ============ Materials. Prerendered as oak; html[data-material] (set before paint) picks the saved one until hydration sets data-m. ============ */
+
+/* ---- Oak: pale oak ledges on a chalk wall (the default) ---- */
+.wo-ledge {
+  background:
+    linear-gradient(180deg, rgb(255 244 222 / 0.9) 0 1px, transparent 1px 30%, rgb(70 44 16 / 0.22)),
+    url('/art/wallet/tex-walnut.webp') 0 0 / 22rem auto,
+    linear-gradient(180deg, #e2c69a 0%, #cfaa75 38%, #bd935c 78%, #9a7240 100%);
+  background-blend-mode: normal, soft-light, normal;
+}
+
+/* ---- Walnut: dark walnut ledges with a brass edge, on linen ---- */
+.wo-stage[data-m='walnut'],
+html[data-material='walnut'] .wo-stage:not([data-m]) {
+  --wo-cast: 60 40 20;
+  --wo-ledge-shadow: 0 0.35rem 0.5rem -0.15rem rgb(var(--wo-cast) / 0.45), 0 1rem 1.3rem -0.6rem rgb(var(--wo-cast) / 0.35);
+  background-color: #e4ddd0;
+  background-image: url('/art/wallet/wall-linen.webp');
+}
+.wo-stage[data-m='walnut'] .wo-ledge,
+html[data-material='walnut'] .wo-stage:not([data-m]) .wo-ledge {
+  background:
+    linear-gradient(180deg, #e9c98a 0 2px, #a8813f 2px 3px, transparent 3px 34%, rgb(20 8 2 / 0.3)),
+    url('/art/wallet/tex-walnut.webp') 0 0 / 22rem auto,
+    linear-gradient(180deg, #8c6142 0%, #6d4629 45%, #5a3820 80%, #3d2414 100%);
+  background-blend-mode: normal, multiply, normal;
+}
+
+/* ---- Marble: thin brass rails on white marble ---- */
+.wo-stage[data-m='marble'],
+html[data-material='marble'] .wo-stage:not([data-m]) {
+  --wo-cast: 96 84 68;
+  --wo-ledge-base: 0.45rem;
+  --wo-tuck-k: 0.035;
+  --wo-ledge-shadow: 0 0.25rem 0.35rem -0.1rem rgb(var(--wo-cast) / 0.4), 0 0.8rem 1rem -0.5rem rgb(var(--wo-cast) / 0.3);
+  background-color: #f1efeb;
+  background-image: url('/art/wallet/wall-marble.webp');
+}
+.wo-stage[data-m='marble'] .wo-ledge,
+html[data-material='marble'] .wo-stage:not([data-m]) .wo-ledge {
+  background:
+    linear-gradient(180deg, rgb(255 250 228 / 0.95) 0 1px, transparent 1px 40%, rgb(70 45 10 / 0.3)),
+    url('/art/wallet/tex-brushed.webp') 0 0 / 16rem auto,
+    linear-gradient(180deg, #f0d99c, #c9a058 48%, #9a6f2e);
+  background-blend-mode: normal, overlay, normal;
+}
+
+/* ---- The material switch ---- */
+.wo-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.wo-switch__legend { float: left; margin-right: 0.35rem; font-size: 0.8125rem; font-weight: 500; color: rgb(var(--pm-fg-muted)); }
+.wo-switch__chip {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  min-height: 2.25rem; padding: 0 0.85rem 0 0.35rem;
+  border-radius: var(--pm-r-pill);
+  font-size: 0.8125rem; font-weight: 500;
+  background: rgb(var(--pm-raised)); box-shadow: inset 0 0 0 1px rgb(var(--pm-rule-strong));
+  cursor: pointer;
+  transition: box-shadow var(--pm-dur-ui) linear;
+}
+.wo-switch__chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.wo-switch__chip:has(input:checked) { box-shadow: inset 0 0 0 1.5px rgb(var(--pm-fg)); font-weight: 600; }
+.wo-switch__chip:has(input:focus-visible) { outline: 2px solid rgb(var(--pm-brand)); outline-offset: 2px; }
+.wo-swatch { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+.wo-swatch[data-m='oak'] { background: url('/art/wallet/tex-walnut.webp') 0 0 / 5rem, linear-gradient(160deg, #e2c69a, #b88d55); background-blend-mode: soft-light; }
+.wo-swatch[data-m='walnut'] { background: linear-gradient(180deg, transparent 62%, #d9b36a 62% 70%, transparent 70%), url('/art/wallet/tex-walnut.webp') 0 0 / 5rem, linear-gradient(160deg, #8c6142, #4a2c18); background-blend-mode: normal, multiply; }
+.wo-swatch[data-m='marble'] { background: linear-gradient(180deg, transparent 64%, #d6b26a 64% 74%, transparent 74%), url('/art/wallet/wall-marble.webp') 60% 40% / 7rem, #f1efeb; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wo-card, .wo-add { transition: none; }
+  .wo-card:hover, .wo-card:focus-visible { translate: none; }
+}

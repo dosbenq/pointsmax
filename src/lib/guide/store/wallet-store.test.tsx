@@ -22,7 +22,7 @@ describe('wallet state', () => {
     expect(text).toBe('1~hdfc-infinia.150000_axis-atlas~d:2027-01-01')
     expect(decodeWallet(text, data)).toEqual(full)
     expect(encodeWallet(full, { balances: false })).toBe('1~hdfc-infinia_axis-atlas~d:2027-01-01')
-    expect(shareHref(full)).toBe('/?w=1~hdfc-infinia.150000_axis-atlas~d:2027-01-01')
+    expect(shareHref(full)).toBe('/wallet?w=1~hdfc-infinia.150000_axis-atlas~d:2027-01-01')
     expect(encodeWallet(EMPTY_WALLET)).toBe('1~')
   })
 

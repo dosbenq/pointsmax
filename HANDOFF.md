@@ -5,7 +5,19 @@ conversations. How to run, test and deploy is in `README.md`; the product direct
 `docs/DIRECTION.md`; the engine, store and primitives are in `docs/FOUNDATION.md`; the
 data pipeline is in `research/README.md`.
 
-## What the site is now (v3)
+## What changed in v5 (11 Dec 2026)
+
+The owner found the wallet-as-home confusing ("those aren't really my cards") and asked
+for a home page that explains the site, the wallet object back, News instead of Changes,
+and no Guides. So: `/` says what PointsMax is, trip first, and lets the visitor choose
+where to start (a returning reader sees their own wallet's summary in the same box);
+`/wallet` is the wallet as an object (cards on ledges in oak, walnut or marble, pick one
+up for its points and facts) with the results under it; `/news` merges announced changes
+with dated news compiled in `research/evidence/news.json`; the guides are gone (their
+URLs redirect). Header: Wallet, Cards, Programmes, Compare, News. Next round: a trip
+finder replaces the home page's top block (`HomeHero`), and a map.
+
+## What the site was before v5 (v3, v4)
 
 One job: add the cards you hold and your points, and see the miles they become. The
 wallet is the home page: common cards to tap, a points field per card, then one row per
@@ -65,11 +77,16 @@ style, asset and test that only they used.
   (`src/components/ui/CardFace.tsx`, `public/cards/**`). Every page prints the card's name
   beside its picture, so nothing depends on text inside the image. The card Open Graph
   images still draw `public/card-art/<slug>.svg`.
-- Restored pages (v4): the guides are static articles whose wording is written for the
-  dates in the data (for example "until 1 January 2027"); once a change date passes, the
-  data and the guide prose need a pass together. The header gained three links and a
-  search control; the small phone wrap rule for the header lives in
-  `src/components/search/search.css` until the header redesign absorbs it.
+- News: `research/evidence/news.json` is compiled by hand from the card research notes;
+  add items as the research finds dated facts (date, headline, one to three sentences in
+  our words, cards, programmes, source). The loader rejects an item without a date or a
+  source. Items dated after the build sit under "Coming up" until the next build.
+- The wallet object: the walls are baked by `scripts/art/wallet-walls.mjs`; the ledges,
+  rails and shadows are CSS (`src/components/wallet/shelf.css`). Some bank images are
+  small (Axis's are 244 px wide) and look soft on a large phone screen. Leather was tried
+  and cut: in the light identity it read as a flat dark slab.
+- `src/components/wallet/home.css` is an empty file kept because the compare page
+  imported it for the picker; the picker now imports its own `picker.css`.
 - The card and programme tables repeat long limit text ("30,000 EDGE Miles a year, shared
   by all Group A partners") on many rows; a grouped layout could say it once.
 - The results list shows the combined figure for each programme as if all the points
@@ -118,6 +135,8 @@ December 2026 (v1 cleanup): sign-in, the database, Stripe, email alerts, backgro
 the AI features, award search, the browser extension, the US catalogue, airports data.
 v2 cleanup: the v1 guide components, the v1 model's presentation helpers, the v1 photo
 library, unlinked art outputs, and Sentry's tracing in the browser.
+v5: the Guides pages and their content, the Changes page (its model and table moved to
+`src/components/news/`), the leather wallet material.
 v3 (the wallet as home): the compare, banks, changes, guides and kit pages; the guide
 content files; the art library (dusk sky, card backs, wallet materials and textures,
 photos, flight art, the departures board, pass ornaments) and its generators except the

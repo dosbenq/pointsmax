@@ -93,16 +93,20 @@ addCardWithUndo(slug, name)                      // from any page: applies at on
   material, active); `migrateWallet` is the upgrade hook.
 - localStorage key `pm.wallet` (`wallet-keys.ts`, a plain module so server code gets the
   string); failures fall back to memory. Other tabs follow (storage event).
-- Share URL: `shareHref(state)` -> `/?w=1~hdfc-infinia.150000_axis-atlas~d:2027-01-01`;
+- Share URL: `shareHref(state)` -> `/wallet?w=1~hdfc-infinia.150000_axis-atlas~d:2027-01-01`;
   `decodeWallet`, `readSharedWallet(search)`. Links from earlier versions may carry
-  `g:` and `m:` sections; they are read and ignored. `/wallet?w=...` redirects to
-  `/?w=...` with the query intact. The home page also reads the older
-  `/?card=<slug>&points=<n>` link (`sharedFromQuery` in `components/wallet/model.ts`).
-- No layout shift: the home page is prerendered empty. `WalletPrepaint`
-  (`prepaint.tsx`, in `<head>`) sets `html[data-wallet="own"|"shared"|"none"]` before
-  paint, and `.pm-empty-only` hides the empty state's picker for "own" and "shared"
-  readers until hydration. The home content has a viewport-high minimum, so the footer
-  never moves on screen. The programme page hides its table before paint when the saved
+  `g:` and `m:` sections; they are read and ignored. Links from v3 and v4 (`/?w=...`, and
+  the older `/?card=<slug>&points=<n>`) forward to `/wallet` with the query intact, by a
+  temporary redirect (`SHARE_REDIRECTS` in `src/config/redirects.ts`) and by the
+  before-paint script. `/wallet` reads both (`sharedFromQuery` in `components/wallet/model.ts`).
+- The wallet object's material is a look, not wallet data: localStorage `pm.material`
+  (`MATERIAL_KEY`), not in the share link; ids in `components/wallet/materials.ts`.
+- No layout shift: pages are prerendered for a new visitor. `WalletPrepaint`
+  (`prepaint.tsx`, in `<head>`) sets `html[data-wallet="own"|"shared"|"none"]` and
+  `html[data-material]` before paint. On `/wallet`, `.pm-empty-only` hides the island for
+  "own" and "shared" readers until hydration, and the page has a viewport-high minimum,
+  so the footer never moves on screen. On `/` the start panel renders both variants (the
+  way in, a returning reader's summary) at one fixed height and CSS shows one. The programme page hides its table before paint when the saved
   wallet holds a card that reaches the programme (the table moves those cards to the top
   after hydration). The cards index applies `?bank=` before paint with a small script and
   per-bank CSS. `useHydrated()` and `useToday()` (`src/lib/hooks/`) for browser-only
@@ -146,7 +150,10 @@ addCardWithUndo(slug, name)                      // from any page: applies at on
 | `Toaster` / `showToast` | Mounted in the root layout. |
 | `TransitionLink`, `vtStyle`, `RouteChangeSignal` | Shared-element view transitions; name one instance per page. |
 
-Page parts: `components/wallet/` (`Home`, `Picker`, `PointsField`, `Results`, `model.ts`),
+Page parts: `components/home/` (`HomeHero`, the swappable top block, and `HomeStart`),
+`components/wallet/` (`WalletPage`, `Shelf` and `shelf.css` with the materials, `InHand`,
+`Picker` with its own `picker.css`, `PointsField`, `Results`, `model.ts`, `facts.ts`:
+`cardReach`, `walletSummary`; walls baked by `scripts/art/wallet-walls.mjs`),
 `components/cards/` (`CardsIndex`, `CardRoutes`), `components/programs/`
 (`ProgrammeCards`), `components/shell/` (`SiteShell`, `nav.ts`), `components/LegalPage.tsx`,
 and the restored pages (v4), each with a pure, tested model beside its components:
@@ -154,14 +161,13 @@ and the restored pages (v4), each with a pure, tested model beside its component
 | Folder | Model | Notes |
 | --- | --- | --- |
 | `compare/` | `model.ts`: `compareCards`, `decide`, `matchUps`, `rivals`, `contenders`, `cardsFromSearch`, `searchFor`, `spendFromSearch`; `entry.ts`: `toEntry` / `factsOf` (the card facts packed for the client, about 3.4 KB gzipped for every card); `head-to-head.ts`: `headToHead` (verdict, rows, "choose this card if") | The numbers are `calc/head-to-head.ts` (`markBest`, `loungeLevel`, `cardReach`, `cardYear`, `contest`). Uses the wallet's `Picker`. |
-| `changes/` | `model.ts`: `announcedChanges`, `cardChange`, `bandRows`, `allowanceSentences`, `heldFirst` | `ChangeTable` is shared by /changes and the change guides. |
+| `news/` | `changes.ts`: `announcedChanges`, `cardChange`, `bandRows`, `allowanceSentences`, `heldFirst`; `model.ts`: `buildFeed`, `feedSections`, `latestItems`; `data.ts` (server only): `checkNews`, `readNews`, `NEWS` | `research/evidence/news.json` holds dated news with sources; `data.ts` validates it (a date, one to three sentences, known cards and programmes, an https source) and strips the sources; the search gets headlines from the server through the header. `ChangeTable` is the before-and-after table. |
 | `banks/` | `model.ts`: `bankHowItWorks`, `bankCards`, `bankProgrammes`, `bankChanges` | `onward.css`: the one line of links on card and programme pages. |
-| `guides/` | `content.ts` (the loader: `GUIDE_SOURCES`, `checkGuide`, `fillGuide`, guide tokens), `rows.ts` (`reachRows`, `familyRows`, `capProfile`), `groups.ts` (plain list for the index and search) | Guide files in `src/data/guide/guides/*.json`; the data build also rejects process words in them. |
 | `search/` | `search-index.ts`: `buildSearchIndex`, `search`, `popular` | `SearchTrigger` is in the header; `SearchDialog` and the index load on first open. |
 
 Before paint: `/compare?cards=` hides the empty tool until hydration
-(`html[data-compare-pending]`); `/changes` hides its list for readers whose wallet holds an
-affected card (`html[data-held-change]`), as the programme page does.
+(`html[data-compare-pending]`); `/news` hides its list for readers whose wallet holds a
+card in the news (`html[data-held-news]`), as the programme page does.
 
 ## 6. Conventions
 

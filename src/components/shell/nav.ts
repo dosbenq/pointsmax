@@ -1,11 +1,11 @@
 // The whole site map, for the header and the footer.
 
 export const MAIN_NAV = [
+  { href: '/wallet', label: 'Wallet' },
   { href: '/cards', label: 'Cards' },
   { href: '/programs', label: 'Programmes' },
   { href: '/compare', label: 'Compare' },
-  { href: '/changes', label: 'Changes' },
-  { href: '/guides', label: 'Guides' },
+  { href: '/news', label: 'News' },
 ] as const
 
 /** Banks are reached from the cards pages and here. */

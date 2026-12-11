@@ -3,6 +3,7 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { data } from '@/lib/guide/client-data'
 import { CardPic } from '@/components/ui/CardPic'
+import './picker.css'
 
 export interface PickerHandle {
   open(): void

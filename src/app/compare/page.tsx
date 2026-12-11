@@ -4,7 +4,6 @@ import { toEntry, type CompareEntry } from '@/components/compare/entry'
 import { data } from '@/lib/guide/client-data'
 import { cardFacts, ratingOf } from '@/lib/guide/card-facts-data'
 import { pageMetadata } from '@/lib/seo/meta'
-import '@/components/wallet/home.css'
 import '@/components/compare/compare.css'
 
 export const dynamic = 'force-static'

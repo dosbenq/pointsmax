@@ -1,0 +1,182 @@
+{
+  "checked_on": "2026-12-11",
+  "about": "Dated news for /news, compiled from the card research notes (research/evidence/card-facts/*.json) and the bank evidence. Each item: a date (the day it happened or takes effect, or for a standing statement the day we read it on the bank's page), a headline and two or three sentences in our own words, the cards and programmes it concerns, and its source. The source is for our records only: src/components/news/data.ts strips it, and no page shows it. Announced changes to transfer rates, pooling and fees are not repeated here: /news reads them from the data (upcoming_changes and card notices).",
+  "items": [
+    {
+      "id": "amex-india-pauses-applications",
+      "date": "2026-12-11",
+      "headline": "American Express pauses new card applications in India",
+      "text": "American Express's India card pages say it is temporarily not taking new card applications while it updates the systems behind its Indian cards. The pause is about new applications; the cards' transfer partners are unchanged in our data.",
+      "cards": [
+        "amex-india-platinum-travel",
+        "amex-india-membership-rewards-credit-card",
+        "amex-india-gold-charge",
+        "amex-india-platinum-charge",
+        "amex-india-platinum-reserve",
+        "amex-india-smartearn"
+      ],
+      "programmes": [],
+      "source": {
+        "name": "American Express India: Platinum Card page",
+        "url": "https://www.americanexpress.com/in/charge-cards/platinum-card/"
+      }
+    },
+    {
+      "id": "axis-magnus-earn-cut-2027",
+      "date": "2027-01-01",
+      "headline": "Axis Magnus and Magnus for Burgundy earn less on big months from 1 Jan 2027",
+      "text": "Above Rs 1.5 lakh of spend in a month, both cards will earn 24 EDGE Reward Points per Rs 200, with the extra points capped each month: 20,000 on Magnus and 40,000 on Magnus for Burgundy. Travel EDGE's 5X earn will apply to Rs 50,000 a month on Magnus and Rs 1 lakh on Magnus for Burgundy.",
+      "cards": [
+        "axis-magnus",
+        "axis-magnus-for-burgundy"
+      ],
+      "programmes": [],
+      "source": {
+        "name": "Axis Bank: Magnus for Burgundy revision notice, and the Magnus card page's 'Important updates' notice",
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-magnus-burgundy-credit-card.pdf"
+      }
+    },
+    {
+      "id": "axis-magnus-leela-offer-ends",
+      "date": "2026-10-01",
+      "headline": "Axis Magnus ends its Leela Palace offer",
+      "text": "Axis has stopped the Leela Palace benefit on the Magnus card from 1 Oct 2026, and the Magnus page no longer lists it.",
+      "cards": [
+        "axis-magnus"
+      ],
+      "programmes": [],
+      "source": {
+        "name": "Axis Bank: Magnus Credit Card page",
+        "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card"
+      }
+    },
+    {
+      "id": "axis-select-lounge-spend-rule",
+      "date": "2026-10-01",
+      "headline": "Axis Select counts less spend towards lounge visits and golf",
+      "text": "From 1 Oct 2026, spend on insurance, utilities, gold, education, government payments, rent, fuel, wallets and gift cards no longer counts towards the Select card's extra lounge visits, golf rounds or Priority Pass renewal.",
+      "cards": [
+        "axis-select"
+      ],
+      "programmes": [],
+      "source": {
+        "name": "Axis Bank: Select Credit Card page",
+        "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card"
+      }
+    },
+    {
+      "id": "hdfc-marriott-welcome-rule",
+      "date": "2026-10-01",
+      "headline": "HDFC Marriott Bonvoy card: the welcome benefit now needs the fee paid",
+      "text": "For cards issued on or after 1 Oct 2026, the welcome benefit comes only once the annual fee has been charged. Before, a single Rs 500 purchase in the first 90 days was enough.",
+      "cards": [
+        "hdfc-marriott-bonvoy"
+      ],
+      "programmes": [
+        "marriott-bonvoy"
+      ],
+      "source": {
+        "name": "HDFC Bank: Marriott Bonvoy card product feature queries (28 Sep 2026)",
+        "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/marriott-bonvoy-credit/product-feature-related-queries.pdf"
+      }
+    },
+    {
+      "id": "kotak-solitaire-bonus-ends",
+      "date": "2026-09-30",
+      "headline": "Kotak Solitaire's 30% transfer bonus has ended",
+      "text": "Kotak ran a bonus on Solitaire point transfers, and faster voucher earning, from 1 Jul to 30 Sep 2026. Both have ended; transfers are back at the usual rates.",
+      "cards": [
+        "kotak-solitaire"
+      ],
+      "programmes": [],
+      "source": {
+        "name": "Kotak Mahindra Bank: Kotak Solitaire Credit Card page",
+        "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/rewards.html"
+      }
+    },
+    {
+      "id": "axis-olympus-priority-pass-domestic",
+      "date": "2026-08-28",
+      "headline": "Axis Olympus: Priority Pass no longer opens Indian lounges",
+      "text": "From 28 Aug 2026 the Olympus card's Priority Pass is not valid in domestic lounges. In India you get in by swiping the Olympus card itself.",
+      "cards": [
+        "axis-olympus"
+      ],
+      "programmes": [],
+      "source": {
+        "name": "Axis Bank: Olympus Credit Card terms and conditions (PDF)",
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-olympus-credit-card.pdf"
+      }
+    },
+    {
+      "id": "axis-horizon-dcc-markup",
+      "date": "2026-08-21",
+      "headline": "Axis Horizon charges more on rupee payments abroad",
+      "text": "The markup on payments made in rupees at merchants abroad went up from 1.5% to 3.5% on 21 Aug 2026. This is the dynamic currency conversion charge, when a merchant abroad offers to bill you in rupees.",
+      "cards": [
+        "axis-horizon"
+      ],
+      "programmes": [],
+      "source": {
+        "name": "Axis Bank: Horizon Credit Card page",
+        "url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card"
+      }
+    },
+    {
+      "id": "hdfc-regalia-gold-lounges",
+      "date": "2026-07-01",
+      "headline": "HDFC Regalia Gold lounge visits now depend on spend",
+      "text": "Since July 2026 the card gives 3 domestic lounge visits a quarter, and only after Rs 60,000 of spend in the quarter before. It used to give 12 a year.",
+      "cards": [
+        "hdfc-regalia-gold"
+      ],
+      "programmes": [],
+      "source": {
+        "name": "HDFC Bank: Regalia Gold card page",
+        "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card"
+      }
+    },
+    {
+      "id": "axis-horizon-burgundy-free",
+      "date": "2026-07-01",
+      "headline": "Axis Horizon is free for new Burgundy customers",
+      "text": "Customers who opened a Burgundy savings account on or after 1 Jul 2026 pay no fee for Horizon. Axis allows one lifetime-free card per Burgundy customer.",
+      "cards": [
+        "axis-horizon"
+      ],
+      "programmes": [],
+      "source": {
+        "name": "Axis Bank: Horizon Credit Card page",
+        "url": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card"
+      }
+    },
+    {
+      "id": "hdfc-regalia-gold-overseas-rupee-markup",
+      "date": "2026-05-15",
+      "headline": "HDFC Regalia Gold adds a markup on rupee payments to overseas merchants",
+      "text": "From 15 May 2026, payments in rupees to merchants based abroad carry a 1.75% markup on Regalia Gold. Online shops billed from outside India are the usual case.",
+      "cards": [
+        "hdfc-regalia-gold"
+      ],
+      "programmes": [],
+      "source": {
+        "name": "HDFC Bank: Regalia Gold card page",
+        "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card"
+      }
+    },
+    {
+      "id": "hdfc-infinia-spend-test",
+      "date": "2026-04-01",
+      "headline": "HDFC Infinia holders face a yearly spend test",
+      "text": "From 1 Apr 2026, holders are reported to need Rs 18 lakh of spend on the card in a financial year, or Rs 50 lakh kept with HDFC Bank, to keep the card. HDFC's card page does not state this.",
+      "cards": [
+        "hdfc-infinia"
+      ],
+      "programmes": [],
+      "source": {
+        "name": "CardExpert, 6 Apr 2026",
+        "url": "https://www.cardexpert.in/hdfc-infinia-2026-spend-requirement/"
+      }
+    }
+  ]
+}

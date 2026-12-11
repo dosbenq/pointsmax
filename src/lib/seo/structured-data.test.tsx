@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { data } from '@/lib/guide/client-data'
-import { article, breadcrumbList, crumbs, itemList, JsonLd, lists, webSite } from './structured-data'
+import { newsArticle, breadcrumbList, crumbs, itemList, JsonLd, lists, webSite } from './structured-data'
 
 const O = 'https://example.test'
 
@@ -23,12 +23,11 @@ describe('structured data', () => {
     expect(crumbs.programme(data, 'nope')).toBeNull()
     for (const b of data.banks) expect(crumbs.bank(data, b.slug)?.map((c) => c.path)).toEqual(['/banks', `/banks/${b.slug}`])
     expect(crumbs.bank(data, 'nope')).toBeNull()
-    expect(crumbs.guide('which-axis-card', 'Which Axis card?').map((c) => c.path)).toEqual(['/guides', '/guides/which-axis-card'])
   })
 
-  it('describes a guide as an Article with its date', () => {
-    const a = article(O, { title: 'T', description: 'D', path: '/guides/x', dateModified: '2026-12-10' })
-    expect(a).toMatchObject({ '@type': 'Article', headline: 'T', url: `${O}/guides/x`, dateModified: '2026-12-10' })
+  it('describes a news item as a NewsArticle with its date', () => {
+    const a = newsArticle(O, { title: 'T', description: 'D', path: '/news#x', date: '2026-12-10' })
+    expect(a).toMatchObject({ '@type': 'NewsArticle', headline: 'T', url: `${O}/news#x`, datePublished: '2026-12-10' })
     expect(itemList(O, 'Banks', lists.banks(data)).numberOfItems).toBe(data.banks.length)
   })
 

@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { data } from '@/lib/guide/client-data'
-import { bankOg, cardOg, cardsReaching, guideOg, homeOg, INDEX_OG, programmeOg, reachedProgrammes } from './og-content'
+import { bankOg, cardOg, cardsReaching, homeOg, INDEX_OG, programmeOg, reachedProgrammes } from './og-content'
 import { ogTitleSize } from './og'
 
 const pub = (p: string) => path.join(process.cwd(), 'public', p)
@@ -43,14 +43,13 @@ describe('Open Graph words', () => {
   })
 
   it('has no number in the fixed index titles', () => {
-    for (const make of [INDEX_OG.cards, INDEX_OG.programmes, INDEX_OG.compare, INDEX_OG.changes, INDEX_OG.banks, INDEX_OG.guides, INDEX_OG.howWeCheck, homeOg]) expect(make(data).title.match(DIGITS)).toBeNull()
+    for (const make of [INDEX_OG.cards, INDEX_OG.programmes, INDEX_OG.compare, INDEX_OG.news, INDEX_OG.wallet, INDEX_OG.banks, INDEX_OG.howWeCheck, homeOg]) expect(make(data).title.match(DIGITS)).toBeNull()
   })
 
   it('gives every bank an image text, and keeps a guide’s line short', () => {
     for (const b of data.banks) expect(bankOg(data, b.slug)?.title).toContain(b.name)
     expect(bankOg(data, 'nope')).toBeNull()
-    expect(guideOg({ title: 'T', dek: 'word '.repeat(60) }).line?.length).toBeLessThanOrEqual(141)
-    expect(INDEX_OG.changes(data).line).toMatch(/^\d+ announced changes, the first on /)
+    expect(INDEX_OG.news(data).line).toMatch(/^\d+ announced changes, the first on /)
   })
 
   it('sizes long titles down', () => {

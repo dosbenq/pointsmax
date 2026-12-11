@@ -8,7 +8,7 @@ import {
   type ClientCard, type ClientProgramme, type DataIndex,
 } from '@/lib/guide/calc'
 import { reachedProgrammes } from '@/lib/seo/og-content'
-import { announcedChanges, eventLabel } from '@/components/changes/model'
+import { announcedChanges, eventLabel } from '@/components/news/changes'
 import { GROUP_ORDER, groupOf, listNames, type GroupName } from '@/components/compare/model'
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)

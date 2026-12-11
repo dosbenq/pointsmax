@@ -11,11 +11,11 @@ export function addCardWithUndo(card: string, name: string): void {
   const store = getWalletStore()
   const before = store.getState()
   if (before.cards.some((c) => c.card === card)) {
-    showToast({ text: `${name} is already in your wallet.`, link: { label: 'See your wallet', href: '/' } })
+    showToast({ text: `${name} is already in your wallet.`, link: { label: 'See your wallet', href: '/wallet' } })
     return
   }
   store.addCard(card)
-  showToast({ text: `${name} added to your wallet.`, action: { label: 'Undo', onClick: () => store.set(before) }, link: { label: 'See your wallet', href: '/' } })
+  showToast({ text: `${name} added to your wallet.`, action: { label: 'Undo', onClick: () => store.set(before) }, link: { label: 'See your wallet', href: '/wallet' } })
 }
 
 export function removeCardWithUndo(card: string, name: string): void {

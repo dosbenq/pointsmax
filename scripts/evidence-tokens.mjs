@@ -88,6 +88,16 @@ export function evidenceTokens(dataDir = path.join(process.cwd(), 'src', 'data',
       for (const r of f.earn?.redemption ?? []) add(slice(r.text, 30))
     }
   }
+  // The news file's sources (research/evidence/news.json) are for our records only.
+  const newsFile = path.join(dataDir, '..', '..', '..', 'research', 'evidence', 'news.json')
+  try {
+    for (const item of JSON.parse(readFileSync(newsFile, 'utf8')).items ?? []) {
+      add(item.source?.url)
+      addName(item.source?.name)
+    }
+  } catch {
+    // No news file (a fixture data dir): nothing to add.
+  }
   return [...tokens].sort((a, b) => b.length - a.length)
 }
 

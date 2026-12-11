@@ -32,21 +32,19 @@ const PORT = Number(process.env.A11Y_PORT ?? 4050)
 const BASE = process.env.A11Y_BASE_URL ?? `http://127.0.0.1:${PORT}`
 
 const ROUTES = [
-  ['home (empty)', '/', {}],
-  ['home (shared wallet)', '/?w=1~hdfc-infinia.150000_axis-atlas.100000', { live: true }],
+  ['home', '/', {}],
+  ['wallet (empty)', '/wallet', {}],
+  ['wallet (shared)', '/wallet?w=1~hdfc-infinia.150000_axis-atlas.100000', { live: true }],
+  ['wallet (own, a card in hand)', '/wallet', { live: true, wallet: { v: 1, cards: [{ card: 'hdfc-infinia', balance: 150000 }, { card: 'axis-atlas', balance: 80000 }, { card: 'axis-magnus', balance: null }], when: 'today' }, pick: true }],
   ['cards index', '/cards', {}],
   ['card', '/cards/axis-atlas', { live: true }],
   ['programmes index', '/programs', {}],
   ['programme', '/programs/singapore-krisflyer', { live: true }],
   ['compare (empty)', '/compare', {}],
   ['compare (three cards)', '/compare?cards=axis-atlas,hdfc-infinia,sbi-card-miles-elite', { live: true }],
-  ['changes', '/changes', { live: true }],
+  ['news', '/news', { open: true }],
   ['banks index', '/banks', {}],
   ['bank', '/banks/axis', {}],
-  ['guides index', '/guides', {}],
-  ['guide (reach)', '/guides/cards-that-transfer-to-krisflyer', { live: true }],
-  ['guide (change)', '/guides/axis-atlas-rate-change', { live: true }],
-  ['guide (how-to)', '/guides/before-you-transfer', {}],
   ['search dialog (open, typed)', '/cards', { search: 'axis' }],
   ['how we check', '/how-we-check', {}],
   ['privacy', '/privacy', {}],
@@ -68,8 +66,17 @@ async function waitFor(url) {
 async function audit(browser, path, vp, opts) {
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, reducedMotion: 'reduce' })
   const page = await context.newPage()
+  if (opts.wallet) await page.addInitScript((w) => localStorage.setItem('pm.wallet', w), JSON.stringify(opts.wallet))
   await page.goto(BASE + path, { waitUntil: 'load' })
   await page.waitForTimeout(1500)
+  if (opts.pick) {
+    await page.locator('.wo-card').first().click()
+    await page.waitForTimeout(400)
+  }
+  if (opts.open) {
+    await page.locator('.nw-ba__toggle').first().click()
+    await page.waitForTimeout(300)
+  }
   if (opts.search) {
     await page.keyboard.press('/')
     await page.locator('#sr-q').fill(opts.search)

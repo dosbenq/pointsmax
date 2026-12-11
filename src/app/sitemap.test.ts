@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest'
 import { data } from '@/lib/guide/client-data'
 import robots from './robots'
 import { buildSitemap } from '@/lib/sitemap'
-import { GUIDE_SOURCES } from '@/components/guides/content'
 
 const ORIGIN = 'https://example.test'
 
@@ -13,10 +12,10 @@ describe('sitemap', () => {
   const urls = entries.map((entry) => entry.url)
 
   it('lists the home page, the indexes, how we check, privacy and terms, and none of the removed pages', () => {
-    for (const path of ['/', '/cards', '/programs', '/compare', '/changes', '/banks', '/guides', '/how-we-check', '/privacy', '/terms']) {
+    for (const path of ['/', '/wallet', '/cards', '/programs', '/compare', '/news', '/banks', '/how-we-check', '/privacy', '/terms']) {
       expect(urls).toContain(`${ORIGIN}${path}`)
     }
-    for (const path of ['/wallet', '/kit']) {
+    for (const path of ['/changes', '/guides', '/kit']) {
       expect(urls).not.toContain(`${ORIGIN}${path}`)
     }
   })
@@ -39,15 +38,14 @@ describe('sitemap', () => {
     const listed = new Set(urls.map((u) => new URL(u).pathname))
     for (const p of statics) expect(listed.has(p), p).toBe(true)
     const dynamic = pages.filter((p) => p.includes('[')).map((p) => p.replace(/\/\[slug\]$/, ''))
-    expect(dynamic.sort()).toEqual(['/banks', '/cards', '/guides', '/programs'])
+    expect(dynamic.sort()).toEqual(['/banks', '/cards', '/programs'])
   })
 
-  it('lists every card, programme, bank and guide page the routes prerender', () => {
+  it('lists every card, programme and bank page the routes prerender', () => {
     for (const c of data.cards) expect(urls).toContain(`${ORIGIN}/cards/${c.slug}`)
     for (const p of data.programmes) expect(urls).toContain(`${ORIGIN}/programs/${p.slug}`)
     for (const b of data.banks) expect(urls).toContain(`${ORIGIN}/banks/${b.slug}`)
-    for (const g of GUIDE_SOURCES) expect(urls).toContain(`${ORIGIN}/guides/${g.slug}`)
-    expect(urls).toHaveLength(10 + data.cards.length + data.programmes.length + data.banks.length + GUIDE_SOURCES.length)
+    expect(urls).toHaveLength(10 + data.cards.length + data.programmes.length + data.banks.length)
   })
 
   it('has no duplicates and no legacy region paths', () => {

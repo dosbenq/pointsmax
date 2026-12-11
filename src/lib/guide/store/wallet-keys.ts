@@ -3,3 +3,6 @@
 // on the server yields a client reference, not the string.
 
 export const STORAGE_KEY = 'pm.wallet'
+
+/** The wallet object's material (a look, not wallet data: kept apart from the wallet and the share link). */
+export const MATERIAL_KEY = 'pm.material'

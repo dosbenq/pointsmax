@@ -2,17 +2,22 @@
 // End-to-end smoke of the main journey in a real browser, against the built
 // app (`npm run build` first):
 //
-//   home: empty; tap a card; type points; see miles; add a second card;
-//     open a row; switch to an announced change; copy the share link
+//   home: says what the site is, nothing pretends to be the reader's; the
+//     example is labelled; "Start your wallet" goes to /wallet
+//   wallet: empty shelf; add a card with the keyboard alone (the picker, then
+//     the points field in hand); see miles; add a second card; open a row;
+//     switch to an announced change; copy the share link; home then shows
+//     a summary of the reader's wallet
 //   share link: opens in a fresh browser with the same figures; Make it mine;
-//     an old /wallet?w= link with goals and material still opens
+//     an old /?w= link with goals and material forwards to /wallet and opens
 //   card page: points fill the "You get" column
 //   programme page: a target fills "Points needed"; wallet cards first
 //   compare: from empty with the picker, from a URL, with three cards
-//   changes: an Atlas wallet sees Atlas first; a new reader soonest first
-//   search: "/" and the header control find a card, a programme, a bank, a guide
-//   banks and guides: the explanation, the live reach table
-//   old URLs: /wallet redirects; the restored pages answer; /kit is gone
+//   news: an Atlas wallet sees Atlas first, with its balance in the table;
+//     a new reader sees what is coming soonest first
+//   search: "/" and the header control find a card, a programme, a bank, news
+//   banks: the explanation
+//   old URLs: /?w= forwards; /changes and /guides redirect; /kit is gone
 //
 // Every page is also watched for uncaught errors, console errors and
 // Content-Security-Policy violations. At a phone width and a desktop width.
@@ -93,58 +98,75 @@ async function journey(browser, { width, height, label }) {
   }
   const rows = (page) => page.locator('.wl-row')
 
-  // Home: empty, one tap, one number, the miles.
+  // Home: what this is and where to start; nothing on it is the reader's.
   const home = await watched(context, `${label} /`)
   let shareLink = ''
-  await step('home: an empty wallet offers common cards and an example', async () => {
+  await step('home: explains the site, labels its example, leads to the wallet', async () => {
     await home.goto(`${BASE}/`)
     await hydrated(home)
-    await home.getByRole('heading', { level: 1, name: /points can go/ }).waitFor()
-    await home.getByRole('button', { name: 'Try an example' }).waitFor()
-    check(await rows(home).count() === 0, `${label}: results shown on an empty wallet`)
+    await home.getByRole('heading', { level: 1, name: /how far your card points/i }).waitFor()
+    await home.getByText('Not your cards: a worked example.', { exact: false }).waitFor()
+    check(await home.locator('.hm-own').count() === 0, `${label}: a new visitor sees a wallet summary`)
+    await home.getByRole('link', { name: 'Start your wallet' }).first().click()
+    await home.waitForURL(`${BASE}/wallet`)
   })
-  await step('home: tap a card, type points, see miles', async () => {
-    await home.getByRole('button', { name: /Axis Atlas/ }).first().click()
-    const field = home.getByLabel('EDGE Miles')
-    await field.waitFor()
-    check(await field.evaluate((el) => el === document.activeElement), `${label}: the new card's points field did not take the focus`)
+  await step('wallet: empty shelf, then add a card with the keyboard alone', async () => {
+    await hydrated(home)
+    await home.getByRole('heading', { level: 1, name: 'Your wallet' }).waitFor()
+    check(await rows(home).count() === 0, `${label}: results shown on an empty wallet`)
+    const add = home.getByRole('button', { name: 'Add your first card' })
+    await add.focus()
+    await home.keyboard.press('Enter')
+    const dialog = home.getByRole('dialog')
+    await dialog.getByLabel('Search cards').waitFor()
+    await home.keyboard.type('Atlas')
+    await home.keyboard.press('Tab')
+    await home.keyboard.press('Enter')
+    await dialog.waitFor({ state: 'hidden' })
+    // The new card is in hand, its points field focused.
+    await home.waitForFunction(() => document.activeElement?.closest('.wo-hand') !== null, null, { timeout: 5000 })
+    check(/EDGE Miles/.test(await home.evaluate(() => document.querySelector(`label[for="${document.activeElement?.id}"]`)?.textContent ?? '')), `${label}: the focused field is not the Atlas points field`)
     await home.keyboard.type('100000')
-    check((await field.inputValue()) === '1,00,000', `${label}: points not grouped the Indian way`)
-    await rows(home).first().waitFor({ timeout: 5000 })
     const aeroplan = rows(home).filter({ hasText: 'Air Canada Aeroplan' })
+    await aeroplan.first().waitFor({ timeout: 5000 })
     check((await aeroplan.locator('.wl-row__num').textContent())?.trim() === '60,000', `${label}: Atlas 1,00,000 to Aeroplan is not 60,000`)
   })
-  await step('home: a second card adds to the figures', async () => {
+  await step('wallet: a second card adds to the figures', async () => {
     await home.getByRole('button', { name: 'Add a card' }).click()
     const dialog = home.getByRole('dialog')
     await dialog.getByLabel('Search cards').fill('Infinia')
     await dialog.getByRole('button', { name: /^HDFC Infinia/ }).click()
     await dialog.waitFor({ state: 'hidden' })
-    await home.getByLabel('Reward Points').fill('150000')
-    const aeroplan = rows(home).filter({ hasText: 'Air Canada Aeroplan' })
+    await home.getByLabel('Reward Points on this card').fill('150000')
     await home.waitForFunction(() => [...document.querySelectorAll('.wl-row')].find((r) => r.textContent.includes('Air Canada Aeroplan'))?.querySelector('.wl-row__num')?.textContent.trim() === '1,35,000', null, { timeout: 5000 })
-    check((await aeroplan.locator('.wl-row__meta').textContent()).includes('HDFC Infinia'), `${label}: combined row does not name both cards`)
     const saved = await walletOf(home)
     check(saved?.cards?.length === 2, `${label}: wallet not saved with two cards`)
+    await home.getByRole('button', { name: 'Put it back' }).click()
+    check(await home.locator('.wo-card').count() === 2, `${label}: the shelf does not hold two cards`)
   })
-  await step('home: a row opens in place and says what limited it', async () => {
+  await step('wallet: a row opens in place and says what limited it', async () => {
     const head = rows(home).filter({ hasText: 'Air Canada Aeroplan' }).getByRole('button').first()
     await head.focus()
     await home.keyboard.press('Enter')
-    check((await head.getAttribute('aria-expanded')) === 'true', `${label}: row did not open`)
     await home.getByText('Only 30,000 of your 1,00,000 EDGE Miles can go to Group A partners this year.').waitFor()
   })
-  await step('home: the change switch recalculates', async () => {
+  await step('wallet: the change switch recalculates', async () => {
     await home.getByRole('button', { name: /^From 1 Jan/ }).click()
     await home.waitForFunction(() => [...document.querySelectorAll('.wl-row')].find((r) => r.textContent.includes('Air Canada Aeroplan'))?.querySelector('.wl-row__num')?.textContent.trim() === '90,000', null, { timeout: 5000 })
     await home.getByRole('button', { name: 'Today' }).click()
   })
-  await step('home: copy the share link', async () => {
+  await step('wallet: copy the share link', async () => {
     await home.getByRole('button', { name: 'Copy link' }).click()
     await home.getByText(/Link copied|Copy this link/).waitFor()
     shareLink = await home.evaluate(() => navigator.clipboard.readText()).catch(() => '')
     if (!shareLink) shareLink = await home.getByLabel('Share link').inputValue()
-    check(/\/\?w=1~axis-atlas\.100000_hdfc-infinia\.150000$/.test(shareLink), `${label}: share link ${shareLink}`)
+    check(/\/wallet\?w=1~axis-atlas\.100000_hdfc-infinia\.150000$/.test(shareLink), `${label}: share link ${shareLink}`)
+  })
+  await step('home: a returning reader sees their own wallet', async () => {
+    await home.goto(`${BASE}/`)
+    await hydrated(home)
+    await home.locator('.hm-own').getByText('Axis Atlas and HDFC Infinia').waitFor()
+    await home.getByRole('link', { name: 'Open your wallet' }).waitFor()
   })
   home.done()
 
@@ -154,18 +176,19 @@ async function journey(browser, { width, height, label }) {
   await step('share link: opens in a fresh browser with the same figures', async () => {
     await shared.goto(shareLink.replace(/^https?:\/\/[^/]+/, BASE))
     await hydrated(shared)
-    await shared.getByText('This is a wallet someone shared with you.').waitFor()
+    await shared.getByText(/This is a wallet someone shared with you/).waitFor()
     await shared.waitForFunction(() => [...document.querySelectorAll('.wl-row')].find((r) => r.textContent.includes('Air Canada Aeroplan'))?.querySelector('.wl-row__num')?.textContent.trim() === '1,35,000', null, { timeout: 5000 })
     await shared.getByRole('button', { name: 'Make it mine' }).click()
     check((await walletOf(shared))?.cards?.length === 2, `${label}: Make it mine did not save the wallet`)
     check(!shared.url().includes('w='), `${label}: the share query stayed after Make it mine`)
   })
-  await step('old share link: /wallet?w= with goals and material still opens', async () => {
+  await step('old share link: /?w= with goals and material forwards to /wallet and opens', async () => {
     await shared.evaluate(() => localStorage.clear())
-    await shared.goto(`${BASE}/wallet?w=1~axis-atlas.100000~g:singapore-krisflyer.80000~m:marble-stand`)
+    await shared.goto(`${BASE}/?w=1~axis-atlas.100000~g:singapore-krisflyer.80000~m:marble-stand`)
     await hydrated(shared)
-    check(new URL(shared.url()).pathname === '/', `${label}: /wallet did not redirect home`)
-    await shared.getByText('This is a wallet someone shared with you.').waitFor()
+    const u = new URL(shared.url())
+    check(u.pathname === '/wallet' && decodeURIComponent(u.search) === '?w=1~axis-atlas.100000~g:singapore-krisflyer.80000~m:marble-stand', `${label}: old share link landed on ${shared.url()}`)
+    await shared.getByText(/This is a wallet someone shared with you/).waitFor()
     await rows(shared).first().waitFor()
   })
   shared.done()
@@ -236,34 +259,38 @@ async function journey(browser, { width, height, label }) {
   })
   cmp.done()
 
-  // Changes: the wallet (Atlas and Infinia, from the home journey) puts Atlas's changes first.
-  const ch = await watched(context, `${label} changes`)
-  await step('changes: a wallet holding Axis Atlas sees its changes first', async () => {
-    await ch.goto(`${BASE}/changes`)
+  // News: the wallet (Atlas and Infinia, from the wallet journey) puts Atlas's items first.
+  const ch = await watched(context, `${label} news`)
+  await step('news: a wallet holding Axis Atlas sees its items first, with its balance', async () => {
+    await ch.goto(`${BASE}/news`)
     await hydrated(ch)
-    const ids = await ch.locator('.ch-item').evaluateAll((els) => els.map((e) => e.id))
-    check(ids[0] === 'axis-atlas-2027-01-01-transfer' && ids[1] === 'axis-atlas-2027-07-01-fee', `${label}: changes order for an Atlas wallet: ${ids.slice(0, 3).join(', ')}`)
-    await ch.getByLabel('Points on the card').fill('100000')
+    await ch.getByRole('heading', { name: 'For the cards in your wallet' }).waitFor()
+    const ids = await ch.locator('.nw-item').evaluateAll((els) => els.map((e) => e.id))
+    check(ids[0] === 'axis-atlas-2027-01-01-transfer' && ids[1] === 'axis-atlas-2027-07-01-fee', `${label}: news order for an Atlas wallet: ${ids.slice(0, 3).join(', ')}`)
+    await ch.locator('#axis-atlas-2027-01-01-transfer').getByRole('button', { name: 'See the before and after' }).click()
+    const field = ch.locator('#axis-atlas-2027-01-01-transfer').getByLabel('EDGE Miles on the card')
+    check((await field.inputValue()) === '1,00,000', `${label}: the table did not start from the wallet balance (${await field.inputValue()})`)
     const row = ch.locator('#axis-atlas-2027-01-01-transfer tr', { hasText: 'KrisFlyer' })
     await row.getByText('15,000').waitFor({ timeout: 5000 })
     check((await row.textContent()).includes('60,000'), `${label}: Atlas KrisFlyer before is not 60,000`)
   })
   ch.done()
   const fresh2 = await browser.newContext({ viewport: { width, height } })
-  const chNew = await watched(fresh2, `${label} changes (new reader)`)
-  await step('changes: a new reader sees them soonest first', async () => {
-    await chNew.goto(`${BASE}/changes`)
+  const chNew = await watched(fresh2, `${label} news (new reader)`)
+  await step('news: a new reader sees what is coming, soonest first', async () => {
+    await chNew.goto(`${BASE}/news`)
     await hydrated(chNew)
-    const ids = await chNew.locator('.ch-item').evaluateAll((els) => els.map((e) => e.id))
-    check(ids[1] === 'axis-magnus-for-burgundy-2027-01-01-transfer', `${label}: default changes order: ${ids.slice(0, 3).join(', ')}`)
+    check(await chNew.getByRole('heading', { name: 'For the cards in your wallet' }).count() === 0, `${label}: a new reader sees a wallet section`)
+    const ids = await chNew.locator('.nw-item').evaluateAll((els) => els.map((e) => e.id))
+    check(ids[0] === 'axis-atlas-2027-01-01-transfer' && ids[1] === 'axis-magnus-for-burgundy-2027-01-01-transfer', `${label}: default news order: ${ids.slice(0, 3).join(', ')}`)
   })
   chNew.done()
 
-  // Search: "/" and the header control; a card, a programme, a bank and a guide.
+  // Search: "/" and the header control; a card, a programme, a bank and a news item.
   const sr = await watched(fresh2, `${label} search`)
-  await step('search: finds a card, a programme, a bank and a guide', async () => {
-    for (const [how, q, path] of [['key', 'atlas', '/cards/axis-atlas'], ['click', 'krisflyer', '/programs/singapore-krisflyer'], ['key', 'hdfc bank', '/banks/hdfc'], ['click', 'before you transfer', '/guides/before-you-transfer']]) {
-      await sr.goto(`${BASE}/guides`)
+  await step('search: finds a card, a programme, a bank and a news item', async () => {
+    for (const [how, q, path] of [['key', 'atlas', '/cards/axis-atlas'], ['click', 'krisflyer', '/programs/singapore-krisflyer'], ['key', 'hdfc bank', '/banks/hdfc'], ['click', 'leela palace', '/news#axis-magnus-leela-offer-ends']]) {
+      await sr.goto(`${BASE}/news`)
       await hydrated(sr)
       if (how === 'key') {
         await sr.locator('body').click({ position: { x: 5, y: 300 } })
@@ -278,28 +305,26 @@ async function journey(browser, { width, height, label }) {
   })
   sr.done()
 
-  // Banks and guides.
-  const bg = await watched(fresh2, `${label} banks and guides`)
-  await step('bank and guide pages: the explanation, the cards, a live table', async () => {
+  // Banks.
+  const bg = await watched(fresh2, `${label} banks`)
+  await step('bank page: the explanation and the cards', async () => {
     await bg.goto(`${BASE}/banks/axis`)
     await bg.getByRole('heading', { name: 'How Axis transfers work' }).waitFor()
     await bg.getByText('Partners sit in two groups').waitFor()
-    await bg.goto(`${BASE}/guides/cards-that-transfer-to-krisflyer`)
-    await hydrated(bg)
-    const field = bg.getByLabel('I need')
-    check((await field.inputValue()) === '50,000', `${label}: the guide's example target is ${await field.inputValue()}`)
-    await field.fill('20000')
-    await bg.waitForFunction(() => document.querySelector('.gd-table tbody tr td:last-child')?.textContent.match(/\d/), null, { timeout: 5000 })
   })
   bg.done()
   await fresh2.close()
 
   // Old URLs.
-  await step('old URLs redirect, restored pages answer', async () => {
-    const res = await fetch(`${BASE}/wallet?w=1~axis-atlas`, { redirect: 'manual' })
+  await step('old URLs redirect, pages answer', async () => {
+    const res = await fetch(`${BASE}/?w=1~axis-atlas`, { redirect: 'manual' })
     const loc = new URL(res.headers.get('location') ?? '', BASE)
-    check(res.status === 308 && loc.pathname + loc.search === '/?w=1~axis-atlas', `${label}: /wallet -> ${res.status} ${loc.pathname}${loc.search}`)
-    for (const path of ['/compare', '/changes', '/banks', '/banks/axis', '/guides', '/guides/which-axis-card']) {
+    check(res.status === 307 && loc.pathname + decodeURIComponent(loc.search) === '/wallet?w=1~axis-atlas', `${label}: /?w= -> ${res.status} ${loc.pathname}${loc.search}`)
+    for (const [from, to] of [['/changes', '/news'], ['/guides', '/news'], ['/guides/which-axis-card', '/banks/axis']]) {
+      const r = await fetch(`${BASE}${from}`, { redirect: 'manual' })
+      check(r.status === 308 && new URL(r.headers.get('location') ?? '', BASE).pathname === to, `${label}: ${from} -> ${r.status} ${r.headers.get('location')}`)
+    }
+    for (const path of ['/wallet', '/compare', '/news', '/banks', '/banks/axis']) {
       const r = await fetch(`${BASE}${path}`, { redirect: 'manual' })
       check(r.status === 200, `${label}: ${path} answers ${r.status}`)
     }

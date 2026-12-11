@@ -61,7 +61,7 @@ export default async function BankPage({ params }: Props) {
           {bankHowItWorks(data, slug).map((s) => <p key={s}>{s}</p>)}
           <p className="bk-links">
             <Link href={`/cards?bank=${slug}`} className="pm-link">{short} cards on the cards page</Link>
-            {bankChanges(data, slug).length ? <> · <Link href="/changes" className="pm-link">Announced changes</Link></> : null}
+            {bankChanges(data, slug).length ? <> · <Link href="/news" className="pm-link">Announced changes</Link></> : null}
           </p>
         </section>
 

@@ -65,7 +65,8 @@ export function migrateWallet(raw: unknown): unknown {
 // ---------------------------------------------------------------------------
 // Share URLs
 // ---------------------------------------------------------------------------
-// /?w=1~hdfc-infinia.150000_axis-atlas~d:2027-01-01
+// /wallet?w=1~hdfc-infinia.150000_axis-atlas~d:2027-01-01 (links made before
+// v5 point at /?w=...; the home page forwards them to /wallet with the query intact)
 // Version first; then sections joined by "~": the cards ("slug" or
 // "slug.balance", joined by "_") and the date ("d:"). Only URL-safe
 // characters, so the link reads plainly and survives chat apps. Links made by
@@ -98,7 +99,7 @@ export function decodeWallet(text: string | null | undefined, index: KnownSlugs)
   return sanitizeWallet(raw, index)
 }
 
-/** "/?w=..." for a share link (relative; prefix the origin when copying). */
+/** "/wallet?w=..." for a share link (relative; prefix the origin when copying). */
 export function shareHref(state: WalletState, options?: { balances?: boolean }): string {
-  return `/?${SHARE_PARAM}=${encodeWallet(state, options)}`
+  return `/wallet?${SHARE_PARAM}=${encodeWallet(state, options)}`
 }

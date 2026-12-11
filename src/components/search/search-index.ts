@@ -1,20 +1,22 @@
 // The site search: a small index over the slim client bundle (cards,
-// programmes, banks) and the guide list, and a matcher that ranks by intent
+// programmes, banks) and the news headlines, and a matcher that ranks by intent
 // (a programme name finds the programme first; "axis" finds Axis cards and
 // the bank). Pure; tested in search.test.ts. Loaded only when the search
 // dialog opens.
 
-import { fillProse, type DataIndex } from '@/lib/guide/calc'
-import { formatNumber } from '@/lib/guide/calc/format'
+import type { DataIndex } from '@/lib/guide/calc'
+import { formatDate, formatNumber } from '@/lib/guide/calc/format'
 import { bankShortName } from '@/lib/guide/calc/read'
 import { allianceLabel } from '@/lib/guide/words'
 
-export type SearchKind = 'card' | 'programme' | 'bank' | 'guide'
+export type SearchKind = 'card' | 'programme' | 'bank' | 'news'
 
-export interface GuideEntry {
-  slug: string
-  /** As written: {{date:...}} tokens are filled from the data. */
-  title: string
+/** A news item as the search needs it (src/components/news: announced changes and dated news). */
+export interface NewsEntry {
+  id: string
+  headline: string
+  date: string
+  cards: string[]
 }
 
 export interface SearchItem {
@@ -31,7 +33,7 @@ export interface SearchItem {
   weight: number
 }
 
-export const KIND_TITLE: Record<SearchKind, string> = { card: 'Cards', programme: 'Programmes', bank: 'Banks', guide: 'Guides' }
+export const KIND_TITLE: Record<SearchKind, string> = { card: 'Cards', programme: 'Programmes', bank: 'Banks', news: 'News' }
 
 const plural = (n: number, one: string, many = `${one}s`) => `${formatNumber(n)} ${n === 1 ? one : many}`
 
@@ -40,7 +42,7 @@ export function normalise(text: string): string {
 }
 
 /** Builds the index (about 110 items). */
-export function buildSearchIndex(index: DataIndex, guides: GuideEntry[]): SearchItem[] {
+export function buildSearchIndex(index: DataIndex, news: NewsEntry[]): SearchItem[] {
   const items: SearchItem[] = []
   for (const c of index.cards) {
     const bank = index.bank(c.bank)?.name ?? c.bank
@@ -70,8 +72,9 @@ export function buildSearchIndex(index: DataIndex, guides: GuideEntry[]): Search
       weight: cards.length,
     })
   }
-  for (const g of guides) {
-    items.push({ kind: 'guide', id: g.slug, title: fillProse(index, g.title, 0), sub: 'Guide', href: `/guides/${g.slug}`, terms: normalise('guide how to'), weight: 0 })
+  for (const n of news) {
+    const cards = n.cards.map((c) => index.card(c)?.shortName ?? '').join(' ')
+    items.push({ kind: 'news', id: n.id, title: n.headline, sub: `News · ${formatDate(n.date)}`, href: `/news#${n.id}`, terms: normalise(`news change ${cards}`), weight: 0 })
   }
   return items
 }
@@ -116,7 +119,7 @@ export interface ResultGroup {
 export function search(items: SearchItem[], query: string, limit = 5): ResultGroup[] {
   let scored = items.map((item) => ({ item, score: scoreItem(item, query) })).filter((s) => s.score > 0)
   if (scored.length === 0) scored = items.map((item) => ({ item, score: subsequence(item, query) })).filter((s) => s.score > 0)
-  const kinds: SearchKind[] = ['card', 'programme', 'bank', 'guide']
+  const kinds: SearchKind[] = ['card', 'programme', 'bank', 'news']
   const best = new Map<SearchKind, number>()
   const groups = kinds.map((kind): ResultGroup => {
     const list = scored.filter((s) => s.item.kind === kind).sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title))

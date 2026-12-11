@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 // The matcher Next.js itself uses for `redirects()` sources.
 import { getPathMatch } from 'next/dist/shared/lib/router/utils/path-match'
-import { LEGACY_REDIRECTS, TRAILING_SLASH_REDIRECT } from './redirects'
+import { LEGACY_REDIRECTS, SHARE_REDIRECTS, TRAILING_SLASH_REDIRECT } from './redirects'
 
 function redirectFor(pathname: string): string | null {
   const hit = LEGACY_REDIRECTS.find((r) => getPathMatch(r.source)(pathname))
@@ -24,16 +24,24 @@ describe('legacy redirects', () => {
     ['/award-search', '/'],
     ['/auth/callback', '/'],
     ['/how-it-works', '/how-we-check'],
-    ['/wallet', '/'],
     ['/guides/hdfc-infinia-transfer-partners', '/cards/hdfc-infinia'],
+    // v5: Changes became News; Guides went.
+    ['/changes', '/news'],
+    ['/guides', '/news'],
+    ['/guides/axis-atlas-rate-change', '/news'],
+    ['/guides/axis-magnus-for-burgundy-changes', '/news'],
+    ['/guides/cards-that-transfer-to-krisflyer', '/programs/singapore-krisflyer'],
+    ['/guides/cards-that-transfer-to-air-india-maharaja-club', '/programs/air-india-maharaja-club'],
+    ['/guides/avios-british-airways-qatar-finnair', '/programs/british-airways-club'],
+    ['/guides/which-axis-card', '/banks/axis'],
+    ['/guides/not-a-guide', '/news'],
   ])('%s -> %s', (from, to) => {
     expect(redirectFor(from)).toBe(to)
   })
 
   it.each([
     '/', '/cards', '/programs', '/privacy', '/terms', '/india', '/cards/hdfc-infinia', '/programs/singapore-krisflyer', '/how-we-check', '/api/health', '/ingest/e/',
-    // Restored in v4.
-    '/compare', '/changes', '/banks', '/banks/hdfc', '/guides', '/guides/which-axis-card',
+    '/compare', '/banks', '/banks/hdfc', '/news', '/wallet',
   ])(
     'leaves %s alone',
     (path) => {
@@ -43,6 +51,12 @@ describe('legacy redirects', () => {
 
   it('are all permanent', () => {
     expect(LEGACY_REDIRECTS.every((r) => r.permanent)).toBe(true)
+  })
+})
+
+describe('share links from before v5', () => {
+  it('forward /?w= and /?card= to /wallet, keeping the query (Next appends it)', () => {
+    expect(SHARE_REDIRECTS.map((r) => [r.source, r.has[0].key, r.destination])).toEqual([['/', 'w', '/wallet'], ['/', 'card', '/wallet']])
   })
 })
 

@@ -1,0 +1,42 @@
+/* /news (NewsFeed.tsx) and the before-and-after table (ChangeTable.tsx). Tokens and shared patterns only. */
+
+/* The footer starts below the fold, so ordering the list for the reader's wallet after hydration moves nothing on screen. */
+.nw { min-height: calc(100svh - var(--pm-header-h)); }
+.nw-list { display: grid; gap: var(--pm-section); max-width: 50rem; }
+.nw-section > .pm-h2 { margin-bottom: 0.25rem; }
+.nw-items { display: grid; }
+.nw-item { display: grid; gap: 0.6rem; padding: clamp(1.25rem, 1rem + 1vw, 1.75rem) 0; border-bottom: 1px solid rgb(var(--pm-rule)); scroll-margin-top: calc(var(--pm-header-h) + 1rem); }
+.nw-item:last-child { border-bottom: 0; }
+.nw-when { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; font-size: 0.875rem; font-weight: 600; }
+.nw-when__away { font-weight: 500; color: rgb(var(--pm-fg-muted)); margin-left: -0.3rem; }
+.nw-tag { font-weight: 600; }
+.nw-title { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.012em; text-wrap: balance; }
+.nw-text { max-width: var(--pm-measure); line-height: 1.6; color: rgb(var(--pm-fg-soft)); }
+.nw-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
+.nw-card { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; border-radius: var(--pm-r-sm); }
+.nw-card__pic { flex: none; width: 3.25rem; }
+.nw-card__name { font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+.nw-card:hover .nw-card__name { text-decoration: underline; text-decoration-color: rgb(var(--pm-brand) / 0.6); text-underline-offset: 0.2em; }
+.nw-ba { display: grid; justify-items: start; gap: 1rem; margin-top: 0.25rem; }
+.nw-ba__body { display: grid; gap: 0.25rem; width: 100%; animation: pm-reveal 200ms var(--pm-ease-out) both; }
+.nw-ba__field { max-width: 22rem; }
+.nw-ba__hint { margin-top: 0.4rem; font-size: 0.8125rem; line-height: 1.45; color: rgb(var(--pm-fg-muted)); }
+
+/* ---- Before and after ---- */
+.ch-table { margin-top: 1rem; }
+.ch-group { display: block; font-weight: 600; }
+.ch-names { display: block; margin-top: 0.15rem; font-size: 0.8125rem; line-height: 1.45; color: rgb(var(--pm-fg-muted)); max-width: 26rem; }
+.ch-rate { display: block; font-weight: 600; }
+.ch-fig { display: block; margin-top: 0.15rem; font-size: 0.875rem; color: rgb(var(--pm-fg-soft)); }
+.ch-fig .pm-num { font-weight: 600; color: rgb(var(--pm-fg)); }
+.ch-none { font-size: 0.875rem; color: rgb(var(--pm-fg-muted)); }
+.ch-limits { margin-top: 0.85rem; display: grid; gap: 0.25rem; font-size: 0.875rem; line-height: 1.5; color: rgb(var(--pm-fg-soft)); }
+@media (max-width: 47.99rem) {
+  .ch-table td:not([data-head]) { flex: 1 1 40%; }
+  .ch-table tr { align-items: flex-start; }
+  .ch-table td[data-head] { flex-basis: 100%; }
+  .ch-table td:not([data-head])::before { display: block; font-size: 0.75rem; }
+}
+
+/* Before paint: a reader whose wallet holds a card in the news sees the list only once it is in their order. */
+html[data-held-news] .nw-list:not([data-hydrated]) { visibility: hidden; }

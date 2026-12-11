@@ -1,9 +1,10 @@
 # PointsMax
 
-Add the Indian credit cards you hold and your points. See the miles they become in every
-airline and hotel programme, within each bank's limits (yearly and monthly limits,
-allowances shared by several partners, minimums, steps), today and after an announced
-change. The wallet is the home page; it stays in the browser and is shared by link.
+See how far your card points can take you. Add the Indian credit cards you hold and your
+points, and see the miles and hotel points they become in every airline and hotel
+programme, within each bank's limits (yearly and monthly limits, allowances shared by
+several partners, minimums, steps), today and after an announced change. The wallet lives
+at `/wallet`; it stays in the browser and is shared by link.
 
 No accounts, no valuations of points, no award prices, no affiliate or "apply" links.
 The site is static: Next.js prerenders every page and Vercel serves it.
@@ -12,24 +13,26 @@ The site is static: Next.js prerenders every page and Vercel serves it.
 
 | Path | What |
 | --- | --- |
-| `/` | The wallet: a headline, one sentence, your cards (common cards to tap when empty, "Try an example", "Add a card" picker), points per card, then where the points can go: one row per programme, the most miles first, a row opens to say what limited it. A change notice with a Today / From switch when a held card has one. "Copy link". `?w=...` opens a shared wallet with "Make it mine" |
+| `/` | What PointsMax is, trip first: a headline and one sentence, a start panel ("Start your wallet", or for a returning reader a summary of their own wallet in the same box), how it works in three steps, the ways in (wallet, cards, programmes, compare, news), a labelled worked example (1,00,000 points on HDFC Infinia, from the engine) and the latest news. The top block (`HomeHero`) is self-contained so a trip finder can replace it |
+| `/wallet` | The wallet as an object: the reader's cards (the banks' own images) standing on ledges against a wall in oak, walnut or marble, with "Add a card" in the next empty place; pick a card up for its points field and facts; points on each card; then what the points can become: one row per programme, the most first, a row opens to say what limited it, a Today / From switch when a held card has an announced change, "Copy link". `?w=...` opens a shared wallet read-only with "Make it mine"; empty, it offers a labelled example |
 | `/cards` | Every card as its picture, with bank, points currency and reach; bank chips (`?bank=`), search, "Add to wallet" |
 | `/cards/<slug>` | The card, "Add to wallet", and one table: where its points go (rate, limit, transfer time) with a points field that fills "You get" |
 | `/programs` | Every programme by alliance, other airlines and hotels, with the number of cards |
 | `/programs/<slug>` | One table: cards that transfer here, with an "I need [ ] miles" field that fills "Points needed"; the reader's wallet cards first |
 | `/compare` | Two or three cards side by side (`?cards=a,b,c`): each card's picture, points field and facts, a short summary (reach, which is better where, what only one reaches, what they add together) and one table of programmes with each card's rate, limit and miles |
-| `/changes` | Every announced change to rates, limits and fees, soonest first: date, days away, cards, the bank's words and a before-and-after table filled by one points field; changes to the reader's wallet cards first |
+| `/news` | What is coming (announced changes to rates, pooling and fees, from the data, soonest first) and what has happened (dated news from `research/evidence/news.json`, newest first). A rate change opens its before-and-after table in place, with a points field that starts from the reader's balance. Items about cards in the reader's wallet come first |
 | `/banks`, `/banks/<slug>` | How each bank's transfers work, in sentences computed from the data; its cards and the programmes it reaches. Reached from the cards pages and the footer |
-| `/guides`, `/guides/<slug>` | Nine short articles; every figure in them is filled from the engine, and their tables are live |
-| Search | The header's search control (or "/") finds cards, programmes, banks and guides; it loads only when opened |
+| Search | The header's search control (or "/") finds cards, programmes, banks and news; it loads only when opened |
 | `/how-we-check`, `/privacy`, `/terms` | Short footer pages |
 | `/api/health` | `{ ok, version }` for the uptime check |
 | `/sitemap.xml`, `/robots.txt`, `*/opengraph-image` | Generated from the data |
 
-Removed pages redirect permanently (`src/config/redirects.ts`): `/wallet` to `/` (the
-query string is kept, so old share links open). `/kit` is gone. Compare, Changes, Banks
-and Guides, removed in v3, are back at their old paths in v4. Older URLs (`/in/...`, `/us/...`, `/profile`, `/pricing`, retired v1
-guides) still redirect too.
+Redirects (`src/config/redirects.ts`): share links from v3 and v4 (`/?w=...`, and the
+older `/?card=...&points=...`) forward to `/wallet` with the query intact (temporary, since
+`/` is a page; the before-paint script forwards them too). `/changes` goes to `/news`;
+`/guides` and the guides go to `/news` or the page that now answers them (a programme
+guide to its programme). `/kit` is gone. Older URLs (`/in/...`, `/us/...`, `/profile`,
+`/pricing`, retired v1 guides) still redirect too.
 
 ## How the data flows
 
@@ -95,12 +98,12 @@ globally with `npm i -g playwright && npx playwright install chromium`, or set `
 
 ```bash
 npm run build && npm run e2e    # the main journey in a browser at phone and desktop widths:
-                                # empty home, tap a card, type points, see miles, a second
-                                # card, open a row, the change switch, copy the share link and
-                                # open it in a fresh browser, an old /wallet?w= link, the card
-                                # and programme inputs, compare (empty, linked, three cards),
-                                # changes for an Atlas wallet, search by "/" and by click, a
-                                # bank page and a guide table, every removed URL's redirect; fails on
+                                # the home page, an empty wallet, a card added by keyboard alone,
+                                # points, miles, a second card, open a row, the change switch,
+                                # copy the share link and open it in a fresh browser, an old /?w=
+                                # link, the returning home page, the card and programme inputs,
+                                # compare, news for an Atlas wallet, search by "/" and by click, a
+                                # bank page, every removed URL's redirect; fails on
                                 # any page error, console error or CSP violation.
                                 # E2E_BASE_URL=... runs it against a live site.
 npm run build && npm run a11y   # axe-core (WCAG 2.1 AA) on every route type at both widths,
@@ -113,15 +116,16 @@ npm run build && npm run perf   # per route on a throttled phone (4x CPU, 1.6 Mb
 
 ```text
 src/app/                  pages, metadata routes (sitemap, robots, icons, Open Graph images), /api/health
-src/components/wallet/    the home page: Home, Picker, PointsField, Results
+src/components/home/      the home page's start panel (HomeStart) and top block (HomeHero)
+src/components/wallet/    the wallet: WalletPage, Shelf (the object) and its materials, InHand,
+                          Picker, PointsField, Results, facts.ts (cardReach, walletSummary)
 src/components/cards/     cards index and the card page's table
 src/components/programs/  the programme page's table
 src/components/compare/   the compare page and its model (compareCards, cardFacts)
-src/components/changes/   the changes page, its model and the before-and-after table
+src/components/news/      the news feed (model.ts), the news file's loader (data.ts, server only),
+                          announced changes (changes.ts) and the before-and-after table
 src/components/banks/     what a bank page says (bankHowItWorks), the onward-links line
-src/components/guides/    the guide loader and checks, their live tables
 src/components/search/    the header's search control, the dialog and its index
-src/data/guide/guides/    the nine guides as written (prose with tokens; no typed numbers)
 src/components/ui/        CardFace (the card picture), CardPic, Emblem, AddToWallet, StatusMark,
                           Toast, LiveRegion, view transitions
 src/components/shell/     header and footer
