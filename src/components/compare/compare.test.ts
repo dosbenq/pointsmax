@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { formatNumber, transfer } from '@/lib/guide/calc'
+import { formatNumber, transfer, yearPicture } from '@/lib/guide/calc'
 import { data } from '@/lib/guide/client-data'
-import { cardFacts, cardsFromSearch, compareCards, decide, searchFor, startingPairs, type Cell } from './model'
+import { cardFacts as factsFile, ratingOf } from '@/lib/guide/card-facts-data'
+import { factsOf, packLounge, ratingOfEntry, toEntry, unpackLounge, type CompareEntry } from './entry'
+import { EXAMPLE_SPEND, headToHead, hookOf } from './head-to-head'
+import { cardsFromSearch, compareCards, contenders, decide, matchUps, rivals, searchFor, spendFromSearch, type Cell } from './model'
 
 const cell = (card: string, miles: number | null, tier: 'confirmed' | 'reported' | 'unconfirmed' | null, ratio: [number, number] | null, status: Cell['status'] = 'ok'): Cell => ({
   card, status, tier, ratio, limit: null, miles,
@@ -89,25 +92,127 @@ describe('the URL', () => {
     expect(cardsFromSearch(data, '')).toEqual([])
     expect(searchFor(['axis-atlas', 'hdfc-infinia'])).toBe('?cards=axis-atlas,hdfc-infinia')
     expect(searchFor([])).toBe('')
+    expect(searchFor(['axis-atlas', 'hdfc-infinia'], 50_000)).toBe('?cards=axis-atlas,hdfc-infinia&spend=50000')
+    expect(spendFromSearch('?cards=a,b&spend=50000')).toBe(50_000)
+    expect(spendFromSearch('?spend=-3')).toBeNull()
+    expect(spendFromSearch('?spend=0')).toBeNull()
   })
 })
 
-describe('card facts', () => {
-  it('lists the bank, the points, the reach and its groups', () => {
-    const c = compareCards(data, ['axis-atlas', 'hdfc-infinia'])
-    const facts = cardFacts(data, 'axis-atlas', c.sides[0])
-    expect(facts.map((f) => f.term)).toEqual(['Bank', 'Earns', 'Reaches', 'Of which', 'Usual limit', 'Status'])
-    expect(c.sides[0].usualLimit).toMatch(/Group A/)
-    expect(facts[3].detail).toMatch(/^Star Alliance \d+/)
+const entries: Record<string, CompareEntry> = Object.fromEntries(data.cards.map((c) => [c.slug, toEntry(factsFile(c.slug), ratingOf(c.slug))]))
+
+describe('the packed entries', () => {
+  it('give the engine the same year as the full facts, for every card and spend', () => {
+    const sig = (y: ReturnType<typeof yearPicture>) => (y ? [y.totalPoints, y.bonusPoints, y.rows.map((r) => [r.rate.programme.slug, r.miles]), y.fee && [y.fee.annual, y.fee.waived]] : null)
+    for (const c of data.cards) {
+      for (const m of [0, 40_000, 1_00_000, 3_00_000]) {
+        expect(sig(yearPicture(data, factsOf(c.slug, entries[c.slug]), c.slug, m))).toEqual(sig(yearPicture(data, factsFile(c.slug), c.slug, m)))
+      }
+    }
+  })
+
+  it('carry the rating and the lounges', () => {
+    const r = ratingOf('hdfc-infinia')!
+    expect(ratingOfEntry(entries['hdfc-infinia'])).toMatchObject({ score: r.status === 'rated' ? r.score : -1 })
+    expect(ratingOfEntry(entries['hdfc-regalia-first'])).toHaveProperty('reason')
+    for (const l of [{ kind: 'unlimited', perYear: null, condition: true, label: null }, { kind: 'count', perYear: 12, condition: true, label: null }, { kind: 'none', perYear: 0, condition: false, label: null }, { kind: 'unclear', perYear: null, condition: false, label: 'Priority Pass membership' }] as const) {
+      expect(unpackLounge(packLounge(l))).toEqual(l)
+    }
+  })
+
+  it('stay small: no evidence, no notes, no perk text', () => {
+    const json = JSON.stringify(entries)
+    expect(json.length).toBeLessThan(16_000)
+    expect(json).not.toMatch(/https?:|Priority Pass \(1,000\+/)
   })
 })
 
-describe('startingPairs()', () => {
-  it('offers pairs of open, featured cards, never repeating a card', () => {
-    const pairs = startingPairs(data)
-    expect(pairs.length).toBeGreaterThan(1)
-    const seen = pairs.flatMap((p) => p.cards)
+describe('match-ups', () => {
+  const list = contenders(data, entries)
+  it('pairs common, open, rated cards of two banks in one fee range, each card once', () => {
+    const pairs = matchUps(list)
+    expect(pairs[0]).toEqual(['hdfc-infinia', 'axis-magnus'])
+    const seen = pairs.flat()
     expect(new Set(seen).size).toBe(seen.length)
-    for (const s of seen) expect(data.card(s)?.availability).not.toBe('closed')
+    for (const [a, b] of pairs) {
+      const [x, y] = [list.find((c) => c.slug === a)!, list.find((c) => c.slug === b)!]
+      expect(x.bank).not.toBe(y.bank)
+      expect(x.open && y.open && x.featured && y.featured).toBe(true)
+      expect((Math.max(x.fee!, y.fee!) + 500) / (Math.min(x.fee!, y.fee!) + 500)).toBeLessThanOrEqual(2.25)
+    }
+  })
+
+  it('suggests rivals from other banks, never a closed card', () => {
+    const r = rivals(list, 'axis-atlas')
+    expect(r[0]).toBe('sbi-card-miles-elite')
+    for (const s of r) {
+      expect(data.card(s)!.bank).not.toBe('axis')
+      expect(data.card(s)!.availability).not.toBe('closed')
+    }
+  })
+})
+
+describe('the verdict', () => {
+  const at = (cards: string[], monthly = EXAMPLE_SPEND) => headToHead(data, cards, entries, monthly, '2026-12-11')
+
+  it('HDFC Infinia v Axis Magnus at Rs 1 lakh a month', () => {
+    const h = at(['hdfc-infinia', 'axis-magnus'])
+    expect(h.verdict.headline).toBe('HDFC Infinia comes out ahead')
+    expect(h.verdict.sentences[0]).toBe('HDFC Infinia earns more miles (39,960 against 28,800 a year) and costs nothing at Rs 12 lakh a year; Axis Magnus reaches more programmes (27 against 21).')
+    expect(hookOf(h)).toBe('HDFC Infinia earns more miles and costs less; Axis Magnus reaches further.')
+  })
+
+  it('follows the spend: below the waiver Infinia pays its fee', () => {
+    const h = at(['hdfc-infinia', 'axis-magnus'], 50_000)
+    expect(h.verdict.sentences.join(' ')).not.toMatch(/costs nothing/)
+    expect(h.verdict.sentences.join(' ')).toMatch(/cost the same \(Rs 12,500 a year\)/)
+  })
+
+  it('Axis Atlas v SBI MILES ELITE: today, after 1 Jan 2027, and closed', () => {
+    const h = at(['axis-atlas', 'sbi-card-miles-elite'])
+    expect(h.verdict.headline).toBe('Each is better at something')
+    const text = h.verdict.sentences.join(' ')
+    expect(text).toMatch(/^Axis Atlas earns more miles today \(58,000 against 32,000 a year\)/)
+    expect(text).toMatch(/Both cost about the same\./)
+    expect(text).toMatch(/From 1 Jan 2027, when Axis Atlas changes its transfer rates, SBI MILES ELITE earns more \(32,000 against 14,500 a year\)\./)
+    expect(text).toMatch(/Axis Atlas is closed to new applicants\./)
+  })
+
+  it('Amex Platinum Travel v HDFC Regalia Gold', () => {
+    const h = at(['amex-india-platinum-travel', 'hdfc-regalia-gold'])
+    expect(h.verdict.sentences[0]).toBe('Amex Platinum Travel earns more miles (27,200 against 15,000 a year); HDFC Regalia Gold costs nothing at Rs 12 lakh a year and reaches more programmes (21 against 8).')
+  })
+
+  it('marks rows only where the cards differ, never across unlike units, and says the same', () => {
+    const h = at(['hdfc-infinia', 'axis-magnus'])
+    const row = (k: string) => [...h.year, ...h.rating, ...h.rows].find((r) => r.key === k)!
+    expect(row('annual-fee').mark.same).toBe(true)
+    expect(row('waiver').mark.best).toEqual([0])
+    expect(row('earn').unlike).toBe(true)
+    expect(row('points').unlike).toBe(true)
+    expect(row('forex').mark.same).toBe(true)
+    expect(row('miles').cells[0].text).toBe('39,960')
+    expect(row('who').mark.best).toEqual([1])
+  })
+
+  it('reads three cards and never prints a number that is not one', () => {
+    const h = at(['axis-atlas', 'hdfc-infinia', 'sbi-card-miles-elite'])
+    const all = [h.verdict.headline, ...h.verdict.sentences, ...[...h.year, ...h.rating, ...h.rows].flatMap((r) => r.cells.flatMap((c) => [c.text, c.sub ?? '']))].join(' ')
+    expect(all).not.toMatch(/undefined|NaN|null|Infinity|reported/i)
+  })
+})
+
+describe('choose this card if', () => {
+  it('gives each card the reasons where it alone is better, with the row’s figure', () => {
+    const h = headToHead(data, ['hdfc-infinia', 'axis-magnus'], entries, EXAMPLE_SPEND, '2026-12-11')
+    expect(h.choose[0][0]).toBe('you want the most miles from your spend: 39,960 a year at Rs 1 lakh a month')
+    expect(h.choose[0][1]).toBe('you spend Rs 10 lakh a year or more: that waives its Rs 12,500 fee')
+    expect(h.choose[1]).toContain('you want your points to have more places to go: 27 programmes')
+    expect(h.choose[1].join(' ')).toMatch(/easier to get: Rs 24 lakh a year/)
+  })
+
+  it('never gives a miles lead that an announced change takes away', () => {
+    const h = headToHead(data, ['axis-atlas', 'sbi-card-miles-elite'], entries, EXAMPLE_SPEND, '2026-12-11')
+    expect(h.choose[0].join(' ')).not.toMatch(/most miles/)
   })
 })

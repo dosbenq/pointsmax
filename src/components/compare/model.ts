@@ -4,10 +4,11 @@
 // figures. Pure: the data index is passed in. Tested in compare.test.ts.
 
 import {
-  formatNumber, numberWord, overlap, perPoint, reachCount, transfer,
+  formatNumber, numberWord, perPoint, transfer,
   type ClientProgramme, type DataIndex, type Ratio, type Tier, type TransferStatus, type When,
 } from '@/lib/guide/calc'
 import { limitTerms } from '@/lib/guide/words'
+import type { CompareEntry } from './entry'
 
 export const MAX_CARDS = 3
 
@@ -25,9 +26,17 @@ export function cardsFromSearch(index: DataIndex, search: string): string[] {
   return raw.split(',').map((s) => s.trim()).filter((s, i, all) => s && index.card(s) && all.indexOf(s) === i).slice(0, MAX_CARDS)
 }
 
-/** "?cards=a,b" for a list of cards ('' for none). */
-export function searchFor(cards: string[]): string {
-  return cards.length ? `?cards=${cards.join(',')}` : ''
+/** "?cards=a,b" for a list of cards ('' for none), with "&spend=" when a monthly spend other than the example is set. */
+export function searchFor(cards: string[], spend: number | null = null): string {
+  if (!cards.length) return ''
+  return `?cards=${cards.join(',')}${spend !== null && spend > 0 ? `&spend=${spend}` : ''}`
+}
+
+/** The monthly spend in `?spend=` (whole rupees, above zero), or null. */
+export function spendFromSearch(search: string): number | null {
+  const raw = new URLSearchParams(search).get('spend')
+  const n = raw && /^\d{1,10}$/.test(raw) ? Number(raw) : 0
+  return n > 0 ? n : null
 }
 
 export interface Cell {
@@ -204,73 +213,81 @@ export function compareSummary(index: DataIndex, c: Comparison): string[] {
 }
 
 // ---------------------------------------------------------------------------
-// The per-card summary
+// Match-ups: the pairs people weigh
 // ---------------------------------------------------------------------------
 
-export interface CardFact {
-  term: string
-  detail: string
+/** What the match-up rule reads about a card. */
+export interface Contender {
+  slug: string
+  bank: string
+  featured: boolean
+  open: boolean
+  /** Annual fee in rupees, null when not known. */
+  fee: number | null
+  /** Our rating, null when not rated. */
+  score: number | null
 }
+
+/** Fees within this factor of each other are one tier (Rs 500 is added to both, so a free card sits near a cheap one). */
+export const SAME_TIER = 1.5
+export const MATCH_UPS = 6
+
+const tierGap = (a: Contender, b: Contender) => (Math.max(a.fee!, b.fee!) + 500) / (Math.min(a.fee!, b.fee!) + 500)
+const rated = (c: Contender) => c.score !== null && c.fee !== null
 
 /**
- * The facts in a card's column summary, as a definition list. Card reviews:
- * add the card's fees, earn rate and our rating here (or concatenate rows from
- * your own module); the compare page renders every row this returns, in order.
+ * The match-ups on the empty page, chosen by rule: common cards (featured)
+ * that are open to new applicants and rated, two banks, annual fees in the same
+ * tier (within SAME_TIER of each other); the strongest pairs first (the sum of
+ * the two ratings), each card in one pair only. When that makes fewer than
+ * `n`, the cards left are paired within the next tier (SAME_TIER squared).
  */
-export function cardFacts(index: DataIndex, card: string, side: CardSide | undefined, when: When = 'today'): CardFact[] {
-  const c = index.card(card)
-  if (!c) return []
-  const reach = reachCount(index, card, when)
-  const facts: CardFact[] = [
-    { term: 'Bank', detail: index.bank(c.bank)?.name ?? c.bank },
-    { term: 'Earns', detail: c.pointsName },
-    { term: 'Reaches', detail: reach.programmes ? `${formatNumber(reach.programmes)} ${reach.programmes === 1 ? 'programme' : 'programmes'}` : 'No airline or hotel programme' },
-  ]
-  if (side?.groups.length) facts.push({ term: 'Of which', detail: side.groups.map((g) => `${g.group} ${formatNumber(g.count)}`).join(', ') })
-  if (side?.usualLimit) facts.push({ term: 'Usual limit', detail: side.usualLimit })
-  if (c.availability !== 'open') facts.push({ term: 'Status', detail: c.availability === 'closed' ? 'Closed to new applicants' : 'By invitation only' })
-  return facts
-}
-
-// ---------------------------------------------------------------------------
-// Starting pairs
-// ---------------------------------------------------------------------------
-
-export interface StartingPair {
-  cards: [string, string]
-  kind: 'similar' | 'complementary'
-}
-
-/**
- * Pairs to start from, among featured cards open to new applicants: the two
- * most similar (by the engine's route overlap, different banks) and the two
- * that fill each other's gaps most (widest reach together, least shared).
- */
-export function startingPairs(index: DataIndex, when: When = 'today'): StartingPair[] {
-  const pool = index.cards.filter((c) => c.featured && c.availability !== 'closed' && index.routesForCard(c.slug).some((r) => r.tier !== 'unconfirmed'))
-  const pairs: { a: string; b: string; share: number; shared: number; union: number; sameBank: boolean }[] = []
-  for (let i = 0; i < pool.length; i++) {
-    for (let j = i + 1; j < pool.length; j++) {
-      const o = overlap(index, pool[i].slug, pool[j].slug, when)
-      const back = overlap(index, pool[j].slug, pool[i].slug, when)
-      const reachA = index.routesForCard(pool[i].slug).filter((r) => r.tier !== 'unconfirmed').length
-      pairs.push({ a: pool[i].slug, b: pool[j].slug, share: Math.min(o.share, back.share), shared: o.shared.length, union: reachA + o.adds.length, sameBank: pool[i].bank === pool[j].bank })
-    }
-  }
+export function matchUps(list: Contender[], n = MATCH_UPS): [string, string][] {
+  const pool = list.filter((c) => c.featured && c.open && rated(c))
   const used = new Set<string>()
-  const out: StartingPair[] = []
-  const take = (list: typeof pairs, kind: StartingPair['kind'], n: number) => {
-    let k = 0
-    for (const p of list) {
-      if (k >= n) break
-      if (used.has(p.a) || used.has(p.b)) continue
-      used.add(p.a)
-      used.add(p.b)
-      out.push({ cards: [p.a, p.b], kind })
-      k++
+  const out: [string, string][] = []
+  // Same tier first; if that leaves the row short, one tier wider (twice the factor) for the cards still unpaired.
+  for (const limit of [SAME_TIER, SAME_TIER * SAME_TIER]) {
+    const pairs: { a: Contender; b: Contender; sum: number; gap: number }[] = []
+    for (let i = 0; i < pool.length; i++) {
+      for (let j = i + 1; j < pool.length; j++) {
+        const [a, b] = [pool[i], pool[j]]
+        if (a.bank === b.bank || tierGap(a, b) > limit) continue
+        pairs.push({ a, b, sum: a.score! + b.score!, gap: tierGap(a, b) })
+      }
+    }
+    pairs.sort((x, y) => y.sum - x.sum || x.gap - y.gap || x.a.slug.localeCompare(y.a.slug))
+    for (const p of pairs) {
+      if (out.length >= n) break
+      if (used.has(p.a.slug) || used.has(p.b.slug)) continue
+      used.add(p.a.slug)
+      used.add(p.b.slug)
+      out.push([p.a.slug, p.b.slug])
     }
   }
-  take([...pairs].filter((p) => !p.sameBank && p.shared >= 5).sort((x, y) => y.share - x.share || y.shared - x.shared), 'similar', 2)
-  take([...pairs].filter((p) => !p.sameBank).sort((x, y) => (y.union - y.shared) - (x.union - x.shared) || y.union - x.union), 'complementary', 2)
   return out
+}
+
+/**
+ * The cards most often weighed against one card: rated cards of other banks,
+ * open to new applicants, in the same fee tier first, common cards first, then
+ * the closest fee and the higher rating.
+ */
+export function rivals(list: Contender[], slug: string, n = 3, skip: string[] = []): string[] {
+  const me = list.find((c) => c.slug === slug)
+  if (!me || me.fee === null) return []
+  return list
+    .filter((c) => c.slug !== slug && !skip.includes(c.slug) && c.bank !== me.bank && c.open && rated(c))
+    .map((c) => ({ c, same: tierGap(me, c) <= SAME_TIER, gap: tierGap(me, c) }))
+    .sort((x, y) => Number(y.same) - Number(x.same) || Number(y.c.featured) - Number(x.c.featured) || (x.same ? y.c.score! - x.c.score! : x.gap - y.gap) || x.c.slug.localeCompare(y.c.slug))
+    .slice(0, n)
+    .map((x) => x.c.slug)
+}
+
+/** Every card as the match-up rule reads it, from the bundle and the compare entries. */
+export function contenders(index: DataIndex, entries: Record<string, CompareEntry>): Contender[] {
+  return index.cards.map((c) => {
+    const e = entries[c.slug]
+    return { slug: c.slug, bank: c.bank, featured: c.featured, open: c.availability !== 'closed', fee: e?.fee ? e.fee.a : null, score: e && typeof e.rt !== 'string' ? e.rt[0] : null }
+  })
 }

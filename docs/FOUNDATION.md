@@ -153,7 +153,7 @@ and the restored pages (v4), each with a pure, tested model beside its component
 
 | Folder | Model | Notes |
 | --- | --- | --- |
-| `compare/` | `model.ts`: `compareCards(index, cards, points, when)`, `decide`, `cardFacts`, `startingPairs`, `cardsFromSearch` | `cardFacts()` is the extension point for fees, earn rate and rating. Uses the wallet's `Picker` (props `title`, `heldNote`). |
+| `compare/` | `model.ts`: `compareCards`, `decide`, `matchUps`, `rivals`, `contenders`, `cardsFromSearch`, `searchFor`, `spendFromSearch`; `entry.ts`: `toEntry` / `factsOf` (the card facts packed for the client, about 3.4 KB gzipped for every card); `head-to-head.ts`: `headToHead` (verdict, rows, "choose this card if") | The numbers are `calc/head-to-head.ts` (`markBest`, `loungeLevel`, `cardReach`, `cardYear`, `contest`). Uses the wallet's `Picker`. |
 | `changes/` | `model.ts`: `announcedChanges`, `cardChange`, `bandRows`, `allowanceSentences`, `heldFirst` | `ChangeTable` is shared by /changes and the change guides. |
 | `banks/` | `model.ts`: `bankHowItWorks`, `bankCards`, `bankProgrammes`, `bankChanges` | `onward.css`: the one line of links on card and programme pages. |
 | `guides/` | `content.ts` (the loader: `GUIDE_SOURCES`, `checkGuide`, `fillGuide`, guide tokens), `rows.ts` (`reachRows`, `familyRows`, `capProfile`), `groups.ts` (plain list for the index and search) | Guide files in `src/data/guide/guides/*.json`; the data build also rejects process words in them. |
