@@ -43,7 +43,13 @@
   "awards": {
     "pricing": "mixed",
     "how_it_works": "Maharaja Club says it revalued its award chart on 1 April 2026, cutting points for at least 90 percent of routes. It publishes 'starting from' one-way prices by destination region; CardAdvisor describes pricing in fixed bands rather than live fares. Exact cabin-by-cabin prices were not readable here.",
-    "chart": [
+    "chart": [],
+    "surcharges": "Not confirmed from sources read.",
+    "source_name": "Air India press release, April 2026 (via search summary)",
+    "source_url": "https://www.airindia.com/in/en/newsroom/press-release/Air-India-announces-key-enhancements-to-Maharaja-Club.html",
+    "source_date": "2026-12-11",
+    "confidence": "reported",
+    "starting_prices_cabin_not_stated": [
       {
         "from": "India",
         "to": "Europe incl. UK",
@@ -88,12 +94,7 @@
         "source_quote": "Canada from 50,000 Maharaja Points",
         "confidence": "reported"
       }
-    ],
-    "surcharges": "Not confirmed from sources read.",
-    "source_name": "Air India press release, April 2026 (via search summary)",
-    "source_url": "https://www.airindia.com/in/en/newsroom/press-release/Air-India-announces-key-enhancements-to-Maharaja-Club.html",
-    "source_date": "2026-12-11",
-    "confidence": "reported"
+    ]
   },
   "rules": {
     "miles_expire": "Per Air India's Maharaja Club page, flying Air India or Air India Express extends the expiry of all points by 24 months. Points moved into a family pool stay valid for two years.",
@@ -113,5 +114,5 @@
     "Prices are 'starting from'; the cabin and the actual price per route were not confirmed",
     "Cabin prices before the April 2026 revaluation (for example 25,000 economy to Europe) are out of date"
   ],
-  "notes": "Air India's chart page itself was not readable; the four rows are the official press-release 'from' prices as relayed by a search summary. A 'business to North America from 130,000' figure from AwardWallet is not recorded. A Book1A chart dated 8 Dec 2026 exists but was not readable. Chart changed 1 April 2026."
+  "notes": "Air India's chart page itself was not readable; the four rows are the official press-release 'from' prices as relayed by a search summary. A 'business to North America from 130,000' figure from AwardWallet is not recorded. A Book1A chart dated 8 Dec 2026 exists but was not readable. Chart changed 1 April 2026. 2026-12-11 retry: www.airindia.com returned an upstream 502/connection error to curl and Playwright on every page tried (home, Maharaja Club, award chart, terms), so no official page could be read and every block stays reported. The four 'from' rows still have no cabin because the press-release quote does not state one in the form we hold; not guessed. The four 'from' rows were moved out of awards.chart into awards.starting_prices_cabin_not_stated because their cabin is not stated by the source and a chart row needs one."
 }

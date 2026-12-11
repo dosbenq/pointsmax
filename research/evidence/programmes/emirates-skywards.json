@@ -72,5 +72,5 @@
     "Family pooling suspended",
     "Scheduled expiry change from June 2027"
   ],
-  "notes": "No chart rows; pricing unread."
+  "notes": "No chart rows; pricing unread. 2026-12-11 retry: www.emirates.com failed upstream (502/connection error) from curl and Playwright; blocks stay reported."
 }

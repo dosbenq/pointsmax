@@ -58,5 +58,5 @@
     "Pricing and rules unconfirmed; do not quote India prices",
     "Miles may expire in 12 months"
   ],
-  "notes": "No chart rows. Old figures (2019: India to Europe business 45,000; India to US business 78,000) are stale and not recorded."
+  "notes": "No chart rows. Old figures (2019: India to Europe business 45,000; India to US business 78,000) are stale and not recorded. 2026-12-11 retry: www.lifemiles.com answered Access Denied (403) to curl and Playwright; stopped there. Blocks stay reported."
 }

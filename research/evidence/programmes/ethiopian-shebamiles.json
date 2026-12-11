@@ -65,5 +65,5 @@
   "watch_out": [
     "India prices not confirmed"
   ],
-  "notes": "No chart rows. One search summary placed India in a 'Central Asia' zone on the Star Alliance page; unverified. An example of 60,000 miles one-way business Africa-Asia was an AwardFares illustration, not an India price."
+  "notes": "No chart rows. One search summary placed India in a 'Central Asia' zone on the Star Alliance page; unverified. An example of 60,000 miles one-way business Africa-Asia was an AwardFares illustration, not an India price. 2026-12-11 retry: www.ethiopianairlines.com loads but only links to the ShebaMiles pages on shebamiles.ethiopianairlines.com, a host this environment could not reach (proxy refused), so the chart was not read; blocks stay reported."
 }

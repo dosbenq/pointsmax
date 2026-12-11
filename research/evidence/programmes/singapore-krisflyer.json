@@ -47,78 +47,1085 @@
   },
   "awards": {
     "pricing": "fixed_chart",
-    "how_it_works": "KrisFlyer prices awards by zone from a published chart with Saver (lowest, limited seats) and Advantage (higher, wider availability) levels, and a hidden Access level reported by third parties. Prices were reported to move up on a chart effective 1 November 2025, and further rises were reported through 2026. Round trips cost twice the one-way miles. Seats are released by the airline, so a published price is not a promise of availability.",
+    "how_it_works": "KrisFlyer prices awards on Singapore Airlines flights by zone from two published one-way charts (effective date printed on the chart: 1 November 2025): Saver (lowest price, limited seats; economy, premium economy, business, suites/first) and Advantage (higher price, more seats; economy, business, suites/first, no premium economy). India, Sri Lanka, Maldives, Kathmandu and Bangladesh are all in Zone 6 (South Asia), so every Indian city prices the same. Zone 1 is Singapore, Zone 2 Malaysia, Indonesia and Brunei, Zone 3 Philippines, Thailand, Vietnam, Myanmar, Cambodia and Laos, Zone 4 mainland China excluding Beijing and Shanghai plus Hong Kong and Taiwan, Zone 5 Beijing and Shanghai, Zone 7 Japan and South Korea, Zone 8 Perth and Darwin, Zone 9 the rest of Australia plus New Zealand, Zone 10 Africa, Middle East and Turkey, Zone 11 Europe, Zone 12 USA West Coast, Zone 13 USA East Coast. For India to the Gulf and Europe (Zones 10 and 11) and for travel within Zone 6 the chart shows no figure and says to use the miles calculator (a logged-in or interactive tool, not read here), so no price is recorded for London, Paris, Frankfurt, Dubai, Colombo or Male. Figures marked with an asterisk on the chart are indicative. Round trips cost twice the one-way miles. Partner airlines (Star Alliance) use a separate region chart priced round trip, where one-way is half: India is in the Central, South Asia region, Europe is its own region, North America (USA except Hawaii, Canada) another. Seats are released by the airline; a published price is not a promise of availability. Singapore Airlines also sells Access redemptions at a variable price shown at booking.",
     "chart": [
       {
-        "from": "India",
-        "to": "Singapore",
+        "from": "India (Zone 6)",
+        "to": "Zone 1 (Singapore)",
         "cabin": "economy",
         "miles_one_way": 19000,
         "level": "saver",
         "on": "own flights",
-        "source_url": "https://suitesmile.com/blog/2026/03/28/krisflyer-award-charts-saver-advantage-access/",
-        "source_quote": "India (Zone 6) Saver: 19 | 36 | 45 | 61.5 (thousand miles) for economy, premium economy, business, first. Read through a web-search summary of the page, not the page itself (airline sites could not be fetched from this environment).",
-        "confidence": "reported"
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 1, economy: 19 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
       },
       {
-        "from": "India",
-        "to": "Singapore",
+        "from": "India (Zone 6)",
+        "to": "Zone 2 (Malaysia, Indonesia, Brunei)",
+        "cabin": "economy",
+        "miles_one_way": 20000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 2, economy: 20 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 3 (Philippines, Thailand, Vietnam, Myanmar, Cambodia, Laos)",
+        "cabin": "economy",
+        "miles_one_way": 20000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 3, economy: 20 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 4 (Mainland China excl. Beijing and Shanghai, Hong Kong, Taiwan)",
+        "cabin": "economy",
+        "miles_one_way": 25000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 4, economy: 25 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 5 (Beijing and Shanghai)",
+        "cabin": "economy",
+        "miles_one_way": 36000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 5, economy: 36 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 7 (Japan, South Korea)",
+        "cabin": "economy",
+        "miles_one_way": 42000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 7, economy: 42 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 8 (Perth and Darwin)",
+        "cabin": "economy",
+        "miles_one_way": 32000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 8, economy: 32 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 9 (Australia excl. Perth and Darwin, New Zealand)",
+        "cabin": "economy",
+        "miles_one_way": 42000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 9, economy: 42 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 12 (USA West Coast)",
+        "cabin": "economy",
+        "miles_one_way": 55000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 12, economy: 55 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 13 (USA East Coast)",
+        "cabin": "economy",
+        "miles_one_way": 65500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 13, economy: 65.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 1 (Singapore)",
         "cabin": "premium_economy",
         "miles_one_way": 36000,
         "level": "saver",
         "on": "own flights",
-        "source_url": "https://suitesmile.com/blog/2026/03/28/krisflyer-award-charts-saver-advantage-access/",
-        "source_quote": "India (Zone 6) Saver premium economy 36 (thousand). Read through a web-search summary of the page, not the page itself (airline sites could not be fetched from this environment).",
-        "confidence": "reported"
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 1, premium economy: 36 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
       },
       {
-        "from": "India",
-        "to": "Singapore",
+        "from": "India (Zone 6)",
+        "to": "Zone 2 (Malaysia, Indonesia, Brunei)",
+        "cabin": "premium_economy",
+        "miles_one_way": 38000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 2, premium economy: 38 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 3 (Philippines, Thailand, Vietnam, Myanmar, Cambodia, Laos)",
+        "cabin": "premium_economy",
+        "miles_one_way": 38000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 3, premium economy: 38 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 4 (Mainland China excl. Beijing and Shanghai, Hong Kong, Taiwan)",
+        "cabin": "premium_economy",
+        "miles_one_way": 50000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 4, premium economy: 50 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 5 (Beijing and Shanghai)",
+        "cabin": "premium_economy",
+        "miles_one_way": 60500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 5, premium economy: 60.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 7 (Japan, South Korea)",
+        "cabin": "premium_economy",
+        "miles_one_way": 64500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 7, premium economy: 64.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 9 (Australia excl. Perth and Darwin, New Zealand)",
+        "cabin": "premium_economy",
+        "miles_one_way": 79000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 9, premium economy: 79 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 12 (USA West Coast)",
+        "cabin": "premium_economy",
+        "miles_one_way": 105500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 12, premium economy: 105.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 13 (USA East Coast)",
+        "cabin": "premium_economy",
+        "miles_one_way": 111000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 13, premium economy: 111 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 1 (Singapore)",
         "cabin": "business",
         "miles_one_way": 45000,
         "level": "saver",
         "on": "own flights",
-        "source_url": "https://suitesmile.com/blog/2026/03/28/krisflyer-award-charts-saver-advantage-access/",
-        "source_quote": "India (Zone 6) Saver business 45 (thousand); a second tracker (cardexpress.in) gave 19,000 economy and 45,000 business, same from every Indian city. Read through a web-search summary of the page, not the page itself (airline sites could not be fetched from this environment).",
-        "confidence": "reported"
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 1, business: 45 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
       },
       {
-        "from": "India",
-        "to": "Singapore",
+        "from": "India (Zone 6)",
+        "to": "Zone 2 (Malaysia, Indonesia, Brunei)",
+        "cabin": "business",
+        "miles_one_way": 47500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 2, business: 47.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 3 (Philippines, Thailand, Vietnam, Myanmar, Cambodia, Laos)",
+        "cabin": "business",
+        "miles_one_way": 47500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 3, business: 47.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 4 (Mainland China excl. Beijing and Shanghai, Hong Kong, Taiwan)",
+        "cabin": "business",
+        "miles_one_way": 62000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 4, business: 62 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 5 (Beijing and Shanghai)",
+        "cabin": "business",
+        "miles_one_way": 78500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 5, business: 78.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 7 (Japan, South Korea)",
+        "cabin": "business",
+        "miles_one_way": 88000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 7, business: 88 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 8 (Perth and Darwin)",
+        "cabin": "business",
+        "miles_one_way": 75000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 8, business: 75 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 9 (Australia excl. Perth and Darwin, New Zealand)",
+        "cabin": "business",
+        "miles_one_way": 100000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 9, business: 100 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 12 (USA West Coast)",
+        "cabin": "business",
+        "miles_one_way": 133000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 12, business: 133 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 13 (USA East Coast)",
+        "cabin": "business",
+        "miles_one_way": 147500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 13, business: 147.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 1 (Singapore)",
         "cabin": "first",
         "miles_one_way": 61500,
         "level": "saver",
         "on": "own flights",
-        "source_url": "https://suitesmile.com/blog/2026/03/28/krisflyer-award-charts-saver-advantage-access/",
-        "source_quote": "India (Zone 6) Saver first/suites 61.5 (thousand). Read through a web-search summary of the page, not the page itself (airline sites could not be fetched from this environment).",
-        "confidence": "reported"
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 1, first: 61.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 2 (Malaysia, Indonesia, Brunei)",
+        "cabin": "first",
+        "miles_one_way": 64500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 2, first: 64.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 3 (Philippines, Thailand, Vietnam, Myanmar, Cambodia, Laos)",
+        "cabin": "first",
+        "miles_one_way": 64500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 3, first: 64.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 4 (Mainland China excl. Beijing and Shanghai, Hong Kong, Taiwan)",
+        "cabin": "first",
+        "miles_one_way": 81500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 4, first: 81.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 5 (Beijing and Shanghai)",
+        "cabin": "first",
+        "miles_one_way": 93500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 5, first: 93.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 7 (Japan, South Korea)",
+        "cabin": "first",
+        "miles_one_way": 114500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 7, first: 114.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 8 (Perth and Darwin)",
+        "cabin": "first",
+        "miles_one_way": 113000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 8, first: 113 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 9 (Australia excl. Perth and Darwin, New Zealand)",
+        "cabin": "first",
+        "miles_one_way": 138000,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 9, first: 138 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 12 (USA West Coast)",
+        "cabin": "first",
+        "miles_one_way": 186500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 12, first: 186.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 13 (USA East Coast)",
+        "cabin": "first",
+        "miles_one_way": 194500,
+        "level": "saver",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Saver Awards chart, Zone 6 South Asia row to Zone 13, first: 194.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 1 (Singapore)",
+        "cabin": "economy",
+        "miles_one_way": 40500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 1, economy: 40.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 2 (Malaysia, Indonesia, Brunei)",
+        "cabin": "economy",
+        "miles_one_way": 42500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 2, economy: 42.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 3 (Philippines, Thailand, Vietnam, Myanmar, Cambodia, Laos)",
+        "cabin": "economy",
+        "miles_one_way": 42500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 3, economy: 42.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 4 (Mainland China excl. Beijing and Shanghai, Hong Kong, Taiwan)",
+        "cabin": "economy",
+        "miles_one_way": 53000,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 4, economy: 53 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 5 (Beijing and Shanghai)",
+        "cabin": "economy",
+        "miles_one_way": 75500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 5, economy: 75.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 7 (Japan, South Korea)",
+        "cabin": "economy",
+        "miles_one_way": 84500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 7, economy: 84.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 8 (Perth and Darwin)",
+        "cabin": "economy",
+        "miles_one_way": 64500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 8, economy: 64.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 9 (Australia excl. Perth and Darwin, New Zealand)",
+        "cabin": "economy",
+        "miles_one_way": 84500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 9, economy: 84.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 12 (USA West Coast)",
+        "cabin": "economy",
+        "miles_one_way": 98000,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 12, economy: 98 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 13 (USA East Coast)",
+        "cabin": "economy",
+        "miles_one_way": 121500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 13, economy: 121.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 1 (Singapore)",
+        "cabin": "business",
+        "miles_one_way": 75000,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 1, business: 75 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 2 (Malaysia, Indonesia, Brunei)",
+        "cabin": "business",
+        "miles_one_way": 78000,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 2, business: 78 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 3 (Philippines, Thailand, Vietnam, Myanmar, Cambodia, Laos)",
+        "cabin": "business",
+        "miles_one_way": 78000,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 3, business: 78 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 4 (Mainland China excl. Beijing and Shanghai, Hong Kong, Taiwan)",
+        "cabin": "business",
+        "miles_one_way": 100500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 4, business: 100.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 5 (Beijing and Shanghai)",
+        "cabin": "business",
+        "miles_one_way": 130000,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 5, business: 130 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 7 (Japan, South Korea)",
+        "cabin": "business",
+        "miles_one_way": 135500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 7, business: 135.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 8 (Perth and Darwin)",
+        "cabin": "business",
+        "miles_one_way": 130000,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 8, business: 130 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 9 (Australia excl. Perth and Darwin, New Zealand)",
+        "cabin": "business",
+        "miles_one_way": 147500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 9, business: 147.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 12 (USA West Coast)",
+        "cabin": "business",
+        "miles_one_way": 176000,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 12, business: 176 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 13 (USA East Coast)",
+        "cabin": "business",
+        "miles_one_way": 212000,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 13, business: 212 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 1 (Singapore)",
+        "cabin": "first",
+        "miles_one_way": 112500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 1, first: 112.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 2 (Malaysia, Indonesia, Brunei)",
+        "cabin": "first",
+        "miles_one_way": 117500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 2, first: 117.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 3 (Philippines, Thailand, Vietnam, Myanmar, Cambodia, Laos)",
+        "cabin": "first",
+        "miles_one_way": 117500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 3, first: 117.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 4 (Mainland China excl. Beijing and Shanghai, Hong Kong, Taiwan)",
+        "cabin": "first",
+        "miles_one_way": 148500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 4, first: 148.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 5 (Beijing and Shanghai)",
+        "cabin": "first",
+        "miles_one_way": 172500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 5, first: 172.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 7 (Japan, South Korea)",
+        "cabin": "first",
+        "miles_one_way": 198000,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 7, first: 198 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025). The PDF marks this figure with an asterisk: indicative only, may differ for backtracking or over-long routings."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 8 (Perth and Darwin)",
+        "cabin": "first",
+        "miles_one_way": 215500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 8, first: 215.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 9 (Australia excl. Perth and Darwin, New Zealand)",
+        "cabin": "first",
+        "miles_one_way": 251500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 9, first: 251.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 12 (USA West Coast)",
+        "cabin": "first",
+        "miles_one_way": 314500,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 12, first: 314.5 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Zone 6)",
+        "to": "Zone 13 (USA East Coast)",
+        "cabin": "first",
+        "miles_one_way": 345000,
+        "level": "standard",
+        "on": "own flights",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/Singapore_Airlines_One-Way_AdvantageSaver_Award_Chart_261002.pdf",
+        "source_quote": "One-way Advantage Awards chart, Zone 6 South Asia row to Zone 13, first: 345 (figures in thousands of KrisFlyer miles; effective date printed on the chart: 1 November 2025)."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "South East Asia 1 (Brunei, Indonesia, Malaysia, Singapore)",
+        "cabin": "economy",
+        "miles_one_way": 28500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to South East Asia 1, economy: 57 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 28,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "South East Asia 1 (Brunei, Indonesia, Malaysia, Singapore)",
+        "cabin": "business",
+        "miles_one_way": 57500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to South East Asia 1, business: 115 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 57,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "South East Asia 1 (Brunei, Indonesia, Malaysia, Singapore)",
+        "cabin": "first",
+        "miles_one_way": 81000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to South East Asia 1, first: 162 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 81,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "South East Asia 2 (Cambodia, Laos, Myanmar, Philippines, Thailand, Vietnam)",
+        "cabin": "economy",
+        "miles_one_way": 28500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to South East Asia 2, economy: 57 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 28,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "South East Asia 2 (Cambodia, Laos, Myanmar, Philippines, Thailand, Vietnam)",
+        "cabin": "business",
+        "miles_one_way": 57500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to South East Asia 2, business: 115 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 57,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "South East Asia 2 (Cambodia, Laos, Myanmar, Philippines, Thailand, Vietnam)",
+        "cabin": "first",
+        "miles_one_way": 81000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to South East Asia 2, first: 162 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 81,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "North Asia 1 (Hong Kong, Macau, Taiwan)",
+        "cabin": "economy",
+        "miles_one_way": 34500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to North Asia 1, economy: 69 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 34,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "North Asia 1 (Hong Kong, Macau, Taiwan)",
+        "cabin": "business",
+        "miles_one_way": 66000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to North Asia 1, business: 132 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 66,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "North Asia 1 (Hong Kong, Macau, Taiwan)",
+        "cabin": "first",
+        "miles_one_way": 98000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to North Asia 1, first: 196 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 98,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Central, South Asia (India, Sri Lanka, Maldives, Nepal, Bangladesh, Pakistan)",
+        "cabin": "economy",
+        "miles_one_way": 14500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Central, South Asia, economy: 29 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 14,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Central, South Asia (India, Sri Lanka, Maldives, Nepal, Bangladesh, Pakistan)",
+        "cabin": "business",
+        "miles_one_way": 32000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Central, South Asia, business: 64 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 32,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Central, South Asia (India, Sri Lanka, Maldives, Nepal, Bangladesh, Pakistan)",
+        "cabin": "first",
+        "miles_one_way": 38500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Central, South Asia, first: 77 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 38,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "North Asia 2 (China, Japan, South Korea, Guam)",
+        "cabin": "economy",
+        "miles_one_way": 45500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to North Asia 2, economy: 91 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 45,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "North Asia 2 (China, Japan, South Korea, Guam)",
+        "cabin": "business",
+        "miles_one_way": 91000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to North Asia 2, business: 182 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 91,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "North Asia 2 (China, Japan, South Korea, Guam)",
+        "cabin": "first",
+        "miles_one_way": 117000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to North Asia 2, first: 234 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 117,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "South West Pacific (Australia, New Zealand, Fiji)",
+        "cabin": "economy",
+        "miles_one_way": 51000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to South West Pacific, economy: 102 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 51,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "South West Pacific (Australia, New Zealand, Fiji)",
+        "cabin": "business",
+        "miles_one_way": 121000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to South West Pacific, business: 242 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 121,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "South West Pacific (Australia, New Zealand, Fiji)",
+        "cabin": "first",
+        "miles_one_way": 142500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to South West Pacific, first: 285 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 142,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Middle East, North Africa (UAE, Qatar, Saudi, Egypt, Turkey, Oman)",
+        "cabin": "economy",
+        "miles_one_way": 44000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Middle East, North Africa, economy: 88 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 44,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Middle East, North Africa (UAE, Qatar, Saudi, Egypt, Turkey, Oman)",
+        "cabin": "business",
+        "miles_one_way": 86000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Middle East, North Africa, business: 172 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 86,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Middle East, North Africa (UAE, Qatar, Saudi, Egypt, Turkey, Oman)",
+        "cabin": "first",
+        "miles_one_way": 99000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Middle East, North Africa, first: 198 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 99,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Europe (UK, France, Germany, Italy, Spain, Switzerland and others)",
+        "cabin": "economy",
+        "miles_one_way": 32500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Europe, economy: 65 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 32,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Europe (UK, France, Germany, Italy, Spain, Switzerland and others)",
+        "cabin": "business",
+        "miles_one_way": 68000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Europe, business: 136 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 68,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Europe (UK, France, Germany, Italy, Spain, Switzerland and others)",
+        "cabin": "first",
+        "miles_one_way": 120000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Europe, first: 240 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 120,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "North America (USA excl. Hawaii, Canada)",
+        "cabin": "economy",
+        "miles_one_way": 64000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to North America, economy: 128 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 64,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "North America (USA excl. Hawaii, Canada)",
+        "cabin": "business",
+        "miles_one_way": 151500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to North America, business: 303 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 151,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "North America (USA excl. Hawaii, Canada)",
+        "cabin": "first",
+        "miles_one_way": 198000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to North America, first: 396 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 198,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Hawaii, Central America",
+        "cabin": "economy",
+        "miles_one_way": 64000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Hawaii, Central America, economy: 128 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 64,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Hawaii, Central America",
+        "cabin": "business",
+        "miles_one_way": 151500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Hawaii, Central America, business: 303 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 151,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Hawaii, Central America",
+        "cabin": "first",
+        "miles_one_way": 198000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Hawaii, Central America, first: 396 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 198,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "South America",
+        "cabin": "economy",
+        "miles_one_way": 66000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to South America, economy: 132 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 66,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "South America",
+        "cabin": "business",
+        "miles_one_way": 145500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to South America, business: 291 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 145,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "South America",
+        "cabin": "first",
+        "miles_one_way": 186500,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to South America, first: 373 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 186,500."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Central, South Africa",
+        "cabin": "economy",
+        "miles_one_way": 43000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Central, South Africa, economy: 86 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 43,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Central, South Africa",
+        "cabin": "business",
+        "miles_one_way": 90000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Central, South Africa, business: 180 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 90,000."
+      },
+      {
+        "from": "India (Central, South Asia region)",
+        "to": "Central, South Africa",
+        "cabin": "first",
+        "miles_one_way": 134000,
+        "level": "standard",
+        "on": "Star Alliance partner flights (or mixed with Singapore Airlines)",
+        "source_url": "https://www.singaporeair.com/content/dam/sia/web-assets/pdfs/ppsclub-krisflyer/krisflyer/progupdates/awardcharts/StarAllianceRound-TripAwardChartupdated1Nov25.pdf",
+        "source_quote": "Star Alliance Round-trip Awards, Central, South Asia row to Central, South Africa, first: 268 (thousand miles round trip). The chart notes: A one-way award requires half the number of miles shown here. One way = 134,000."
       }
     ],
-    "surcharges": "Not confirmed from the sources read; check the taxes and surcharges shown at booking.",
-    "source_name": "Third-party reproduction of the KrisFlyer chart (singaporeair.com not reachable)",
-    "source_url": "https://suitesmile.com/blog/2026/03/28/krisflyer-award-charts-saver-advantage-access/",
+    "surcharges": "Taxes, charges and fees are payable in addition (Saver and Advantage awards start from US$24 on the chart); fuel and other surcharges imposed by Singapore Airlines or partner airlines also apply (KrisFlyer terms, section on award tickets).",
+    "source_name": "Singapore Airlines KrisFlyer award chart PDFs and terms",
+    "source_url": "https://www.singaporeair.com/en_UK/in/ppsclub-krisflyer/use-miles/redeem-miles/",
     "source_date": "2026-12-11",
-    "confidence": "reported"
+    "confidence": "official"
   },
   "rules": {
-    "miles_expire": "Three years after the end of the month they were credited; one paid extension is possible (about 1,200 miles or USD 12 per 10,000 miles, adding six months, twelve for Elite Silver and Gold). Oldest miles are used first.",
-    "family_pooling": "Not confirmed. KrisFlyer lets you name nominees to redeem for, but a pooling rule was not found.",
-    "stopovers": "Reported FAQ: Saver awards get one complimentary stopover on round trips and none on one-way awards.",
-    "change_fees": "Reported for Saver on Singapore Airlines flights: USD 25 to change dates, USD 75 to cancel; Advantage date changes free, cancel USD 50. Fees vary by market.",
-    "source_name": "Singapore Airlines KrisFlyer FAQ and service fees pages (via search summary)",
-    "source_url": "https://www.singaporeair.com/en_UK/gb/ppsclub-krisflyer/forms-and-fees/service-fees",
+    "miles_expire": "Basic, Elite Silver and Elite Gold: miles expire three years after they were earned, at the end of the equivalent month (one year for contest miles). PPS Club members: miles do not expire while they remain PPS Club members. Expiring miles can be extended for a fee of 1,200 miles or USD 12 per 10,000 miles, by six months for KrisFlyer members and twelve months for Elite Silver and Gold.",
+    "family_pooling": "No pooling. A member can name up to five Redemption Group Nominees and redeem for them; replacing a nominee costs 3,000 miles or USD 30 (1,500 miles or USD 15 for Elite Silver, waived for Gold and PPS Club) and only after six months.",
+    "stopovers": "Chart notes: a one-way Advantage award includes one complimentary stopover of up to 30 days and a round-trip Advantage award two; a one-way Saver award has none and a round-trip Saver award one. Paid stopovers and stopovers over 30 days are no longer offered for tickets issued from 1 August 2022.",
+    "change_fees": "Saver on Singapore Airlines: change of date USD 25, change of route, cabin or award type or adding a stopover USD 25, redeposit of miles USD 75. Advantage: date change free, other changes USD 25, redeposit USD 50. On partner airlines (Saver): USD 50 to change. No-show fee USD 100 economy, 200 premium economy, 300 business and first. Bookings or changes made offline cost an extra USD 50 or 5,000 miles from 1 December 2026 (USD 25 or 2,500 before), waived for PPS Club.",
+    "source_name": "Singapore Airlines KrisFlyer service fees page, award charts and KrisFlyer terms and conditions",
+    "source_url": "https://www.singaporeair.com/en_UK/in/ppsclub-krisflyer/forms-and-fees/service-fees/",
     "source_date": "2026-12-11",
-    "confidence": "reported"
+    "confidence": "official"
   },
   "good_for": [
-    "Business class India to Singapore at 45,000 miles one way from every Indian city on the reported Saver chart",
-    "Flights from eight Indian cities, so the miles can be used from most big cities",
+    "India to Singapore from 19,000 miles one way in economy, 45,000 in business (Saver, official chart, any Indian city)",
+    "India to Japan, Australia and the US priced on the official zone chart",
     "One scheme covers Singapore Airlines, Scoot and Star Alliance partners"
   ],
   "watch_out": [
-    "Chart prices have risen repeatedly (reported 1 Nov 2025 chart and 2026 increases)",
-    "India to Europe and North America prices were not confirmed here; do not quote them",
-    "Saver seats on Singapore Airlines are limited"
+    "The chart printed here is dated 1 November 2025; the airline may have changed prices since, check at booking",
+    "India to Europe and the Gulf have no figure on the chart (calculator only), so no price is recorded",
+    "Saver seats are limited; Advantage costs about double",
+    "Only miles on the chart, not taxes and surcharges"
   ],
-  "notes": "Official chart pages (singaporeair.com) could not be fetched. The four India to Singapore prices are from a third-party tracker confirmed by a second tracker. Reported by other sources: Suites SIN-LHR one-way up from 100,000 to 125,000 after 31 Mar 2026; 'up to 10.9 percent' Access-level rise; a mightytravels.com post (Aug 2026) about a further 25 percent Suites rise. None verified. India to London business was variously quoted (88,000-92,000 old; 108,500 SIN-LHR alone) and is deliberately left out."
+  "notes": "Official PDFs read 2026-12-11 (file name ends 261002; the chart itself prints 'Effective 1 November 2025'). Replaces the four suitesmile/cardexpress rows; India-Singapore Saver prices (19k/36k/45k/61.5k) were confirmed unchanged. Corrections to first pass: change fees were USD 25 date change and USD 75 cancel for Saver; the official page shows date change 25, route or cabin change 25, redeposit (cancel) 75, partner change 50, and Advantage date change free with redeposit 50. The 'Access' level is official (variable price shown at booking). Not read: the miles calculator (needed for India to Europe and the Gulf), Scoot chart, Virgin Australia and other partner charts."
 }

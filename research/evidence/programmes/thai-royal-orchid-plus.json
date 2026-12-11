@@ -44,29 +44,514 @@
   },
   "awards": {
     "pricing": "fixed_chart",
-    "how_it_works": "Thai uses a zone chart for its own and Star Alliance awards; India sits in Zone 4 with Nepal and Sri Lanka on one chart reading. Round trip is double the one-way figure.",
-    "chart": [],
-    "surcharges": "Not confirmed.",
-    "source_name": "Thai Airways air awards page (via search summary)",
-    "source_url": "https://www.thaiairways.com/no-no/content/spend-miles/air-awards/",
+    "how_it_works": "Royal Orchid Plus uses one published one-way zone chart (updated 24 March 2026) for both THAI and Star Alliance partner flights, with economy, premium economy, business and first prices between 12 zones; round trip is double. India, Bangladesh, Bhutan, Maldives, Nepal and Sri Lanka are Zone 3 (Asia 3), so India to Colombo or Male is the Zone 3 to Zone 3 price. Zone 1 is South East Asia including Thailand and Singapore, Zone 4 is Japan, Korea and north China, Zone 5 is the Gulf (UAE, Qatar, Oman and others) and Central Asia, Zone 6 Australia, Zone 9 Europe and North Africa (UK, France, Germany, Turkey), Zone 11 the USA (excluding Hawaii) and Canada with no east or west coast split. The first pass wrongly put India in Zone 4. THAI also publishes separate charts for direct THAI flights and for connections via Bangkok (an image-only PDF and an on-page chart that were not read as text). Award seats are limited and travel must follow the chart's routing rules.",
+    "chart": [
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 1 Asia 1 (Cambodia, Laos, Malaysia, Myanmar, Singapore, Thailand, Vietnam)",
+        "cabin": "economy",
+        "miles_one_way": 22500,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, economy to Zone 1 Asia 1: 22,500"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 1 Asia 1 (Cambodia, Laos, Malaysia, Myanmar, Singapore, Thailand, Vietnam)",
+        "cabin": "premium_economy",
+        "miles_one_way": 27500,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, premium economy to Zone 1 Asia 1: 27,500"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 1 Asia 1 (Cambodia, Laos, Malaysia, Myanmar, Singapore, Thailand, Vietnam)",
+        "cabin": "business",
+        "miles_one_way": 35000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, business to Zone 1 Asia 1: 35,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 1 Asia 1 (Cambodia, Laos, Malaysia, Myanmar, Singapore, Thailand, Vietnam)",
+        "cabin": "first",
+        "miles_one_way": 47500,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, first to Zone 1 Asia 1: 47,500"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 2 Asia 2 (Brunei, China south of and including Shanghai, Indonesia, Taiwan, Philippines)",
+        "cabin": "economy",
+        "miles_one_way": 25000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, economy to Zone 2 Asia 2: 25,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 2 Asia 2 (Brunei, China south of and including Shanghai, Indonesia, Taiwan, Philippines)",
+        "cabin": "premium_economy",
+        "miles_one_way": 30000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, premium economy to Zone 2 Asia 2: 30,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 2 Asia 2 (Brunei, China south of and including Shanghai, Indonesia, Taiwan, Philippines)",
+        "cabin": "business",
+        "miles_one_way": 42500,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, business to Zone 2 Asia 2: 42,500"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 2 Asia 2 (Brunei, China south of and including Shanghai, Indonesia, Taiwan, Philippines)",
+        "cabin": "first",
+        "miles_one_way": 65000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, first to Zone 2 Asia 2: 65,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 3 Asia 3 (Bangladesh, Bhutan, India, Maldives, Nepal, Sri Lanka)",
+        "cabin": "economy",
+        "miles_one_way": 17500,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, economy to Zone 3 Asia 3: 17,500"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 3 Asia 3 (Bangladesh, Bhutan, India, Maldives, Nepal, Sri Lanka)",
+        "cabin": "premium_economy",
+        "miles_one_way": 22500,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, premium economy to Zone 3 Asia 3: 22,500"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 3 Asia 3 (Bangladesh, Bhutan, India, Maldives, Nepal, Sri Lanka)",
+        "cabin": "business",
+        "miles_one_way": 27500,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, business to Zone 3 Asia 3: 27,500"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 3 Asia 3 (Bangladesh, Bhutan, India, Maldives, Nepal, Sri Lanka)",
+        "cabin": "first",
+        "miles_one_way": 35000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, first to Zone 3 Asia 3: 35,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 4 Asia 4 (China north of Shanghai, Japan, Korea, Mongolia, Russia Far East)",
+        "cabin": "economy",
+        "miles_one_way": 35000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, economy to Zone 4 Asia 4: 35,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 4 Asia 4 (China north of Shanghai, Japan, Korea, Mongolia, Russia Far East)",
+        "cabin": "premium_economy",
+        "miles_one_way": 47500,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, premium economy to Zone 4 Asia 4: 47,500"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 4 Asia 4 (China north of Shanghai, Japan, Korea, Mongolia, Russia Far East)",
+        "cabin": "business",
+        "miles_one_way": 65000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, business to Zone 4 Asia 4: 65,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 4 Asia 4 (China north of Shanghai, Japan, Korea, Mongolia, Russia Far East)",
+        "cabin": "first",
+        "miles_one_way": 90000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, first to Zone 4 Asia 4: 90,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 5 Central Asia / Middle East (UAE, Qatar, Oman, Saudi Arabia, Bahrain, Kuwait, Egypt, Israel, Pakistan and others)",
+        "cabin": "economy",
+        "miles_one_way": 30000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, economy to Zone 5 Central Asia / Middle East: 30,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 5 Central Asia / Middle East (UAE, Qatar, Oman, Saudi Arabia, Bahrain, Kuwait, Egypt, Israel, Pakistan and others)",
+        "cabin": "premium_economy",
+        "miles_one_way": 37500,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, premium economy to Zone 5 Central Asia / Middle East: 37,500"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 5 Central Asia / Middle East (UAE, Qatar, Oman, Saudi Arabia, Bahrain, Kuwait, Egypt, Israel, Pakistan and others)",
+        "cabin": "business",
+        "miles_one_way": 45000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, business to Zone 5 Central Asia / Middle East: 45,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 5 Central Asia / Middle East (UAE, Qatar, Oman, Saudi Arabia, Bahrain, Kuwait, Egypt, Israel, Pakistan and others)",
+        "cabin": "first",
+        "miles_one_way": 65000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, first to Zone 5 Central Asia / Middle East: 65,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 6 Australia",
+        "cabin": "economy",
+        "miles_one_way": 42500,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, economy to Zone 6 Australia: 42,500"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 6 Australia",
+        "cabin": "premium_economy",
+        "miles_one_way": 55000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, premium economy to Zone 6 Australia: 55,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 6 Australia",
+        "cabin": "business",
+        "miles_one_way": 90000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, business to Zone 6 Australia: 90,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 6 Australia",
+        "cabin": "first",
+        "miles_one_way": 125000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, first to Zone 6 Australia: 125,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 7 New Zealand, Oceania",
+        "cabin": "economy",
+        "miles_one_way": 55000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, economy to Zone 7 New Zealand, Oceania: 55,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 7 New Zealand, Oceania",
+        "cabin": "premium_economy",
+        "miles_one_way": 80000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, premium economy to Zone 7 New Zealand, Oceania: 80,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 7 New Zealand, Oceania",
+        "cabin": "business",
+        "miles_one_way": 107500,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, business to Zone 7 New Zealand, Oceania: 107,500"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 7 New Zealand, Oceania",
+        "cabin": "first",
+        "miles_one_way": 150000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, first to Zone 7 New Zealand, Oceania: 150,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 8 Hawaii, Guam, Saipan",
+        "cabin": "economy",
+        "miles_one_way": 62500,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, economy to Zone 8 Hawaii, Guam, Saipan: 62,500"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 8 Hawaii, Guam, Saipan",
+        "cabin": "premium_economy",
+        "miles_one_way": 90000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, premium economy to Zone 8 Hawaii, Guam, Saipan: 90,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 8 Hawaii, Guam, Saipan",
+        "cabin": "business",
+        "miles_one_way": 125000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, business to Zone 8 Hawaii, Guam, Saipan: 125,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 8 Hawaii, Guam, Saipan",
+        "cabin": "first",
+        "miles_one_way": 170000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, first to Zone 8 Hawaii, Guam, Saipan: 170,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 9 Europe / North Africa (UK, France, Germany, Turkey and others)",
+        "cabin": "economy",
+        "miles_one_way": 40000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, economy to Zone 9 Europe / North Africa: 40,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 9 Europe / North Africa (UK, France, Germany, Turkey and others)",
+        "cabin": "premium_economy",
+        "miles_one_way": 65000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, premium economy to Zone 9 Europe / North Africa: 65,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 9 Europe / North Africa (UK, France, Germany, Turkey and others)",
+        "cabin": "business",
+        "miles_one_way": 95000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, business to Zone 9 Europe / North Africa: 95,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 9 Europe / North Africa (UK, France, Germany, Turkey and others)",
+        "cabin": "first",
+        "miles_one_way": 150000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, first to Zone 9 Europe / North Africa: 150,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 10 South / Central Africa",
+        "cabin": "economy",
+        "miles_one_way": 35000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, economy to Zone 10 South / Central Africa: 35,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 10 South / Central Africa",
+        "cabin": "premium_economy",
+        "miles_one_way": 60000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, premium economy to Zone 10 South / Central Africa: 60,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 10 South / Central Africa",
+        "cabin": "business",
+        "miles_one_way": 85000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, business to Zone 10 South / Central Africa: 85,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 10 South / Central Africa",
+        "cabin": "first",
+        "miles_one_way": 140000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, first to Zone 10 South / Central Africa: 140,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 11 North America / Caribbean (USA excl. Hawaii, Canada)",
+        "cabin": "economy",
+        "miles_one_way": 67000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, economy to Zone 11 North America / Caribbean: 67,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 11 North America / Caribbean (USA excl. Hawaii, Canada)",
+        "cabin": "premium_economy",
+        "miles_one_way": 90000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, premium economy to Zone 11 North America / Caribbean: 90,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 11 North America / Caribbean (USA excl. Hawaii, Canada)",
+        "cabin": "business",
+        "miles_one_way": 132000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, business to Zone 11 North America / Caribbean: 132,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 11 North America / Caribbean (USA excl. Hawaii, Canada)",
+        "cabin": "first",
+        "miles_one_way": 180000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, first to Zone 11 North America / Caribbean: 180,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 12 Central and South America",
+        "cabin": "economy",
+        "miles_one_way": 73000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, economy to Zone 12 Central and South America: 73,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 12 Central and South America",
+        "cabin": "premium_economy",
+        "miles_one_way": 100000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, premium economy to Zone 12 Central and South America: 100,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 12 Central and South America",
+        "cabin": "business",
+        "miles_one_way": 143000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, business to Zone 12 Central and South America: 143,000"
+      },
+      {
+        "from": "India (Zone 3, Asia 3)",
+        "to": "Zone 12 Central and South America",
+        "cabin": "first",
+        "miles_one_way": 190000,
+        "level": "standard",
+        "on": "THAI and Star Alliance partner flights (one chart for both)",
+        "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
+        "source_quote": "THAI and Star Alliance Award Chart (One Way), From Zone 3 Asia 3, first to Zone 12 Central and South America: 190,000"
+      }
+    ],
+    "surcharges": "All taxes and surcharges are the responsibility of the award ticket holder; online tickets include taxes and surcharges at the same amount for adults and children 2 to 12. Ticketing fees apply at THAI offices (online is free).",
+    "source_name": "THAI and Star Alliance Award Chart (One Way), updated 24 Mar 2026; THAI Air Awards and Award Conditions pages",
+    "source_url": "https://www.thaiairways.com/content/dam/thaiairways/pdf/THAI%20and%20Star%20Alliance%20Award%20Chart_One%20way_Updated_24MAR2026.pdf",
     "source_date": "2026-12-11",
-    "confidence": "reported"
+    "confidence": "official"
   },
   "rules": {
-    "miles_expire": "Three years, by quarter end per one source; another says end of the third calendar year (older). Unconfirmed.",
-    "family_pooling": "Not confirmed.",
-    "stopovers": "Not confirmed.",
-    "change_fees": "Not confirmed.",
-    "source_name": "FlyerTalk and Thai pages (via search summary)",
-    "source_url": "https://www.flyertalk.com/forum/6270732-post1.html",
+    "miles_expire": "Miles are valid for 3 years. Miles earned in a quarter and not redeemed expire at the end of the same quarter three years later.",
+    "family_pooling": "Not found on the pages read. Miles can be gifted or transferred, and award tickets can be issued for named Award Nominees within an allocated quota.",
+    "stopovers": "Stopover fee USD 95 (THB 2,850) per stopover on THAI award tickets; intercontinental THAI awards beyond Bangkok allow one Bangkok stopover each way without a fee; stopovers in Bangkok are not allowed on travel to or from Thailand via Bangkok.",
+    "change_fees": "After ticketing, date or flight number changes carry a fee: THAI award international economy or premium economy USD 85, royal silk or first USD 120, Star Alliance award USD 125 for all classes. Re-credit of miles after ticketing: regional or international USD 125 or 10,000 miles, intercontinental USD 190 or 15,000 miles. No-show fee for intercontinental awards USD 265 change or USD 300 refund. Award tickets are valid one year from issue.",
+    "source_name": "THAI Royal Orchid Plus service fees, award conditions and programme conditions pages",
+    "source_url": "https://www.thaiairways.com/en-th/content/about-royal-orchid-plus/service-fees",
     "source_date": "2026-12-11",
-    "confidence": "reported"
+    "confidence": "official"
   },
   "good_for": [
-    "Eight Indian cities with direct flights to Bangkok"
+    "India (Zone 3) to Bangkok and Singapore from 22,500 miles one way in economy",
+    "India to Europe 40,000 economy and 95,000 business one way on one chart that also covers Star Alliance partners",
+    "Japan, Australia, Gulf and US prices published on the same chart"
   ],
   "watch_out": [
-    "Chart figures conflict; none recorded"
+    "Chart updated 24 March 2026; THAI revises it from time to time",
+    "US prices are one flat zone (no east or west coast split)",
+    "Stopover and change fees are in USD"
   ],
-  "notes": "No chart rows. A summary suggested Bangkok to Zone 4 on the Star chart at 17,500 economy / 22,500 premium / 27,500 business, but a second table conflicted (30,000 economy). Left out for accuracy; official PDF title: Royal Orchid Plus Mileage Chart 26 Sep 2024."
+  "notes": "Official chart PDF and fee pages read 2026-12-11. Corrections to first pass: India is Zone 3 (Asia 3), not Zone 4; the 17,500 / 22,500 / 27,500 figures are the Zone 3 to Zone 3 prices (India, Sri Lanka, Maldives, Nepal), not Bangkok to Zone 4; expiry is confirmed as 3 years by quarter-end. The 'Direct flights' and 'Beyond Bangkok' THAI-only charts were not read (the second is an image-only PDF); the main chart is titled THAI and Star Alliance."
 }

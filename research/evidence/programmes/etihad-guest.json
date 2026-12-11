@@ -71,5 +71,5 @@
   "watch_out": [
     "Chart changed in 2024; India prices not confirmed"
   ],
-  "notes": "No chart rows. Third-party range is for Abu Dhabi origin, not India."
+  "notes": "No chart rows. Third-party range is for Abu Dhabi origin, not India. 2026-12-11 retry: www.etihad.com and etihadguest.com failed upstream (502/connection error) from curl and Playwright; blocks stay reported."
 }

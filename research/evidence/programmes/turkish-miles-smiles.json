@@ -63,5 +63,5 @@
   "watch_out": [
     "No India row found; do not quote prices"
   ],
-  "notes": "No chart rows from India. The Turkey/Europe numbers are from a hard-to-read extracted table."
+  "notes": "No chart rows from India. The Turkey/Europe numbers are from a hard-to-read extracted table. 2026-12-11 retry: www.turkishairlines.com failed upstream (502/connection error) from curl and Playwright; blocks stay reported."
 }

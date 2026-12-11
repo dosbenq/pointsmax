@@ -66,5 +66,5 @@
   "watch_out": [
     "Dynamic pricing, no fixed prices to plan with"
   ],
-  "notes": "Dynamic; no prices recorded."
+  "notes": "Dynamic; no prices recorded. 2026-12-11 retry: www.united.com failed upstream (502/connection error) from curl and Playwright; blocks stay reported. United publishes no chart in any case."
 }
