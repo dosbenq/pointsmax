@@ -12,14 +12,24 @@ import {
   httpContextIntegration,
   linkedErrorsIntegration,
   makeFetchTransport,
+  type Breadcrumb,
+  type BreadcrumbHint,
 } from '@sentry/browser'
+import { GMAIL_API_ORIGIN } from '@/config/google'
+
+/** Nothing from the money page, and nothing about Gmail, wherever it is seen from. */
+export function keepBreadcrumb(crumb: Breadcrumb, _hint?: BreadcrumbHint, path = window.location.pathname): Breadcrumb | null {
+  const about = [crumb.data?.url, crumb.data?.from, crumb.data?.to].join(' ')
+  return path.startsWith('/money') || about.includes(GMAIL_API_ORIGIN) ? null : crumb
+}
 
 /**
  * The browser Sentry client, loaded lazily by `./errors` after the page is
  * interactive. Errors only: built from named integrations (no tracing, no
  * replay, no sessions, no console capture), so the chunk carries only what
  * error reports need. Breadcrumbs keep the clicks, navigations and requests
- * before an error, as the privacy page describes.
+ * before an error, as the privacy page describes; on the money page it keeps
+ * none, because a click there names a payment.
  */
 export function start({ dsn, environment, release }: { dsn: string; environment?: string; release?: string }) {
   const client = new BrowserClient({
@@ -27,6 +37,7 @@ export function start({ dsn, environment, release }: { dsn: string; environment?
     environment,
     release,
     transport: makeFetchTransport,
+    beforeBreadcrumb: keepBreadcrumb,
     stackParser: defaultStackParser,
     integrations: [
       eventFiltersIntegration(),

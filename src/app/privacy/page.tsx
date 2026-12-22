@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import { LegalPage, LegalSection } from '@/components/LegalPage'
+import { GOOGLE_PERMISSIONS_URL, GOOGLE_USER_DATA_POLICY_URL } from '@/config/google'
 import { CONTACT_EMAIL } from '@/config/site'
 
 export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
   title: 'Privacy',
-  description: 'What PointsMax keeps and collects: your wallet stays in your browser; anonymous analytics from PostHog and error reports from Sentry. No accounts, no payments.',
+  description: 'What PointsMax keeps and collects: your wallet and your statements stay in your browser; anonymous analytics from PostHog and error reports from Sentry. No accounts, no payments.',
   alternates: { canonical: '/privacy' },
 }
 
@@ -14,14 +15,40 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy"
-      updated="2026-12-10"
-      intro="PointsMax has no accounts and nothing to buy, so we never ask for your name, email address or card details. Your wallet stays in your browser. Two services help us run the site, and this page says what each one sees."
+      updated="2026-12-22"
+      intro="PointsMax has no accounts and nothing to buy, so we never ask for your name, email address or card details. Your wallet and your bank statements stay in your browser. Two services help us run the site, and this page says what each one sees."
     >
       <LegalSection title="Your wallet">
         <p>
           The cards and points you add are saved in your browser&apos;s local storage, on this device only. They are never sent to us.
           If you copy a share link, the cards and points are written into the link itself; whoever you send it to can see them, and
           so can any service the link passes through.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Your money page and Gmail">
+        <p>
+          The money page reads bank statements inside your browser. We have no server that receives them, so we never see your
+          emails, your statements, your passwords or your payments.
+        </p>
+        <ul>
+          <li>
+            If you connect Gmail, Google asks whether PointsMax may read your email. Your browser then searches the last 13 months
+            for statement PDFs from the banks listed on that page, and downloads those from Google. It cannot send, change or delete
+            an email. The access is held in memory, is never saved, and ends within an hour.
+          </li>
+          <li>The details you type to unlock a file (such as your date of birth) are used in the page and forgotten when you leave it.</li>
+          <li>
+            What is saved, in your browser&apos;s local storage on this device only: each payment&apos;s date, amount, balance and the
+            bank&apos;s description of it, the last four digits of each account, what your investments were worth, and your own choices.
+            Anyone who can use this browser can open the page and see it.
+          </li>
+          <li>&quot;Remove everything&quot; on the page deletes all of it. You can also take back access in your <a href={GOOGLE_PERMISSIONS_URL}>Google account</a>.</li>
+        </ul>
+        <p>
+          PointsMax&apos;s use of information received from Google APIs follows
+          the <a href={GOOGLE_USER_DATA_POLICY_URL}>Google API Services User Data Policy</a>, including the Limited Use requirements.
+          Analytics records that the page was opened and for how long, never what you click, type or see on it. Error reports carry no clicks from it.
         </p>
       </LegalSection>
 

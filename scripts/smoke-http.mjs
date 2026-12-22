@@ -26,6 +26,7 @@ const PAGES = {
   '/compare': { title: 'Compare', h1: /^Compare cards$/ },
   '/news': { title: 'News', h1: /^News$/ },
   '/banks': { title: 'banks', h1: /^Banks$/ },
+  '/money': { title: 'Your money', h1: /^See where your money goes\.$/ },
   // --- map (travel map lane) ---
   '/map': { title: 'travel map', h1: /^Your travel map$/ },
   // --- end map ---
@@ -38,7 +39,7 @@ const UNLISTED = []
 // --- map (travel map lane): a shared map is the same static page ---
 const MAP_STATES = ['/map?m=1~h:BOM~b:DXB.SIN.LON~w:TYO.DPS']
 // --- end map ---
-const STATES = [...MAP_STATES, '/wallet?w=1~hdfc-infinia.150000_axis-atlas', '/wallet?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand', '/wallet?card=axis-atlas&points=50000', '/cards?bank=hdfc', '/compare?cards=axis-atlas,hdfc-infinia']
+const STATES = [...MAP_STATES, '/money?example=1', '/wallet?w=1~hdfc-infinia.150000_axis-atlas', '/wallet?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand', '/wallet?card=axis-atlas&points=50000', '/cards?bank=hdfc', '/compare?cards=axis-atlas,hdfc-infinia']
 
 // Old app URLs: permanent redirect to the closest page of the guide.
 const REDIRECTS = {
@@ -219,7 +220,8 @@ async function main() {
   const home = await fetch(`${BASE_URL}/`)
   const csp = home.headers.get('content-security-policy') ?? ''
   check(csp.split('default-src').length === 2, `/: expected exactly one Content-Security-Policy, got "${csp}"`)
-  check(csp.includes('https://*.sentry.io') && !/stripe|google/i.test(csp), `/: unexpected CSP "${csp}"`)
+  // Gmail's API (the money page) is the one Google address allowed, and only to fetch from.
+  check(csp.includes("connect-src 'self' https://*.sentry.io https://gmail.googleapis.com;") && !/stripe|google/i.test(csp.replace('https://gmail.googleapis.com', '')), `/: unexpected CSP "${csp}"`)
 
   for (const asset of ['/art/marks/singapore-krisflyer.svg', '/card-art/axis-atlas.svg']) {
     const res = await fetch(`${BASE_URL}${asset}`)

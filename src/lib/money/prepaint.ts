@@ -1,0 +1,13 @@
+import { MONEY_STORAGE_KEY } from './money-state'
+
+/**
+ * The script body the money page runs before first paint. First, Google's
+ * answer to a sign-in arrives in the address after "#": it is taken out of the
+ * address at once and handed to the page (gmail.ts), so nothing that loads
+ * later (analytics, error reports, the browser's history) ever holds it. Then
+ * it marks <html data-money="own"> when this browser holds statements, or when
+ * a sign-in or the example is about to show, so the start screen never flashes.
+ */
+export function moneyPrepaintScript(): string {
+  return `try{var d=document.documentElement,l=location,h=l.hash,m='none';if(/[#&](access_token|error)=/.test(h)){window.__pmGoogle=h;history.replaceState(null,'',l.pathname+l.search);m='own'}if(/[?&]example=/.test(l.search))m='own';if(m==='none'){var s=JSON.parse(localStorage.getItem(${JSON.stringify(MONEY_STORAGE_KEY)})||'null');if(s&&((s.txns&&s.txns.length)||(s.holdings&&s.holdings.length)))m='own'}d.dataset.money=m}catch(e){document.documentElement.dataset.money='none'}`
+}

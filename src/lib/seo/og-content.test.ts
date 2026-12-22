@@ -43,7 +43,7 @@ describe('Open Graph words', () => {
   })
 
   it('has no number in the fixed index titles', () => {
-    for (const make of [INDEX_OG.cards, INDEX_OG.programmes, INDEX_OG.compare, INDEX_OG.news, INDEX_OG.wallet, INDEX_OG.banks, INDEX_OG.howWeCheck, homeOg]) expect(make(data).title.match(DIGITS)).toBeNull()
+    for (const make of [INDEX_OG.cards, INDEX_OG.programmes, INDEX_OG.compare, INDEX_OG.news, INDEX_OG.wallet, INDEX_OG.money, INDEX_OG.banks, INDEX_OG.howWeCheck, homeOg]) expect(make(data).title.match(DIGITS)).toBeNull()
   })
 
   it('gives every bank an image text, and keeps a guide’s line short', () => {

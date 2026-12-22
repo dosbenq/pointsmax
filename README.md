@@ -14,6 +14,7 @@ The site is static: Next.js prerenders every page and Vercel serves it.
 | Path | What |
 | --- | --- |
 | `/` | What PointsMax is, trip first: a headline and one sentence, a start panel ("Start your wallet", or for a returning reader a summary of their own wallet in the same box), how it works in three steps, the ways in (wallet, cards, programmes, compare, news), a labelled worked example (1,00,000 points on HDFC Infinia, from the engine) and the latest news. The top block (`HomeHero`) is self-contained so a trip finder can replace it |
+| `/money` | The visitor's own Indian bank statements as one page: found in Gmail (read-only) or chosen as PDFs, unlocked by the bank's password rule, read in the browser and kept there. What was kept each month, a daily limit with a year of squares, where it went, what repeats, trips, investments, every payment. `?example=1` shows a made-up year. How it works and how to turn Gmail on: [docs/MONEY.md](docs/MONEY.md) |
 | `/wallet` | The wallet as an object: the reader's cards (the banks' own images) standing on ledges against a wall in oak, walnut or marble, with "Add a card" in the next empty place; pick a card up for its points field and facts; points on each card; then what the points can become: one row per programme, the most first, a row opens to say what limited it, a Today / From switch when a held card has an announced change, "Copy link". `?w=...` opens a shared wallet read-only with "Make it mine"; empty, it offers a labelled example |
 | `/cards` | Every card as its picture, with bank, points currency and reach; bank chips (`?bank=`), search, "Add to wallet" |
 | `/cards/<slug>` | The card, "Add to wallet", and one table: where its points go (rate, limit, transfer time) with a points field that fills "You get" |
@@ -117,6 +118,7 @@ npm run build && npm run perf   # per route on a throttled phone (4x CPU, 1.6 Mb
 ```text
 src/app/                  pages, metadata routes (sitemap, robots, icons, Open Graph images), /api/health
 src/components/home/      the home page's start panel (HomeStart) and top block (HomeHero)
+src/components/money/     the money page; src/lib/money/ finds, unlocks, reads and adds up statements
 src/components/wallet/    the wallet: WalletPage, Shelf (the object) and its materials, InHand,
                           Picker, PointsField, Results, facts.ts (cardReach, walletSummary)
 src/components/cards/     cards index and the card page's table
@@ -150,6 +152,7 @@ migration. Environment variables (all optional; see `.env.local.example`):
 | --- | --- |
 | `NEXT_PUBLIC_APP_URL` | Canonical origin for canonical URLs, the sitemap and Open Graph; defaults to the Vercel production domain |
 | `NEXT_PUBLIC_SENTRY_DSN` | Error reports; empty means no Sentry code is loaded at all |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Google OAuth client for "Connect Gmail" on `/money`; without it the page takes PDFs only |
 | `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` | Source-map upload at build time |
 | `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` | Analytics; the production key is built in, `off` disables it |
 

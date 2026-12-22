@@ -18,6 +18,9 @@
 //   search: "/" and the header control find a card, a programme, a bank, news
 //   banks: the explanation
 //   old URLs: /?w= forwards; /changes and /guides redirect; /kit is gone
+//   money: the example; a faked return from Google and a faked Gmail with
+//     locked, made-up statements; unlock, dashboard, change a category,
+//     reload, remove everything; PDFs by hand
 //   map: home, marks that persist, a place, the views, the share link read-only, Make it mine
 //
 // Every page is also watched for uncaught errors, console errors and
@@ -30,6 +33,7 @@
 // from NODE_PATH or a global install), so CI does not run it.
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
+import { makeStatement } from '../money/make-pdf.mjs'
 
 const require = createRequire(import.meta.url)
 let chromium
@@ -84,6 +88,53 @@ async function hydrated(page) {
 }
 
 const walletOf = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('pm.wallet') ?? 'null'))
+
+/** A made-up month in the HDFC layout: Rs 1,00,000 in, Rs 40,000 out. */
+function statementOf(month, password) {
+  return makeStatement({
+    head: ['HDFC BANK LIMITED', 'ASHA RAO', 'Account No : 50100123450001', 'RTGS/NEFT IFSC : HDFC0000123', `Statement From : 01/${month}/2026 To : 30/${month}/2026`],
+    columns: [{ name: 'Date', x: 30 }, { name: 'Narration', x: 80 }, { name: 'Withdrawal Amt.', x: 580, right: true }, { name: 'Deposit Amt.', x: 690, right: true }, { name: 'Closing Balance', x: 810, right: true }],
+    rows: [
+      [`01/${month}/26`, 'NEFT CR-EXAMPLE STUDIOS-SALARY', '', '1,00,000.00', '1,50,000.00'],
+      [`02/${month}/26`, 'UPI-FLAT RENT-HOME@EXAMPLE', '39,000.00', '', '1,11,000.00'],
+      [`05/${month}/26`, 'UPI-SWIGGY-SWIGGY@EXAMPLE', '1,000.00', '', '1,10,000.00'],
+    ],
+    password,
+  })
+}
+
+/** Gmail, made up: two HDFC months locked with a customer ID, and an Axis month locked with a name and a birthday. */
+async function fakeGmail(context) {
+  const axis = makeStatement({
+    head: ['Axis Bank Ltd', 'Account No : 917010000000002', 'IFSC Code : UTIB0000007', 'Statement for the period (From : 01-11-2026 To : 30-11-2026)'],
+    columns: [{ name: 'Tran Date', x: 30 }, { name: 'Particulars', x: 130 }, { name: 'Debit', x: 520, right: true }, { name: 'Credit', x: 640, right: true }, { name: 'Balance', x: 780, right: true }],
+    rows: [['', 'OPENING BALANCE', '', '', '5,000.00'], ['30-11-2026', 'IMPS/P2A/530112345678/MY OTHER ACCOUNT', '100.00', '', '4,900.00'], ['30-11-2026', 'IMPS REVERSAL/530112345678/MY OTHER ACCOUNT', '', '100.00', '5,000.00']],
+    password: 'ASHA1409',
+  })
+  const mails = {
+    m1: { from: 'HDFC Bank <statements@hdfcbank.bank.in>', subject: 'Your account statement for November 2026', day: '2026-12-02', pdf: statementOf('11', '87654321'), says: 'Enter your Customer ID as the password.' },
+    m2: { from: 'HDFC Bank <statements@hdfcbank.bank.in>', subject: 'Your account statement for October 2026', day: '2026-11-02', pdf: statementOf('10', '87654321'), says: 'Enter your Customer ID as the password.' },
+    m3: { from: 'Axis Bank <statements@axis.bank.in>', subject: 'Account statement for November 2026', day: '2026-12-03', pdf: axis, says: 'Your password is the first four letters of your name in capital letters and your date of birth in DDMM format.' },
+    m4: { from: 'Axis Bank <cards@axis.bank.in>', subject: 'Your Credit Card Statement', day: '2026-12-04', pdf: axis, says: '' },
+  }
+  const asked = []
+  const b64 = (data) => Buffer.from(data).toString('base64url')
+  await context.route('https://gmail.googleapis.com/**', async (route) => {
+    const request = route.request()
+    const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization' }
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers })
+    asked.push(request.headers().authorization)
+    const [, id, part] = new URL(request.url()).pathname.match(/\/messages(?:\/([^/]+))?(\/attachments\/.+)?$/) ?? []
+    const m = mails[id]
+    const json = !id
+      ? { messages: Object.keys(mails).map((k) => ({ id: k })) }
+      : part
+        ? { data: b64(m.pdf) }
+        : { id, internalDate: String(Date.parse(m.day)), payload: { headers: [{ name: 'From', value: m.from }, { name: 'Subject', value: m.subject }], parts: [{ mimeType: 'text/plain', body: { data: b64(m.says) } }, { mimeType: 'application/octet-stream', filename: `${id}.pdf`, body: { attachmentId: 'a', size: m.pdf.length } }] } }
+    return route.fulfill({ status: 200, headers, contentType: 'application/json', body: JSON.stringify(json) })
+  })
+  return asked
+}
 
 async function journey(browser, { width, height, label }) {
   const context = await browser.newContext({ viewport: { width, height } })
@@ -315,6 +366,73 @@ async function journey(browser, { width, height, label }) {
   })
   bg.done()
   await fresh2.close()
+
+  // Money: the example, then the whole way from Google's answer to a page of one's own.
+  const purse = await browser.newContext({ viewport: { width, height } })
+  const money = await watched(purse, `${label} money`)
+  const savedMoney = () => money.evaluate(() => localStorage.getItem('pm.money') ?? '')
+  await step('money: the example opens and says it is one', async () => {
+    await money.goto(`${BASE}/money`)
+    await hydrated(money)
+    await money.getByRole('button', { name: 'See an example first' }).click()
+    await money.getByText('This is an example.').waitFor()
+    await money.getByRole('heading', { level: 1, name: /^You kept/ }).waitFor()
+    await money.getByRole('button', { name: 'Raise the limit by Rs 100' }).click()
+    await money.getByText('Rs 1,100').first().waitFor()
+    check((await savedMoney()) === '', `${label}: the example was saved as the visitor's own`)
+    await money.getByRole('button', { name: 'Start with yours' }).click()
+    await money.getByRole('heading', { level: 1, name: 'See where your money goes.' }).waitFor()
+  })
+  await step('money: back from Google, statements are found, unlocked and read', async () => {
+    const asked = await fakeGmail(purse)
+    await money.evaluate(() => sessionStorage.setItem('pm.money.google', 'once'))
+    // Another page first: a change of "#" alone would not load the page again.
+    await money.goto('about:blank')
+    await money.goto(`${BASE}/money#state=once&access_token=made-up-token&token_type=Bearer&expires_in=3599&scope=https://www.googleapis.com/auth/gmail.readonly`)
+    await money.getByRole('heading', { level: 1, name: 'We found 3 statements' }).waitFor()
+    check(!money.url().includes('made-up-token'), `${label}: Google's answer stayed in the address`)
+    check(await money.getByLabel('PAN').count() === 0, `${label}: asks for a detail no statement needs`)
+    await money.getByLabel('Name on the account').fill('Asha Rao')
+    await money.getByLabel('Date of birth').fill('1990-09-14')
+    await money.getByLabel('HDFC Bank customer ID').fill('99999999')
+    await money.getByRole('button', { name: 'Open 3 statements' }).click()
+    await money.getByRole('heading', { level: 1, name: '2 statements are still locked' }).waitFor({ timeout: 20_000 })
+    await money.getByLabel('HDFC Bank customer ID').fill('87654321')
+    await money.getByRole('button', { name: 'Try again' }).click()
+    await money.getByRole('heading', { level: 1, name: 'You kept Rs 60,000' }).waitFor({ timeout: 20_000 })
+    check(asked.every((h) => h === 'Bearer made-up-token'), `${label}: Gmail was asked without the visitor's access`)
+  })
+  await step('money: the figures, a changed category, and a reload', async () => {
+    await money.getByText('Rs 1,00,000 came in and Rs 40,000 went out.').waitFor()
+    await money.getByRole('button', { name: 'October 2026' }).click()
+    await money.getByRole('heading', { name: 'Where it went in October' }).waitFor()
+    await money.getByRole('button', { name: 'November 2026' }).click()
+    await money.getByLabel('What Swiggy is').first().selectOption('groceries')
+    await money.getByText('Swiggy now counts as Groceries, everywhere.').waitFor()
+    await money.reload()
+    await money.getByRole('heading', { level: 1, name: 'You kept Rs 60,000' }).waitFor()
+    check((await money.getByLabel('What Swiggy is').first().inputValue()) === 'groceries', `${label}: the changed category was not kept`)
+    const saved = await savedMoney()
+    for (const secret of ['made-up-token', '87654321', '1990', '14 09', '1409', '50100']) check(!saved.includes(secret), `${label}: "${secret}" was saved`)
+    await money.getByRole('button', { name: 'Hide amounts' }).click()
+    check(!/Rs\s?\d/.test(await money.locator('main').innerText()), `${label}: an amount shows while amounts are hidden`)
+  })
+  await step('money: remove everything, then a PDF by hand', async () => {
+    await money.getByRole('button', { name: 'Remove everything' }).click()
+    await money.getByRole('button', { name: 'Remove it all' }).click()
+    await money.getByRole('heading', { level: 1, name: 'See where your money goes.' }).waitFor()
+    check((await savedMoney()) === '', `${label}: something was left after removing everything`)
+    await money.locator('input[type=file]').setInputFiles([
+      { name: 'november.pdf', mimeType: 'application/pdf', buffer: Buffer.from(statementOf('11', 'secret')) },
+      { name: 'october.pdf', mimeType: 'application/pdf', buffer: Buffer.from(statementOf('10')) },
+    ])
+    await money.getByRole('heading', { level: 1, name: '1 statement is still locked' }).waitFor({ timeout: 20_000 })
+    await money.getByLabel('Or type its password').fill('secret')
+    await money.getByRole('button', { name: 'Try again' }).click()
+    await money.getByRole('heading', { level: 1, name: 'You kept Rs 60,000' }).waitFor({ timeout: 20_000 })
+  })
+  money.done()
+  await purse.close()
 
   // --- map (travel map lane): home, marks, reload, share link read-only, Make it mine, views ---
   const mapPage = await watched(context, `${label} map`)
