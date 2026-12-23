@@ -28,13 +28,15 @@ export interface Source {
   passwords: string[]
   /** What the bank calls its customer number. */
   idName?: string
+  /** How many digits that number has in a password, zeros in front included. */
+  idDigits?: number
 }
 
 export const SOURCES: Source[] = [
   { id: 'hdfc', name: 'HDFC Bank', kind: 'bank', domains: ['hdfcbank.bank.in', 'hdfc.bank.in', 'hdfcbank.net', 'hdfcbank.com'], ifsc: 'HDFC', passwords: ['{id}'], idName: 'customer ID' },
   { id: 'icici', name: 'ICICI Bank', kind: 'bank', domains: ['icici.bank.in', 'icicibank.com'], ifsc: 'ICIC', passwords: ['{name4}{DDMM}', '{NAME4}{DDMM}'] },
   { id: 'sbi', name: 'State Bank of India', kind: 'bank', domains: ['sbi.bank.in', 'sbi.co.in'], ifsc: 'SBIN', passwords: ['{mobile5}{DDMMYY}', '{account}'] },
-  { id: 'axis', name: 'Axis Bank', kind: 'bank', domains: ['axis.bank.in', 'axisbank.com'], ifsc: 'UTIB', passwords: ['{NAME4}{DDMM}', '{NAME4}{id}'], idName: 'customer ID' },
+  { id: 'axis', name: 'Axis Bank', kind: 'bank', domains: ['axis.bank.in', 'axisbank.com'], ifsc: 'UTIB', passwords: ['{NAME4}{DDMM}', '{NAME4}{id}'], idName: 'customer ID', idDigits: 9 },
   { id: 'kotak', name: 'Kotak Mahindra Bank', kind: 'bank', domains: ['kotak.bank.in', 'kotak.com'], ifsc: 'KKBK', passwords: ['{id}', '{name4}{DDMM}'], idName: 'CRN' },
   { id: 'idfc', name: 'IDFC FIRST Bank', kind: 'bank', domains: ['idfcfirst.bank.in', 'idfcfirstbank.com'], ifsc: 'IDFB', passwords: ['{DDMMYYYY}', '{PAN}', '{id}'], idName: 'customer ID' },
   { id: 'indusind', name: 'IndusInd Bank', kind: 'bank', domains: ['indusind.bank.in', 'indusind.com'], ifsc: 'INDB', passwords: ['{NAME4}{DDMM}', '{DDMMYYYY}'] },

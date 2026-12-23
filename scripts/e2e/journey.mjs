@@ -397,6 +397,7 @@ async function journey(browser, { width, height, label }) {
     await money.getByLabel('HDFC Bank customer ID').fill('99999999')
     await money.getByRole('button', { name: 'Open 3 statements' }).click()
     await money.getByRole('heading', { level: 1, name: '2 statements are still locked' }).waitFor({ timeout: 20_000 })
+    await money.getByText('These did not open all of them: your customer ID.').waitFor()
     await money.getByLabel('HDFC Bank customer ID').fill('87654321')
     await money.getByRole('button', { name: 'Try again' }).click()
     await money.getByRole('heading', { level: 1, name: 'You kept Rs 60,000' }).waitFor({ timeout: 20_000 })

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { fieldLabel, type Details, type FieldId, type FieldNeed } from '@/lib/money/passwords'
+import { fieldLabel, ruleInWords, type Details, type FieldId, type FieldNeed } from '@/lib/money/passwords'
 import { SOURCES, sourceOf, type SourceId } from '@/lib/money/sources'
 import { monthOf, monthShort } from '@/lib/money/dates'
 import type { FileGroup, Reading } from './use-reading'
@@ -45,6 +45,10 @@ function GroupRow({ g, tried, opening, typed, onType, onSource }: { g: FileGroup
   const total = g.files.length
   const status = opening && waiting ? 'Opening' : read === total ? 'Read' : read ? `${read} of ${total} read` : waiting ? 'Found' : locked ? 'Locked' : card ? 'Card statement' : broken ? 'Could not open' : 'Could not read'
   const stuck = tried && locked > 0
+  const shut = g.files.filter((f) => f.state === 'locked')
+  const hints = [...new Set(shut.map((f) => f.hint).filter((h): h is string => h !== null))]
+  const missed = g.source ? [...new Set(shut.flatMap((f) => f.tried ?? []))].map((t) => ruleInWords(t, g.source!)) : []
+  const untried = g.source !== null && !typed.trim() ? shut.filter((f) => !f.tried?.length).length : 0
   const id = `mo-p-${g.key.replace(/\W/g, '')}`
   return (
     <li className="mo-found__row">
@@ -69,7 +73,9 @@ function GroupRow({ g, tried, opening, typed, onType, onSource }: { g: FileGroup
               </select>
             </div>
           ) : null}
-          {g.hint ? <p className="mo-found__hint">The bank’s email says: “{g.hint}”</p> : null}
+          {untried ? <p className="mo-found__note">{count(untried, 'file')} not tried yet: a detail {untried === 1 ? 'it needs' : 'they need'} is still empty.</p> : null}
+          {missed.length ? <p className="mo-found__note">These did not open {shut.length === 1 ? 'it' : 'all of them'}: {missed.join('; or ')}.</p> : null}
+          {hints.map((h) => <p key={h} className="mo-found__hint">The bank’s email says: “{h}”</p>)}
           <div className="mo-field">
             <label className="pm-fieldlabel" htmlFor={id}>{g.source ? 'Or type the password itself' : 'Or type its password'}</label>
             <input id={id} name={`pm-password-${g.key}`} className="pm-input" type="password" autoComplete="off" value={typed} onChange={(e) => onType(e.target.value)} />

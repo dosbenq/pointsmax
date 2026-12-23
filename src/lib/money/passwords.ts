@@ -56,7 +56,11 @@ function value(token: string, source: SourceId, d: Details): string | null {
       return raw.toUpperCase()
     case 'pan':
       return raw.toLowerCase()
-    case 'id':
+    case 'id': {
+      const id = raw.replace(/\s/g, '')
+      // Printed with its zeros in front in the password, often without them elsewhere.
+      return /^\d+$/.test(id) ? id.padStart(sourceOf(source).idDigits ?? 0, '0') : id
+    }
     case 'account':
       return raw.replace(/\s/g, '')
     default: {
@@ -78,10 +82,15 @@ function fill(template: string, source: SourceId, d: Details): string | null {
   return missing ? null : out
 }
 
-/** The passwords to try for one statement: the email's own rule first, then the bank's usual ones. */
+/** Every rule that may lock one statement: the email's own first, then the bank's usual ones. */
+const rulesOf = (source: SourceId, hint: string | null): string[] => [...new Set([...templatesFromHint(hint), ...sourceOf(source).passwords])]
+
+/** The rules these details can fill in, so the ones that get tried. */
+export const rulesTried = (source: SourceId, d: Details, hint: string | null = null): string[] => rulesOf(source, hint).filter((t) => fill(t, source, d))
+
+/** The passwords to try for one statement. */
 export function candidates(source: SourceId, d: Details, hint: string | null = null): string[] {
-  const templates = [...templatesFromHint(hint), ...sourceOf(source).passwords]
-  return [...new Set(templates.map((t) => fill(t, source, d)).filter((p): p is string => p !== null && p !== ''))]
+  return [...new Set(rulesOf(source, hint).map((t) => fill(t, source, d)).filter((p): p is string => p !== null && p !== ''))]
 }
 
 /** The sentences of an email that say how its attachment is locked, for a rule we do not know and to show the reader. */
@@ -95,7 +104,12 @@ export function readHint(body: string): string | null {
     .replace(/\([^)]*\)/g, (aside) => aside.replace(/\.\s/g, '; '))
   const sentences = plain.split(/(?<=[.!?])\s+(?=[A-Z0-9])/)
   // The rule, not the warnings ("never share your password").
-  const about = sentences.filter((s) => /password/i.test(s) && /(birth|dob|ddmm|pan\b|mobile|customer id|crn|account number|letters|characters)/i.test(s) && !/\b(never|do not|don't)\b/i.test(s))
+  const parts = /(birth|dob|ddmm|pan\b|mobile|customer id|crn|account number|letters|characters)/i
+  const about = sentences.filter((s, i) => {
+    if (!parts.test(s) || /\b(never|do not|don't)\b/i.test(s)) return false
+    // "The password is of 13 characters. It is a combination of ...": the rule can be in the sentence after.
+    return /password/i.test(s) || (/^(it|this)\s+(is|will be)\b/i.test(s) && /password/i.test(sentences[i - 1] ?? ''))
+  })
   if (!about.length) return null
   return about.slice(0, 2).join(' ').trim().slice(0, 320)
 }
@@ -126,24 +140,35 @@ export interface FieldNeed {
   opens: SourceId[]
 }
 
+export interface LockedFile {
+  source: SourceId
+  hint: string | null
+  /** The rules that were filled in and did not open it. */
+  tried?: string[]
+}
+
 /**
- * The fewest details that open everything found: for each source, the rule
- * that asks for the least the page is not asking for already.
+ * The fewest details that open everything found. One bank can lock its files
+ * in more than one way, so each way counts. A file that stayed locked keeps
+ * the fields it was tried with, to correct, and asks for what its next rule needs.
  */
-export function fieldsNeeded(found: { source: SourceId; hint: string | null }[]): FieldNeed[] {
+export function fieldsNeeded(found: LockedFile[]): FieldNeed[] {
   const needs = new Map<FieldId, Set<SourceId>>()
-  const seen = new Map<SourceId, string[]>()
-  for (const f of found) {
-    const hinted = templatesFromHint(f.hint)
-    const list = hinted.length ? hinted : sourceOf(f.source).passwords
-    if (list.length && !seen.has(f.source)) seen.set(f.source, list)
+  const add = (template: string, source: SourceId) => {
+    for (const f of fieldsOf(template, source)) needs.set(f, (needs.get(f) ?? new Set()).add(source))
   }
-  // Sources with a single way in first, so the ones with a choice can reuse those fields.
-  const order = [...seen].sort((a, b) => a[1].length - b[1].length)
+  const ways = new Map<string, [SourceId, string[]]>()
+  for (const { source, hint, tried = [] } of found) {
+    for (const t of tried) add(t, source)
+    const hinted = templatesFromHint(hint)
+    const list = tried.length ? rulesOf(source, hint).filter((t) => !tried.includes(t)) : hinted.length ? hinted : sourceOf(source).passwords
+    if (list.length) ways.set(`${source} ${list.join(' ')}`, [source, list])
+  }
+  // Files with a single way in first, so the ones with a choice can reuse those fields.
+  const order = [...ways.values()].sort((a, b) => a[1].length - b[1].length)
   for (const [source, templates] of order) {
     const cost = (t: string) => fieldsOf(t, source).reduce((n, f) => n + (needs.has(f) ? 0 : f.includes(':') ? 1.5 : 1), 0)
-    const best = templates.reduce((a, b) => (cost(b) < cost(a) ? b : a))
-    for (const f of fieldsOf(best, source)) needs.set(f, (needs.get(f) ?? new Set()).add(source))
+    add(templates.reduce((a, b) => (cost(b) < cost(a) ? b : a)), source)
   }
   const rank = (f: FieldId) => ['name', 'dob', 'mobile', 'pan'].indexOf(f) + (f.includes(':') ? 10 : 0)
   const byBank = (f: FieldId) => SOURCES.findIndex((s) => f.endsWith(`:${s.id}`))
@@ -161,4 +186,21 @@ export function fieldLabel(field: FieldId): string {
   const [kind, id] = field.split(':') as ['id' | 'account', SourceId]
   const s: Source = sourceOf(id)
   return `${s.name} ${kind === 'id' ? (s.idName ?? 'customer ID') : 'account number'}`
+}
+
+const IN_WORDS: Record<string, string> = {
+  NAME4: 'the first four letters of your name in capitals',
+  name4: 'the first four letters of your name in small letters',
+  DDMM: 'the day and month you were born',
+  DDMMYY: 'your date of birth as DDMMYY',
+  DDMMYYYY: 'your date of birth as DDMMYYYY',
+  mobile5: 'the last five digits of your mobile number',
+  PAN: 'your PAN in capitals',
+  pan: 'your PAN in small letters',
+  account: 'your account number',
+}
+
+/** A rule the way a person would say it. */
+export function ruleInWords(template: string, source: SourceId): string {
+  return [...template.matchAll(TOKEN)].map((m) => IN_WORDS[m[1]] ?? `your ${sourceOf(source).idName ?? 'customer ID'}`).join(', then ')
 }

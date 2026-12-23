@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { showToast } from '@/components/ui/Toast'
 import { connectGmail, fetchPdf, findStatements, GmailError, inTurn, takeSignIn, type SignIn } from '@/lib/money/gmail'
-import { candidates, fieldsNeeded, type Details, type FieldNeed } from '@/lib/money/passwords'
+import { candidates, fieldsNeeded, rulesTried, type Details, type FieldNeed } from '@/lib/money/passwords'
 import { readPdf } from '@/lib/money/read'
 import { sourceOf, sourceOfText, type SourceId } from '@/lib/money/sources'
 import type { ReadStatement } from '@/lib/money/types'
@@ -26,6 +26,8 @@ export interface StatementFile {
   date: string | null
   hint: string | null
   state: FileState
+  /** The password rules that were filled in and did not open it. */
+  tried?: string[]
 }
 
 /** The files of one bank, or one chosen file whose bank is not known yet. */
@@ -159,7 +161,10 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
             const own = typed[groupKey(f)]?.trim()
             const passwords = [...(own ? [own] : []), ...(f.source ? candidates(f.source, details, f.hint) : [])]
             const result = await readPdf(await bytes.current.get(f.id)!(), f.source, passwords)
-            if (!result.ok) mark(f.id, result.why)
+            if (!result.ok) {
+              const tried = f.source ? rulesTried(f.source, details, f.hint) : []
+              put(latest.current.map((x) => (x.id === f.id ? { ...x, state: result.why, tried } : x)))
+            }
             else {
               const useful = result.found.filter((r) => r.kind === 'account' || r.kind === 'holdings')
               found.push(...useful)
