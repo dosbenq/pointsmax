@@ -159,7 +159,7 @@ export function Finding() {
     <div className="mo-unlock">
       <div className="mo-unlock__head">
         <h1 className="pm-h1" role="status">Looking for your statements</h1>
-        <p className="pm-lead">Searching the last 13 months of email from your banks. This takes a few seconds.</p>
+        <p className="pm-lead">Searching 13 months of email from your banks, and five years of NSDL and CDSL statements. This takes a few seconds.</p>
       </div>
       <div className="mo-progress mo-progress--busy" aria-hidden><span /></div>
     </div>

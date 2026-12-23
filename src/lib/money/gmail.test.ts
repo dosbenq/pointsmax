@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { fetchPdf, findStatements, fromBase64Url, GmailError, inTurn, readMessage, readSignIn, signInUrl, statementQuery } from './gmail'
+import { fetchPdf, findStatements, fromBase64Url, GmailError, inTurn, readMessage, readSignIn, signInUrl, statementQueries } from './gmail'
 
 const b64 = (t: string) => Buffer.from(t).toString('base64url')
 const message = (over: { id?: string; from?: string; subject?: string; file?: string; mime?: string; day?: string; body?: string } = {}) => ({
@@ -55,6 +55,7 @@ describe('recognising statement emails', () => {
     ['a policy', { subject: 'Your policy statement' }],
     ['someone forwarding one', { from: 'friend@example.com' }],
     ['a look-alike domain', { from: 'statement@idfcfirst.bank.in.example.com' }],
+    ['a pension statement from the depository', { from: 'cra@nsdl.co.in', subject: 'Monthly Transaction Statement of your NPS account' }],
     ['a picture', { file: 'offer.png' }],
     ['another PDF', { subject: 'New branch near you', file: 'leaflet.pdf' }],
   ])('leaves out %s', (_, over) => {
@@ -65,12 +66,14 @@ describe('recognising statement emails', () => {
 const answer = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status })
 
 describe('fetching from Gmail', () => {
-  it('follows pages, skips what was read before and keeps only the latest holdings', async () => {
+  it('follows pages, skips what was read before and keeps every depository statement but one fund statement', async () => {
     const mails: Record<string, unknown> = {
       m1: message({ id: 'm1' }),
       m2: message({ id: 'm2', day: '2026-11-03' }),
       m3: message({ id: 'm3', from: 'nsdl-cas@nsdl.co.in', subject: 'Your NSDL CAS', day: '2026-11-08' }),
       m4: message({ id: 'm4', from: 'nsdl-cas@nsdl.co.in', subject: 'Your NSDL CAS', day: '2026-08-09' }),
+      m5: message({ id: 'm5', from: 'a@camsonline.com', subject: 'Your account statement', day: '2026-07-09' }),
+      m6: message({ id: 'm6', from: 'a@camsonline.com', subject: 'Your account statement', day: '2026-06-09' }),
     }
     const asked: string[] = []
     const fetcher = vi.fn(async (url: string, init?: RequestInit) => {
@@ -78,14 +81,16 @@ describe('fetching from Gmail', () => {
       const u = new URL(url)
       if (u.pathname.endsWith('/messages')) {
         asked.push(u.searchParams.get('q')!)
-        return u.searchParams.get('pageToken') ? answer({ messages: [{ id: 'm3' }, { id: 'm4' }] }) : answer({ messages: [{ id: 'm1' }, { id: 'm2' }], nextPageToken: 'p2' })
+        return u.searchParams.get('pageToken') ? answer({ messages: ['m3', 'm4', 'm5', 'm6'].map((id) => ({ id })) }) : answer({ messages: [{ id: 'm1' }, { id: 'm2' }], nextPageToken: 'p2' })
       }
       return answer(mails[u.pathname.split('/').at(-1)!])
     }) as unknown as typeof fetch
     const found = await findStatements('t', new Set(['m2/1234.pdf']), fetcher)
-    expect(found.map((f) => f.message)).toEqual(['m1', 'm3'])
-    expect(asked[0]).toBe(statementQuery())
-    expect(statementQuery()).toContain('filename:pdf newer_than:13m from:(hdfcbank.bank.in OR ')
+    expect(found.map((f) => f.message)).toEqual(['m1', 'm3', 'm4', 'm5'])
+    expect([...new Set(asked)]).toEqual(statementQueries())
+    // The latest fund statement was read before: the older one does not take its place.
+    expect((await findStatements('t', new Set(['m5/1234.pdf']), fetcher)).map((f) => f.message)).not.toContain('m6')
+    expect(statementQueries()[0]).toContain('filename:pdf newer_than:13m from:(hdfcbank.bank.in OR ')
   })
 
   it('downloads the file as bytes', async () => {

@@ -49,6 +49,14 @@ export interface HoldingsInfo {
   items: Holding[]
 }
 
+/** What one holdings statement came to, kept after a later one replaces its list. */
+export interface Worth {
+  source: SourceId
+  asOf: string
+  /** Paise. */
+  total: number
+}
+
 /** What one PDF turned out to be. */
 export type ReadStatement =
   | { kind: 'account'; account: Account; info: StatementInfo; txns: Txn[] }

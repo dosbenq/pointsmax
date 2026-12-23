@@ -124,5 +124,7 @@ export function exampleMoney(today: string): MoneyState {
       },
     },
   ])
-  return { ...state, limit: 1000_00 }
+  const now = state.worth[0]
+  const before = [61, 64, 63, 69, 72, 70, 77, 82, 88, 91, 95].map((share, i, all) => ({ ...now, asOf: addDays(`${addMonths(last, i - all.length + 1)}-01`, -1), total: Math.round((now.total * share) / 10000) * 100 }))
+  return { ...state, worth: [...before, now], limit: 1000_00 }
 }

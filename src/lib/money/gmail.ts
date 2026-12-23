@@ -99,9 +99,16 @@ async function get(url: string, token: string, fetcher: Fetch): Promise<unknown>
   }
 }
 
-/** The search: PDFs from the senders of statements, over the last year and a month. */
-export function statementQuery(): string {
-  return `filename:pdf newer_than:13m from:(${SOURCES.flatMap((s) => s.domains).join(' OR ')})`
+/** A depository's statement lists everything held, so each one is a point in time worth having. */
+const isDepository = (id: SourceId): boolean => id === 'nsdl' || id === 'cdsl'
+
+/** The searches: PDFs from the senders of statements over the last year and a month, and depository statements over five years. */
+export function statementQueries(): string[] {
+  const from = (list: typeof SOURCES) => `from:(${list.flatMap((s) => s.domains).join(' OR ')})`
+  return [
+    `filename:pdf newer_than:13m ${from(SOURCES)}`,
+    `filename:pdf newer_than:5y {subject:CAS subject:consolidated} ${from(SOURCES.filter((s) => isDepository(s.id)))}`,
+  ]
 }
 
 interface Part {
@@ -163,6 +170,8 @@ export function readMessage(raw: unknown): FoundStatement | null {
   const subject = header('subject')
   const about = `${subject} ${file.filename}`
   if (NOT_A_STATEMENT.test(about) || /^(cc|credit-?cards?|cards?)[._-]/i.test(from)) return null
+  // The depositories' domains also send pension statements and meeting notices.
+  if (isDepository(source.id) && !/\be?cas\b|consolidated account/i.test(about)) return null
   if (source.kind === 'bank' ? !/statement|a\/c|account/i.test(about) : !/\be?cas\b|statement/i.test(about)) return null
   return {
     id: `${m.id}/${file.filename!.trim()}`,
@@ -191,26 +200,32 @@ export async function inTurn<T, R>(items: T[], job: (item: T) => Promise<R>, atO
 
 /** Every statement in the mailbox, newest first. */
 export async function findStatements(token: string, seen: ReadonlySet<string>, fetcher: Fetch = fetch): Promise<FoundStatement[]> {
-  const ids: string[] = []
-  let page: string | undefined
-  do {
-    const q = new URLSearchParams({ q: statementQuery(), maxResults: '200', ...(page ? { pageToken: page } : {}) })
-    const r = (await get(`${GMAIL_MESSAGES_URL}?${q}`, token, fetcher)) as { messages?: { id: string }[]; nextPageToken?: string }
-    ids.push(...(r.messages ?? []).map((m) => m.id))
-    page = r.nextPageToken
-  } while (page && ids.length < 600)
-  const messages = await inTurn(ids, (id) => get(`${GMAIL_MESSAGES_URL}/${encodeURIComponent(id)}?format=full`, token, fetcher), 8)
-  const found = messages.map(readMessage).filter((f): f is FoundStatement => f !== null && !seen.has(f.id))
-  // Holdings are a snapshot: only the latest of each kind says anything new.
+  const search = async (query: string): Promise<string[]> => {
+    const ids: string[] = []
+    let page: string | undefined
+    do {
+      const q = new URLSearchParams({ q: query, maxResults: '200', ...(page ? { pageToken: page } : {}) })
+      const r = (await get(`${GMAIL_MESSAGES_URL}?${q}`, token, fetcher)) as { messages?: { id: string }[]; nextPageToken?: string }
+      ids.push(...(r.messages ?? []).map((m) => m.id))
+      page = r.nextPageToken
+    } while (page && ids.length < 600)
+    return ids
+  }
+  const ids = new Set((await Promise.all(statementQueries().map(search))).flat())
+  const messages = await inTurn([...ids], (id) => get(`${GMAIL_MESSAGES_URL}/${encodeURIComponent(id)}?format=full`, token, fetcher), 8)
+  const found = messages.map(readMessage).filter((f): f is FoundStatement => f !== null)
+  // A fund house's statement only says what is held now, so only its latest is of use.
   const latest = new Set<SourceId>()
   return found
     .sort((a, b) => b.date.localeCompare(a.date))
     .filter((f) => {
-      if (SOURCES.find((s) => s.id === f.source)?.kind !== 'holdings') return true
+      if (isDepository(f.source) || SOURCES.find((s) => s.id === f.source)?.kind !== 'holdings') return true
       if (latest.has(f.source)) return false
       latest.add(f.source)
       return true
     })
+    // Last, or an older one would step in for a latest one already read.
+    .filter((f) => !seen.has(f.id))
 }
 
 export async function fetchPdf(token: string, f: FoundStatement, fetcher: Fetch = fetch): Promise<Uint8Array> {

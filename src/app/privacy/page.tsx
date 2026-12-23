@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         <ul>
           <li>
             If you connect Gmail, Google asks whether PointsMax may read your email. Your browser then searches the last 13 months
-            for statement PDFs from the banks listed on that page, and downloads those from Google. It cannot send, change or delete
+            (five years for NSDL and CDSL) for statement PDFs from the senders listed on that page, and downloads those from Google. It cannot send, change or delete
             an email. The access is held in memory, is never saved, and ends within an hour.
           </li>
           <li>The details you type to unlock a file (such as your date of birth) are used in the page and forgotten when you leave it.</li>

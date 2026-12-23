@@ -74,7 +74,7 @@ export interface Money {
   trips: Trip[]
   facts: Facts
   accounts: { id: string; balance: number | null; from: string; to: string; statements: number; adds: boolean; gaps: string[] }[]
-  holdings: { asOf: string; total: number; items: Holding[] } | null
+  holdings: { asOf: string; total: number; items: Holding[]; history: { asOf: string; total: number }[] } | null
 }
 
 const DAY_MS = 86_400_000
@@ -279,6 +279,10 @@ export function buildMoney(state: MoneyState): Money {
   for (const h of state.holdings) for (const item of h.items) if ((held.get(item.isin)?.asOf ?? '') < h.asOf) held.set(item.isin, { asOf: h.asOf, item })
   const items = [...held.values()].map((h) => h.item).sort((a, b) => b.value - a.value)
 
+  // Totals over time come from one place: two would count the same fund twice.
+  const places = [...new Set(state.worth.map((w) => w.source))]
+  const history = places.map((p) => state.worth.filter((w) => w.source === p)).reduce((a, b) => (b.length > a.length ? b : a), []).map(({ asOf, total }) => ({ asOf, total }))
+
   return {
     rows,
     months,
@@ -290,7 +294,7 @@ export function buildMoney(state: MoneyState): Money {
     trips: buildTrips(rows),
     facts: buildFacts(rows, months, byDay, days),
     accounts,
-    holdings: items.length ? { asOf: state.holdings.map((h) => h.asOf).sort().at(-1)!, total: items.reduce((n, i) => n + i.value, 0), items } : null,
+    holdings: items.length ? { asOf: state.holdings.map((h) => h.asOf).sort().at(-1)!, total: items.reduce((n, i) => n + i.value, 0), items, history } : null,
   }
 }
 

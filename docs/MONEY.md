@@ -9,7 +9,8 @@ investments. There is no server, database or account behind it.
 1. **Find** (`src/lib/money/gmail.ts`). The visitor signs in on Google's own page and
    comes back to `/money#access_token=...`. A script that runs before anything else
    (`prepaint.ts`) moves that answer out of the address. The browser then asks Gmail's API
-   for PDFs from known senders over the last 13 months. Or the visitor chooses PDFs.
+   for PDFs from known senders over the last 13 months (five years for NSDL and CDSL, whose
+   statements each add a point to the value over time). Or the visitor chooses PDFs.
 2. **Unlock** (`passwords.ts`, `sources.ts`). Each bank publishes how it makes the password
    (say, four letters of the name and the birthday). The rule in the email itself comes
    first, then the bank's usual one. The page asks for the fewest details that fill in the

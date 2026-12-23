@@ -2,8 +2,8 @@
 
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
-import { useMemo } from 'react'
-import { dayName, monthName } from '@/lib/money/dates'
+import { useMemo, useState, type PointerEvent } from 'react'
+import { dayName, monthName, monthShort } from '@/lib/money/dates'
 import type { Facts, Money, Trip } from '@/lib/money/model'
 import { getMapStore, useMap } from '@/lib/guide/store/map-store'
 import { showToast } from '@/components/ui/Toast'
@@ -46,6 +46,43 @@ export function Trips({ trips, example }: { trips: Trip[]; example: boolean }) {
   )
 }
 
+const inFull = (d: string): string => `${Number(d.slice(8))} ${monthName(d)} ${d.slice(0, 4)}`
+const inShort = (d: string): string => `${monthShort(d)} ${d.slice(0, 4)}`
+
+/** What the statements came to, one point each. */
+function WorthOverTime({ history }: { history: NonNullable<Money['holdings']>['history'] }) {
+  const [on, setOn] = useState<number | null>(null)
+  const [W, H, PAD] = [600, 120, 10]
+  const times = history.map((h) => Date.parse(h.asOf))
+  const [t0, t1] = [times[0], times.at(-1)!]
+  const top = Math.max(...history.map((h) => h.total)) || 1
+  const points = history.map((h, i) => ({ x: PAD + ((times[i] - t0) / (t1 - t0)) * (W - 2 * PAD), y: H - PAD - (h.total / top) * (H - 2 * PAD) }))
+  const [first, last] = [history[0], history.at(-1)!]
+  const shown = on === null ? null : history[on]
+  const pick = (e: PointerEvent<SVGSVGElement>) => {
+    const box = e.currentTarget.getBoundingClientRect()
+    const x = ((e.clientX - box.left) / box.width) * W
+    setOn(points.reduce((best, p, i) => (Math.abs(p.x - x) < Math.abs(points[best].x - x) ? i : best), 0))
+  }
+  return (
+    <div className="mo-worth">
+      <p className="mo-worth__line">
+        {shown ? <><Amount paise={shown.total} /> on {inFull(shown.asOf)}</> : <><Amount paise={last.total - first.total} plus /> since {inFull(first.asOf)}, with what you added or took out</>}
+      </p>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden onPointerMove={pick} onPointerDown={pick} onPointerLeave={() => setOn(null)}>
+        <line x1="0" x2={W} y1={H - PAD} y2={H - PAD} />
+        <polyline points={points.map((p) => `${p.x},${p.y}`).join(' ')} />
+        {on === null ? null : <line data-on x1={points[on].x} x2={points[on].x} y1="0" y2={H - PAD} />}
+      </svg>
+      <p className="mo-worth__ends" aria-hidden><span>{inShort(first.asOf)}</span><span>{inShort(last.asOf)}</span></p>
+      <details>
+        <summary>All {history.length} statements</summary>
+        <ul>{[...history].reverse().map((h) => <li key={h.asOf}><span>{inFull(h.asOf)}</span><Amount paise={h.total} /></li>)}</ul>
+      </details>
+    </div>
+  )
+}
+
 /** Shares and funds, from the depository's own statement. */
 export function Investments({ holdings }: { holdings: Money['holdings'] }) {
   if (!holdings) return null
@@ -56,6 +93,7 @@ export function Investments({ holdings }: { holdings: Money['holdings'] }) {
       <h2 id="mo-inv-h" className="pm-h2">Your investments</h2>
       <div className="pm-panel">
         <p className="mo-repeats__sum"><Amount paise={holdings.total} /> on {dayName(holdings.asOf).replace(/^\w+ /, '')} {holdings.asOf.slice(0, 4)}</p>
+        {holdings.history.length > 1 ? <WorthOverTime history={holdings.history} /> : null}
         <ul className="mo-rows">
           {top.map((h) => (
             <li key={h.isin}>

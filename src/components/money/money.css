@@ -226,6 +226,18 @@ html[data-money='own'] .mo:not([data-hydrated]) .mo-start { visibility: hidden; 
 
 .mo-repeats__sum { padding: 1rem 1.25rem; font-size: 0.9375rem; color: rgb(var(--pm-fg-soft)); border-bottom: 1px solid rgb(var(--pm-rule)); }
 .mo-repeats__sum .mo-amt, .mo-repeats__sum .mo-hidden { font-size: var(--pm-t-figure); font-weight: 600; letter-spacing: -0.025em; color: rgb(var(--pm-fg)); margin-right: 0.2rem; }
+/* Value over time: one line from zero, one point for each statement. */
+.mo-worth { padding: 1rem 1.25rem; border-bottom: 1px solid rgb(var(--pm-rule)); font-size: 0.8125rem; color: rgb(var(--pm-fg-muted)); }
+.mo-worth__line { min-height: 1.3rem; font-size: 0.875rem; color: rgb(var(--pm-fg-soft)); }
+.mo-worth__line .mo-amt { font-weight: 600; color: rgb(var(--pm-fg)); }
+.mo-worth svg { display: block; width: 100%; height: 7.5rem; margin-top: 0.5rem; touch-action: pan-y; }
+.mo-worth svg * { vector-effect: non-scaling-stroke; }
+.mo-worth line { stroke: rgb(var(--pm-rule)); stroke-width: 1; }
+.mo-worth line[data-on] { stroke: rgb(var(--pm-fg) / 0.55); }
+.mo-worth polyline { fill: none; stroke: rgb(var(--pm-brand)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mo-worth__ends { display: flex; justify-content: space-between; }
+.mo-worth summary { width: fit-content; margin-top: 0.5rem; padding: 0.25rem 0; font-weight: 600; color: rgb(var(--pm-fg-soft)); cursor: pointer; }
+.mo-worth li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; }
 .mo-rows > li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.7rem 1.25rem; border-top: 1px solid rgb(var(--pm-rule)); font-size: 0.9375rem; }
 .mo-rows > li:first-child { border-top: 0; }
 .mo-rows > li > .mo-amt { font-weight: 600; }

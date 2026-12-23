@@ -77,7 +77,7 @@ export function Start({ problem, onConnect, onChoose, onExample }: { problem: Pr
             </span>
             <span className="mo-step__n" aria-hidden>1</span>
             <h3 className="mo-step__title">We find your statements</h3>
-            <p className="mo-step__line">The last 13 months, from {BANKS.length} Indian banks and {HOLDINGS} places that hold shares and funds.</p>
+            <p className="mo-step__line">The last 13 months, from {BANKS.length} Indian banks and {HOLDINGS} places that hold shares and funds. NSDL and CDSL go back five years.</p>
           </li>
           <li className="mo-step">
             <span className="mo-step__pic" aria-hidden>
