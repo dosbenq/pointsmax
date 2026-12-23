@@ -1,0 +1,64 @@
+'use client'
+
+import { useState } from 'react'
+import { GOOGLE_PERMISSIONS_URL } from '@/config/google'
+import { monthName, monthShort } from '@/lib/money/dates'
+import type { Money } from '@/lib/money/model'
+import type { MoneyState } from '@/lib/money/money-state'
+import { sourceOf } from '@/lib/money/sources'
+import { Amount } from './amount'
+import { ChoosePdfs } from './Start'
+
+const when = (d: string): string => `${monthShort(d.slice(0, 7))} ${d.slice(0, 4)}`
+
+/** What the page was read from, what is missing, and the way to remove it all. */
+export function Accounts({ state, money, onChoose, onClear, example }: { state: MoneyState; money: Money; onChoose(files: FileList): void; onClear(): void; example: boolean }) {
+  const [asking, setAsking] = useState(false)
+  return (
+    <section className="mo-section" aria-labelledby="mo-acc-h">
+      <h2 id="mo-acc-h" className="pm-h2">What this is read from</h2>
+      <div className="pm-panel">
+        <ul className="mo-rows">
+          {money.accounts.map((a) => {
+            const account = state.accounts.find((x) => x.id === a.id)!
+            return (
+              <li key={a.id}>
+                <span className="mo-row__name">
+                  {sourceOf(account.source).name}{account.last4 ? <span className="pm-muted"> ending {account.last4}</span> : null}
+                  <span className="mo-row__meta">
+                    {a.statements} {a.statements === 1 ? 'statement' : 'statements'}, {when(a.from) === when(a.to) ? when(a.from) : `${when(a.from)} to ${when(a.to)}`}
+                    {a.gaps.length ? <span className="pm-tag pm-tag--warn">Missing {a.gaps.length > 2 ? `${a.gaps.length} months` : a.gaps.map(monthName).join(' and ')}</span> : null}
+                    {a.adds ? <span className="pm-tag pm-tag--brand">Adds up</span> : <span className="pm-tag pm-tag--warn">Does not fully add up</span>}
+                  </span>
+                </span>
+                {a.balance === null ? null : <span className="mo-row__fig"><Amount paise={a.balance} /></span>}
+              </li>
+            )
+          })}
+          {state.holdings.map((h) => (
+            <li key={h.source}>
+              <span className="mo-row__name">{sourceOf(h.source).name}<span className="mo-row__meta">{h.items.length} shares and funds, {when(h.asOf)}</span></span>
+              <span className="mo-row__fig"><Amount paise={h.items.reduce((n, i) => n + i.value, 0)} /></span>
+            </li>
+          ))}
+        </ul>
+        <p className="mo-acc__note">“Adds up” means every payment we read leads to the balance the bank printed beside it.</p>
+        {example ? null : (
+          <div className="mo-acc__acts">
+            <ChoosePdfs onChoose={onChoose} className="pm-btn pm-btn--quiet pm-btn--sm">Add statement PDFs</ChoosePdfs>
+            <a className="pm-btn pm-btn--quiet pm-btn--sm" href={GOOGLE_PERMISSIONS_URL} target="_blank" rel="noreferrer">Take back Google access</a>
+            {asking ? (
+              <span className="mo-acc__ask">
+                <span>Remove every payment and choice from this browser?</span>
+                <button type="button" className="pm-btn pm-btn--sm mo-remove" onClick={onClear}>Remove it all</button>
+                <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={() => setAsking(false)}>Keep it</button>
+              </span>
+            ) : (
+              <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={() => setAsking(true)}>Remove everything</button>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}

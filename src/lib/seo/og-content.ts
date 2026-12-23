@@ -83,6 +83,7 @@ export const INDEX_OG = {
   },
   wallet: (index: DataIndex): OgInput => ({ kicker: 'Your wallet', title: 'Your cards on a shelf, and what their points become', line: siteFacts(index) }),
   banks: (index: DataIndex): OgInput => ({ kicker: 'Banks', title: 'How each bank’s points transfer', line: `${plural(index.banks.length, 'bank')}, ${plural(index.cards.length, 'card')}.` }),
+  money: (): OgInput => ({ kicker: 'Money', title: 'See where your money goes', line: 'Your Indian bank statements on one clear page. Read in your browser, sent nowhere.' }),
   map: (): OgInput => ({ kicker: 'Map', title: 'Where you have been, where you want to go', line: `${plural(PLACES.length, 'place')} in ${plural(new Set(PLACES.map((p) => p.iso2)).size, 'country', 'countries')}, from ${plural(HOMES.length, 'home city', 'home cities')} in India.` }),
   howWeCheck: (index: DataIndex): OgInput => ({ kicker: 'How we check', title: 'Confirmed, reported, unconfirmed', line: `Rates checked ${formatDate(index.data.checkedOn)}. Terms change; check your bank before you transfer.` }),
 }

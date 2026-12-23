@@ -1,0 +1,65 @@
+// The money page's data, as plain values. Amounts are whole paise (integers),
+// so sums are exact; a payment out is negative. Dates are ISO days.
+
+import type { SourceId } from './sources'
+
+export interface Txn {
+  /** Stable across overlapping statements: the same row read twice has the same id. */
+  id: string
+  account: string
+  date: string
+  /** The bank's own words for it. */
+  text: string
+  /** Paise. Negative: money out. */
+  amount: number
+  /** Paise, after this row; null when the statement prints none. */
+  balance: number | null
+}
+
+export interface Account {
+  id: string
+  source: SourceId
+  /** The last four digits only. The full number is never kept. */
+  last4: string
+}
+
+/** One statement that was read. */
+export interface StatementInfo {
+  id: string
+  account: string
+  from: string
+  to: string
+  rows: number
+  /** Every row adds up to the balance the bank printed beside it. */
+  adds: boolean
+}
+
+export interface Holding {
+  isin: string
+  name: string
+  kind: 'fund' | 'share' | 'other'
+  units: number
+  /** Paise. */
+  value: number
+}
+
+export interface HoldingsInfo {
+  source: SourceId
+  asOf: string
+  items: Holding[]
+}
+
+/** What one holdings statement came to, kept after a later one replaces its list. */
+export interface Worth {
+  source: SourceId
+  asOf: string
+  /** Paise. */
+  total: number
+}
+
+/** What one PDF turned out to be. */
+export type ReadStatement =
+  | { kind: 'account'; account: Account; info: StatementInfo; txns: Txn[] }
+  | { kind: 'holdings'; holdings: HoldingsInfo }
+  | { kind: 'card' }
+  | { kind: 'unknown' }

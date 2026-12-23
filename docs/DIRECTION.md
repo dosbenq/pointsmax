@@ -21,10 +21,11 @@ Each page has its own job (no page repeats another's):
 | `/compare` | Which of these two or three cards is better for me? |
 | `/news` | What is new and what is changing for my cards' points. |
 | `/banks`, `/banks/[slug]` | How one bank's transfers work. Footer and card pages. |
+| `/money` | Where does my money go? The visitor's own bank statements as one page. India first; credit cards stay on their own pages. See [MONEY.md](MONEY.md). |
 | Search (header, "/") | Take me to that card, programme, bank or news item. |
 | `/how-we-check`, `/privacy`, `/terms` | Footer links only. Short. |
 
-Header: the logo (to `/`), then Wallet, Cards, Programmes, Compare, News and the search
+Header: the logo (to `/`), then Wallet, Money, Map, Cards, Programmes, Compare, News and the search
 control. Removed: `/changes` (to `/news`), `/guides` and its articles (to `/news`, or the
 programme a guide was about), `/kit`. Share links from v3 and v4 (`/?w=`) forward to
 `/wallet?w=` with nothing lost. Next round: a trip finder (where can I go, on which dates,

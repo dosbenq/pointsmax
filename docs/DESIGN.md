@@ -114,6 +114,16 @@ changes stay instant.
 | `pm-status` | Reported (amber, broken ring) and Unconfirmed (muted, struck ring). |
 | Toast | Ink pill at the bottom, mint actions. |
 
+The money page (`components/money/money.css`, prefix `mo-`) adds patterns for figures over time:
+
+| Pattern | Look |
+| --- | --- |
+| Two families of colour | Ink is money that went out (solid: bills, rent, trips; `--pm-field` grey: everyday). Jade is money kept (solid: invested; mint: left over) and a day kept. Every figure is also written in words and numbers. |
+| `mo-bar` | One 28 px bar, 2 px gaps, 4 px outer corners, its key and amounts always printed under it. |
+| `mo-months` | Twelve grey columns that are also the month picker; the chosen one is ink. |
+| `mo-grid` | The year, a square a day, Monday first. One hue: the less a day cost, the deeper the jade. Over the limit is `--pm-rule` grey, a gap in the run and never an alarm. A 52-week strip from 56rem, two 26-week halves below. Pointing previews a day, a click keeps it, and two buttons walk the days for keyboards. |
+| `mo-cat` | A category: name, amount, an 8 px bar and a tick at the usual month. Everyday and planned spending each have their own scale. |
+
 Page patterns: a page head (`pm-pagehead`: display, lead), then sections with an `pm-h2`.
 A row with a figure: emblem, name over a muted meta line, the figure biggest on the right.
 A card tile: well, name, one meta line, one action at the bottom.

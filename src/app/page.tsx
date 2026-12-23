@@ -78,6 +78,7 @@ export default function HomePage() {
   const latest = latestItems(buildFeed(data, NEWS), todayISO(), 3)
   const ways = [
     { href: '/wallet', title: 'Start your wallet', line: 'Put the cards you hold on the shelf, add their points, and see the flights and stays they can go towards.', main: true },
+    { href: '/money', title: 'See where your money goes', line: 'Connect Gmail or choose your bank statements: what came in, what went out, what you kept. It all stays in this browser.' },
     { href: '/map', title: 'Keep your travel map', line: 'Mark where you have been and where you want to go, from your home city. It stays in this browser.' },
     { href: '/cards', title: 'Find or rate a card', line: 'Which card earns the most for travel: our rating, what it earns, its fees and where its points go.' },
     { href: '/programs', title: 'Explore airline and hotel programmes', line: `The ${formatNumber(programmes)} airlines and hotel groups your points can reach: where each flies from India and what a ticket costs.` },
