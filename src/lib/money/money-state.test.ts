@@ -3,7 +3,7 @@ import { buildMoney } from './model'
 import { addRead, EMPTY_MONEY, sanitizeMoney } from './money-state'
 import type { ReadStatement } from './types'
 
-const cas = (asOf: string, value: number): ReadStatement => ({ kind: 'holdings', holdings: { source: 'nsdl', asOf, items: [{ isin: 'INF000EX0001', name: 'Example Fund', kind: 'fund', units: 1, value }] } })
+const cas = (asOf: string, value: number): ReadStatement => ({ kind: 'holdings', holdings: { source: 'nsdl', asOf, items: [{ isin: 'INF000EX0001', name: 'Example Fund', kind: 'fund', units: 1, value }], printed: null } })
 
 describe('holdings over time', () => {
   it('lists the latest and keeps the total of each, whatever order they are read in', () => {

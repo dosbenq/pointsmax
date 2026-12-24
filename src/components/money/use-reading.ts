@@ -7,7 +7,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { showToast } from '@/components/ui/Toast'
-import { connectGmail, fetchPdf, findStatements, GmailError, inTurn, takeSignIn, type SignIn } from '@/lib/money/gmail'
+import { connectGmail, fetchPdf, findStatements, GmailError, isDepository, inTurn, takeSignIn, type SignIn } from '@/lib/money/gmail'
 import { candidates, fieldsNeeded, rulesTried, type Details, type FieldNeed } from '@/lib/money/passwords'
 import { readPdf } from '@/lib/money/read'
 import { sourceOf, sourceOfText, type SourceId } from '@/lib/money/sources'
@@ -98,7 +98,13 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
     setStage({ at: 'finding' })
     try {
       const before = store.getState()
-      const found = await findStatements(token.current!, new Set(before.seen))
+      const all = await findStatements(token.current!, new Set())
+      const depository = all.filter((f) => isDepository(f.source)).map((f) => f.id)
+      // Past months were once kept as a total only: those statements get one more read.
+      const again = new Set(before.reread ? depository : [])
+      const seen = new Set(before.seen.filter((id) => !again.has(id)))
+      const found = all.filter((f) => !seen.has(f.id))
+      store.set((s) => ({ ...s, seen: s.seen.filter((id) => !again.has(id)), depository, reread: false }))
       if (!found.length) {
         const had = before.statements.length > 0 || before.holdings.length > 0
         setStage({ at: 'idle', problem: had ? null : 'none' })

@@ -5,7 +5,7 @@ type Entry = MetadataRoute.Sitemap[number]
 
 /**
  * Every indexable page: the home page, the wallet, the card and programme
- * indexes and pages, compare, the money page, the map, news, the banks, how we check, privacy and
+ * indexes and pages, compare, the money pages, the map, news, the banks, how we check, privacy and
  * terms. Built from the same lists the pages' generateStaticParams use (the
  * client bundle's cards, programmes and banks), so the two cannot drift. Only
  * bare paths: a shared wallet (/wallet?w=...) or a comparison
@@ -29,6 +29,7 @@ export function buildSitemap(index: DataIndex, origin: string): MetadataRoute.Si
     at('/programs', checked, 0.9),
     at('/compare', checked, 0.6),
     at('/money', null, 0.8),
+    at('/money/portfolio', null, 0.6),
     at('/map', checked, 0.6),
     at('/news', checked, 0.7),
     at('/banks', checked, 0.6),

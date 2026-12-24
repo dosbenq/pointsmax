@@ -27,7 +27,7 @@ export default function MoneyPage() {
       {/* Before anything else runs: Google's answer leaves the address, and a returning visitor's page is marked (money.css). */}
       <script dangerouslySetInnerHTML={{ __html: moneyPrepaintScript() }} />
       <div className="pm-page">
-        <MoneyApp />
+        <MoneyApp page="home" />
       </div>
     </SiteShell>
   )

@@ -300,3 +300,9 @@ html[data-money='own'] .mo:not([data-hydrated]) .mo-start { visibility: hidden; 
 .mo-acc__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.9rem 1.25rem; border-top: 1px solid rgb(var(--pm-rule)); }
 .mo-acc__ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
 .mo-remove, .mo-remove:hover { background: rgb(var(--pm-danger)); }
+
+/* ---- The way between the money pages ---- */
+.mo-nav { display: flex; gap: 1.5rem; margin-top: 1rem; border-bottom: 1px solid rgb(var(--pm-rule)); overflow-x: auto; }
+.mo-nav a { flex: none; padding: 0.6rem 0; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 0.9375rem; font-weight: 500; color: rgb(var(--pm-fg-soft)); }
+.mo-nav a:hover { color: rgb(var(--pm-fg)); }
+.mo-nav a[aria-current='page'] { color: rgb(var(--pm-fg)); font-weight: 600; border-color: rgb(var(--pm-fg)); }

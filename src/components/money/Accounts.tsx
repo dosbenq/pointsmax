@@ -35,9 +35,9 @@ export function Accounts({ state, money, onChoose, onClear, example }: { state: 
               </li>
             )
           })}
-          {state.holdings.map((h) => (
+          {[...new Map(state.holdings.map((h) => [h.source, h])).values()].map((h) => (
             <li key={h.source}>
-              <span className="mo-row__name">{sourceOf(h.source).name}<span className="mo-row__meta">{h.items.length} shares and funds, {when(h.asOf)}</span></span>
+              <span className="mo-row__name">{sourceOf(h.source).name}<span className="mo-row__meta">{h.items.length} shares and funds, latest from {when(h.asOf)}</span></span>
               <span className="mo-row__fig"><Amount paise={h.items.reduce((n, i) => n + i.value, 0)} /></span>
             </li>
           ))}

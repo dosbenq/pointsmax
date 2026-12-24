@@ -100,7 +100,7 @@ async function get(url: string, token: string, fetcher: Fetch): Promise<unknown>
 }
 
 /** A depository's statement lists everything held, so each one is a point in time worth having. */
-const isDepository = (id: SourceId): boolean => id === 'nsdl' || id === 'cdsl'
+export const isDepository = (id: SourceId): boolean => id === 'nsdl' || id === 'cdsl'
 
 /** The searches: PDFs from the senders of statements over the last year and a month, and depository statements over five years. */
 export function statementQueries(): string[] {

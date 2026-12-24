@@ -37,7 +37,7 @@ export interface StatementInfo {
 export interface Holding {
   isin: string
   name: string
-  kind: 'fund' | 'share' | 'other'
+  kind: 'fund' | 'share' | 'bond' | 'gold' | 'other'
   units: number
   /** Paise. */
   value: number
@@ -47,9 +47,11 @@ export interface HoldingsInfo {
   source: SourceId
   asOf: string
   items: Holding[]
+  /** The total the statement itself prints, in paise; null when none was found. */
+  printed: number | null
 }
 
-/** What one holdings statement came to, kept after a later one replaces its list. */
+/** What one holdings statement came to. Older saves kept only this for all but the latest. */
 export interface Worth {
   source: SourceId
   asOf: string

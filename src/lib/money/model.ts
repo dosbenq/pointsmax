@@ -276,7 +276,8 @@ export function buildMoney(state: MoneyState): Money {
 
   // The same fund can be in a demat statement and a fund statement: the later one counts.
   const held = new Map<string, { asOf: string; item: Holding }>()
-  for (const h of state.holdings) for (const item of h.items) if ((held.get(item.isin)?.asOf ?? '') < h.asOf) held.set(item.isin, { asOf: h.asOf, item })
+  const newest = [...new Map(state.holdings.map((h) => [h.source, h])).values()]
+  for (const h of newest) for (const item of h.items) if ((held.get(item.isin)?.asOf ?? '') < h.asOf) held.set(item.isin, { asOf: h.asOf, item })
   const items = [...held.values()].map((h) => h.item).sort((a, b) => b.value - a.value)
 
   // Totals over time come from one place: two would count the same fund twice.
