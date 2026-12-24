@@ -344,18 +344,6 @@ export function buildPortfolio(state: Pick<MoneyState, 'holdings'>, { from, asse
   }
 }
 
-/** Each kind's share of the total at every statement. */
-export function mixOverTime(state: Pick<MoneyState, 'holdings'>, from?: string): { asOf: string; shares: Partial<Record<AssetId, number>> }[] {
-  return snapshots(state)
-    .filter((s) => !from || s.month >= from)
-    .map((s) => {
-      const total = s.items.reduce((n, h) => n + h.value, 0) || 1
-      const shares: Partial<Record<AssetId, number>> = {}
-      for (const h of s.items) shares[assetOf(h)] = (shares[assetOf(h)] ?? 0) + h.value / total
-      return { asOf: s.asOf, shares }
-    })
-}
-
 export interface Against {
   /** What the same money would be worth at each point. */
   values: number[]

@@ -6,6 +6,7 @@ import { breadcrumbList, JsonLd } from '@/lib/seo/structured-data'
 import { pageMetadata } from '@/lib/seo/meta'
 import '@/components/money/money.css'
 import '@/components/money/portfolio.css'
+import '@/components/money/viz/viz.css'
 
 export const dynamic = 'force-static'
 

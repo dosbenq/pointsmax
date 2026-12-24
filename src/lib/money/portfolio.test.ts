@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { exampleMoney } from './example'
 import { exampleIndex } from './example-holdings'
 import { EMPTY_MONEY, addRead, sanitizeMoney } from './money-state'
-import { assetOf, buildPortfolio, mixOverTime, sameMoneyIn, snapshots, statementsRead, yearlyRate } from './portfolio'
+import { assetOf, buildPortfolio, sameMoneyIn, snapshots, statementsRead, yearlyRate } from './portfolio'
 import type { Holding, HoldingsInfo } from './types'
 
 const fund = (units: number, price: number, isin = 'INF000EX0001', name = 'Example Index Fund'): Holding => ({ isin, name, kind: 'fund', units, value: Math.round(units * price * 100) })
@@ -115,7 +115,6 @@ describe('the example portfolio', () => {
     const shares = buildPortfolio(s, { asset: 'shares' })!
     expect(shares.total).toBe(p.mix.find((m) => m.id === 'shares')!.value)
     expect(shares.positions.every((x) => x.asset === 'shares')).toBe(true)
-    expect(mixOverTime(s)).toHaveLength(p.points.length)
   })
 
   it('has a split, a sale, a gap and an index to be set against', () => {

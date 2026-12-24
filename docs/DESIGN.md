@@ -124,20 +124,45 @@ The money page (`components/money/money.css`, prefix `mo-`) adds patterns for fi
 | `mo-grid` | The year, a square a day, Monday first. One hue: the less a day cost, the deeper the jade. Over the limit is `--pm-rule` grey, a gap in the run and never an alarm. A 52-week strip from 56rem, two 26-week halves below. Pointing previews a day, a click keeps it, and two buttons walk the days for keyboards. |
 | `mo-cat` | A category: name, amount, an 8 px bar and a tick at the usual month. Everyday and planned spending each have their own scale. |
 
-Its portfolio, spending and net worth pages (`components/money/portfolio.css`) add these. Jade is
-value and a gain; `--pm-field` grey is what was put in, and a loss. A fall is never red.
+Its spending and net worth pages (`components/money/portfolio.css`) add these.
 
 | Pattern | Look |
 | --- | --- |
 | `mo-nav` | The way between the money pages: words on a hairline, the current one underlined in ink. |
-| `mo-chart` | Value as a jade line over a pale fill from zero, money put in as grey steps. The line is dotted across months with no statement. Pointing, tapping or the arrow keys read any month in the sentence above it. |
 | `mo-stats` | Up to four figures in one panel: label, figure, one muted line that says what it allows for. |
-| `mo-mix` | One jade bar a row with an ink tick at the target. Never a ring or a many-coloured stack: the names do not need decoding. A row is also the page's filter. |
-| `mo-moves` | A column a month from a middle line: up jade, down grey. It is the month picker for the figures below it. |
-| `mo-gain` | A bar from a middle line, for one holding's gain or loss. |
-| `mo-drift` | One small line for each kind, all on one scale. |
 | `mo-inv` | A square a month, a row a year: the more put in, the deeper the jade. A month without is a quiet gap. |
 | `mo-say` | One sentence under a heading that says what the chart shows, so no chart has to be decoded. |
+
+### The portfolio page's pictures (`components/money/viz/`)
+
+This page may be louder than the rest of the site, because here the visitor's own money is the
+picture. It has three rules. Every picture has a sentence above it that says what it shows, and
+pointing at the picture rewrites that sentence. Every mark that stands for a holding opens that
+holding. Nothing moves unless a month, a choice or a figure did.
+
+Colour is data here and nowhere else on the site:
+
+| Token | For |
+| --- | --- |
+| `--pm-up`, `--pm-down`, `--pm-flat` | A rise is jade, a fall is clay, little change is the colour of the page. Always with a sign or a word. |
+| `--pm-k-shares`, `-equity`, `-mixed`, `-gold`, `-debt`, `-other`, `-cash` | The kind of holding, the same everywhere. Checked for colour-blind readers; gold and debt are pale, so they carry ink letters, never white. |
+
+| Picture | Look |
+| --- | --- |
+| River (`mr`) | Each holding is a band as thick as its worth, from the window's edge to the page's column. Worth, Mix and Race are one picture that changes shape. Under it, what the market did each month. Pointing, dragging or the arrow keys walk the months. |
+| Worth a look (`mf`) | Up to six findings, one for each holding, each with a small picture of its own kind. |
+| Weave (`mw`) | A row a holding, a column a month, coloured by the month's move. A lens widens the months under the pointer until they can carry their figures. |
+| Bubbles (`mb`) | Holdings gather with the ones they move with. The slider moves the market, and each shrinks or grows as it has tended to. |
+| Swings (`ms`) | Each holding's part of the money, joined by a ribbon to its part of the ups and downs. |
+| Purchases (`mu`) | A dot a purchase, by its day and by what it became. The line is a steady yearly rate and is dragged. |
+| Pay (`my`) | The market's months in days of pay, over the flow of the pay itself down to the holding it bought. |
+| Years (`mv`) | Two steps a year: what was added, and what the market did. |
+| Levels (`ml`) | A level for each kind and a line to drag to where it should be. Hatching is the difference. |
+| Tiles (`mt`) | Companies by size of stake, gathered by sector. Blue is held as shares, green through a fund. |
+| A holding (`mh`) | Its price over what was paid: jade between them when ahead, clay when behind. Then its purchases, months, falls and company. |
+
+Under `prefers-reduced-motion` every picture is drawn in its last state. On touch the first tap
+reads and the second opens. The same figures are in tables at the foot of the page.
 
 Page patterns: a page head (`pm-pagehead`: display, lead), then sections with an `pm-h2`.
 A row with a figure: emblem, name over a muted meta line, the figure biggest on the right.

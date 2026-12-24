@@ -60,6 +60,24 @@ only when its trades add up to the units held. **Tax if sold today** covers shar
 funds and business trusts only, at the rates in `TAX` (Income-tax Act 2025, sections 196 and
 198). Check those after every Budget.
 
+`insight.ts` says how each holding behaves, from month ends alone. The **market** is the
+visitor's own index fund when they have held one throughout, else all their equity together.
+
+- **Swing** is the spread of its monthly moves; **pull** is how far it has gone when the market
+  goes 1; **part of the swings** is its share of the variance of today's mix. None is shown for
+  fewer than eight months. A holding bought lately borrows its kind's earlier months for the last one.
+- **Groups** join holdings whose moves agree by more than 0.5 on average, closest first.
+- **Purchases** come from trade files where all are on file, else from the change in units at that
+  month's price. What was held at the first statement has no known day, so it is left out.
+- `findings` picks what is shown under "Worth a look".
+
+`payday.ts` sets bank and holdings statements side by side: the market's month in days of pay,
+and where the pay went, down to what the invested part bought.
+
+What a share did between two month ends, before it was bought, or why, is not in any statement.
+For real shares, a holding's biggest months link to a news search for that month. The link holds
+the company's name and the dates and is only followed when clicked.
+
 `inside.ts` looks through funds to companies. It needs each fund's published portfolio, which
 is not wired up yet: only the example has it, and the section stays off without it.
 
