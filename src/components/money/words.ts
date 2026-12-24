@@ -15,6 +15,12 @@ export const percent = (share: number, digits = 1): string => {
   return `${share < 0 && Number(n) !== 0 ? '−' : ''}${n}%`
 }
 
+/** 0.1234 → "+12%", -0.02 → "−2%", nothing much → "0%". */
+export const signed = (share: number, digits = 0): string => {
+  const n = Math.abs(share * 100).toFixed(digits)
+  return `${Number(n) === 0 ? '' : share < 0 ? '−' : '+'}${n}%`
+}
+
 /** Paise on an axis: "12 lakh", "1.5 crore", "40,000". */
 export function axisAmount(paise: number): string {
   const rs = paise / 100

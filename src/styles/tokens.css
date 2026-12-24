@@ -53,6 +53,19 @@
   --pm-danger-soft: 253 236 234;
   --pm-ok: var(--pm-brand);
 
+  /* Data: the way a figure went. Clay is a fall; it is a fact, so never the danger red. */
+  --pm-up: 11 122 92;               /* #0B7A5C */
+  --pm-down: 200 84 47;             /* #C8542F */
+  --pm-flat: 231 231 222;           /* #E7E7DE: neither */
+  /* Data: kinds of holding, in this order wherever they touch. Checked for colour blindness on chalk and white. */
+  --pm-k-shares: 49 87 200;         /* #3157C8 */
+  --pm-k-equity: 15 138 108;        /* #0F8A6C */
+  --pm-k-mixed: 139 82 190;         /* #8B52BE */
+  --pm-k-gold: 222 158 22;          /* #DE9E16 */
+  --pm-k-debt: 79 165 204;          /* #4FA5CC */
+  --pm-k-other: 201 91 110;         /* #C95B6E */
+  --pm-k-cash: 140 149 143;         /* #8C958F: money at rest is grey on purpose */
+
   /* ---- Type: one family, Instrument Sans ---- */
   --font-g-display: var(--font-g-text);
   --pm-font-text: var(--font-g-text), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

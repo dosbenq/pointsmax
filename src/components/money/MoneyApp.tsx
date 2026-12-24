@@ -71,7 +71,7 @@ export function MoneyApp({ page }: { page: MoneyPage }) {
             <p><strong>This is an example.</strong> Every name and amount is made up.</p>
             <button type="button" className="pm-btn pm-btn--sm" onClick={() => { leaveExample(); top() }}>{isEmptyMoney(state) ? 'Start with yours' : 'Back to yours'}</button>
           </div>
-          {!example ? <p className="mo-wait" role="status">Putting the example together</p> : page === 'portfolio' ? <PortfolioPage state={example.state} onChange={changeExample} index={example.index} inside={example.inside} today={today} actions={null} /> : <Dashboard page={page} today={today} example state={example.state} onChange={changeExample} onConnect={connect} onChoose={choose} onClear={leaveExample} />}
+          {!example ? <p className="mo-wait" role="status">Putting the example together</p> : page === 'portfolio' ? <PortfolioPage state={example.state} onChange={changeExample} index={example.index} inside={example.inside} today={today} example actions={null} /> : <Dashboard page={page} today={today} example state={example.state} onChange={changeExample} onConnect={connect} onChoose={choose} onClear={leaveExample} />}
         </>
       ) : null}
       {view === 'own' ? (

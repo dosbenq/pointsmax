@@ -23,7 +23,8 @@ export interface Inside {
   seen: number
   total: number
   unseen: string[]
-  companies: { isin: string; name: string; value: number; share: number; ways: number }[]
+  /** `direct` is the part of it held as shares, not through a fund. */
+  companies: { isin: string; name: string; sector: string; value: number; share: number; ways: number; direct: number }[]
   sectors: { name: string; share: number }[]
   sizes: Record<CompanySize, number>
   overlaps: { a: string; b: string; share: number }[]
@@ -32,10 +33,10 @@ export interface Inside {
 export function lookInside(p: Portfolio, data: InsideData): Inside | null {
   const mine = p.positions.filter((x) => x.asset === 'equity' || x.asset === 'shares')
   if (!mine.length) return null
-  const held = new Map<string, { value: number; ways: number }>()
-  const add = (isin: string, value: number) => {
-    const h = held.get(isin) ?? { value: 0, ways: 0 }
-    held.set(isin, { value: h.value + value, ways: h.ways + 1 })
+  const held = new Map<string, { value: number; ways: number; own: number }>()
+  const add = (isin: string, value: number, own = 0) => {
+    const h = held.get(isin) ?? { value: 0, ways: 0, own: 0 }
+    held.set(isin, { value: h.value + value, ways: h.ways + 1, own: h.own + own })
   }
   const unseen: string[] = []
   let seen = 0
@@ -46,7 +47,7 @@ export function lookInside(p: Portfolio, data: InsideData): Inside | null {
       continue
     }
     seen += x.value
-    if (x.asset === 'shares') add(code, x.value)
+    if (x.asset === 'shares') add(code, x.value, x.value)
     else for (const c of data.funds[code].companies) add(c.isin, x.value * c.share)
   }
   if (!seen) return null
@@ -58,7 +59,7 @@ export function lookInside(p: Portfolio, data: InsideData): Inside | null {
     const share = h.value / reached
     sectors.set(c?.sector ?? 'Not known', (sectors.get(c?.sector ?? 'Not known') ?? 0) + share)
     if (c) sizes[c.size] += share
-    return { isin, name: c?.name ?? isin, value: Math.round(h.value), share, ways: h.ways }
+    return { isin, name: c?.name ?? isin, sector: c?.sector ?? 'Not known', value: Math.round(h.value), share, ways: h.ways, direct: h.value ? h.own / h.value : 0 }
   })
   const funds = mine.filter((x) => x.asset === 'equity' && x.isins.some((i) => data.funds[i]))
   const overlaps = funds.flatMap((a, i) => funds.slice(i + 1).map((b) => {
