@@ -1,10 +1,12 @@
 import Link from 'next/link'
 
-export type MoneyPage = 'home' | 'portfolio'
+export type MoneyPage = 'home' | 'portfolio' | 'spending' | 'worth'
 
 const PAGES: { id: MoneyPage; href: string; name: string }[] = [
   { id: 'home', href: '/money', name: 'This month' },
   { id: 'portfolio', href: '/money/portfolio', name: 'Portfolio' },
+  { id: 'spending', href: '/money/spending', name: 'Spending' },
+  { id: 'worth', href: '/money/worth', name: 'Net worth' },
 ]
 
 /** The way between the money pages. The example stays the example. */

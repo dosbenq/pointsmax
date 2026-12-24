@@ -12,7 +12,8 @@ import { candidates, fieldsNeeded, rulesTried, type Details, type FieldNeed } fr
 import { readPdf } from '@/lib/money/read'
 import { sourceOf, sourceOfText, type SourceId } from '@/lib/money/sources'
 import type { ReadStatement } from '@/lib/money/types'
-import { addRead, type MoneyState } from '@/lib/money/money-state'
+import { readTradeFile } from '@/lib/money/trades'
+import { addRead, addTrades, type MoneyState } from '@/lib/money/money-state'
 import type { MoneyStore } from '@/lib/money/money-store'
 
 /** waiting: not opened yet. unclear: it opened, but it is not a statement we can read. card: a credit card statement, left for its own page. */
@@ -211,6 +212,15 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
 
   const choose = useCallback(
     async (chosen: FileList | File[]) => {
+      const tables = [...chosen].filter((f) => /\.csv$/i.test(f.name))
+      if (tables.length) {
+        const trades = (await Promise.all(tables.map((f) => f.text().then(readTradeFile, () => null)))).flatMap((t) => t ?? [])
+        const before = store.getState().trades.length
+        if (trades.length) store.set((s) => addTrades(s, trades))
+        const added = store.getState().trades.length - before
+        showToast({ text: added ? `Added ${added} ${added === 1 ? 'trade' : 'trades'}.` : trades.length ? 'Those trades were already here.' : 'That file has no trades we can read. It needs ISIN, date, type, quantity and price.' })
+        if (tables.length === chosen.length) return
+      }
       const list = [...chosen].filter((f) => /\.pdf$/i.test(f.name) || f.type === 'application/pdf')
       if (!list.length) {
         showToast({ text: 'Those are not PDFs. Choose the statement files your bank sent.' })
@@ -227,7 +237,7 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
       // Files that are not locked open straight away; the rest stay, and ask for what opens them.
       await open({}, {})
     },
-    [open, put],
+    [open, put, store],
   )
 
   const setSource = useCallback((id: string, source: SourceId) => put(latest.current.map((f) => (f.id === id ? { ...f, source } : f))), [put])

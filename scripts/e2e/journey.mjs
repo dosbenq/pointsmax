@@ -18,7 +18,7 @@
 //   search: "/" and the header control find a card, a programme, a bank, news
 //   banks: the explanation
 //   old URLs: /?w= forwards; /changes and /guides redirect; /kit is gone
-//   money: the example; a faked return from Google and a faked Gmail with
+//   money: the example, through its four pages and one holding; a faked return from Google and a faked Gmail with
 //     locked, made-up statements; unlock, dashboard, change a category,
 //     reload, remove everything; PDFs by hand
 //   map: home, marks that persist, a place, the views, the share link read-only, Make it mine
@@ -376,7 +376,20 @@ async function journey(browser, { width, height, label }) {
     await hydrated(money)
     await money.getByRole('button', { name: 'See an example first' }).click()
     await money.getByText('This is an example.').waitFor()
-    await money.getByRole('heading', { level: 1, name: /^You kept/ }).waitFor()
+    await money.getByRole('heading', { level: 1, name: /^You put Rs.*to work$/ }).waitFor()
+    await money.getByRole('button', { name: /^September 2025, / }).click()
+    await money.getByRole('link', { name: 'Portfolio', exact: true }).click()
+    await money.getByText('Return a year').first().waitFor()
+    await money.getByRole('button', { name: '1 year', exact: true }).click()
+    await money.getByRole('button', { name: /^Shares/ }).click()
+    await money.getByText(/^Shares, \d+ \w+ \d{4}$/).waitFor()
+    await money.getByRole('button', { name: 'Example Motors' }).first().click()
+    await money.getByRole('heading', { level: 1, name: 'Example Motors' }).waitFor()
+    check(!/motors|INE/i.test(money.url()), `${label}: a holding is named in the address`)
+    await money.getByRole('button', { name: 'Back to your portfolio' }).click()
+    await money.getByRole('link', { name: 'Net worth', exact: true }).click()
+    await money.getByRole('heading', { name: 'If you keep going' }).waitFor()
+    await money.getByRole('link', { name: 'Spending', exact: true }).click()
     await money.getByRole('button', { name: 'Raise the limit by Rs 100' }).click()
     await money.getByText('Rs 1,100').first().waitFor()
     check((await savedMoney()) === '', `${label}: the example was saved as the visitor's own`)
@@ -405,13 +418,15 @@ async function journey(browser, { width, height, label }) {
   })
   await step('money: the figures, a changed category, and a reload', async () => {
     await money.getByText('Rs 1,00,000 came in and Rs 40,000 went out.').waitFor()
+    await money.getByRole('link', { name: 'Spending', exact: true }).click()
+    await money.getByRole('heading', { level: 1, name: 'You spent Rs 40,000' }).waitFor()
     await money.getByRole('button', { name: 'October 2026' }).click()
     await money.getByRole('heading', { name: 'Where it went in October' }).waitFor()
     await money.getByRole('button', { name: 'November 2026' }).click()
     await money.getByLabel('What Swiggy is').first().selectOption('groceries')
     await money.getByText('Swiggy now counts as Groceries, everywhere.').waitFor()
     await money.reload()
-    await money.getByRole('heading', { level: 1, name: 'You kept Rs 60,000' }).waitFor()
+    await money.getByRole('heading', { level: 1, name: 'You spent Rs 40,000' }).waitFor()
     check((await money.getByLabel('What Swiggy is').first().inputValue()) === 'groceries', `${label}: the changed category was not kept`)
     const saved = await savedMoney()
     for (const secret of ['made-up-token', '87654321', '1990', '14 09', '1409', '50100']) check(!saved.includes(secret), `${label}: "${secret}" was saved`)
@@ -419,6 +434,7 @@ async function journey(browser, { width, height, label }) {
     check(!/Rs\s?\d/.test(await money.locator('main').innerText()), `${label}: an amount shows while amounts are hidden`)
   })
   await step('money: remove everything, then a PDF by hand', async () => {
+    await money.getByRole('link', { name: 'This month', exact: true }).click()
     await money.getByRole('button', { name: 'Remove everything' }).click()
     await money.getByRole('button', { name: 'Remove it all' }).click()
     await money.getByRole('heading', { level: 1, name: 'See where your money goes.' }).waitFor()

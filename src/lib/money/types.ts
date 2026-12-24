@@ -1,6 +1,7 @@
 // The money page's data, as plain values. Amounts are whole paise (integers),
 // so sums are exact; a payment out is negative. Dates are ISO days.
 
+import type { Trade } from './trades'
 import type { SourceId } from './sources'
 
 export interface Txn {
@@ -62,6 +63,6 @@ export interface Worth {
 /** What one PDF turned out to be. */
 export type ReadStatement =
   | { kind: 'account'; account: Account; info: StatementInfo; txns: Txn[] }
-  | { kind: 'holdings'; holdings: HoldingsInfo }
+  | { kind: 'holdings'; holdings: HoldingsInfo; trades?: Trade[] }
   | { kind: 'card' }
   | { kind: 'unknown' }

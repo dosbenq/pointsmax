@@ -4,10 +4,14 @@ import { useMemo, useState } from 'react'
 import { addMonths } from '@/lib/money/dates'
 import type { MoneyState } from '@/lib/money/money-state'
 import { assetName, buildPortfolio, mixOverTime, sameMoneyIn, snapshots, statementsRead, type AssetId } from '@/lib/money/portfolio'
+import type { InsideData } from '@/lib/money/inside'
+import { buildMoney } from '@/lib/money/model'
 import { Amount, HideAmounts } from './amount'
 import { AllHoldings, HelpedAndHurt, HoldingPage } from './Holdings'
+import { InsideFunds, SinceTheStart } from './Deeper'
 import { Mix, MixOverTime } from './Mix'
 import { MonthMoves } from './MonthMoves'
+import { PaidToYou } from './Savings'
 import { inFull, inShort, monthYear, percent } from './words'
 import { ValueChart } from './ValueChart'
 
@@ -23,18 +27,23 @@ export interface PortfolioPageProps {
   onChange(next: (s: MoneyState) => MoneyState): void
   /** An index fund's month-end prices, to set the portfolio against. */
   index: Record<string, number> | null
+  /** What the funds hold, where that is known. */
+  inside: InsideData | null
+  /** ISO day. */
+  today: string
   /** The buttons that bring more statements in. */
   actions: React.ReactNode
 }
 
 /** The portfolio page: what it is worth, why, and every way of taking it apart. */
-export function PortfolioPage({ state, onChange, index, actions }: PortfolioPageProps) {
+export function PortfolioPage({ state, onChange, index, inside, today, actions }: PortfolioPageProps) {
   const [range, setRange] = useState<Range>('all')
   const [asset, setAsset] = useState<AssetId | null>(null)
   const [chosen, setChosen] = useState<string | null>(null)
   const [open, setOpen] = useState<string | null>(null)
   const [hidden, setHidden] = useState(false)
 
+  const money = useMemo(() => buildMoney(state), [state])
   const { snaps, last, p, whole, mix, read, against } = useMemo(() => {
     const all = snapshots(state)
     const latest = all.at(-1)
@@ -154,6 +163,9 @@ export function PortfolioPage({ state, onChange, index, actions }: PortfolioPage
 
       {asset ? null : <MixOverTime points={mix} />}
       <AllHoldings p={p} onOpen={show} />
+      {asset ? null : <InsideFunds p={whole} data={inside} />}
+      {asset ? null : <SinceTheStart p={whole} trades={state.trades} today={today} add={actions} />}
+      {asset ? null : <PaidToYou money={money} />}
       <p className="mo-note mo-section">Growth is the change in price on the units you already held. Anything bought or sold inside a month counts at that month’s closing price, so returns are close estimates. Dividends paid to your bank are not in them.{read.gaps.length ? ` No statement was found for ${read.gaps.length === 1 ? monthYear(read.gaps[0]) : `${read.gaps.length} months`}; NSDL sends one only for months with a transaction, and otherwise every six months.` : ''}</p>
     </HideAmounts>
   )

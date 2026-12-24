@@ -72,6 +72,9 @@ export interface Point {
 export interface Position {
   key: string
   isin: string
+  /** Every code it has had: a split or a merger gives a share a new one. */
+  isins: string[]
+  splits: { asOf: string; by: number }[]
   name: string
   asset: AssetId
   /** Zero once sold. */
@@ -280,10 +283,14 @@ export function buildPortfolio(state: Pick<MoneyState, 'holdings'>, { from, asse
       mineIn += added
       list.push({ asOf: snaps[i].asOf, units: h?.units ?? 0, price: h ? h.value / h.units : 0, value: h?.value ?? 0, added, put: mineIn })
     }
+    const splits: Position['splits'] = []
     // After a split, older prices are shown in today's shares, or the line would fall off a cliff that no one felt.
     for (let i = list.length - 1, by = 1; i > 0; i--) {
       const split = points.find((p) => p.asOf === list[i].asOf)!.moves.find((m) => m.key === key)?.split
-      if (split) by *= list[i].units / list[i - 1].units
+      if (split) {
+        by *= list[i].units / list[i - 1].units
+        splits.unshift({ asOf: list[i].asOf, by: list[i].units / list[i - 1].units })
+      }
       list[i - 1].price /= by
     }
     const latest = held.findLast((m) => m.has(key))!.get(key)!
@@ -295,6 +302,8 @@ export function buildPortfolio(state: Pick<MoneyState, 'holdings'>, { from, asse
     return {
       key,
       isin: latest.isin,
+      isins: [...new Set(held.flatMap((m) => m.get(key)?.isin ?? []))],
+      splits,
       name: latest.name,
       asset: assetOf(latest),
       value,

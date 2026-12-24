@@ -4,7 +4,9 @@
 
 import { isCategory, type CategoryId } from './payees'
 import { ASSETS, type AssetId } from './portfolio'
+import { OWN_KINDS, type Goal, type OwnItem } from './own'
 import { sourceOf } from './sources'
+import type { Trade } from './trades'
 import type { Account, HoldingsInfo, ReadStatement, StatementInfo, Txn, Worth } from './types'
 
 export const MONEY_STORAGE_KEY = 'pm.money'
@@ -30,9 +32,14 @@ export interface MoneyState {
   limit: number | null
   /** The mix the visitor is aiming for, in whole percent by kind of holding. */
   targets: Partial<Record<AssetId, number>>
+  /** Purchases and sales, from fund houses' detailed statements and brokers' files. */
+  trades: Trade[]
+  /** Typed in: what no statement covers. */
+  own: OwnItem[]
+  goals: Goal[]
 }
 
-export const EMPTY_MONEY: MoneyState = { v: 2, accounts: [], statements: [], txns: [], holdings: [], worth: [], seen: [], depository: [], reread: false, categories: {}, limit: null, targets: {} }
+export const EMPTY_MONEY: MoneyState = { v: 2, accounts: [], statements: [], txns: [], holdings: [], worth: [], seen: [], depository: [], reread: false, categories: {}, limit: null, targets: {}, trades: [], own: [], goals: [] }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 const isText = (x: unknown): x is string => typeof x === 'string'
@@ -76,10 +83,13 @@ export function sanitizeMoney(raw: unknown): MoneyState {
     categories: Object.fromEntries(Object.entries(record(r.categories)).filter((e): e is [string, CategoryId] => isCategory(e[1]))),
     limit: isWhole(r.limit) && r.limit >= 0 ? r.limit : null,
     targets: Object.fromEntries(Object.entries(record(r.targets)).filter(([id, n]) => ASSETS.some((a) => a.id === id) && isWhole(n) && n > 0 && n <= 100)),
+    trades: list(r.trades).filter((t) => isText(t.id) && isText(t.isin) && isText(t.date) && DAY.test(t.date) && isWhole(t.amount) && typeof t.units === 'number' && Number.isFinite(t.units)) as unknown as Trade[],
+    own: list(r.own).filter((o) => isText(o.id) && isText(o.name) && OWN_KINDS.some((k) => k.id === o.kind) && isWhole(o.value) && o.value >= 0 && isText(o.on) && DAY.test(o.on) && (o.matures === null || (isText(o.matures) && DAY.test(o.matures)))) as unknown as OwnItem[],
+    goals: list(r.goals).filter((g) => isText(g.id) && isText(g.name) && isWhole(g.target) && g.target > 0 && (g.unit === 'amount' || g.unit === 'months') && (g.by === null || (isText(g.by) && /^\d{4}-\d{2}$/.test(g.by))) && Array.isArray(g.from) && g.from.every(isText)) as unknown as Goal[],
   }
 }
 
-export const isEmptyMoney = (s: MoneyState): boolean => s.txns.length === 0 && s.holdings.length === 0
+export const isEmptyMoney = (s: MoneyState): boolean => s.txns.length === 0 && s.holdings.length === 0 && s.own.length === 0 && s.trades.length === 0
 
 /** Adds what was read. A row or a statement read before is not added twice. */
 export function addRead(state: MoneyState, found: ReadStatement[]): MoneyState {
@@ -88,6 +98,7 @@ export function addRead(state: MoneyState, found: ReadStatement[]): MoneyState {
   const txns = new Map(state.txns.map((t) => [t.id, t]))
   const holdings = [...state.holdings]
   const worth = [...state.worth]
+  const trades = new Map(state.trades.map((t) => [t.id, t]))
   for (const f of found) {
     if (f.kind === 'account') {
       accounts.set(f.account.id, f.account)
@@ -96,6 +107,7 @@ export function addRead(state: MoneyState, found: ReadStatement[]): MoneyState {
     } else if (f.kind === 'holdings') {
       worth.push(worthOf(f.holdings))
       holdings.push(f.holdings)
+      for (const t of f.trades ?? []) trades.set(t.id, t)
     }
   }
   return {
@@ -105,5 +117,11 @@ export function addRead(state: MoneyState, found: ReadStatement[]): MoneyState {
     txns: [...txns.values()].sort((a, b) => a.date.localeCompare(b.date)),
     holdings: mergeHoldings(holdings),
     worth: mergeWorth(worth),
+    trades: [...trades.values()].sort((a, b) => a.date.localeCompare(b.date)),
   }
+}
+
+/** Adds a broker's trades. */
+export function addTrades(state: MoneyState, found: Trade[]): MoneyState {
+  return { ...state, trades: [...new Map([...state.trades, ...found].map((t) => [t.id, t])).values()].sort((a, b) => a.date.localeCompare(b.date)) }
 }

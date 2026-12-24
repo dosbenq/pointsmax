@@ -1,8 +1,14 @@
-# The money page (`/money`)
+# The money pages (`/money`)
 
-A visitor's Indian bank statements, read in their own browser and shown as one page: what
-came in, what went out, what they kept, a day-by-day limit, what repeats, trips and
-investments. There is no server, database or account behind it.
+A visitor's Indian bank and holdings statements, read in their own browser. There is no
+server, database or account behind them. Four pages share one store:
+
+| Page | What it answers |
+| --- | --- |
+| `/money` | What did I do with this month's money? Months invested, what is coming up. |
+| `/money/portfolio` | What are my investments worth, and why? |
+| `/money/spending` | Where did it go? Categories, repeats, trips, every payment, an optional daily limit. |
+| `/money/worth` | What does it all come to, and what is it for? Typed items, goals, a range ahead. |
 
 ## The way a statement travels
 
@@ -22,6 +28,10 @@ investments. There is no server, database or account behind it.
    says whether an account "adds up".
 4. **Keep** (`money-state.ts`, `money-store.ts`). Local storage, key `pm.money`: rows,
    balances, the last four digits of each account, holdings, and the visitor's choices.
+   Every holdings statement is kept in full, so months can be compared. Also kept: trades,
+   targets, goals and what the visitor types in. A save from before this (`v: 1`) had only
+   totals for past months, so it asks for depository statements to be read once more.
+   `backup.ts` writes a copy locked with a password of the visitor's own.
    Never kept: PDFs, passwords, the details typed, Google access, full account numbers.
 5. **Show** (`model.ts`, `payees.ts`, `src/components/money/`).
 
@@ -29,6 +39,31 @@ What counts as what: **everyday** spending (food, shops, cabs) is what the daily
 about; **planned** spending (rent, bills, trips) is not; **invested** money is still
 yours, so it is part of what was kept; a transfer between two of the visitor's own accounts
 is neither in nor out.
+
+## How the portfolio is worked out
+
+`portfolio.ts` lays the monthly statements side by side. Between two of them:
+
+- **growth** = change in price × units held before; **added** = new units × the new price.
+  The two always sum to the change in value, and no purchase price is needed.
+- A purchase inside a month counts at that month's closing price, so returns are estimates.
+- **Return a year** is money-weighted (XIRR) and not shown under a year. The **biggest fall**
+  comes from chained monthly growth, so money added in a fall does not hide it.
+- Units up and price down by the same factor is a **split or bonus**, not a purchase. A share
+  whose code changes keeps its history when the issuer part of the code is the same.
+- NSDL and CDSL each list everything a person holds, so they are never added together: the
+  one with more statements is used, and the other fills its missing months.
+
+`trades.ts` adds real cost, from a detailed CAMS and KFintech statement or a broker's CSV
+(Zerodha's tradebook, or any with ISIN, date, type, quantity and price). A holding counts
+only when its trades add up to the units held. **Tax if sold today** covers shares, equity
+funds and business trusts only, at the rates in `TAX` (Income-tax Act 2025, sections 196 and
+198). Check those after every Budget.
+
+`inside.ts` looks through funds to companies. It needs each fund's published portfolio, which
+is not wired up yet: only the example has it, and the section stays off without it.
+
+Not yet tried on a real NSDL statement. The month's transaction list in it is not read.
 
 ## Turning Gmail on
 

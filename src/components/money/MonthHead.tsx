@@ -3,6 +3,7 @@
 import { monthName, monthShort } from '@/lib/money/dates'
 import type { Month } from '@/lib/money/model'
 import { Amount } from './amount'
+import { percent } from './words'
 
 const PARTS = [
   { key: 'planned', name: 'Bills, rent and trips' },
@@ -50,20 +51,23 @@ function MonthPicker({ months, chosen, onChoose }: { months: Month[]; chosen: st
 }
 
 /** The page's one headline: what this month came to. */
-export function MonthHead({ months, chosen, partial, onChoose, actions }: { months: Month[]; chosen: string; partial: boolean; onChoose(m: string): void; actions: React.ReactNode }) {
+export function MonthHead({ months, chosen, partial, onChoose, actions, about, salary }: { months: Month[]; chosen: string; partial: boolean; onChoose(m: string): void; actions: React.ReactNode; /** What the page is about: money kept, or money spent. */ about: 'kept' | 'spent'; /** A salary came in this month. */ salary: boolean }) {
   const at = months.findIndex((m) => m.month === chosen)
   const m = months[at]
   const shown = months.slice(-12)
   const name = monthName(m.month)
+  const left = m.in - m.out - m.invested
+  // Only when it came out of this month's money: savings moved into funds are not this month's doing.
+  const working = m.invested > 0 && left >= 0
   return (
     <section className="mo-head" aria-labelledby="mo-h">
       <div className="mo-head__top">
         <div className="mo-head__text">
           <p className="pm-eyebrow">{name} {m.month.slice(0, 4)}{partial ? ', so far' : ''}</p>
           <h1 id="mo-h" className="pm-display" aria-live="polite">
-            {m.kept >= 0 ? <>You kept <span key={m.month} className="pm-settle"><Amount paise={m.kept} /></span></> : <>You spent <span key={m.month} className="pm-settle"><Amount paise={-m.kept} /></span> more than came in</>}
+            {about === 'spent' ? <>You spent <span key={m.month} className="pm-settle"><Amount paise={m.out} /></span></> : working ? <>You put <span key={m.month} className="pm-settle"><Amount paise={m.invested} /></span> {salary ? 'of your salary ' : ''}to work</> : m.kept >= 0 ? <>You kept <span key={m.month} className="pm-settle"><Amount paise={m.kept} /></span></> : <>You spent <span key={m.month} className="pm-settle"><Amount paise={-m.kept} /></span> more than came in</>}
           </h1>
-          <p className="pm-lead"><Amount paise={m.in} /> came in and <Amount paise={m.out} /> went out.{m.invested > 0 && m.kept > 0 ? <> You invested <Amount paise={m.invested} />.</> : null}</p>
+          {about === 'spent' ? <p className="pm-lead"><Amount paise={m.planned} /> on bills, rent and trips, and <Amount paise={m.everyday} /> on everyday things.</p> : working ? <p className="pm-lead">That is {percent(m.invested / m.in, 0)} of what came in. Another <Amount paise={left} /> stayed in your bank.</p> : <p className="pm-lead"><Amount paise={m.in} /> came in and <Amount paise={m.out} /> went out.{m.invested > 0 && m.kept > 0 ? <> You invested <Amount paise={m.invested} />.</> : null}</p>}
         </div>
         <div className="mo-head__actions">{actions}</div>
       </div>

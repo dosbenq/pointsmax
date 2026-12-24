@@ -6,6 +6,7 @@
 import { lineText, type Line } from './lines'
 import { datesIn } from './dates'
 import type { Holding, HoldingsInfo, ReadStatement } from './types'
+import { readFundTrades } from './trades'
 import type { SourceId } from './sources'
 
 /** INE: companies. INF: funds. IN0: government bonds, gold bonds among them. IN9: shares with other rights. */
@@ -121,5 +122,6 @@ export function readHoldings(lines: Line[], known: SourceId | null): ReadStateme
     items: [...items.values()].sort((a, b) => b.value - a.value),
     printed: printedTotal(text),
   }
-  return { kind: 'holdings', holdings }
+  const trades = readFundTrades(lines)
+  return { kind: 'holdings', holdings, ...(trades.length ? { trades } : {}) }
 }

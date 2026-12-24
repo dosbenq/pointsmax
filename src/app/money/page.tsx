@@ -5,6 +5,7 @@ import { siteOrigin } from '@/config/site'
 import { breadcrumbList, JsonLd } from '@/lib/seo/structured-data'
 import { pageMetadata } from '@/lib/seo/meta'
 import '@/components/money/money.css'
+import '@/components/money/portfolio.css'
 
 export const dynamic = 'force-static'
 

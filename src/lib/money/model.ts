@@ -39,6 +39,8 @@ export interface Month {
 export interface Repeat {
   key: string
   name: string
+  /** The account it leaves. */
+  account: string
   category: CategoryId
   /** The latest amount, positive. */
   amount: number
@@ -187,7 +189,7 @@ function buildRepeats(rows: Row[], last: string): Repeat[] {
     if (between(end.date, last) > 45) continue
     const [y, m] = addMonths(monthOf(end.date), 1).split('-').map(Number)
     const day = Math.min(Number(end.date.slice(8)), new Date(Date.UTC(y, m, 0)).getUTCDate())
-    repeats.push({ key, name: end.payee.name, category: end.category, amount: amounts.at(-1)!, change: amounts.at(-1)! - amounts.at(-2)!, last: end.date, next: `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`, times: all.length })
+    repeats.push({ key, name: end.payee.name, account: end.account, category: end.category, amount: amounts.at(-1)!, change: amounts.at(-1)! - amounts.at(-2)!, last: end.date, next: `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`, times: all.length })
   }
   return repeats.sort((a, b) => a.next.localeCompare(b.next) || b.amount - a.amount)
 }
