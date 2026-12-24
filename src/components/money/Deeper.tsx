@@ -60,8 +60,8 @@ export function CostTable({ p, trades }: { p: Portfolio; trades: Trade[] }) {
   if (!life) return null
   const ranked = [...life.known.values()].map((k) => ({ ...k, name: p.positions.find((x) => x.key === k.key)!.name, gain: k.value - k.cost + k.taken })).sort((a, b) => b.gain - a.gain)
   return (
-    <section className="mo-section" aria-labelledby="mo-paid-h">
-      <h2 id="mo-paid-h" className="pm-h2">What you paid</h2>
+    <section className="mo-section" aria-labelledby="mo-cost-t">
+      <h2 id="mo-cost-t" className="pm-h2">What you paid</h2>
       <table className="pm-table mo-hold mo-hold--cost">
         <thead><tr><th scope="col">Holding</th><th scope="col" className="pm-table__num">Worth</th><th scope="col" className="pm-table__num">You paid</th><th scope="col" className="pm-table__num">Gain</th><th scope="col" className="pm-table__num">Return a year</th></tr></thead>
         <tbody>

@@ -3,10 +3,10 @@
 
 /* ---- The river: from one edge of the window to the page's own column ---- */
 .mr { position: relative; margin-top: 0.25rem; width: 100vw; margin-left: calc(50% - 50vw); }
-.mr__stage { position: relative; height: 26rem; cursor: crosshair; touch-action: pan-y; outline: none; user-select: none; -webkit-user-select: none; }
+.mr__stage { position: relative; height: 26rem; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .mr__stage[data-over] { cursor: pointer; }
 .mr__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mr__stage:focus-visible::after { content: ''; position: absolute; inset: 0; border: 2px solid rgb(var(--pm-focus)); pointer-events: none; }
+.mr__stage:focus-visible { outline: 2px solid rgb(var(--pm-focus)); outline-offset: -4px; }
 .mr__words, .mr__tools { max-width: var(--pm-max); margin-inline: auto; padding-inline: var(--pm-gutter); }
 .mr__tools { margin-top: 1rem; }
 .mr:not([data-wide], .mb) .mr__words { padding-top: 1.25rem; }

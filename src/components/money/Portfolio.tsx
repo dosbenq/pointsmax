@@ -1,12 +1,12 @@
 'use client'
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { addMonths } from '@/lib/money/dates'
 import type { MoneyState } from '@/lib/money/money-state'
 import { ASSETS, assetName, buildPortfolio, sameMoneyIn, snapshots, statementsRead, type AssetId } from '@/lib/money/portfolio'
 import { behaviours, everyPurchase, findings, LEAST_MONTHS, tracksOf, type Track } from '@/lib/money/insight'
 import type { InsideData } from '@/lib/money/inside'
-import { buildMoney } from '@/lib/money/model'
+import { buildMoney, type Money } from '@/lib/money/model'
 import { Amount, HideAmounts } from './amount'
 import { CostTable, SinceTheStart } from './Deeper'
 import { AllHoldings, YearTable } from './Holdings'
@@ -89,6 +89,16 @@ function useOpen(): { open: string | null; show(key: string): void; back(): void
   return { open, show, back }
 }
 
+/** Everything the page says about all of it, whatever month or kind is being looked at. */
+function workOut(state: MoneyState) {
+  const p = buildPortfolio(state)
+  if (!p) return null
+  const tracks = tracksOf(p)
+  const buys = everyPurchase(p, state.trades)
+  const b = behaviours(tracks, p.points.length)
+  return { p, tracks, b, buys, found: findings(p, tracks, b, buys), read: statementsRead(state), last: snapshots(state).at(-1)! }
+}
+
 /** The portfolio page: what it is worth, why, and every way of taking it apart. */
 export function PortfolioPage({ state, onChange, index, inside, today, example = false, actions }: PortfolioPageProps) {
   const [range, setRange] = useState<Range>('all')
@@ -100,14 +110,7 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
   const [hidden, setHidden] = useState(false)
 
   const money = useMemo(() => buildMoney(state), [state])
-  const all = useMemo(() => {
-    const p = buildPortfolio(state)
-    if (!p) return null
-    const tracks = tracksOf(p)
-    const buys = everyPurchase(p, state.trades)
-    const b = behaviours(tracks, p.points.length)
-    return { p, tracks, b, buys, found: findings(p, tracks, b, buys), read: statementsRead(state), last: snapshots(state).at(-1)! }
-  }, [state])
+  const all = useMemo(() => workOut(state), [state])
   const months = RANGES.find((r) => r.id === range)!.months
   const from = all && months ? addMonths(all.last.month, -months) : undefined
   const { p, against } = useMemo(() => {
@@ -200,6 +203,19 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
         </dl>}
       </section>
 
+      <Below all={all} money={money} state={state} onChange={onChange} inside={inside} today={today} actions={actions} show={show} />
+    </HideAmounts>
+  )
+}
+
+type BelowProps = Pick<PortfolioPageProps, 'state' | 'onChange' | 'inside' | 'today' | 'actions'> & { all: NonNullable<ReturnType<typeof workOut>>; money: Money; show(key: string): void }
+
+/** All that does not follow the month under the pointer, kept out of its way so that the river stays quick. */
+const Below = memo(function Below({ all, money, state, onChange, inside, today, actions, show }: BelowProps) {
+  const { read } = all
+  const { points } = all.p
+  return (
+    <>
       <Findings found={all.found} tracks={all.tracks} b={all.b} points={points} onOpen={show} />
       {points.length > 2 ? <Weave tracks={all.tracks} points={points} b={all.b} onOpen={show} /> : null}
       {points.length > LEAST_MONTHS ? <><Together tracks={all.tracks} b={all.b} onOpen={show} /><Swings tracks={all.tracks} b={all.b} onOpen={show} /></> : null}
@@ -224,6 +240,6 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
         <p className="mo-note">Growth is the change in price on the units you already held. Anything bought or sold inside a month counts at that month’s closing price, so returns are close estimates. Dividends paid to your bank are not in them.{read.gaps.length ? ` No statement was found for ${read.gaps.length === 1 ? monthYear(read.gaps[0]) : `${read.gaps.length} months`}; NSDL sends one only for months with a transaction, and otherwise every six months.` : ''}</p>
         {actions}
       </div>
-    </HideAmounts>
+    </>
   )
-}
+})
