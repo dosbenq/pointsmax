@@ -172,7 +172,7 @@ export function River({ tracks, points, start, view, tint, only, at, onAt, onOpe
             <div>
               <strong>{held.short}</strong>
               <span className="mr__tip-big"><Amount paise={worth} /></span>
-              <span>{rate === null ? 'Bought by this month' : <><i data-way={rate < 0 ? 'down' : 'up'} aria-hidden />{percent(Math.abs(rate))} {rate < 0 ? 'down' : 'up'} in the month</>}</span>
+              <span>{rate === null ? (held.from > 0 && here === held.from ? 'Bought by this month' : 'In your first statement') : <><i data-way={rate < 0 ? 'down' : 'up'} aria-hidden />{percent(Math.abs(rate))} {rate < 0 ? 'down' : 'up'} in the month</>}</span>
               {grown !== null && here > base ? <span>{Math.abs(grown) < 0.01 ? 'Back' : `${percent(Math.abs(grown), 0)} ${grown < 0 ? 'below' : 'above'}`} where it {base === held.from ? 'began' : 'was at the start'}</span> : null}
             </div>
             <button type="button" className="mr__tip-open" onClick={() => onOpen(held.key)}>Open {held.short}</button>
@@ -197,10 +197,10 @@ export function River({ tracks, points, start, view, tint, only, at, onAt, onOpe
           })}
         </ul>
       ) : null}
-      <button type="button" className="mr__play" aria-pressed={playing} onClick={play} style={{ top: `calc(100% - ${TIDE + AXIS}px)`, left: wide ? right + 24 : undefined }}>
+      {points.length > 3 ? <button type="button" className="mr__play" aria-pressed={playing} onClick={play} style={{ top: `calc(100% - ${TIDE + AXIS}px)`, left: wide ? right + 24 : undefined }}>
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>{playing ? <path d="M4 3h3v10H4zM9 3h3v10H9z" /> : <path d="M4.5 2.6v10.8L13 8z" />}</svg>
         {playing ? 'Stop' : 'Play it back'}
-      </button>
+      </button> : null}
     </div>
   )
 }

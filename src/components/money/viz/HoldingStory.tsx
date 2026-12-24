@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { GOOGLE_NEWS_SEARCH_URL } from '@/config/google'
 import { averagePaid, purchasesOf, type Behaviours, type Purchase, type Track } from '@/lib/money/insight'
 import { addMonths } from '@/lib/money/dates'
 import { assetName, type Point } from '@/lib/money/portfolio'
@@ -86,7 +87,7 @@ export function HoldingStory({ track: t, tracks, points, b, trades, example, onO
       >
         <p className="pm-eyebrow mh__kind"><i style={{ background: kindColour(t.asset) }} aria-hidden />{assetName(t.asset)}{x.plan ? `, ${x.plan} plan` : ''}{x.value ? '' : ', sold'}</p>
         <h1 className="pm-h1" tabIndex={-1} ref={title}>{t.short}</h1>
-        <p className="mh__worth"><Amount paise={at === null && x.value ? x.value : point.value} />{at === null ? null : <span>{inFull(point.asOf)}</span>}</p>
+        <p className="mh__worth"><Amount paise={at === null && x.value ? x.value : point.value} />{at === null ? x.value ? null : <span>when you last held it</span> : <span>{inFull(point.asOf)}</span>}</p>
         <p className="pm-lead mp-story">
           {at === null ? (
             x.value ? <>{lastAverage ? <>{Math.abs(total) < 0.005 ? 'Level with' : <>{percent(Math.abs(total), 0)} {total < 0 ? 'below' : 'above'}</>} what you paid{paid.exact ? '' : ', counting from your first statement'}. </> : null}{own.below > 0.03 ? <>It is {percent(own.below, 0)} under its high of {monthYear(points[t.prices.indexOf(own.high)].asOf)}.</> : 'It is at or near its highest yet.'}</> : <>You sold this. It {x.gain >= 0 ? 'gained' : 'lost'} <Amount paise={Math.abs(x.gain)} /> while you held it.</>
@@ -214,7 +215,7 @@ function PriceStory({ t, list, average, buys, market, marketName, look, at, onAt
         <div className="mr__years" style={{ top: floor + 8 }} aria-hidden>{years.map((v) => <span key={v.n} style={{ left: v.x }}>{v.n}</span>)}</div>
         {wide && w ? (
           <div className="mh__ends" style={{ left: right + 16 }} aria-hidden>
-            <span style={{ top: ys[end] - (Math.abs(ys[end] - y(line[end] ?? own[end])) < 34 && ys[end] > y(line[end] ?? own[end]) ? -8 : 0) }}><b>{look === 'price' ? priceText(own[end]) : t.short}</b>{look === 'price' ? 'price now' : signed(own[end] - 1)}</span>
+            <span style={{ top: ys[end] - (Math.abs(ys[end] - y(line[end] ?? own[end])) < 34 && ys[end] > y(line[end] ?? own[end]) ? -8 : 0) }}><b>{look === 'price' ? priceText(own[end]) : t.short}</b>{look === 'price' ? t.value ? 'price now' : 'last price seen' : signed(own[end] - 1)}</span>
             {line[end] === null ? null : <span style={{ top: y(line[end]!) + (Math.abs(ys[end] - y(line[end]!)) < 36 ? (ys[end] <= y(line[end]!) ? 36 : -36) : 0) }}><b>{look === 'price' ? priceText(line[end]!) : 'The market'}</b>{look === 'price' ? 'you paid, on average' : `${signed(market[end] - 1)}, ${marketName}`}</span>}
           </div>
         ) : null}
@@ -378,7 +379,7 @@ function Part({ t, own, tracks, b }: { t: Track; own: { risk: number }; tracks: 
 
 const newsFor = (name: string, day: string): string => {
   const month = day.slice(0, 7)
-  return `https://news.google.com/search?q=${encodeURIComponent(`"${name}" after:${month}-01 before:${addMonths(month, 1)}-08`)}&hl=en-IN&gl=IN&ceid=IN:en`
+  return `${GOOGLE_NEWS_SEARCH_URL}?q=${encodeURIComponent(`"${name}" after:${month}-01 before:${addMonths(month, 1)}-08`)}&hl=en-IN&gl=IN&ceid=IN:en`
 }
 
 /** The months that did the most, and the way to what happened in them. */

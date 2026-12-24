@@ -302,7 +302,7 @@ main:has(.mr) { overflow-x: clip; }
 .my__strip button { position: relative; min-width: 0; border-radius: 6px; }
 .my__strip button::after { content: ''; position: absolute; left: 0; right: 0; top: var(--zero); height: 1px; background: rgb(var(--pm-field)); }
 .my__strip button[data-on] { background: rgb(var(--pm-sunken)); }
-.my__strip i { position: absolute; left: 16%; right: 16%; --tone: var(--pm-up); background: repeating-linear-gradient(0deg, transparent 0 1px, rgb(var(--tone)) 0 var(--each)); }
+.my__strip i { position: absolute; left: 16%; right: 16%; --tone: var(--pm-up); background: repeating-linear-gradient(0deg, transparent 0 var(--rest), rgb(var(--tone)) 0 var(--each)); }
 .my__strip i[data-way='down'] { --tone: var(--pm-down); }
 .my__strip em { position: absolute; left: -0.5rem; right: -0.5rem; font-style: normal; font-size: 0.8125rem; font-weight: 600; line-height: 1; text-align: center; }
 .my__names { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: 0.4rem; font-size: 0.75rem; text-align: center; color: rgb(var(--pm-fg-muted)); }
@@ -382,3 +382,6 @@ main:has(.mr) { overflow-x: clip; }
 .mx > div { padding-bottom: 2rem; }
 .mx .mo-section:first-child { margin-top: 1rem; }
 .mp-foot { display: grid; gap: 1rem; justify-items: start; margin-top: 1.5rem; }
+.mp-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; pointer-events: auto; }
+.mp-acts:empty { display: none; }
+main:has(.mr) .mo-older { margin: 1rem 0 0; }

@@ -365,7 +365,7 @@ export function findings(p: Portfolio, tracks: Track[], b: Behaviours, purchases
       const yearly = (x: number) => x ** (12 / own.months) - 1
       if (mine < market && behind > total * 0.004) out.push({ f: { kind: 'asleep', key: t.key, rate: yearly(mine), market: yearly(market), behind }, weight: 0.4 + (behind / total) * 12 })
     }
-    if (own.risk > t.share * 1.45 && own.risk > 0.05) out.push({ f: { kind: 'heavy', key: t.key, share: t.share, risk: own.risk }, weight: 0.3 + (own.risk - t.share) * 6 })
+    if (own.swing !== null && own.risk > t.share * 1.45 && own.risk > 0.05) out.push({ f: { kind: 'heavy', key: t.key, share: t.share, risk: own.risk }, weight: 0.3 + (own.risk - t.share) * 6 })
     if (own.below > 0.2 && t.asset === 'shares') out.push({ f: { kind: 'fallen', key: t.key, below: own.below, high: t.prices.indexOf(own.high) }, weight: 0.3 + own.below * Math.min(1, t.share * 25) })
     if (falls.length >= 5) {
       const both = falls.filter((i) => t.rates[i] !== null)

@@ -52,7 +52,9 @@ export function riverLayout({ tracks, points, start, view, only, space }: { trac
   const times = points.map((p) => Date.parse(p.asOf))
   const last = points.length - 1
   const span = times[last] - times[start] || 1
-  const xs = times.map((t) => ((t - times[start]) / span) * right)
+  // One statement, given twice, has no time in it: its bands run from edge to edge.
+  const flat = times[start] === times[times.length - 1]
+  const xs = times.map((t, i) => (flat ? (i > start ? right : 0) : ((t - times[start]) / span) * right))
   const shown = (t: Track) => !only || t.asset === only
   const total = points.map((_, i) => tracks.reduce((n, t) => n + (shown(t) ? t.values[i] : 0), 0))
   const under = clear.h ? clear.h + 18 : top

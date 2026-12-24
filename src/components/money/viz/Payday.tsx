@@ -23,7 +23,7 @@ export function PaydayFlow({ money, p, onOpen }: { money: Money; p: Portfolio; o
   const [on, setOn] = useState<string | null>(null)
   const [box, { w }] = useSize<HTMLDivElement>()
   const hidden = useHidden()
-  const months = useMemo(() => (day ? day.months.slice(-12) : []), [day])
+  const months = useMemo(() => (day ? day.months.slice(Math.max(day.months.length - 12, day.months.findIndex((m) => m.grew !== null))) : []), [day])
   const flow = useMemo(() => flowOf(money, p, month ? [month] : months.map((m) => m.month)), [money, p, month, months])
   if (!day) return null
 
@@ -98,7 +98,7 @@ export function PaydayFlow({ money, p, onOpen }: { money: Money; p: Portfolio; o
     <section className="mo-section" aria-labelledby="mo-pay">
       <h2 id="mo-pay" className="pm-h2">{one ? <>In {monthYear(`${one.month}-01`)} the market {one.grew === null ? 'is not known' : days >= 0 ? `paid you ${count(days)} of salary` : `took ${count(-days)} of salary`}.</> : days >= 0 ? <>Your holdings earned {days} days of your pay in {months.length} months.</> : <>Your holdings lost {-days} days of your pay in {months.length} months.</>}</h2>
       <p className="mo-sub" aria-live="polite">{one ? <>You were paid <Amount paise={one.pay} />, and your holdings moved by <Amount paise={one.grew ?? 0} plus />.</> : <>Each line is a day of pay, about <Amount paise={Math.round(day.day)} />. Point at a month to follow its money.</>}</p>
-      <div className="my__strip" style={{ '--n': months.length, '--zero': `${zero}px`, '--each': `${each}px`, height: (up + down) * each + 52 } as React.CSSProperties} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setMonth(null) }}>
+      <div className="my__strip" style={{ '--n': months.length, '--zero': `${zero}px`, '--each': `${each}px`, '--rest': each > 2 ? '1px' : '0px', height: (up + down) * each + 52 } as React.CSSProperties} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setMonth(null) }}>
         {months.map((m) => {
           const n = inDays(m.grew ?? 0)
           return (

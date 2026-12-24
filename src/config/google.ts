@@ -18,3 +18,6 @@ export const GOOGLE_PERMISSIONS_URL = 'https://myaccount.google.com/permissions'
 
 /** The rules for apps that read a Google account; the privacy page says we follow them. */
 export const GOOGLE_USER_DATA_POLICY_URL = 'https://developers.google.com/terms/api-services-user-data-policy'
+
+/** News of one month about one company. A visitor follows the link by choice; nothing else about them is in it. */
+export const GOOGLE_NEWS_SEARCH_URL = 'https://news.google.com/search'

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { addMonths } from '@/lib/money/dates'
 import type { MoneyState } from '@/lib/money/money-state'
 import { ASSETS, assetName, buildPortfolio, sameMoneyIn, snapshots, statementsRead, type AssetId } from '@/lib/money/portfolio'
-import { behaviours, everyPurchase, findings, LEAST_MONTHS, tracksOf } from '@/lib/money/insight'
+import { behaviours, everyPurchase, findings, LEAST_MONTHS, tracksOf, type Track } from '@/lib/money/insight'
 import type { InsideData } from '@/lib/money/inside'
 import { buildMoney } from '@/lib/money/model'
 import { Amount, HideAmounts } from './amount'
@@ -50,6 +50,10 @@ export interface PortfolioPageProps {
   /** The buttons that bring more statements in. */
   actions: React.ReactNode
 }
+
+/** One statement has no months to flow through: every band runs level, from one edge to the other. */
+const level = (t: Track): Track => ({ ...t, from: 0, to: 1, values: [t.values[0], t.values[0]], added: [0, 0], prices: [t.prices[0], t.prices[0]], rates: [null, null] })
+const stay = () => {}
 
 const useBrowserLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -125,6 +129,7 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
   const one = open ? all.tracks.find((t) => t.key === open) : undefined
   if (one) return <HideAmounts value={hidden}><HoldingStory track={one} tracks={all.tracks} points={points} b={all.b} trades={state.trades} example={example} onOpen={show} onBack={back} /></HideAmounts>
 
+  const single = points.length < 2
   const start = from ? Math.max(0, points.findIndex((x) => x.month >= from)) : 0
   const here = points[at ?? points.length - 1]
   const mine = p.points.find((x) => x.asOf === here.asOf) ?? p.points[0]
@@ -149,21 +154,21 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
       <section aria-labelledby="mo-p-h">
         {older ? <div className="pm-notice mo-older"><p><strong>{read.read} of {read.read + older} statements are fully read.</strong> The rest hold the earlier months of this page.</p>{actions}</div> : null}
         <River
-          tracks={all.tracks}
-          points={points}
+          tracks={single ? all.tracks.map(level) : all.tracks}
+          points={single ? [points[0], points[0]] : points}
           start={start}
           view={view}
-          tint={tint}
+          tint={single ? 'kind' : tint}
           only={only}
           at={at}
-          onAt={setAt}
+          onAt={single ? stay : setAt}
           onOpen={show}
           label={`${what}, month by month. Use the left and right arrow keys.`}
           tools={
             <div className="mp-tools">
-              <div className="mp-switch" role="group" aria-label="Show">{VIEWS.map((v) => <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => setView(v.id)}>{v.name}</button>)}</div>
+              {single ? null : <div className="mp-switch" role="group" aria-label="Show">{VIEWS.map((v) => <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => setView(v.id)}>{v.name}</button>)}</div>}
               <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm mp-hide" aria-pressed={hidden} onClick={() => setHidden((h) => !h)}>Hide amounts</button>
-              <div className="mp-switch" role="group" aria-label="How far back">{RANGES.filter((r) => !r.months || points[0].month < addMonths(all.last.month, -r.months + 1)).map((r) => <button key={r.id} type="button" aria-pressed={range === r.id} onClick={() => { setRange(r.id); setAt(null) }}>{r.name}</button>)}</div>
+              {single ? null : <div className="mp-switch" role="group" aria-label="How far back">{RANGES.filter((r) => !r.months || points[0].month < addMonths(all.last.month, -r.months + 1)).map((r) => <button key={r.id} type="button" aria-pressed={range === r.id} onClick={() => { setRange(r.id); setAt(null) }}>{r.name}</button>)}</div>}
             </div>
           }
         >
@@ -179,25 +184,26 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
               <>The market {mine.grew >= 0 ? 'added' : 'took'} <Amount paise={Math.abs(mine.grew)} /> that month{mine.added ? <>, and you {mine.added > 0 ? 'added' : 'took out'} <Amount paise={Math.abs(mine.added)} /></> : null}.{biggest && moved ? <> {biggest.short} moved it most: <Amount paise={moved.grew} plus />.</> : null}</>
             ) : <>This is where your statements begin.</>}
           </p>
+          {older ? null : <div className="mp-acts">{actions}</div>}
         </River>
         <div className="mp-kinds" role="group" aria-label="Show one kind">
           <button type="button" className="pm-chip" aria-pressed={!only} onClick={() => setOnly(null)}>Everything</button>
           {kinds.map((k) => <button key={k.id} type="button" className="pm-chip" aria-pressed={only === k.id} onClick={() => setOnly(only === k.id ? null : k.id)}><i style={{ background: kindColour(k.id) }} aria-hidden />{k.name}</button>)}
-          {tint === 'gain' ? <span className="mw__key mp-tint">Lost<i aria-hidden />Doubled</span> : null}
-          <button type="button" className="pm-textbtn" onClick={() => setTint(tint === 'gain' ? 'kind' : 'gain')}>{tint === 'gain' ? 'Colour by kind' : 'Colour by growth'}</button>
+          {single ? null : tint === 'gain' ? <span className="mw__key mp-tint">Lost<i aria-hidden />Doubled</span> : null}
+          {single ? null : <button type="button" className="pm-textbtn" onClick={() => setTint(tint === 'gain' ? 'kind' : 'gain')}>{tint === 'gain' ? 'Colour by kind' : 'Colour by growth'}</button>}
         </div>
-        <dl className="pm-panel mo-stats">
+        {single ? null : <dl className="pm-panel mo-stats">
           <div><dt>Return a year</dt><dd className="pm-num">{p.rate === null ? percent(p.change) : percent(p.rate)}</dd><dd className="mo-stats__note">{p.rate === null ? `since ${inShort(p.points[0].asOf)}, under a year` : 'allows for when money went in'}</dd></div>
           {against ? <div><dt>Same money in a Nifty 50 index fund</dt><dd className="pm-num">{against.rate === null ? <Amount paise={against.total} /> : percent(against.rate)}</dd><dd className="mo-stats__note"><Amount paise={Math.abs(p.total - against.total)} /> {p.total >= against.total ? 'less' : 'more'} than you have</dd></div> : null}
           <div><dt>Biggest fall</dt><dd className="pm-num">{p.fall ? percent(p.fall.depth) : 'None'}</dd><dd className="mo-stats__note">{p.fall ? `lowest in ${inShort(p.fall.low)}, ${p.fall.back ? `made up by ${inShort(p.fall.back)}` : 'not made up yet'}` : 'between month ends'}</dd></div>
           <div><dt>Statements read</dt><dd className="pm-num">{read.read}{read.unread ? ` of ${read.found}` : ''}</dd><dd className="mo-stats__note">{read.checked === 0 ? 'none prints a total to check' : read.matched === read.checked ? 'every total matches the statement' : `${read.checked - read.matched} do not match the printed total`}</dd></div>
-        </dl>
+        </dl>}
       </section>
 
       <Findings found={all.found} tracks={all.tracks} b={all.b} points={points} onOpen={show} />
       {points.length > 2 ? <Weave tracks={all.tracks} points={points} b={all.b} onOpen={show} /> : null}
       {points.length > LEAST_MONTHS ? <><Together tracks={all.tracks} b={all.b} onOpen={show} /><Swings tracks={all.tracks} b={all.b} onOpen={show} /></> : null}
-      {all.buys.length > 4 ? <Purchases purchases={all.buys} today={points.at(-1)!.asOf} onOpen={show} /> : null}
+      {all.buys.length > 4 && all.buys[0].on < addMonths(all.last.month, -5) ? <Purchases purchases={all.buys} today={points.at(-1)!.asOf} onOpen={show} /> : null}
       <PaydayFlow money={money} p={all.p} onOpen={show} />
 
       <Years p={all.p} />

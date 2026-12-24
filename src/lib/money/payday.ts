@@ -27,7 +27,7 @@ export interface Payday {
   both: number
 }
 
-/** Pay and the market, month by month, for the months the bank statements cover. Null without both. */
+/** Pay and the market, month by month, for the months the bank statements cover. Null without both, or with too few months in common. */
 export function payday(money: Money, p: Portfolio | null): Payday | null {
   if (!p || p.points.length < 2) return null
   const salary = new Map<string, number>()
@@ -40,7 +40,7 @@ export function payday(money: Money, p: Portfolio | null): Payday | null {
   })
   const pays = months.map((m) => m.pay).filter((v) => v > 0).sort((a, b) => a - b)
   const both = months.filter((m) => m.grew !== null)
-  if (!pays.length || both.length < 2) return null
+  if (!pays.length || both.length < 3) return null
   const pay = pays[pays.length >> 1]
   const day = pay / 30
   return { months, pay, day, both: both.length, days: both.reduce((n, m) => n + m.grew!, 0) / day }
