@@ -28,6 +28,8 @@ const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
 
 const args = process.argv.slice(2)
 const JSON_OUT = args.includes('--json') ? args[args.indexOf('--json') + 1] : null
+// --part 2/3 audits every third route from the second, so parts can run side by side (each with its own A11Y_PORT or one A11Y_BASE_URL).
+const [PART, PARTS] = args.includes('--part') ? args[args.indexOf('--part') + 1].split('/').map(Number) : [1, 1]
 const PORT = Number(process.env.A11Y_PORT ?? 4050)
 const BASE = process.env.A11Y_BASE_URL ?? `http://127.0.0.1:${PORT}`
 
@@ -164,7 +166,7 @@ async function main() {
   const browser = await chromium.launch()
   const results = []
   try {
-    for (const [name, path, opts] of ROUTES) {
+    for (const [name, path, opts] of ROUTES.filter((_, i) => i % PARTS === PART - 1)) {
       for (const vp of WIDTHS) results.push({ name, path, width: vp.label, ...(await audit(browser, path, vp, opts)) })
     }
   } finally {
