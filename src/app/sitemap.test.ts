@@ -45,7 +45,7 @@ describe('sitemap', () => {
     for (const c of data.cards) expect(urls).toContain(`${ORIGIN}/cards/${c.slug}`)
     for (const p of data.programmes) expect(urls).toContain(`${ORIGIN}/programs/${p.slug}`)
     for (const b of data.banks) expect(urls).toContain(`${ORIGIN}/banks/${b.slug}`)
-    expect(urls).toHaveLength(12 + data.cards.length + data.programmes.length + data.banks.length)
+    expect(urls).toHaveLength(15 + data.cards.length + data.programmes.length + data.banks.length)
   })
 
   it('has no duplicates and no legacy region paths', () => {
@@ -55,7 +55,7 @@ describe('sitemap', () => {
 
   it('dates pages by when their rates were checked, and leaves the money and legal pages, which hold no rates, undated', () => {
     for (const e of entries) {
-      if (/\/(money|privacy|terms)$/.test(e.url)) expect(e.lastModified).toBeUndefined()
+      if (/\/(money|money\/\w+|privacy|terms)$/.test(e.url)) expect(e.lastModified).toBeUndefined()
       else expect(e.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     }
     const atlas = entries.find((e) => e.url === `${ORIGIN}/cards/axis-atlas`)

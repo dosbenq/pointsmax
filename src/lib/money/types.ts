@@ -1,6 +1,7 @@
 // The money page's data, as plain values. Amounts are whole paise (integers),
 // so sums are exact; a payment out is negative. Dates are ISO days.
 
+import type { Trade } from './trades'
 import type { SourceId } from './sources'
 
 export interface Txn {
@@ -37,7 +38,7 @@ export interface StatementInfo {
 export interface Holding {
   isin: string
   name: string
-  kind: 'fund' | 'share' | 'other'
+  kind: 'fund' | 'share' | 'bond' | 'gold' | 'other'
   units: number
   /** Paise. */
   value: number
@@ -47,9 +48,11 @@ export interface HoldingsInfo {
   source: SourceId
   asOf: string
   items: Holding[]
+  /** The total the statement itself prints, in paise; null when none was found. */
+  printed: number | null
 }
 
-/** What one holdings statement came to, kept after a later one replaces its list. */
+/** What one holdings statement came to. Older saves kept only this for all but the latest. */
 export interface Worth {
   source: SourceId
   asOf: string
@@ -60,6 +63,6 @@ export interface Worth {
 /** What one PDF turned out to be. */
 export type ReadStatement =
   | { kind: 'account'; account: Account; info: StatementInfo; txns: Txn[] }
-  | { kind: 'holdings'; holdings: HoldingsInfo }
+  | { kind: 'holdings'; holdings: HoldingsInfo; trades?: Trade[] }
   | { kind: 'card' }
   | { kind: 'unknown' }

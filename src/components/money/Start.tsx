@@ -16,7 +16,7 @@ const PROBLEMS: Record<Problem, string> = {
   none: 'No bank statements turned up in the last 13 months of this mailbox. Turn on email statements in your bank’s app, connect another Google account, or choose the PDFs yourself.',
 }
 
-/** Opens the file chooser. The field itself stays out of sight, so the button can look like every other button. */
+/** Opens the file chooser: statement PDFs, and a broker's trade file. The field itself stays out of sight, so the button can look like every other button. */
 export function ChoosePdfs({ onChoose, className, children }: { onChoose(files: FileList): void; className: string; children: React.ReactNode }) {
   const field = useRef<HTMLInputElement>(null)
   return (
@@ -25,10 +25,10 @@ export function ChoosePdfs({ onChoose, className, children }: { onChoose(files: 
       <input
         ref={field}
         type="file"
-        accept="application/pdf,.pdf"
+        accept="application/pdf,.pdf,.csv,text/csv"
         multiple
         hidden
-        aria-label="Statement PDFs"
+        aria-label="Statement files"
         onChange={(e) => {
           if (e.target.files?.length) onChoose(e.target.files)
           e.target.value = ''
@@ -92,8 +92,8 @@ export function Start({ problem, onConnect, onChoose, onExample }: { problem: Pr
               <span className="mo-mini">{[3, 2, 1, 0, 2, 3, 3, 1, 3, 2, 0, 3, 2, 3, 3, 1, 2, 3, 0, 3, 2, 3, 3, 3, 1, 3, 2, 3, 3, 3, 2, 3, 3, 3, 3].map((k, i) => <i key={i} data-k={k} />)}</span>
             </span>
             <span className="mo-step__n" aria-hidden>3</span>
-            <h3 className="mo-step__title">You see the whole year</h3>
-            <p className="mo-step__line">What you kept each month, a day-by-day streak, what repeats, and where you travelled.</p>
+            <h3 className="mo-step__title">You see the whole picture</h3>
+            <p className="mo-step__line">What you kept and invested each month, how your portfolio grew, what repeats, and where you travelled.</p>
           </li>
         </ol>
       </section>

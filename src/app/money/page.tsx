@@ -5,6 +5,7 @@ import { siteOrigin } from '@/config/site'
 import { breadcrumbList, JsonLd } from '@/lib/seo/structured-data'
 import { pageMetadata } from '@/lib/seo/meta'
 import '@/components/money/money.css'
+import '@/components/money/portfolio.css'
 
 export const dynamic = 'force-static'
 
@@ -27,7 +28,7 @@ export default function MoneyPage() {
       {/* Before anything else runs: Google's answer leaves the address, and a returning visitor's page is marked (money.css). */}
       <script dangerouslySetInnerHTML={{ __html: moneyPrepaintScript() }} />
       <div className="pm-page">
-        <MoneyApp />
+        <MoneyApp page="home" />
       </div>
     </SiteShell>
   )

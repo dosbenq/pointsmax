@@ -28,7 +28,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="Your money page and Gmail">
         <p>
-          The money page reads bank statements inside your browser. We have no server that receives them, so we never see your
+          The money pages read bank and holdings statements inside your browser. We have no server that receives them, so we never see your
           emails, your statements, your passwords or your payments.
         </p>
         <ul>
@@ -40,9 +40,11 @@ export default function PrivacyPage() {
           <li>The details you type to unlock a file (such as your date of birth) are used in the page and forgotten when you leave it.</li>
           <li>
             What is saved, in your browser&apos;s local storage on this device only: each payment&apos;s date, amount, balance and the
-            bank&apos;s description of it, the last four digits of each account, what your investments were worth, and your own choices.
+            bank&apos;s description of it, the last four digits of each account, what you held in each month, trades from files you add, anything
+            you type in (such as EPF or a goal), and your own choices.
             Anyone who can use this browser can open the page and see it.
           </li>
+          <li>A backup you save is a file on your device, locked with a password only you know.</li>
           <li>&quot;Remove everything&quot; on the page deletes all of it. You can also take back access in your <a href={GOOGLE_PERMISSIONS_URL}>Google account</a>.</li>
         </ul>
         <p>

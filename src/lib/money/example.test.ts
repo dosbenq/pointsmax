@@ -17,7 +17,7 @@ describe('the example year', () => {
     expect(money.trips.map((t) => t.place.name)).toEqual(['Bangkok', 'Singapore'])
     expect(money.repeats.length).toBeGreaterThanOrEqual(5)
     expect(money.repeats.some((r) => r.change > 0 && r.category === 'subscriptions')).toBe(true)
-    expect(money.holdings?.items.length).toBe(5)
+    expect(money.holdings?.items.length).toBe(16)
     expect(money.facts.favourite && money.facts.weekday && money.facts.lightest).toBeTruthy()
     expect(money.months.every((m) => m.in > 0 && m.invested > 0)).toBe(true)
     const c = buildCalendar(money, state.limit!)

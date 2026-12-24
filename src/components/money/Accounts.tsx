@@ -7,12 +7,13 @@ import type { Money } from '@/lib/money/model'
 import type { MoneyState } from '@/lib/money/money-state'
 import { sourceOf } from '@/lib/money/sources'
 import { Amount } from './amount'
+import { Backup } from './Backup'
 import { ChoosePdfs } from './Start'
 
 const when = (d: string): string => `${monthShort(d.slice(0, 7))} ${d.slice(0, 4)}`
 
 /** What the page was read from, what is missing, and the way to remove it all. */
-export function Accounts({ state, money, onChoose, onClear, example }: { state: MoneyState; money: Money; onChoose(files: FileList): void; onClear(): void; example: boolean }) {
+export function Accounts({ state, money, onChoose, onClear, onRestore, example }: { state: MoneyState; money: Money; onChoose(files: FileList): void; onClear(): void; onRestore(kept: MoneyState): void; example: boolean }) {
   const [asking, setAsking] = useState(false)
   return (
     <section className="mo-section" aria-labelledby="mo-acc-h">
@@ -35,9 +36,9 @@ export function Accounts({ state, money, onChoose, onClear, example }: { state: 
               </li>
             )
           })}
-          {state.holdings.map((h) => (
+          {[...new Map(state.holdings.map((h) => [h.source, h])).values()].map((h) => (
             <li key={h.source}>
-              <span className="mo-row__name">{sourceOf(h.source).name}<span className="mo-row__meta">{h.items.length} shares and funds, {when(h.asOf)}</span></span>
+              <span className="mo-row__name">{sourceOf(h.source).name}<span className="mo-row__meta">{h.items.length} shares and funds, latest from {when(h.asOf)}</span></span>
               <span className="mo-row__fig"><Amount paise={h.items.reduce((n, i) => n + i.value, 0)} /></span>
             </li>
           ))}
@@ -45,7 +46,7 @@ export function Accounts({ state, money, onChoose, onClear, example }: { state: 
         <p className="mo-acc__note">“Adds up” means every payment we read leads to the balance the bank printed beside it.</p>
         {example ? null : (
           <div className="mo-acc__acts">
-            <ChoosePdfs onChoose={onChoose} className="pm-btn pm-btn--quiet pm-btn--sm">Add statement PDFs</ChoosePdfs>
+            <ChoosePdfs onChoose={onChoose} className="pm-btn pm-btn--quiet pm-btn--sm">Add statement files</ChoosePdfs>
             <a className="pm-btn pm-btn--quiet pm-btn--sm" href={GOOGLE_PERMISSIONS_URL} target="_blank" rel="noreferrer">Take back Google access</a>
             {asking ? (
               <span className="mo-acc__ask">
@@ -58,6 +59,7 @@ export function Accounts({ state, money, onChoose, onClear, example }: { state: 
             )}
           </div>
         )}
+        {example ? null : <Backup state={state} onRestore={onRestore} />}
       </div>
     </section>
   )

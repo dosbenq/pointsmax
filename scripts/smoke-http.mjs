@@ -27,6 +27,9 @@ const PAGES = {
   '/news': { title: 'News', h1: /^News$/ },
   '/banks': { title: 'banks', h1: /^Banks$/ },
   '/money': { title: 'Your money', h1: /^See where your money goes\.$/ },
+  '/money/portfolio': { title: 'Your portfolio', h1: /^Your portfolio starts with one statement\.$/ },
+  '/money/spending': { title: 'Your spending', h1: /^See where your money goes\.$/ },
+  '/money/worth': { title: 'net worth', h1: /^See where your money goes\.$/ },
   // --- map (travel map lane) ---
   '/map': { title: 'travel map', h1: /^Your travel map$/ },
   // --- end map ---
@@ -39,7 +42,7 @@ const UNLISTED = []
 // --- map (travel map lane): a shared map is the same static page ---
 const MAP_STATES = ['/map?m=1~h:BOM~b:DXB.SIN.LON~w:TYO.DPS']
 // --- end map ---
-const STATES = [...MAP_STATES, '/money?example=1', '/wallet?w=1~hdfc-infinia.150000_axis-atlas', '/wallet?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand', '/wallet?card=axis-atlas&points=50000', '/cards?bank=hdfc', '/compare?cards=axis-atlas,hdfc-infinia']
+const STATES = [...MAP_STATES, '/money?example=1', '/money/portfolio?example=1', '/wallet?w=1~hdfc-infinia.150000_axis-atlas', '/wallet?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand', '/wallet?card=axis-atlas&points=50000', '/cards?bank=hdfc', '/compare?cards=axis-atlas,hdfc-infinia']
 
 // Old app URLs: permanent redirect to the closest page of the guide.
 const REDIRECTS = {

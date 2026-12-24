@@ -124,6 +124,21 @@ The money page (`components/money/money.css`, prefix `mo-`) adds patterns for fi
 | `mo-grid` | The year, a square a day, Monday first. One hue: the less a day cost, the deeper the jade. Over the limit is `--pm-rule` grey, a gap in the run and never an alarm. A 52-week strip from 56rem, two 26-week halves below. Pointing previews a day, a click keeps it, and two buttons walk the days for keyboards. |
 | `mo-cat` | A category: name, amount, an 8 px bar and a tick at the usual month. Everyday and planned spending each have their own scale. |
 
+Its portfolio, spending and net worth pages (`components/money/portfolio.css`) add these. Jade is
+value and a gain; `--pm-field` grey is what was put in, and a loss. A fall is never red.
+
+| Pattern | Look |
+| --- | --- |
+| `mo-nav` | The way between the money pages: words on a hairline, the current one underlined in ink. |
+| `mo-chart` | Value as a jade line over a pale fill from zero, money put in as grey steps. The line is dotted across months with no statement. Pointing, tapping or the arrow keys read any month in the sentence above it. |
+| `mo-stats` | Up to four figures in one panel: label, figure, one muted line that says what it allows for. |
+| `mo-mix` | One jade bar a row with an ink tick at the target. Never a ring or a many-coloured stack: the names do not need decoding. A row is also the page's filter. |
+| `mo-moves` | A column a month from a middle line: up jade, down grey. It is the month picker for the figures below it. |
+| `mo-gain` | A bar from a middle line, for one holding's gain or loss. |
+| `mo-drift` | One small line for each kind, all on one scale. |
+| `mo-inv` | A square a month, a row a year: the more put in, the deeper the jade. A month without is a quiet gap. |
+| `mo-say` | One sentence under a heading that says what the chart shows, so no chart has to be decoded. |
+
 Page patterns: a page head (`pm-pagehead`: display, lead), then sections with an `pm-h2`.
 A row with a figure: emblem, name over a muted meta line, the figure biggest on the right.
 A card tile: well, name, one meta line, one action at the bottom.

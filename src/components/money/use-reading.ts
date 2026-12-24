@@ -7,12 +7,13 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { showToast } from '@/components/ui/Toast'
-import { connectGmail, fetchPdf, findStatements, GmailError, inTurn, takeSignIn, type SignIn } from '@/lib/money/gmail'
+import { connectGmail, fetchPdf, findStatements, GmailError, isDepository, inTurn, takeSignIn, type SignIn } from '@/lib/money/gmail'
 import { candidates, fieldsNeeded, rulesTried, type Details, type FieldNeed } from '@/lib/money/passwords'
 import { readPdf } from '@/lib/money/read'
 import { sourceOf, sourceOfText, type SourceId } from '@/lib/money/sources'
 import type { ReadStatement } from '@/lib/money/types'
-import { addRead, type MoneyState } from '@/lib/money/money-state'
+import { readTradeFile } from '@/lib/money/trades'
+import { addRead, addTrades, type MoneyState } from '@/lib/money/money-state'
 import type { MoneyStore } from '@/lib/money/money-store'
 
 /** waiting: not opened yet. unclear: it opened, but it is not a statement we can read. card: a credit card statement, left for its own page. */
@@ -98,7 +99,13 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
     setStage({ at: 'finding' })
     try {
       const before = store.getState()
-      const found = await findStatements(token.current!, new Set(before.seen))
+      const all = await findStatements(token.current!, new Set())
+      const depository = all.filter((f) => isDepository(f.source)).map((f) => f.id)
+      // Past months were once kept as a total only: those statements get one more read.
+      const again = new Set(before.reread ? depository : [])
+      const seen = new Set(before.seen.filter((id) => !again.has(id)))
+      const found = all.filter((f) => !seen.has(f.id))
+      store.set((s) => ({ ...s, seen: s.seen.filter((id) => !again.has(id)), depository, reread: false }))
       if (!found.length) {
         const had = before.statements.length > 0 || before.holdings.length > 0
         setStage({ at: 'idle', problem: had ? null : 'none' })
@@ -205,6 +212,15 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
 
   const choose = useCallback(
     async (chosen: FileList | File[]) => {
+      const tables = [...chosen].filter((f) => /\.csv$/i.test(f.name))
+      if (tables.length) {
+        const trades = (await Promise.all(tables.map((f) => f.text().then(readTradeFile, () => null)))).flatMap((t) => t ?? [])
+        const before = store.getState().trades.length
+        if (trades.length) store.set((s) => addTrades(s, trades))
+        const added = store.getState().trades.length - before
+        showToast({ text: added ? `Added ${added} ${added === 1 ? 'trade' : 'trades'}.` : trades.length ? 'Those trades were already here.' : 'That file has no trades we can read. It needs ISIN, date, type, quantity and price.' })
+        if (tables.length === chosen.length) return
+      }
       const list = [...chosen].filter((f) => /\.pdf$/i.test(f.name) || f.type === 'application/pdf')
       if (!list.length) {
         showToast({ text: 'Those are not PDFs. Choose the statement files your bank sent.' })
@@ -221,7 +237,7 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
       // Files that are not locked open straight away; the rest stay, and ask for what opens them.
       await open({}, {})
     },
-    [open, put],
+    [open, put, store],
   )
 
   const setSource = useCallback((id: string, source: SourceId) => put(latest.current.map((f) => (f.id === id ? { ...f, source } : f))), [put])

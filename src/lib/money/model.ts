@@ -39,6 +39,8 @@ export interface Month {
 export interface Repeat {
   key: string
   name: string
+  /** The account it leaves. */
+  account: string
   category: CategoryId
   /** The latest amount, positive. */
   amount: number
@@ -187,7 +189,7 @@ function buildRepeats(rows: Row[], last: string): Repeat[] {
     if (between(end.date, last) > 45) continue
     const [y, m] = addMonths(monthOf(end.date), 1).split('-').map(Number)
     const day = Math.min(Number(end.date.slice(8)), new Date(Date.UTC(y, m, 0)).getUTCDate())
-    repeats.push({ key, name: end.payee.name, category: end.category, amount: amounts.at(-1)!, change: amounts.at(-1)! - amounts.at(-2)!, last: end.date, next: `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`, times: all.length })
+    repeats.push({ key, name: end.payee.name, account: end.account, category: end.category, amount: amounts.at(-1)!, change: amounts.at(-1)! - amounts.at(-2)!, last: end.date, next: `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`, times: all.length })
   }
   return repeats.sort((a, b) => a.next.localeCompare(b.next) || b.amount - a.amount)
 }
@@ -276,7 +278,8 @@ export function buildMoney(state: MoneyState): Money {
 
   // The same fund can be in a demat statement and a fund statement: the later one counts.
   const held = new Map<string, { asOf: string; item: Holding }>()
-  for (const h of state.holdings) for (const item of h.items) if ((held.get(item.isin)?.asOf ?? '') < h.asOf) held.set(item.isin, { asOf: h.asOf, item })
+  const newest = [...new Map(state.holdings.map((h) => [h.source, h])).values()]
+  for (const h of newest) for (const item of h.items) if ((held.get(item.isin)?.asOf ?? '') < h.asOf) held.set(item.isin, { asOf: h.asOf, item })
   const items = [...held.values()].map((h) => h.item).sort((a, b) => b.value - a.value)
 
   // Totals over time come from one place: two would count the same fund twice.

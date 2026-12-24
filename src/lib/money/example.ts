@@ -4,6 +4,7 @@
 // real statement. The same months give the same year every time.
 
 import { addDays, addMonths, monthOf, weekday } from './dates'
+import { exampleHoldings } from './example-holdings'
 import { addRead, EMPTY_MONEY, type MoneyState } from './money-state'
 import type { ReadStatement, Txn } from './types'
 
@@ -105,26 +106,26 @@ export function exampleMoney(today: string): MoneyState {
       return { kind: 'account', account: { id, source, last4 }, info: { id: `${id}:${m}`, account: id, from: `${m}-01`, to: addDays(`${addMonths(m, 1)}-01`, -1), rows: txns.length, adds: true }, txns }
     })
   }
-  const holding = (isin: string, name: string, kind: 'fund' | 'share', units: number, rupees: number) => ({ isin, name, kind, units, value: rupees * 100 })
+  const invested = exampleHoldings(today)
   const state = addRead(EMPTY_MONEY, [
     ...statements('example-1', 'hdfc', '0001', 64000, main),
     ...statements('example-2', 'axis', '0002', 41000, second),
-    {
-      kind: 'holdings',
-      holdings: {
-        source: 'nsdl',
-        asOf: addDays(`${addMonths(last, 1)}-01`, -1),
-        items: [
-          holding('INF000EX0001', 'Example Nifty 50 Index Fund', 'fund', 1840.25, 412300),
-          holding('INF000EX0002', 'Example Flexi Cap Fund', 'fund', 2210.6, 268900),
-          holding('INE000EX0003', 'Example Industries', 'share', 42, 96450),
-          holding('INE000EX0004', 'Example Bank', 'share', 60, 71200),
-          holding('INF000EX0005', 'Example Gold Fund', 'fund', 310, 38650),
-        ],
-      },
-    },
+    ...invested.holdings.map((holdings): ReadStatement => ({ kind: 'holdings', holdings })),
   ])
-  const now = state.worth[0]
-  const before = [61, 64, 63, 69, 72, 70, 77, 82, 88, 91, 95].map((share, i, all) => ({ ...now, asOf: addDays(`${addMonths(last, i - all.length + 1)}-01`, -1), total: Math.round((now.total * share) / 10000) * 100 }))
-  return { ...state, worth: [...before, now], limit: 1000_00 }
+  return {
+    ...state,
+    limit: 1000_00,
+    targets: { equity: 50, shares: 20, debt: 15, gold: 10, cash: 5 },
+    trades: invested.trades,
+    own: [
+      { id: 'epf', kind: 'epf', name: 'EPF', value: 612000_00, on: `${last}-28`, matures: null },
+      { id: 'ppf', kind: 'ppf', name: 'PPF', value: 284000_00, on: `${last}-28`, matures: null },
+      { id: 'fd', kind: 'fd', name: 'Fixed deposit', value: 100000_00, on: `${last}-28`, matures: `${addMonths(last, 2)}-12` },
+      { id: 'loan', kind: 'loan', name: 'Education loan', value: 186000_00, on: `${last}-28`, matures: null },
+    ],
+    goals: [
+      { id: 'cushion', name: 'Emergency cushion', target: 6, unit: 'months', by: null, from: ['bank', 'h:INF000EX0010', 'o:fd'] },
+      { id: 'home', name: 'Down payment on a home', target: 2500000_00, unit: 'amount', by: addMonths(last, 40), from: ['h:INF000EX0001', 'h:INF000EX0009'] },
+    ],
+  }
 }
