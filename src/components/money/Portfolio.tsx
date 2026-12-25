@@ -105,7 +105,7 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
   const [range, setRange] = useState<Range>('all')
   const [only, setOnly] = useState<AssetId | null>(null)
   const [view, setView] = useState<View>('worth')
-  const [tint, setTint] = useState<Tint>('gain')
+  const [tint, setTint] = useState<Tint>('kind')
   const [at, setAt] = useState<number | null>(null)
   const { open, show, back } = useOpen()
   const [hidden] = useHideAmounts()
@@ -214,8 +214,16 @@ type BelowProps = Pick<PortfolioPageProps, 'state' | 'onChange' | 'inside' | 'to
 const Below = memo(function Below({ all, money, state, onChange, inside, today, actions, show }: BelowProps) {
   const { read } = all
   const { points } = all.p
+  const parts = [
+    ...(all.found.length ? [['mo-found-h', 'Worth a look']] : []),
+    ...(points.length > 2 ? [['mo-weave-h', 'Month by month']] : []),
+    ...(points.length > LEAST_MONTHS ? [['mo-sw', 'Ups and downs']] : []),
+    ...(points.length > 1 ? [['mo-years-h', 'Year by year']] : []),
+    ['mo-mix-h', 'Your mix'],
+  ]
   return (
     <>
+      <nav className="mo-jump" aria-label="On this page"><span>On this page</span>{parts.map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}<a href="#mo-tables">Every figure</a></nav>
       <Findings found={all.found} tracks={all.tracks} b={all.b} points={points} onOpen={show} />
       {points.length > 2 ? <Weave tracks={all.tracks} points={points} b={all.b} onOpen={show} /> : null}
       {points.length > LEAST_MONTHS ? <><Together tracks={all.tracks} b={all.b} onOpen={show} /><Swings tracks={all.tracks} b={all.b} onOpen={show} /></> : null}
@@ -228,7 +236,7 @@ const Below = memo(function Below({ all, money, state, onChange, inside, today, 
       <SinceTheStart p={all.p} trades={state.trades} today={today} add={actions} />
       <PaidToYou money={money} />
 
-      <details className="mx">
+      <details className="mx" id="mo-tables">
         <summary>Every figure, in tables</summary>
         <div>
           <AllHoldings p={all.p} onOpen={show} />

@@ -41,8 +41,6 @@ html[data-money='own'] .mo:not([data-hydrated]) .mo-start { visibility: hidden; 
 .mo-rule b { padding: 0.25rem 0.6rem; border-radius: var(--pm-r-xs); background: rgb(var(--pm-raised)); box-shadow: var(--pm-e-0); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
 .mo-rule i { font-style: normal; font-size: 0.6875rem; color: rgb(var(--pm-fg-muted)); }
 .mo-rule em { font-style: normal; font-size: 0.75rem; line-height: 1; color: rgb(var(--pm-fg-muted)); }
-.mo-mini { display: grid; grid-template-rows: repeat(7, 0.6rem); grid-auto-flow: column; gap: 3px; }
-.mo-mini i { width: 0.6rem; border-radius: 2px; background: rgb(var(--pm-rule-strong)); }
 @media (min-width: 48rem) {
   .mo-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
   .mo-step { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'pic' 'n' 'title' 'line'; grid-template-rows: auto auto auto 1fr; padding: 1.25rem; }
@@ -52,8 +50,6 @@ html[data-money='own'] .mo:not([data-hydrated]) .mo-start { visibility: hidden; 
   .mo-rule b { font-size: 1.0625rem; padding: 0.35rem 0.75rem; }
   .mo-rule i { margin-top: 0.3rem; font-size: 0.75rem; }
   .mo-rule em { padding-top: 0.6rem; font-size: 1rem; }
-  .mo-mini { grid-template-rows: repeat(7, 0.75rem); }
-  .mo-mini i { width: 0.75rem; }
 }
 
 .mo-safe { display: grid; }
@@ -179,9 +175,9 @@ html[data-money='own'] .mo:not([data-hydrated]) .mo-start { visibility: hidden; 
 .mo-grid__days > i[data-on] { outline: 2px solid rgb(var(--pm-fg)); outline-offset: 1px; z-index: 1; }
 @media (min-width: 56rem) { .mo-grid { --gap: 3px; } }
 /* One hue: the less a day cost, the deeper the jade. A day over is grey: a gap in the run, not an alarm. */
-.mo [data-state='nothing'], .mo-mini [data-k='3'] { background: rgb(var(--pm-brand)); }
-.mo [data-state='well'], .mo-mini [data-k='2'] { background: rgb(var(--pm-brand) / 0.62); }
-.mo [data-state='under'], .mo-mini [data-k='1'] { background: rgb(var(--pm-brand) / 0.3); }
+.mo [data-state='nothing'] { background: rgb(var(--pm-brand)); }
+.mo [data-state='well'] { background: rgb(var(--pm-brand) / 0.62); }
+.mo [data-state='under'] { background: rgb(var(--pm-brand) / 0.3); }
 .mo [data-state='over'] { background: rgb(var(--pm-rule)); }
 .mo [data-state='unread'] { box-shadow: inset 0 0 0 1px rgb(var(--pm-rule)); }
 

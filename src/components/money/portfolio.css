@@ -341,9 +341,10 @@
 /* ---- The way between the money pages: stays under the header ---- */
 .mo-nav {
   position: sticky; top: var(--pm-header-h); z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-  margin: 0 calc(-1 * var(--pm-gutter)); padding: 0.5rem var(--pm-gutter); border: 0; overflow: visible; background: rgb(var(--pm-bg) / 0.92);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+  margin: 0 calc(-1 * var(--pm-gutter)); padding: 0.5rem var(--pm-gutter); border: 0; overflow: visible;
 }
+/* As wide as the window, because the portfolio's picture is. */
+.mo-nav::before { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); background: rgb(var(--pm-bg) / 0.94); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); }
 .mo-nav__row { position: relative; display: flex; gap: 0.15rem; min-width: 0; margin-left: -0.35rem; padding: 0.25rem 0.35rem; overflow-x: auto; scrollbar-width: none; }
 .mo-nav__row::-webkit-scrollbar { display: none; }
 .mo-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; margin: 0; padding: 0 0.95rem; border: 0; border-radius: var(--pm-r-pill); font-size: 0.9375rem; transition: background-color var(--pm-dur-ui) linear; }
@@ -368,6 +369,10 @@
 .mo-example > p:first-child::before { display: none; }
 
 @media (max-width: 47.99rem) {
+  .mo-glance { grid-template-columns: 1fr 1fr; margin-top: 1.1rem; }
+  .mo-glance > :first-child, .mo-glance > :only-child { grid-column: 1 / -1; }
+  .mo-glance > :nth-child(2):last-child { grid-column: 1 / -1; }
+  .mo-glance__pic { display: none; }
   .mo .pm-btn--sm, .mo-pick { min-height: 2.75rem; }
   .mo-example > p { font-size: 0.8125rem; line-height: 1.35; }
   .mo-hero-block { margin-inline: calc(-0.5 * var(--pm-gutter)); }
@@ -375,3 +380,20 @@
   .mo-blocks__row { height: 6rem; }
   .mo-blocks__row b { font-size: 0.75rem; }
 }
+
+/* ---- The start: the same dark block, and a first look at the colours ---- */
+.mo-hero.mo-hero-block { margin-top: 0.5rem; padding: clamp(1.5rem, 0.8rem + 3vw, 3.25rem); align-items: center; }
+.mo-hero-block .pm-panel { --pm-fg: var(--pm-c-ink); --pm-fg-soft: 59 69 64; --pm-fg-muted: 93 104 98; --pm-focus: var(--pm-brand); color: rgb(var(--pm-fg)); box-shadow: none; }
+.mo-hero-block .pm-panel .pm-btn--quiet { background: rgb(var(--pm-raised)); color: rgb(var(--pm-fg)); box-shadow: inset 0 0 0 1px rgb(var(--pm-rule-strong)); }
+.mo-steps .mo-step:nth-child(1) .mo-step__pic { background: rgb(228 235 250); }
+.mo-steps .mo-step:nth-child(2) .mo-step__pic { background: rgb(253 239 206); }
+.mo-steps .mo-step:nth-child(3) .mo-step__pic { background: rgb(221 241 231); }
+.mo-peek { width: min(82%, 15rem); height: auto; }
+
+/* ---- The way about a long page ---- */
+.mo-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 1rem; }
+.mo-jump > span { margin-right: 0.35rem; font-size: 0.8125rem; font-weight: 600; color: rgb(var(--pm-fg-muted)); }
+.mo-jump a { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 0.85rem; border-radius: var(--pm-r-pill); background: rgb(var(--pm-sunken)); font-size: 0.8125rem; font-weight: 600; transition: background-color var(--pm-dur-ui) linear; }
+.mo-jump a:hover { background: rgb(var(--pm-brand-soft)); }
+.mo-section h2[id] { scroll-margin-top: calc(var(--pm-header-h) + 5rem); }
+@media (max-width: 47.99rem) { .mo-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--pm-gutter)); padding: 0.25rem var(--pm-gutter); } .mo-jump a { flex: none; min-height: 2.75rem; } .mo-jump > span { flex: none; } }

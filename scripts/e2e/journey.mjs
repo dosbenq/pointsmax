@@ -444,7 +444,7 @@ async function journey(browser, { width, height, label }) {
     check(!/Rs\s?\d/.test(await money.locator('main').innerText()), `${label}: an amount shows while amounts are hidden`)
   })
   await step('money: remove everything, then a PDF by hand', async () => {
-    await money.getByRole('link', { name: 'This month', exact: true }).click()
+    await money.getByRole('link', { name: 'Overview', exact: true }).click()
     await money.getByRole('button', { name: 'Remove everything' }).click()
     await money.getByRole('button', { name: 'Remove it all' }).click()
     await money.getByRole('heading', { level: 1, name: 'See where your money goes.' }).waitFor()
