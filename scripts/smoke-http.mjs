@@ -30,6 +30,8 @@ const PAGES = {
   '/money/portfolio': { title: 'Your portfolio', h1: /^Your portfolio starts with one statement\.$/ },
   '/money/spending': { title: 'Your spending', h1: /^See where your money goes\.$/ },
   '/money/worth': { title: 'net worth', h1: /^See where your money goes\.$/ },
+  '/money/calculators': { title: 'Mutual fund, PPF, NPS and EPF calculators', h1: /^See what your saving becomes$/ },
+  '/money/cards': { title: 'What your cards pay you', h1: /^See what your cards pay you$/ },
   // --- map (travel map lane) ---
   '/map': { title: 'travel map', h1: /^Your travel map$/ },
   // --- end map ---
