@@ -66,6 +66,40 @@
   --pm-k-other: 201 91 110;         /* #C95B6E */
   --pm-k-cash: 140 149 143;         /* #8C958F: money at rest is grey on purpose */
 
+  /* The money pages. Deep jade is the one dark block at the top of each of them. */
+  --pm-hero: 9 58 45;               /* #093A2D: white on it 12.6 : 1 */
+  --pm-hero-soft: 191 230 213;      /* #BFE6D5 text on it, 9.2 : 1 */
+  /* The four parts of a month, always in this order. Neighbours checked for colour blindness. */
+  --pm-m-planned: 59 91 169;        /* #3B5BA9 bills, rent and trips */
+  --pm-m-everyday: 237 167 31;      /* #EDA71F: ink on it, never white */
+  --pm-m-invested: 11 122 92;       /* #0B7A5C */
+  --pm-m-left: 127 221 182;         /* #7FDDB6: ink on it, never white */
+  /* What money was spent on. Always beside its icon and its name: this many colours cannot carry a meaning alone. */
+  --pm-c-food: 224 102 47;
+  --pm-c-groceries: 111 168 50;
+  --pm-c-transport: 43 123 196;
+  --pm-c-shopping: 237 167 31;
+  --pm-c-fun: 194 57 127;
+  --pm-c-health: 224 112 143;
+  --pm-c-people: 122 85 190;
+  --pm-c-home: 59 91 169;
+  --pm-c-bills: 79 165 204;
+  --pm-c-subscriptions: 169 139 224;
+  --pm-c-travel: 14 140 147;
+  --pm-c-card: 91 107 140;
+  --pm-c-loan: 176 86 63;
+  --pm-c-insurance: 62 142 126;
+  --pm-c-quiet: 140 149 143;        /* cash, charges, everything else */
+  /* What net worth is made of. */
+  --pm-w-portfolio: 11 122 92;
+  --pm-w-bank: 79 165 204;
+  --pm-w-epf: 59 91 169;
+  --pm-w-ppf: 192 106 184;
+  --pm-w-nps: 122 85 190;
+  --pm-w-fd: 237 167 31;
+  --pm-w-gold: 201 138 10;
+  --pm-w-property: 224 102 47;
+
   /* ---- Type: one family, Instrument Sans ---- */
   --font-g-display: var(--font-g-text);
   --pm-font-text: var(--font-g-text), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

@@ -4,12 +4,14 @@ import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { monthShort } from '@/lib/money/dates'
 import type { Money } from '@/lib/money/model'
-import type { OwnItem } from '@/lib/money/own'
+import type { NetWorth, OwnItem } from '@/lib/money/own'
 import type { Portfolio } from '@/lib/money/portfolio'
-import { comingUp, investedMonths, payouts, shortAccounts, type InvestedMonth } from '@/lib/money/savings'
+import { comingUp, investedMonths, payouts, shortAccounts, type Coming, type InvestedMonth } from '@/lib/money/savings'
 import { sourceOf } from '@/lib/money/sources'
 import type { MoneyState } from '@/lib/money/money-state'
 import { Amount } from './amount'
+import { categoryColour, CategoryIcon, Line, worthColour } from './look'
+import { curve } from './viz/kit'
 import { inShort, monthYear, percent } from './words'
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => monthShort(`2026-${String(i + 1).padStart(2, '0')}`))
@@ -59,6 +61,22 @@ export function MonthsInvested({ portfolio, money }: { portfolio: Portfolio | nu
   )
 }
 
+const SPAN = 42
+
+/** The six weeks as a line, with a dot on each day something happens: the bigger the dot, the more it is. */
+function SixWeeks({ list, today }: { list: Coming[]; today: string }) {
+  const most = Math.max(...list.map((c) => c.amount ?? 0), 1)
+  const place = (day: string) => `${(Math.min(SPAN, Math.round((Date.parse(day) - Date.parse(today)) / 86_400_000)) / SPAN) * 100}%`
+  return (
+    <div className="mo-weeks" aria-hidden>
+      <div>
+        {list.map((c) => <i key={`${c.on}${c.name}`} style={{ left: place(c.on), width: `${0.6 + 1.6 * Math.sqrt((c.amount ?? 0) / most)}rem`, background: c.category ? categoryColour(c.category) : c.kind === 'matures' ? worthColour('fd') : 'rgb(var(--pm-fg-muted))' }} />)}
+      </div>
+      <p><span>Today</span><span>In three weeks</span><span>In six</span></p>
+    </div>
+  )
+}
+
 /** What is about to leave the bank by itself, and dates worth knowing. */
 export function ComingUp({ money, own, today, state }: { money: Money; own: OwnItem[]; today: string; state: MoneyState }) {
   const list = comingUp(money.repeats, own, today)
@@ -72,44 +90,63 @@ export function ComingUp({ money, own, today, state }: { money: Money; own: OwnI
         const account = state.accounts.find((a) => a.id === s.account)!
         return <div key={s.account} className="pm-notice pm-notice--warn mo-short"><p>{sourceOf(account.source).name} ending {account.last4} had <Amount paise={s.balance} />, and <Amount paise={s.due} /> usually leaves it by {inShort(s.by)}.</p></div>
       })}
-      <ul className="pm-panel mo-next">
+      <div className="pm-panel">
+      <SixWeeks list={list} today={today} />
+      <ul className="mo-next">
         {list.map((c) => (
           <li key={`${c.on}${c.name}`}>
             <span className="mo-next__day">{Number(c.on.slice(8))} {monthShort(c.on)}</span>
+            {c.category ? <CategoryIcon id={c.category} small /> : <span className="mo-ico" data-small data-plain aria-hidden><Line d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4" size={14} /></span>}
             <span className="mo-next__name">{c.name}{c.kind === 'invest' ? <span className="pm-tag pm-tag--brand">Investing</span> : null}</span>
             {c.amount === null ? <span className="pm-muted">Date only</span> : <Amount paise={c.amount} />}
           </li>
         ))}
       </ul>
+      </div>
     </section>
   )
 }
 
-/** The way from the month to the two bigger pictures. */
-export function BiggerPicture({ portfolio, worth, example }: { portfolio: Portfolio | null; worth: number | null; example: boolean }) {
+/** A line through the portfolio's month ends, small enough to sit in a tile. */
+function Spark({ values }: { values: number[] }) {
+  const [low, high] = [Math.min(...values), Math.max(...values)]
+  const xs = values.map((_, i) => (i / (values.length - 1)) * 100)
+  const line = curve(xs, values.map((v) => 30 - ((v - low) / (high - low || 1)) * 26))
+  return <svg className="mo-glance__pic" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden><path d={`${line}L100,32L0,32Z`} data-area /><path d={line} /></svg>
+}
+
+/** What everything comes to, on the dark block: each figure is the way to its own page. */
+export function AtAGlance({ portfolio, worth, next, example }: { portfolio: Portfolio | null; worth: NetWorth | null; /** What leaves the bank next. */ next: Coming | undefined; example: boolean }) {
   const query = example ? '?example=1' : ''
-  if (!portfolio && worth === null) return null
   const last = portfolio?.points.at(-1)
+  if (!portfolio && !worth && !next) return null
+  const has = worth?.has.reduce((n, p) => n + p.value, 0) ?? 0
   return (
-    <section className="mo-section" aria-labelledby="mo-big-h">
-      <h2 id="mo-big-h" className="pm-h2">The bigger picture</h2>
-      <div className="mo-big">
-        {portfolio && last ? (
-          <Link className="pm-panel" href={`/money/portfolio${query}`}>
-            <span className="mo-stats__label">Portfolio</span>
-            <strong><Amount paise={portfolio.total} /></strong>
-            <span>{portfolio.points.length > 1 ? <>{last.grew >= 0 ? 'Up' : 'Down'} {percent(Math.abs(last.rate))} in {monthYear(last.asOf)}, before what you added</> : <>On {inShort(last.asOf)}</>}</span>
-          </Link>
-        ) : null}
-        {worth === null ? null : (
-          <Link className="pm-panel" href={`/money/worth${query}`}>
-            <span className="mo-stats__label">Net worth</span>
-            <strong><Amount paise={worth} /></strong>
-            <span>Everything you own, less what you owe</span>
-          </Link>
-        )}
-      </div>
-    </section>
+    <div className="mo-glance">
+      {worth ? (
+        <Link href={`/money/worth${query}`}>
+          <span className="mo-glance__name">Net worth</span>
+          <strong><Amount paise={worth.total} /></strong>
+          <span className="mo-glance__note">{worth.owes.length ? 'What you own, less what you owe' : 'Everything you own'}</span>
+          <span className="mo-glance__mix" aria-hidden>{worth.has.map((p) => <i key={p.id} style={{ flexGrow: p.value / (has || 1), background: worthColour(p.kind) }} />)}</span>
+        </Link>
+      ) : null}
+      {portfolio && last ? (
+        <Link href={`/money/portfolio${query}`}>
+          <span className="mo-glance__name">Portfolio</span>
+          <strong><Amount paise={portfolio.total} /></strong>
+          <span className="mo-glance__note">{portfolio.points.length > 1 ? <>{last.grew >= 0 ? 'Up' : 'Down'} {percent(Math.abs(last.rate))} in {monthYear(last.asOf)}</> : <>On {inShort(last.asOf)}</>}</span>
+          {portfolio.points.length > 2 ? <Spark values={portfolio.points.map((x) => x.total)} /> : null}
+        </Link>
+      ) : null}
+      {next ? (
+        <a href="#mo-next-h">
+          <span className="mo-glance__name">Next to leave your bank</span>
+          <strong>{next.amount === null ? next.name : <Amount paise={next.amount} />}</strong>
+          <span className="mo-glance__note">{next.name}, {Number(next.on.slice(8))} {monthShort(next.on)}</span>
+        </a>
+      ) : null}
+    </div>
   )
 }
 

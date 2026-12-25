@@ -3,9 +3,13 @@
 import { useState, type FormEvent } from 'react'
 import type { Money } from '@/lib/money/model'
 import type { MoneyState } from '@/lib/money/money-state'
-import { GOOD, goalProgress, growing, netWorth, OWN_KINDS, ownKindName, SLOW, usualMonth, type Goal, type OwnItem, type OwnKind } from '@/lib/money/own'
+import { GOOD, goalProgress, growing, netWorth, OWN_KINDS, ownKindName, SLOW, usualMonth, type Goal, type NetWorth, type OwnItem, type OwnKind } from '@/lib/money/own'
 import type { Portfolio } from '@/lib/money/portfolio'
 import { Amount, useHidden } from './amount'
+import { Doorways } from './Doorways'
+import { worthColour } from './look'
+import { curve, useSize } from './viz/kit'
+import { Scrub } from './viz/Scrub'
 import { axisAmount, axisSteps, inFull, monthYear, percent } from './words'
 
 const toPaise = (text: string): number => Math.round(Number(text.replace(/[^\d.]/g, '')) * 100) || 0
@@ -78,51 +82,88 @@ function GoalForm({ goal, sources, onSave, onCancel, onRemove }: { goal: Goal | 
   )
 }
 
-/** Where steady saving could lead, always as a range. */
+/** Where steady saving could lead, always as a range. Pointing at a year reads that year. */
 function WhatIf({ now, usual }: { now: number; usual: number }) {
   const [monthly, setMonthly] = useState<number | null>(null)
   const [years, setYears] = useState(10)
+  const [at, setAt] = useState<number | null>(null)
+  const [box, { w: W }] = useSize<HTMLDivElement>()
   const hidden = useHidden()
   const put = monthly ?? usual
   const [slow, good] = [growing(now, put, years, SLOW), growing(now, put, years, GOOD)]
-  const top = axisSteps(good.at(-1)!).at(-1) || 1
-  const [W, H] = [600, 200]
-  const at = (list: number[]) => list.map((v, i) => `${(i / years) * W},${H - (v / top) * H}`)
   const paid = Array.from({ length: years + 1 }, (_, i) => now + put * 12 * i)
+  const steps = axisSteps(good.at(-1)!, 3)
+  const top = steps.at(-1) || 1
+  const [H, floor, end] = [280, 252, W - 8]
+  const x = (i: number) => 4 + (i / years) * (end - 4)
+  const y = (v: number) => floor - (v / top) * (floor - 16)
+  const line = (list: number[]) => curve(list.map((_, i) => x(i)), list.map(y))
+  const i = Math.min(at ?? years, years)
+  const every = years > 10 ? 5 : years > 5 ? 2 : 1
   return (
     <section className="mo-section" aria-labelledby="mo-if-h">
       <h2 id="mo-if-h" className="pm-h2">If you keep going</h2>
-      <p className="mo-say">Your portfolio plus <Amount paise={put} /> a month could be worth between <strong><Amount paise={slow.at(-1)!} /></strong> and <strong><Amount paise={good.at(-1)!} /></strong> in {years} years.</p>
+      <p className="mo-say" aria-live="polite">Your portfolio plus <Amount paise={put} /> a month could be worth between <strong><Amount paise={slow[i]} /></strong> and <strong><Amount paise={good[i]} /></strong> {i ? `in ${i} ${i === 1 ? 'year' : 'years'}` : 'today'}. You would have put in <Amount paise={paid[i] - now} />.</p>
       <div className="pm-panel mo-if">
         <div className="mo-if__set">
           <MoneyField id="if-month" label="Put in each month, in rupees" value={toField(put)} onChange={(v) => setMonthly(toPaise(v))} />
-          <div className="pm-chips" role="group" aria-label="For how long">{[5, 10, 15, 20].map((y) => <button key={y} type="button" className="pm-chip" aria-pressed={years === y} onClick={() => setYears(y)}>{y} years</button>)}</div>
+          <div className="pm-chips" role="group" aria-label="For how long">{[5, 10, 15, 20].map((n) => <button key={n} type="button" className="pm-chip" aria-pressed={years === n} onClick={() => { setYears(n); setAt(null) }}>{n} years</button>)}</div>
         </div>
-        <div className="mo-if__chart" aria-hidden>
-          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
-            <line x1="0" x2={W} y1={H} y2={H} />
-            <path data-range d={`M${at(good).join('L')}L${at(slow).reverse().join('L')}Z`} />
-            <polyline points={at(paid).join(' ')} />
-          </svg>
-          <span style={{ top: `${(1 - good.at(-1)! / top) * 100}%` }}>{hidden ? '' : axisAmount(good.at(-1)!)}</span>
-          <span style={{ top: `${(1 - slow.at(-1)! / top) * 100}%` }}>{hidden ? '' : axisAmount(slow.at(-1)!)}</span>
+        <div className="mo-if__chart" ref={box} style={{ height: H }}>
+          {W ? (
+            <svg width={W} height={H} aria-hidden>
+              {steps.filter((s) => s > 0).map((s) => <g key={s}><line x1="4" x2={end} y1={y(s)} y2={y(s)} data-grid />{hidden ? null : <text x="4" y={y(s) - 5}>{axisAmount(s)}</text>}</g>)}
+              <path data-range d={`${line(good)}V${floor}H4Z`} />
+              <path data-base d={`${line(slow)}V${floor}H4Z`} />
+              <path data-paid d={`${line(paid)}V${floor}H4Z`} />
+              <path data-line="good" d={line(good)} /><path data-line="slow" d={line(slow)} /><path data-line="paid" d={line(paid)} />
+              <line x1={x(i)} x2={x(i)} y1="8" y2={floor} data-here />
+              <circle cx={x(i)} cy={y(good[i])} r="6" data-dot="good" /><circle cx={x(i)} cy={y(slow[i])} r="5" data-dot="slow" /><circle cx={x(i)} cy={y(paid[i])} r="4" data-dot="paid" />
+              {Array.from({ length: years + 1 }, (_, n) => n).filter((n) => n % every === 0).map((n) => <text key={n} x={x(n)} y={H - 6} textAnchor={n === 0 ? 'start' : n === years ? 'end' : 'middle'}>{n ? `${n} yr` : 'Now'}</text>)}
+            </svg>
+          ) : null}
+          <Scrub count={years + 1} at={i} onAt={setAt} label="Year by year" text={hidden ? `Year ${i}` : `Year ${i}: ${axisAmount(slow[i])} to ${axisAmount(good[i])} rupees`} left={4} right={8} />
         </div>
-        <p className="mo-note">The band runs from {percent(SLOW, 0)} to {percent(GOOD, 0)} growth a year; the grey line is what you put in, with no growth. Markets can do worse than this band, and prices rise too, so the same rupees will buy less.</p>
+        <ul className="mo-key"><li><i data-if="good" aria-hidden />A good stretch, {percent(GOOD, 0)} a year</li><li><i data-if="slow" aria-hidden />A slow one, {percent(SLOW, 0)} a year</li><li><i data-if="paid" aria-hidden />What you have and put in, no growth</li></ul>
+        <p className="mo-note">Markets can do worse than this, and prices rise too, so the same rupees will buy less.</p>
       </div>
     </section>
   )
 }
 
+/** Everything owned as one block, cut into what it is made of; under it, how much of it is owed. */
+function WorthBlocks({ worth, on, onOver }: { worth: NetWorth; on: string | null; onOver(id: string | null): void }) {
+  const has = worth.has.reduce((n, p) => n + p.value, 0) || 1
+  const owed = worth.owes.reduce((n, p) => n + p.value, 0)
+  const at = [...worth.has, ...worth.owes].find((p) => p.id === on)
+  return (
+    <div className="mo-blocks" onPointerLeave={() => onOver(null)}>
+      <p className="mo-read" aria-live="polite">{at ? <><strong>{at.name}</strong>: <Amount paise={at.value} />, {worth.owes.includes(at) ? 'to be paid back out of what you own' : `${percent(at.value / has, 0)} of what you own`}.</> : worth.has.length > 1 ? <>The biggest part is <strong>{worth.has[0].name.toLowerCase()}</strong>, {percent(worth.has[0].value / has, 0)} of what you own.</> : <><strong>{worth.has[0].name}</strong> is all of it so far.</>}</p>
+      <div className="mo-blocks__row" aria-hidden>
+        {worth.has.map((p) => <span key={p.id} data-kind={p.kind} data-quiet={on && on !== p.id ? '' : undefined} style={{ flexGrow: p.value / has, background: worthColour(p.kind) }} onPointerEnter={() => onOver(p.id)}><b>{p.name}</b><em>{percent(p.value / has, 0)}</em></span>)}
+      </div>
+      {owed ? <div className="mo-blocks__own" aria-hidden><span style={{ flexGrow: Math.max(0, has - owed) }}>Yours</span><span data-owed style={{ flexGrow: owed }} onPointerEnter={() => onOver(worth.owes[0].id)} /></div> : null}
+    </div>
+  )
+}
+
+/** A cushion counted in months: a square each, and a line where the goal is. */
+function Months({ has, goal }: { has: number; goal: number }) {
+  const squares = Math.min(24, Math.max(goal, Math.ceil(has)))
+  return <span className="mo-squares" aria-hidden>{Array.from({ length: squares }, (_, i) => <i key={i} data-extra={i >= goal ? '' : undefined}><b style={{ width: `${Math.max(0, Math.min(1, has - i)) * 100}%` }} /></i>)}</span>
+}
+
 const FROM = { portfolio: 'from your holdings statement', bank: 'from your bank statements', typed: 'typed by you' } as const
 
 /** Everything owned, less what is owed, and what it is for. */
-export function WorthPage({ state, money, portfolio, today, onChange, actions }: { state: MoneyState; money: Money; portfolio: Portfolio | null; today: string; onChange(next: (s: MoneyState) => MoneyState): void; actions: React.ReactNode }) {
+export function WorthPage({ state, money, portfolio, today, onChange, actions, example }: { example: boolean; state: MoneyState; money: Money; portfolio: Portfolio | null; today: string; onChange(next: (s: MoneyState) => MoneyState): void; actions: React.ReactNode }) {
   const [editing, setEditing] = useState<string | null>(null)
   const [goalAt, setGoalAt] = useState<string | null>(null)
+  const [over, setOver] = useState<string | null>(null)
   const worth = netWorth(money, portfolio, state.own)
   const all = worth ? [...worth.has, ...worth.owes] : []
-  const most = Math.max(...all.map((p) => p.value), 1)
   const month = usualMonth(money)
+  const bank = worth?.has.find((p) => p.kind === 'bank')?.value ?? 0
   const sources = [
     ...(money.accounts.some((a) => a.balance !== null) ? [{ id: 'bank', name: 'Your bank balances' }] : []),
     ...state.own.filter((o) => o.kind !== 'loan').map((o) => ({ id: `o:${o.id}`, name: o.name })),
@@ -135,28 +176,35 @@ export function WorthPage({ state, money, portfolio, today, onChange, actions }:
   return (
     <>
       <section className="mo-head" aria-labelledby="mo-w-h">
-        <div className="mo-head__top">
-          <div className="mo-head__text">
-            <p className="pm-eyebrow">Net worth</p>
-            <h1 id="mo-w-h" className="pm-display">{worth ? <Amount paise={worth.total} /> : 'What it all comes to'}</h1>
-            <p className="pm-lead">{worth ? worth.owes.length ? <>You have <Amount paise={worth.has.reduce((n, p) => n + p.value, 0)} /> and owe <Amount paise={worth.owes.reduce((n, p) => n + p.value, 0)} />.</> : 'Everything below, added up.' : 'Add what no statement covers, such as EPF, PPF or a loan.'}</p>
-          </div>
-          <div className="mo-head__actions">{actions}</div>
+        <div className="mo-hero-block" data-alone={all.length ? undefined : ''}>
+          <div className="mo-head__bar"><p className="pm-eyebrow">Net worth</p><div className="mo-head__actions">{actions}</div></div>
+          <h1 id="mo-w-h" className="pm-display">{worth ? <Amount paise={worth.total} /> : 'What it all comes to'}</h1>
+          <p className="pm-lead">{worth ? worth.owes.length ? 'Everything you own, less what you owe.' : 'Everything below, added up.' : 'Add what no statement covers, such as EPF, PPF or a loan.'}</p>
+          {worth ? (
+            <dl className="mo-glance">
+              <div><dt className="mo-glance__name">You own</dt><dd><strong><Amount paise={worth.has.reduce((n, p) => n + p.value, 0)} /></strong><span className="mo-glance__note">in {worth.has.length} {worth.has.length === 1 ? 'place' : 'places'}</span></dd></div>
+              <div><dt className="mo-glance__name">You owe</dt><dd><strong>{worth.owes.length ? <Amount paise={worth.owes.reduce((n, p) => n + p.value, 0)} /> : 'Nothing'}</strong><span className="mo-glance__note">{worth.owes.length ? worth.owes.map((p) => p.name).join(', ') : 'that is written here'}</span></dd></div>
+              {bank && month ? <div><dt className="mo-glance__name">In the bank</dt><dd><strong><Amount paise={bank} /></strong><span className="mo-glance__note">{(bank / month).toFixed(1)} months of your usual spending</span></dd></div> : null}
+            </dl>
+          ) : null}
         </div>
-        {all.length ? (
-          <ul className="pm-panel mo-parts">
-            {all.map((p) => {
-              const own = p.id.startsWith('o:') ? state.own.find((o) => `o:${o.id}` === p.id)! : null
-              return (
-                <li key={p.id}>
-                  <span className="mo-row__name">{p.name}<span className="mo-row__meta">{inFull(p.asOf)}, {FROM[p.from]}{own?.matures ? `, matures ${inFull(own.matures)}` : ''}</span></span>
-                  <span className="mo-parts__bar" aria-hidden><i data-owed={own?.kind === 'loan' ? '' : undefined} style={{ width: `${(p.value / most) * 100}%` }} /></span>
-                  <span className="mo-parts__fig"><Amount paise={own?.kind === 'loan' ? -p.value : p.value} /></span>
-                  {own ? <button type="button" className="pm-textbtn" aria-label={`Change ${p.name}`} onClick={() => setEditing(own.id)}>Change</button> : <span />}
-                </li>
-              )
-            })}
-          </ul>
+        {worth && all.length ? (
+          <div className="pm-panel mo-head__panel mo-head__panel--one">
+            {worth.has.length ? <WorthBlocks worth={worth} on={over} onOver={setOver} /> : null}
+            <ul className="mo-parts" onPointerLeave={() => setOver(null)}>
+              {all.map((p) => {
+                const own = p.id.startsWith('o:') ? state.own.find((o) => `o:${o.id}` === p.id)! : null
+                return (
+                  <li key={p.id} data-on={over === p.id ? '' : undefined} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOver(p.id) }}>
+                    <i className="mo-parts__dot" data-owed={own?.kind === 'loan' ? '' : undefined} style={own?.kind === 'loan' ? undefined : { background: worthColour(p.kind) }} aria-hidden />
+                    <span className="mo-row__name">{p.name}<span className="mo-row__meta">{inFull(p.asOf)}, {FROM[p.from]}{own?.matures ? `, matures ${inFull(own.matures)}` : ''}</span></span>
+                    <span className="mo-parts__fig"><Amount paise={own?.kind === 'loan' ? -p.value : p.value} /></span>
+                    {own ? <button type="button" className="pm-textbtn" aria-label={`Change ${p.name}`} onClick={() => setEditing(own.id)}>Change</button> : <span />}
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         ) : null}
         {editing ? <OwnForm key={editing} item={state.own.find((o) => o.id === editing) ?? null} today={today} onSave={saveOwn} onCancel={() => setEditing(null)} onRemove={editing === 'new' ? undefined : () => { onChange((s) => ({ ...s, own: s.own.filter((o) => o.id !== editing), goals: s.goals.map((g) => ({ ...g, from: g.from.filter((f) => f !== `o:${editing}`) })) })); setEditing(null) }} /> : <p className="mo-add-row"><button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={() => setEditing('new')}>Add EPF, PPF, gold, property or a loan</button></p>}
       </section>
@@ -173,7 +221,7 @@ export function WorthPage({ state, money, portfolio, today, onChange, actions }:
                   <div className="mo-goals__top"><strong>{g.name}</strong><button type="button" className="pm-textbtn" aria-label={`Change ${g.name}`} onClick={() => setGoalAt(g.id)}>Change</button></div>
                   {p ? (
                     <>
-                      <span className="mo-mix__bar" aria-hidden data-track><i style={{ width: `${p.share * 100}%` }} /></span>
+                      {p.months !== null ? <Months has={p.months} goal={g.target} /> : <span className="mo-mix__bar" aria-hidden data-track><i style={{ width: `${p.share * 100}%` }} /></span>}
                       <p><Amount paise={p.has} /> of <Amount paise={p.needs} />, {percent(p.share, 0)}</p>
                       <p className="mo-note">{p.months !== null ? <>That covers {p.months.toFixed(1)} months of your spending. The goal is {g.target}.</> : p.monthly ? <><Amount paise={p.monthly} /> a month gets there by {monthYear(g.by!)}, before any growth.</> : p.share >= 1 ? 'You are there.' : 'No date set.'}</p>
                     </>
@@ -187,6 +235,7 @@ export function WorthPage({ state, money, portfolio, today, onChange, actions }:
       </section>
 
       {portfolio ? <WhatIf now={portfolio.total} usual={usual} /> : null}
+      <Doorways only="plans" invested={portfolio ? usual : undefined} example={example} />
     </>
   )
 }

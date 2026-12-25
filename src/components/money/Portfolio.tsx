@@ -11,6 +11,7 @@ import { Amount, HideAmounts } from './amount'
 import { CostTable, SinceTheStart } from './Deeper'
 import { AllHoldings, YearTable } from './Holdings'
 import { PaidToYou } from './Savings'
+import { useHideAmounts } from './use-hidden'
 import { inFull, inShort, monthYear, percent, signed } from './words'
 import { River, type Tint } from './viz/River'
 import type { View } from './viz/river-layout'
@@ -107,7 +108,7 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
   const [tint, setTint] = useState<Tint>('gain')
   const [at, setAt] = useState<number | null>(null)
   const { open, show, back } = useOpen()
-  const [hidden, setHidden] = useState(false)
+  const [hidden] = useHideAmounts()
 
   const money = useMemo(() => buildMoney(state), [state])
   const all = useMemo(() => workOut(state), [state])
@@ -170,7 +171,6 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
           tools={
             <div className="mp-tools">
               {single ? null : <div className="mp-switch" role="group" aria-label="Show">{VIEWS.map((v) => <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => setView(v.id)}>{v.name}</button>)}</div>}
-              <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm mp-hide" aria-pressed={hidden} onClick={() => setHidden((h) => !h)}>Hide amounts</button>
               {single ? null : <div className="mp-switch" role="group" aria-label="How far back">{RANGES.filter((r) => !r.months || points[0].month < addMonths(all.last.month, -r.months + 1)).map((r) => <button key={r.id} type="button" aria-pressed={range === r.id} onClick={() => { setRange(r.id); setAt(null) }}>{r.name}</button>)}</div>}
             </div>
           }

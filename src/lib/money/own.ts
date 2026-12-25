@@ -51,6 +51,7 @@ export interface WorthPart {
   asOf: string
   /** Where the figure comes from. */
   from: 'portfolio' | 'bank' | 'typed'
+  kind: OwnKind | 'portfolio' | 'bank'
 }
 
 export interface NetWorth {
@@ -62,9 +63,9 @@ export interface NetWorth {
 export function netWorth(money: Money, portfolio: Portfolio | null, own: OwnItem[]): NetWorth | null {
   const banks = money.accounts.filter((a) => a.balance !== null)
   const parts: WorthPart[] = [
-    ...(portfolio ? [{ id: 'portfolio', name: 'Shares, funds and bonds', value: portfolio.total, asOf: portfolio.points.at(-1)!.asOf, from: 'portfolio' as const }] : []),
-    ...(banks.length ? [{ id: 'bank', name: banks.length === 1 ? 'Bank account' : `${banks.length} bank accounts`, value: banks.reduce((n, a) => n + a.balance!, 0), asOf: banks.map((a) => a.to).sort()[0], from: 'bank' as const }] : []),
-    ...own.map((o) => ({ id: `o:${o.id}`, name: o.name || ownKindName(o.kind), value: o.value, asOf: o.on, from: 'typed' as const })),
+    ...(portfolio ? [{ id: 'portfolio', name: 'Shares, funds and bonds', value: portfolio.total, asOf: portfolio.points.at(-1)!.asOf, from: 'portfolio' as const, kind: 'portfolio' as const }] : []),
+    ...(banks.length ? [{ id: 'bank', name: banks.length === 1 ? 'Bank account' : `${banks.length} bank accounts`, value: banks.reduce((n, a) => n + a.balance!, 0), asOf: banks.map((a) => a.to).sort()[0], from: 'bank' as const, kind: 'bank' as const }] : []),
+    ...own.map((o) => ({ id: `o:${o.id}`, name: o.name || ownKindName(o.kind), value: o.value, asOf: o.on, from: 'typed' as const, kind: o.kind })),
   ]
   if (!parts.length) return null
   const loans = new Set(own.filter((o) => o.kind === 'loan').map((o) => `o:${o.id}`))

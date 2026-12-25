@@ -5,8 +5,9 @@ import { dayName, monthName, monthShort } from '@/lib/money/dates'
 import type { Money, Row } from '@/lib/money/model'
 import { CATEGORIES, categoryOf, type CategoryId } from '@/lib/money/payees'
 import { Amount } from './amount'
+import { CategoryIcon } from './look'
 
-const PAGE = 20
+const PAGE = 10
 type Way = 'all' | 'out' | 'in'
 const WAYS: { id: Way; label: string }[] = [{ id: 'all', label: 'All' }, { id: 'out', label: 'Went out' }, { id: 'in', label: 'Came in' }]
 const OUT = CATEGORIES.filter((c) => c.group !== 'in')
@@ -65,7 +66,7 @@ export function Payments({ money, month, onCategory }: { money: Money; month: st
               <tr key={r.id}>
                 <td data-label="Day"><span title={dayName(r.date)}>{Number(r.date.slice(8))} {monthShort(r.date.slice(0, 7))}</span></td>
                 <td data-head><span className="mo-table__who">{r.payee.name}</span><span className="pm-table__sub mo-table__text">{r.text}</span></td>
-                <td data-label="What"><CategoryPick row={r} onPick={(id) => onCategory(r, id)} /></td>
+                <td data-label="What"><span className="mo-table__pick"><CategoryIcon id={r.category} small /><CategoryPick row={r} onPick={(id) => onCategory(r, id)} /></span></td>
                 <td className="pm-table__num" data-in={r.amount > 0 ? '' : undefined}><Amount paise={r.amount} exact plus /></td>
               </tr>
             ))}
