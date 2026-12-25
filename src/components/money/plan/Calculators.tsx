@@ -16,6 +16,7 @@ import { inFull, percent } from '../words'
 import { said } from './said'
 import { AMOUNT, Dial, MONTHLY, MOST_MONTHLY, YEARLY } from './Dial'
 import { Growth } from './Growth'
+import { Together } from './Together'
 import { usePlanMoney } from './use-plan-money'
 
 interface Place { id: PlanId; tab: string; name: string; out: string }
@@ -305,6 +306,18 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
           <p className="mk-key"><span><i data-part="paid" />Put in</span><span><i data-part="grew" />Growth</span><span data-plan="nps"><i data-part="pension" />Only as a pension</span><span><i data-part="tax" />Tax</span></p>
         </div>
       </section>
+
+      <Together
+        own={own} example={example} today={today}
+        input={{
+          inflation: v.inflation, slab: v.slab,
+          fund: { start: v.fundStart, monthly: v.fundMonthly + (withCard ? cardPays : 0), step: v.fundStep, rate: v.fundRate },
+          nps: { start: v.npsStart, monthly: v.npsMonthly, step: v.npsStep, rate: v.npsRate },
+          ppf: { start: v.ppfStart, yearly: v.ppfYearly },
+          epf: { start: v.epfStart, basic: v.basic, raise: v.epfRaise },
+          fd: { start: v.fdStart, monthly: v.fdMonthly, rate: v.fdRate },
+        }}
+      />
 
       <section className="mo-section" aria-labelledby="mk-rules-h">
         <h2 id="mk-rules-h" className="pm-h2">The rates and rules used</h2>

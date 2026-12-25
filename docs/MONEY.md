@@ -103,6 +103,8 @@ A result can be kept as a goal.
   fee unless the spending waives it. A mile has no rupee value here, as on the rest of the site, so
   cards whose bank prints none are left out. "Add it to your plan" passes the card and the monthly
   spending to the fund calculator in the address (`card`, `spend`).
+- `plan/together.ts` adds every place up year by year in today's money, beside what a usual month costs.
+  "Enough" is when 3.5% a year of the total (`TAKE`, a rule of thumb) pays for that month.
 - Left out: tax on gains a fund had made before today, how long a PPF or Sukanya account has already
   run, points caps and spending that earns nothing.
 

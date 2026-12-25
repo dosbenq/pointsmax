@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { cardBacks } from './card-backs'
 import { cardYear, carriedFor } from './cards'
 import { epfMonth, epfPlan, epfTax, fdPlan, fundPlan, growthTakesOver, inTodaysMoney, monthlyFor, npsLeast, npsPlan, paidInTodaysMoney, ppfPlan, sideBySide, ssyPlan } from './plans'
+import { enoughFor, paysOut, together } from './together'
 
 const rs = (n: number) => n * 100
 const lakh = (n: number) => rs(n * 100_000)
@@ -130,6 +131,23 @@ it('writes a later amount in today’s money', () => {
   const fd = fdPlan({ start: lakh(1), monthly: 0, years: 5, rate: 0.065, slab: 0.3 })
   expect(paidInTodaysMoney(fd, 0.05, 0.5).at(-1)).toBe(lakh(1))
   expect(inTodaysMoney(fd.keep, 5, 0.05)).toBeLessThan(lakh(1))
+})
+
+describe('all of it together', () => {
+  const input = { years: 20, inflation: 0.05, slab: 0.3, fund: { start: 0, monthly: rs(10_000), step: 0, rate: 0.1 }, nps: { start: 0, monthly: rs(5_000), step: 0, rate: 0.09 }, ppf: { start: 0, yearly: lakh(1.5) }, epf: { start: 0, basic: rs(50_000), raise: 0.05 }, fd: { start: lakh(1), monthly: 0, rate: 0.065 } }
+  it('adds up what each calculator says, in today’s money, and only what is chosen', () => {
+    const rows = together(input, ['fund', 'ppf'])
+    const end = rows[19]
+    expect(end.parts.fund).toBe(inTodaysMoney(fundPlan({ ...input.fund, years: 20 }).worth, 20, 0.05))
+    expect(end.parts.ppf).toBe(inTodaysMoney(ppfPlan({ ...input.ppf, when: 'april', years: 20 }).worth, 20, 0.05))
+    expect(end.total).toBe(end.parts.fund + end.parts.ppf)
+    expect(together(input, [])[19].total).toBe(0)
+  })
+  it('takes a deposit’s tax out each year, and turns a month into what it needs and back', () => {
+    const fd = fdPlan({ ...input.fd, years: 20, slab: 0.3 })
+    expect(Math.abs(together(input, ['fd'])[19].parts.fd - inTodaysMoney(fd.keep, 20, 0.05))).toBeLessThan(rs(300))
+    expect(paysOut(enoughFor(rs(60_000)))).toBe(rs(60_000))
+  })
 })
 
 describe('cards', () => {
