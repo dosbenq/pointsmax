@@ -3,7 +3,7 @@
 
 import { buildMoney, type Month } from '../model'
 import { isEmptyMoney, type MoneyState } from '../money-state'
-import type { OwnKind } from '../own'
+import { usualMonth, type OwnKind } from '../own'
 import { buildPortfolio } from '../portfolio'
 
 export interface OwnFigures {
@@ -17,6 +17,8 @@ export interface OwnFigures {
   pay: number | null
   /** A usual month's card bills, or everyday spending when no bill shows. */
   spends: { amount: number; from: 'card' | 'everyday' } | null
+  /** What a usual month costs, everything that went out. */
+  month: number | null
   /** What was typed in on the net worth page, by kind. */
   typed: Partial<Record<OwnKind, number>>
   typedIds: Partial<Record<OwnKind, string[]>>
@@ -53,6 +55,7 @@ export function ownFigures(state: MoneyState): OwnFigures | null {
     fundIds: held.map((p) => `h:${p.key}`),
     pay: usual([...pay.values()].slice(-12)),
     spends: card ? { amount: card, from: 'card' } : everyday ? { amount: everyday, from: 'everyday' } : null,
+    month: money.months.length ? usualMonth(money) : null,
     typed,
     typedIds,
   }
