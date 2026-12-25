@@ -32,6 +32,8 @@ export function buildSitemap(index: DataIndex, origin: string): MetadataRoute.Si
     at('/money/portfolio', null, 0.6),
     at('/money/spending', null, 0.5),
     at('/money/worth', null, 0.5),
+    at('/money/calculators', null, 0.7),
+    at('/money/cards', null, 0.6),
     at('/map', checked, 0.6),
     at('/news', checked, 0.7),
     at('/banks', checked, 0.6),
