@@ -2,9 +2,10 @@
 
 import { useState } from 'react'
 import { monthName } from '@/lib/money/dates'
-import type { CategoryTotal, Month, Repeat } from '@/lib/money/model'
+import type { CategoryTotal, Money, Month, Repeat } from '@/lib/money/model'
 import { categoryOf } from '@/lib/money/payees'
 import { Amount } from './amount'
+import { categoryColour, CategoryIcon } from './look'
 
 const PARTS = [
   { part: 'everyday', name: 'Everyday' },
@@ -18,10 +19,11 @@ function CategoryRow({ c, most }: { c: CategoryTotal; most: number }) {
   return (
     <li>
       <button type="button" className="mo-cat" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <CategoryIcon id={c.id} />
         <span className="mo-cat__name">{categoryOf(c.id).name}</span>
         <span className="mo-cat__amt"><Amount paise={c.spent} /></span>
         <span className="mo-cat__bar" aria-hidden>
-          <i data-part={categoryOf(c.id).group} style={{ width: `${(c.spent / most) * 100}%` }} />
+          <i style={{ width: `${(c.spent / most) * 100}%`, background: categoryColour(c.id) }} />
           {c.usual ? <b style={{ left: `${(c.usual / most) * 100}%` }} /> : null}
         </span>
         {far ? <span className="mo-cat__meta"><Amount paise={Math.abs(diff)} /> {diff > 0 ? 'more' : 'less'} than usual</span> : null}
@@ -61,12 +63,28 @@ export function WhereItWent({ month }: { month: Month }) {
               </div>
             )
           })}
-          {list.some((c) => c.usual) ? <p className="mo-cats__foot"><i aria-hidden /> marks what you usually spend</p> : null}
+          <p className="mo-cats__foot">Each part is drawn to its own scale.{list.some((c) => c.usual) ? <> <i aria-hidden /> marks what you usually spend.</> : null}</p>
         </div>
       ) : (
         <p className="pm-panel mo-none">Nothing went out this month.</p>
       )}
     </section>
+  )
+}
+
+/** Three figures on the dark block: the biggest thing, an average day, and what leaves by itself. */
+export function SpentAtAGlance({ month, money }: { month: Month; money: Money }) {
+  const top = month.categories.filter((c) => c.spent > 0).sort((a, b) => b.spent - a.spent)[0]
+  // Only the days a statement covers: the first one may start in the middle of a month.
+  const days = Math.max(1, Array.from({ length: 31 }, (_, i) => `${month.month}-${String(i + 1).padStart(2, '0')}`).filter(money.covered).length)
+  const all = month.categories.reduce((n, c) => n + Math.max(0, c.spent), 0)
+  const fixed = money.repeats.reduce((n, r) => n + r.amount, 0)
+  return (
+    <dl className="mo-glance">
+      {top ? <div><dt className="mo-glance__name">The biggest part</dt><dd><strong><Amount paise={top.spent} /></strong><span className="mo-glance__note">{categoryOf(top.id).name}, {Math.round((top.spent / (all || 1)) * 100)}% of it</span></dd></div> : null}
+      <div><dt className="mo-glance__name">An average day</dt><dd><strong><Amount paise={Math.round(month.everyday / days / 100) * 100} /></strong><span className="mo-glance__note">of food, shops, cabs and going out</span></dd></div>
+      {fixed ? <div><dt className="mo-glance__name">Goes out by itself</dt><dd><strong><Amount paise={fixed} /></strong><span className="mo-glance__note">a month, investments included</span></dd></div> : null}
+    </dl>
   )
 }
 
@@ -80,10 +98,11 @@ export function EveryMonth({ repeats }: { repeats: Repeat[] }) {
       <h2 id="mo-rep-h" className="pm-h2">Every month</h2>
       {repeats.length ? (
         <div className="pm-panel">
-          <p className="mo-repeats__sum"><Amount paise={total} /> goes out by itself</p>
+          <p className="mo-repeats__sum"><Amount paise={total} /> goes out by itself, investments included</p>
           <ul className="mo-rows">
             {repeats.map((r) => (
               <li key={r.key}>
+                <CategoryIcon id={r.category} />
                 <span className="mo-row__name">{r.name}<span className="mo-row__meta">Around the {nth(Number(r.last.slice(8)))}{r.change > 0 && r.category === 'subscriptions' ? <span className="pm-tag pm-tag--warn">Up <Amount paise={r.change} /></span> : null}</span></span>
                 <Amount paise={r.amount} />
               </li>

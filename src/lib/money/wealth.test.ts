@@ -102,3 +102,13 @@ describe('a backup', () => {
     expect(sanitizeMoney({ ...s, own: [{ id: 'x' }], goals: [{}], trades: [{ id: 'y' }], targets: { nope: 5, gold: 500 } })).toMatchObject({ own: [], goals: [], trades: [], targets: {} })
   })
 })
+
+describe('an overdrawn account', () => {
+  it('is money owed, not a negative thing owned', () => {
+    const over = { ...money, accounts: money.accounts.map((a) => ({ ...a, balance: -50_000_00 })) }
+    const worth = netWorth(over, p, [])!
+    expect(worth.has.map((x) => x.kind)).toEqual(['portfolio'])
+    expect(worth.owes).toMatchObject([{ kind: 'bank', value: 50_000_00 * over.accounts.length }])
+    expect(worth.total).toBe(p.total - 50_000_00 * over.accounts.length)
+  })
+})

@@ -38,6 +38,9 @@ export function ChoosePdfs({ onChoose, className, children }: { onChoose(files: 
   )
 }
 
+/** A made-up month, as four bands: the part, where it starts and how thick, where it lands and how thick. */
+const PEEK: [string, number, number, number, number][] = [['planned', 9, 34, 0, 34], ['everyday', 43, 14, 42, 14], ['invested', 57, 20, 64, 20], ['left', 77, 24, 86, 24]]
+
 const BANKS = SOURCES.filter((s) => s.kind === 'bank').map((s) => s.name)
 const HOLDINGS = SOURCES.filter((s) => s.kind === 'holdings').length
 
@@ -51,7 +54,7 @@ export function Start({ problem, onConnect, onChoose, onExample }: { problem: Pr
           <p>{PROBLEMS[problem]}</p>
         </div>
       ) : null}
-      <div className="mo-hero">
+      <div className="mo-hero mo-hero-block" data-alone>
         <div>
           <h1 className="pm-display">See where your money goes.</h1>
           <p className="pm-lead mo-hero__lead">Your bank already emails you everything. PointsMax finds those statements, opens them and turns them into one clear page: what came in, what went out, what you kept, and the trips in between.</p>
@@ -89,7 +92,10 @@ export function Start({ problem, onConnect, onChoose, onExample }: { problem: Pr
           </li>
           <li className="mo-step">
             <span className="mo-step__pic" aria-hidden>
-              <span className="mo-mini">{[3, 2, 1, 0, 2, 3, 3, 1, 3, 2, 0, 3, 2, 3, 3, 1, 2, 3, 0, 3, 2, 3, 3, 3, 1, 3, 2, 3, 3, 3, 2, 3, 3, 3, 3].map((k, i) => <i key={i} data-k={k} />)}</span>
+              <svg className="mo-peek" viewBox="0 0 220 110">
+                {PEEK.map(([part, y, h, to, tall]) => <g key={part} fill={`rgb(var(--pm-m-${part}))`}><path d={`M8,${y}C110,${y} 110,${to} 212,${to}V${to + tall}C110,${to + tall} 110,${y + h} 8,${y + h}Z`} opacity="0.4" /><rect x="212" y={to} width="8" height={tall} rx="3" /></g>)}
+                <rect width="8" height="92" y="9" rx="3" fill="rgb(var(--pm-hero))" />
+              </svg>
             </span>
             <span className="mo-step__n" aria-hidden>3</span>
             <h3 className="mo-step__title">You see the whole picture</h3>

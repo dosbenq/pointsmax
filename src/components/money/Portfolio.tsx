@@ -11,6 +11,7 @@ import { Amount, HideAmounts } from './amount'
 import { CostTable, SinceTheStart } from './Deeper'
 import { AllHoldings, YearTable } from './Holdings'
 import { PaidToYou } from './Savings'
+import { useHideAmounts } from './use-hidden'
 import { inFull, inShort, monthYear, percent, signed } from './words'
 import { River, type Tint } from './viz/River'
 import type { View } from './viz/river-layout'
@@ -104,10 +105,10 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
   const [range, setRange] = useState<Range>('all')
   const [only, setOnly] = useState<AssetId | null>(null)
   const [view, setView] = useState<View>('worth')
-  const [tint, setTint] = useState<Tint>('gain')
+  const [tint, setTint] = useState<Tint>('kind')
   const [at, setAt] = useState<number | null>(null)
   const { open, show, back } = useOpen()
-  const [hidden, setHidden] = useState(false)
+  const [hidden] = useHideAmounts()
 
   const money = useMemo(() => buildMoney(state), [state])
   const all = useMemo(() => workOut(state), [state])
@@ -170,7 +171,6 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
           tools={
             <div className="mp-tools">
               {single ? null : <div className="mp-switch" role="group" aria-label="Show">{VIEWS.map((v) => <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => setView(v.id)}>{v.name}</button>)}</div>}
-              <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm mp-hide" aria-pressed={hidden} onClick={() => setHidden((h) => !h)}>Hide amounts</button>
               {single ? null : <div className="mp-switch" role="group" aria-label="How far back">{RANGES.filter((r) => !r.months || points[0].month < addMonths(all.last.month, -r.months + 1)).map((r) => <button key={r.id} type="button" aria-pressed={range === r.id} onClick={() => { setRange(r.id); setAt(null) }}>{r.name}</button>)}</div>}
             </div>
           }
@@ -214,8 +214,16 @@ type BelowProps = Pick<PortfolioPageProps, 'state' | 'onChange' | 'inside' | 'to
 const Below = memo(function Below({ all, money, state, onChange, inside, today, actions, show }: BelowProps) {
   const { read } = all
   const { points } = all.p
+  const parts = [
+    ...(all.found.length ? [['mo-found-h', 'Worth a look']] : []),
+    ...(points.length > 2 ? [['mo-weave-h', 'Month by month']] : []),
+    ...(points.length > LEAST_MONTHS ? [['mo-sw', 'Ups and downs']] : []),
+    ...(points.length > 1 ? [['mo-years-h', 'Year by year']] : []),
+    ['mo-mix-h', 'Your mix'],
+  ]
   return (
     <>
+      <nav className="mo-jump" aria-label="On this page"><span>On this page</span>{parts.map(([id, name]) => <a key={id} href={`#${id}`}>{name}</a>)}<a href="#mo-tables">Every figure</a></nav>
       <Findings found={all.found} tracks={all.tracks} b={all.b} points={points} onOpen={show} />
       {points.length > 2 ? <Weave tracks={all.tracks} points={points} b={all.b} onOpen={show} /> : null}
       {points.length > LEAST_MONTHS ? <><Together tracks={all.tracks} b={all.b} onOpen={show} /><Swings tracks={all.tracks} b={all.b} onOpen={show} /></> : null}
@@ -228,7 +236,7 @@ const Below = memo(function Below({ all, money, state, onChange, inside, today, 
       <SinceTheStart p={all.p} trades={state.trades} today={today} add={actions} />
       <PaidToYou money={money} />
 
-      <details className="mx">
+      <details className="mx" id="mo-tables">
         <summary>Every figure, in tables</summary>
         <div>
           <AllHoldings p={all.p} onOpen={show} />

@@ -4,6 +4,7 @@
 import { addDays, addMonths, monthOf } from './dates'
 import type { Money, Repeat } from './model'
 import type { OwnItem } from './own'
+import type { CategoryId } from './payees'
 import type { Portfolio } from './portfolio'
 
 export interface Bought {
@@ -73,6 +74,8 @@ export interface Coming {
   /** Paise; null when only the date is known. */
   amount: number | null
   kind: 'invest' | 'bill' | 'tax' | 'matures'
+  /** What kind of payment it is, when it is one that repeats. */
+  category?: CategoryId
 }
 
 /** The next six weeks after `today`: what goes out by itself, a deposit that ends, and the next tax date. */
@@ -90,7 +93,7 @@ export function comingUp(repeats: Repeat[], own: OwnItem[], today: string): Comi
   const year = Number(today.slice(0, 4))
   const tax = [year, year + 1].flatMap((y) => ADVANCE_TAX.map(([d, nth]): Coming => ({ on: `${y}-${d}`, name: `Advance tax, ${nth} part, if you pay it`, amount: null, kind: 'tax' })))
   return [
-    ...repeats.map((r): Coming => ({ on: next(r.next), name: r.name, amount: r.amount, kind: r.category === 'invested' ? 'invest' : 'bill' })),
+    ...repeats.map((r): Coming => ({ on: next(r.next), name: r.name, amount: r.amount, kind: r.category === 'invested' ? 'invest' : 'bill', category: r.category })),
     ...own.filter((o) => o.matures).map((o): Coming => ({ on: o.matures!, name: `${o.name} matures`, amount: o.value, kind: 'matures' })),
     ...tax,
   ]

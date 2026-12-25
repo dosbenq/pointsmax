@@ -62,7 +62,7 @@ export function MoneyApp({ page }: { page: MoneyPage }) {
     <div className="mo ph-no-capture" data-hydrated={hydrated ? '' : undefined} data-view={view}>
       {view === 'finding' ? <Finding /> : null}
       {view === 'files' ? <Unlock reading={reading} onDone={() => { reading.leave(); top() }} /> : null}
-      {view === 'example' || view === 'own' ? <MoneyNav page={page} example={view === 'example'} /> : null}
+      {view === 'finding' || view === 'files' ? null : <MoneyNav page={page} example={view === 'example'} amounts={view !== 'start'} />}
       {view === 'start' && page !== 'portfolio' ? <Start problem={problem} onConnect={connect} onChoose={choose} onExample={seeExample} /> : null}
       {view === 'start' && page === 'portfolio' ? <PortfolioPage state={state} onChange={(next) => store.set(next)} index={null} inside={null} today={today} actions={<>{bring}<button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={seeExample}>See an example first</button></>} /> : null}
       {view === 'example' ? (

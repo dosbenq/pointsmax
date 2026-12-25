@@ -1,23 +1,25 @@
 'use client'
 
-import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { showToast } from '@/components/ui/Toast'
 import { canConnect } from '@/lib/money/gmail'
-import { netWorth } from '@/lib/money/own'
+import { netWorth, usualMonth } from '@/lib/money/own'
 import { buildPortfolio } from '@/lib/money/portfolio'
 import { buildMoney, isPartMonth, monthToShow, suggestLimit, type Row } from '@/lib/money/model'
 import type { MoneyState } from '@/lib/money/money-state'
 import { categoryOf, type CategoryId } from '@/lib/money/payees'
 import { Accounts } from './Accounts'
+import { comingUp } from '@/lib/money/savings'
 import { Amount, HideAmounts } from './amount'
+import { Doorways } from './Doorways'
 import { LimitCalendar } from './LimitCalendar'
 import { MonthHead } from './MonthHead'
 import { Payments } from './Payments'
-import { EveryMonth, WhereItWent } from './Spending'
+import { EveryMonth, SpentAtAGlance, WhereItWent } from './Spending'
 import { ChoosePdfs } from './Start'
 import type { MoneyPage } from './MoneyNav'
-import { BiggerPicture, ComingUp, MonthsInvested } from './Savings'
+import { AtAGlance, ComingUp, MonthsInvested } from './Savings'
+import { useHideAmounts } from './use-hidden'
 import { GoodToKnow, Trips } from './Wealth'
 import { WorthPage } from './Worth'
 
@@ -39,7 +41,7 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
   const money = useMemo(() => buildMoney(state), [state])
   const portfolio = useMemo(() => buildPortfolio(state), [state])
   const [chosen, setChosen] = useState<string | null>(null)
-  const [hidden, setHidden] = useState(false)
+  const [hidden] = useHideAmounts()
   const month = money.months.find((m) => m.month === chosen) ?? monthToShow(money)
 
   const setCategory = (row: Row, id: CategoryId) => {
@@ -62,7 +64,6 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
 
   const actions = (
     <>
-      <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" aria-pressed={hidden} onClick={() => setHidden((h) => !h)}>Hide amounts</button>
       {example ? null : canConnect() ? (
         <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={onConnect}>Check for new statements</button>
       ) : (
@@ -72,24 +73,23 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
   )
 
   const salary = month ? money.rows.find((r) => r.category === 'salary' && r.date.startsWith(month.month)) : undefined
-  const head = month ? <MonthHead months={money.months} chosen={month.month} partial={isPartMonth(money, month.month)} onChoose={setChosen} actions={actions} about={page === 'spending' ? 'spent' : 'kept'} salary={salary !== undefined} /> : null
-  const query = example ? '?example=1' : ''
+  const head = (more?: React.ReactNode) => month ? <MonthHead money={money} usual={usualMonth(money)} months={money.months} chosen={month.month} partial={isPartMonth(money, month.month)} onChoose={setChosen} actions={actions} about={page === 'spending' ? 'spent' : 'kept'} salary={salary !== undefined}>{more}</MonthHead> : null
 
-  if (page === 'worth') return <HideAmounts value={hidden}><WorthPage state={state} money={money} portfolio={portfolio} today={today} onChange={onChange} actions={actions} /></HideAmounts>
+  if (page === 'worth') return <HideAmounts value={hidden}><WorthPage example={example} state={state} money={money} portfolio={portfolio} today={today} onChange={onChange} actions={actions} /></HideAmounts>
 
   if (page === 'spending') {
     return (
       <HideAmounts value={hidden}>
         {month ? (
           <>
-            {head}
+            {head(<SpentAtAGlance month={month} money={money} />)}
             <div className="mo-section mo-pair">
               <WhereItWent key={month.month} month={month} />
               <EveryMonth repeats={money.repeats} />
             </div>
+            <Doorways only="cards" month={month} example={example} />
+            <div className="mo-section"><GoodToKnow facts={money.facts} /></div>
             <Trips trips={money.trips} example={example} />
-            <Payments money={money} month={month.month} onCategory={setCategory} />
-            <div className="mo-section mo-pair mo-pair--even"><GoodToKnow facts={money.facts} /></div>
             {state.limit === null ? (
               <section className="mo-section" aria-labelledby="mo-lim-h">
                 <h2 id="mo-lim-h" className="pm-h2">A daily limit, if you want one</h2>
@@ -104,6 +104,7 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
                 <p className="mo-add-row"><button type="button" className="pm-textbtn" onClick={() => onChange((s) => ({ ...s, limit: null }))}>Turn the daily limit off</button></p>
               </>
             )}
+            <Payments money={money} month={month.month} onCategory={setCategory} />
           </>
         ) : (
           <div className="mo-head">
@@ -116,12 +117,16 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
     )
   }
 
+  const glance = <AtAGlance portfolio={portfolio} worth={netWorth(money, portfolio, state.own)} next={comingUp(money.repeats, state.own, today).find((c) => c.kind === 'bill' || c.kind === 'invest')} example={example} />
   return (
     <HideAmounts value={hidden}>
-      {head ?? (
-        <div className="mo-head mo-head__top">
-          <h1 className="pm-display">{portfolio ? 'Your investments are in.' : 'Your money page is started.'}</h1>
-          <div className="mo-head__actions">{actions}</div>
+      {head(glance) ?? (
+        <div className="mo-head">
+          <div className="mo-hero-block" data-alone>
+            <div className="mo-head__bar"><span /><div className="mo-head__actions">{actions}</div></div>
+            <h1 className="pm-display">{portfolio ? 'Your investments are in.' : 'Your money page is started.'}</h1>
+            {glance}
+          </div>
         </div>
       )}
       {salary && !state.categories[salary.payee.key] ? (
@@ -133,12 +138,11 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
           </span>
         </div>
       ) : null}
-      <BiggerPicture portfolio={portfolio} worth={netWorth(money, portfolio, state.own)?.total ?? null} example={example} />
       <div className="mo-section mo-pair">
         <MonthsInvested portfolio={portfolio} money={money} />
         <ComingUp money={money} own={state.own} today={today} state={state} />
       </div>
-      {month ? <p className="mo-section mo-note">Where it went, what repeats and every payment are on <Link className="pm-link" href={`/money/spending${query}`}>your spending page</Link>.</p> : null}
+      <Doorways month={month} invested={month && month.invested > 0 ? month.invested : undefined} example={example} />
       <Accounts state={state} money={money} onChoose={onChoose} onClear={onClear} onRestore={(kept) => onChange(() => kept)} example={example} />
     </HideAmounts>
   )

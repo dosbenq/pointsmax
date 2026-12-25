@@ -442,9 +442,15 @@ async function journey(browser, { width, height, label }) {
     for (const secret of ['made-up-token', '87654321', '1990', '14 09', '1409', '50100']) check(!saved.includes(secret), `${label}: "${secret}" was saved`)
     await money.getByRole('button', { name: 'Hide amounts' }).click()
     check(!/Rs\s?\d/.test(await money.locator('main').innerText()), `${label}: an amount shows while amounts are hidden`)
+    // One switch for every page: it holds on the next one, until it is turned back.
+    await money.getByRole('link', { name: 'Overview', exact: true }).click()
+    await money.getByRole('heading', { level: 1, name: /^You kept/ }).waitFor()
+    check(!/Rs\s?\d/.test(await money.locator('main').innerText()), `${label}: an amount shows on the next page while amounts are hidden`)
+    await money.getByRole('button', { name: 'Hide amounts' }).click()
+    await money.getByRole('heading', { level: 1, name: 'You kept Rs 60,000' }).waitFor()
   })
   await step('money: remove everything, then a PDF by hand', async () => {
-    await money.getByRole('link', { name: 'This month', exact: true }).click()
+    await money.getByRole('link', { name: 'Overview', exact: true }).click()
     await money.getByRole('button', { name: 'Remove everything' }).click()
     await money.getByRole('button', { name: 'Remove it all' }).click()
     await money.getByRole('heading', { level: 1, name: 'See where your money goes.' }).waitFor()

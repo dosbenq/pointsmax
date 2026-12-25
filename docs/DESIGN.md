@@ -3,7 +3,7 @@
 Crisp, light and numerate. A chalk canvas, white surfaces for the things you use, one
 jade brand colour, one typeface, figures that line up. The only pictures are the real
 card images and the programmes' own logos. Nothing is decoration: no gradients, no dark
-bands, no textures, no ornaments, no motion that does not tell the reader something.
+bands (the money pages have one dark block each, section 6), no textures, no ornaments, no motion that does not tell the reader something.
 
 Code: `src/styles/tokens.css` (values), `src/styles/base.css` (primitives),
 `src/components/shell/` (logo, header, footer). The v3 class and token names still work
@@ -118,17 +118,24 @@ The money page (`components/money/money.css`, prefix `mo-`) adds patterns for fi
 
 | Pattern | Look |
 | --- | --- |
-| Two families of colour | Ink is money that went out (solid: bills, rent, trips; `--pm-field` grey: everyday). Jade is money kept (solid: invested; mint: left over) and a day kept. Every figure is also written in words and numbers. |
-| `mo-bar` | One 28 px bar, 2 px gaps, 4 px outer corners, its key and amounts always printed under it. |
-| `mo-months` | Twelve grey columns that are also the month picker; the chosen one is ink. |
+| Four parts of a month | Blue is bills, rent and trips, amber is everyday, jade is invested, mint is left over (`--pm-m-*`), in that order, on every page. Amber and mint carry ink, never white. Every figure is also written in words and numbers. |
+| `mo-hero-block` | The one dark block of a page, `--pm-hero`, 20 px corners: the page's figure, the month and its two arrows, and up to three figures under a hairline (`mo-glance`), each the way to its own page. The tokens turn over inside it, so text and focus rings stay readable. Never two on a page, and nothing dark below it. |
+| `mo-ico` | A category's icon on its colour (`look.tsx`, `--pm-c-*`), the same on every page and always beside its name: this many colours cannot carry a meaning alone. |
+| Flow (`mflow`) | What came in, flowing to the four parts and on to the biggest categories, as thick as the rupees. Pointing at a band says it in words. On phones it stops at the four parts. |
+| Pace (`mpace`) | Everyday spending added up day by day, against the other months and the usual one. Pointing, dragging or the arrow keys read a day (`Scrub`, a real slider laid over the picture). |
+| `mo-months` | Twelve columns that are also the month picker, in the parts' colours: what came in above the line and what went out below it, or only what went out. The chosen one is in full colour. |
+| `mo-weeks` | The next six weeks as a line, a dot on each day something happens, as big as what leaves. |
+| `mo-doors` | Up to three tinted cards that lead a figure on this page to a calculator or a card. |
+| `mo-facts` | A tinted tile a fact. |
 | `mo-grid` | The year, a square a day, Monday first. One hue: the less a day cost, the deeper the jade. Over the limit is `--pm-rule` grey, a gap in the run and never an alarm. A 52-week strip from 56rem, two 26-week halves below. Pointing previews a day, a click keeps it, and two buttons walk the days for keyboards. |
-| `mo-cat` | A category: name, amount, an 8 px bar and a tick at the usual month. Everyday and planned spending each have their own scale. |
+| `mo-cat` | A category: icon, name, amount, a 10 px bar in its colour and a tick at the usual month. Everyday and planned spending each have their own scale. |
 
 Its spending and net worth pages (`components/money/portfolio.css`) add these.
 
 | Pattern | Look |
 | --- | --- |
-| `mo-nav` | The way between the money pages: words on a hairline, the current one underlined in ink. |
+| `mo-nav` | The way between the money pages: pills that stay under the header, the current one on `--pm-hero`, the two tools after a hairline, and one switch at the end that hides every amount on every page. On phones the row scrolls and the current pill is brought into view. |
+| `mo-blocks` | Net worth as one block cut into its parts (`--pm-w-*`), and under it how much is owed, hatched. |
 | `mo-stats` | Up to four figures in one panel: label, figure, one muted line that says what it allows for. |
 | `mo-inv` | A square a month, a row a year: the more put in, the deeper the jade. A month without is a quiet gap. |
 | `mo-say` | One sentence under a heading that says what the chart shows, so no chart has to be decoded. |
