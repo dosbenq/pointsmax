@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { cardBacks } from './card-backs'
 import { cardYear, carriedFor } from './cards'
-import { epfMonth, epfPlan, fdPlan, fundPlan, growthTakesOver, inTodaysMoney, monthlyFor, npsLeast, npsPlan, ppfPlan, sideBySide, ssyPlan } from './plans'
+import { epfMonth, epfPlan, epfTax, fdPlan, fundPlan, growthTakesOver, inTodaysMoney, monthlyFor, npsLeast, npsPlan, paidInTodaysMoney, ppfPlan, sideBySide, ssyPlan } from './plans'
 
 const rs = (n: number) => n * 100
 const lakh = (n: number) => rs(n * 100_000)
@@ -46,8 +46,8 @@ describe('mutual funds', () => {
   it('works back from a target to within a payment of Rs 100', () => {
     const on = { start: lakh(2), step: 0.05, years: 12, rate: 0.1 }
     const monthly = monthlyFor(lakh(100), on)
-    expect(fundPlan({ ...on, monthly }).worth).toBeGreaterThanOrEqual(lakh(100))
-    expect(fundPlan({ ...on, monthly: monthly - rs(101) }).worth).toBeLessThan(lakh(100))
+    expect(fundPlan({ ...on, monthly }).keep).toBeGreaterThanOrEqual(lakh(100))
+    expect(fundPlan({ ...on, monthly: monthly - rs(100) }).keep).toBeLessThan(lakh(100))
     expect(monthlyFor(lakh(1), on)).toBe(0)
   })
   it('finds the year growth adds more than you do', () => {
@@ -65,9 +65,16 @@ describe('EPF', () => {
     expect(epfMonth(rs(1_00_000))).toEqual({ you: rs(12_000), pension: rs(2_082.5), employer: rs(9_917.5) })
   })
   it('adds up to what both put in', () => {
-    const p = epfPlan({ start: lakh(1), basic: rs(50_000), raise: 0.08, years: 5 })
+    const p = epfPlan({ start: lakh(1), basic: rs(50_000), raise: 0.08, years: 5, slab: 0.3 })
     expect(p.paid).toBe(lakh(1) + p.you + p.employer)
     expect(p.worth).toBeGreaterThan(p.paid)
+    expect(p.tax).toBe(0)
+  })
+  it('taxes interest on your own payments above Rs 2.5 lakh a year, from the year they pass it', () => {
+    expect(epfPlan({ start: 0, basic: lakh(1.5), raise: 0.08, years: 10, slab: 0.3 }).taxedFrom).toBe(3)
+    expect(epfTax([lakh(2.5), lakh(2.5)], 0.0825, 0.3)).toEqual({ tax: 0, from: null })
+    const one = epfTax([lakh(3.5)], 0.08, 0.3)
+    expect(Math.abs(one.tax - lakh(1) * 0.08 * (6.5 / 12) * 0.312)).toBeLessThan(rs(1))
   })
 })
 
@@ -83,7 +90,7 @@ describe('NPS', () => {
     const least = at(0)
     expect(least.lump + least.buys).toBe(least.worth)
     expect(least.buys / least.worth).toBeCloseTo(0.2, 6)
-    expect(Math.abs(least.tax - least.worth * 0.2 * 0.3)).toBeLessThan(rs(1))
+    expect(Math.abs(least.tax - least.worth * 0.2 * 0.312)).toBeLessThan(rs(1))
     expect(at(0.4).tax).toBe(0)
     expect(Math.abs(at(0.4).pension - (at(0.4).worth * 0.4 * 0.06) / 12)).toBeLessThan(rs(1))
   })
@@ -109,10 +116,20 @@ it('puts the same money side by side, up to what PPF takes', () => {
   expect(rows.map((r) => r.keep)).toEqual([...rows.map((r) => r.keep)].sort((a, b) => b - a))
   expect(rows.find((r) => r.id === 'ppf')!.monthly).toBe(rs(12_500))
   expect(rows.find((r) => r.id === 'fund')!.paid).toBe(lakh(36))
+  // What must buy a pension is not money in hand, so the same growth leaves NPS behind a fund.
+  const nps = rows.find((r) => r.id === 'nps')!
+  expect(nps.pension / (nps.keep + nps.pension + nps.tax)).toBeCloseTo(0.2, 5)
+  expect(nps.keep).toBeLessThan(rows.find((r) => r.id === 'fund')!.keep)
+  expect(rows.find((r) => r.id === 'epf')!.tax).toBe(0)
+  expect(sideBySide(rs(50_000), 15, { fund: 0.1, nps: 0.1, fd: 0.065 }, 0.3).find((r) => r.id === 'epf')!.tax).toBeGreaterThan(lakh(15))
 })
 
 it('writes a later amount in today’s money', () => {
   expect(inTodaysMoney(rs(106), 1, 0.06)).toBe(rs(100))
+  // A deposit made today is already in today's money, so prices can turn its interest into a loss.
+  const fd = fdPlan({ start: lakh(1), monthly: 0, years: 5, rate: 0.065, slab: 0.3 })
+  expect(paidInTodaysMoney(fd, 0.05, 0.5).at(-1)).toBe(lakh(1))
+  expect(inTodaysMoney(fd.keep, 5, 0.05)).toBeLessThan(lakh(1))
 })
 
 describe('cards', () => {

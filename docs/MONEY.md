@@ -1,7 +1,7 @@
 # The money pages (`/money`)
 
 A visitor's Indian bank and holdings statements, read in their own browser. There is no
-server, database or account behind them. Four pages share one store:
+server, database or account behind them. Six pages share one store:
 
 | Page | What it answers |
 | --- | --- |
@@ -9,6 +9,8 @@ server, database or account behind them. Four pages share one store:
 | `/money/portfolio` | What are my investments worth, and why? |
 | `/money/spending` | Where did it go? Categories, repeats, trips, every payment, an optional daily limit. |
 | `/money/worth` | What does it all come to, and what is it for? Typed items, goals, a range ahead. |
+| `/money/calculators` | What will saving become? Mutual funds, PPF, NPS, EPF, deposits and Sukanya Samriddhi, after tax. `?plan=fund`, `ppf`, `nps`, `epf`, `fd` or `ssy` opens one. |
+| `/money/cards` | What do the cards pay back in rupees, and where can that go? |
 
 ## The way a statement travels
 
@@ -83,6 +85,31 @@ is not wired up yet: only the example has it, and the section stays off without 
 
 Not yet tried on a real NSDL statement. The month's transaction list in it is not read.
 
+## The calculators and the cards page
+
+Both work with nothing added. With statements in the browser, `plan/own-figures.ts` fills them
+in: what a usual month invests, funds held, EPF, PPF and NPS typed on Net worth, usual spending.
+A result can be kept as a goal.
+
+- `plan/rules.ts` holds every rate, limit and tax rule and the day it was checked; the pages behind them
+  are in `src/config/money-sources.ts`. NPS by credit card is 0.75% and GST on it (CardExpress, 2026).
+  **Check it each quarter** (small savings rates), after each Budget, and when EPFO names a rate.
+- `plan/plans.ts` works each place out the way it credits interest: PPF monthly on what is there by
+  the 5th, added yearly; deposits quarterly and taxed yearly; a fund at one steady rate the visitor
+  guesses. EPF interest on your own payments above Rs 2.5 lakh a year is taxed. At least 20% of an
+  NPS account above Rs 8 lakh buys a pension, and side by side that part is not counted as money in hand.
+- "In today's money" puts each payment in the prices of the day it is made, so a deposit can show a loss.
+- `plan/cards.ts` gives a card's points only the rupee values its own bank prints, less the yearly
+  fee unless the spending waives it. A mile has no rupee value here, as on the rest of the site, so
+  cards whose bank prints none are left out. "Add it to your plan" passes the card and the monthly
+  spending to the fund calculator in the address (`card`, `spend`).
+- Left out: tax on gains a fund had made before today, how long a PPF or Sukanya account has already
+  run, points caps and spending that earns nothing.
+
+Look (`components/money/plan/plan.css`, prefix `mk-`): one dark block holds the answer and its
+picture. Each place to save has its own colour, the same on the block, its sliders and its bars.
+A pale tint is what was put in, the full colour is growth, stripes are tax or a pension.
+
 ## Turning Gmail on
 
 Without `NEXT_PUBLIC_GOOGLE_CLIENT_ID` the page offers PDFs only. To add Gmail:
@@ -123,4 +150,4 @@ does not read, add a made-up statement with that layout to `read.test.ts` and te
 `statement.ts` the column names.
 
 Not covered yet: credit card statements (recognised and left out), scanned statements
-(pictures have no text to read), loans, and NPS.
+(pictures have no text to read), loans, and NPS statements.

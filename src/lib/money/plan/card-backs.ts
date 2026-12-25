@@ -26,7 +26,7 @@ export function cardBacks(): CardBack[] {
     const fee = facts.fees?.annual?.amount ?? null
     return [{
       slug: card.slug,
-      name: card.name,
+      name: card.shortName,
       face: faceData(card),
       best,
       plain,

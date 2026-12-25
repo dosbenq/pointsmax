@@ -3,18 +3,18 @@
    one bright colour on it, and the same colour beside its name elsewhere. */
 
 .mk { --mk-stage: var(--pm-hero, 7 56 43); --mk-lit: 111 221 175; --mk-kind: var(--pm-k-equity); }
-.mk [data-plan='ppf'] { --mk-lit: 134 206 240; --mk-kind: var(--pm-k-debt); }
-.mk [data-plan='nps'] { --mk-lit: 205 170 246; --mk-kind: var(--pm-k-mixed); }
-.mk [data-plan='epf'] { --mk-lit: 250 200 92; --mk-kind: var(--pm-k-gold); }
-.mk [data-plan='fd'] { --mk-lit: 206 214 209; --mk-kind: var(--pm-k-cash); }
-.mk [data-plan='ssy'] { --mk-lit: 250 164 178; --mk-kind: var(--pm-k-other); }
+.mk [data-plan='ppf'] { --mk-stage: 13 45 70; --mk-lit: 134 206 240; --mk-kind: var(--pm-k-debt); }
+.mk [data-plan='nps'] { --mk-stage: 47 30 80; --mk-lit: 205 170 246; --mk-kind: var(--pm-k-mixed); }
+.mk [data-plan='epf'] { --mk-stage: 66 44 12; --mk-lit: 250 200 92; --mk-kind: var(--pm-k-gold); }
+.mk [data-plan='fd'] { --mk-stage: 38 47 44; --mk-lit: 206 214 209; --mk-kind: var(--pm-k-cash); }
+.mk [data-plan='ssy'] { --mk-stage: 78 25 42; --mk-lit: 250 164 178; --mk-kind: var(--pm-k-other); }
 .mk [data-plan='fund'] { --mk-lit: 111 221 175; --mk-kind: var(--pm-k-equity); }
 
 .mk-head { padding-block: clamp(1.25rem, 0.9rem + 1.6vw, 2.25rem) 1.1rem; }
 .mk-head .pm-lead { margin-top: 0.5rem; }
 
 /* ---- What to work out ---- */
-.mk-tabs { display: flex; gap: 0.4rem; margin-inline: calc(var(--pm-gutter) * -1); padding: 0.25rem var(--pm-gutter) 1rem; overflow-x: auto; scrollbar-width: none; }
+.mk-tabs { position: relative; display: flex; gap: 0.4rem; margin-inline: calc(var(--pm-gutter) * -1); padding: 0.25rem var(--pm-gutter) 1rem; overflow-x: auto; scrollbar-width: none; }
 .mk-tabs::-webkit-scrollbar { display: none; }
 .mk-tabs button { flex: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.05rem; border-radius: var(--pm-r-pill); font-size: 0.9375rem; font-weight: 600; background: rgb(var(--pm-raised)); box-shadow: inset 0 0 0 1px rgb(var(--pm-rule-strong)); transition: background-color var(--pm-dur-ui) linear, color var(--pm-dur-ui) linear, box-shadow var(--pm-dur-ui) linear; }
 .mk-tabs button::before { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: rgb(var(--mk-kind)); }
@@ -24,11 +24,13 @@
 
 /* ---- The stage: the picture and its figures, and what sets them ---- */
 .mk-stage { display: grid; gap: 1rem; }
-.mk-pic.mk-pic { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1.25rem; min-width: 0; margin: 0; padding: clamp(1.25rem, 0.9rem + 1.6vw, 2rem); border-radius: var(--pm-r-lg); background: rgb(var(--mk-stage)); color: rgb(var(--pm-c-white)); }
+.mk-pic.mk-pic { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1.25rem; min-width: 0; margin: 0; padding: clamp(1.25rem, 0.9rem + 1.6vw, 2rem); border-radius: var(--pm-r-lg); background: rgb(var(--mk-stage)); color: rgb(var(--pm-c-white)); transition: background-color var(--pm-dur-card) var(--pm-ease); }
+.mk-pic__top > div { flex: 1 1 16rem; min-width: 0; }
 .mk-pic__top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1.5rem; }
 .mk-pic__figure { font-size: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .mk-pic__line { min-height: 3em; margin-top: 0.6rem; max-width: 30rem; font-size: 1.0625rem; line-height: 1.45; color: rgb(255 255 255 / 0.82); }
 .mk-pic__line b { font-weight: 600; color: rgb(var(--pm-c-white)); }
+.mk-pic__small { margin-top: -0.4rem; font-size: 0.8125rem; line-height: 1.45; color: rgb(255 255 255 / 0.78); }
 .mk-real { flex: none; min-height: 2.25rem; padding: 0 0.9rem; border-radius: var(--pm-r-pill); font-size: 0.8125rem; font-weight: 600; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4); transition: background-color var(--pm-dur-ui) linear; }
 .mk-real:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.8); }
 .mk-real[aria-pressed='true'] { background: rgb(var(--pm-c-white)); color: rgb(var(--mk-stage)); }
@@ -43,7 +45,7 @@
 .mk-growth__bar i { display: block; transition: height var(--pm-dur-card) var(--pm-ease); }
 .mk-growth__bar i:first-child { border-radius: 4px 4px 0 0; }
 .mk [data-part='grew'] { background: rgb(var(--mk-lit)); }
-.mk [data-part='paid'] { background: rgb(255 255 255 / 0.34); }
+.mk [data-part='paid'] { background: rgb(var(--mk-lit) / 0.42); }
 .mk [data-part='cards'] { background: rgb(255 178 107); margin-bottom: 2px; }
 .mk-growth[data-reading] .mk-growth__bar:not([data-at]) { opacity: 0.5; }
 .mk-growth__names { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); height: 1.1rem; margin: 0.45rem 4.25rem 0 0; font-size: 0.75rem; line-height: 1.1; color: rgb(255 255 255 / 0.72); font-variant-numeric: tabular-nums; }
@@ -53,7 +55,7 @@
 .mk-sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.9rem 1.25rem; margin: 0; padding-top: 1.1rem; border-top: 1px solid rgb(255 255 255 / 0.16); }
 .mk-sums dt { display: flex; align-items: center; gap: 0.45rem; font-size: 0.8125rem; color: rgb(255 255 255 / 0.78); }
 .mk-sums dt i { width: 0.7rem; height: 0.7rem; margin: 0; border-radius: 3px; }
-.mk-sums dd { margin: 0.15rem 0 0; font-size: var(--pm-t-figure); font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.mk-sums dd { margin: 0.15rem 0 0; white-space: nowrap; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; font-variant-numeric: tabular-nums; }
 
 .mk-set { display: grid; align-content: start; gap: 1.25rem; padding: 1.25rem; border-radius: var(--pm-r-lg); }
 @media (min-width: 64rem) {
@@ -61,6 +63,12 @@
   .mk-stage > .mk-set { grid-area: 1 / 2 / span 2; align-self: start; }
   .mk-set { padding: 1.5rem; }
 }
+
+/* On a phone the answer stays in sight while its figures are being set. */
+.mk-live { position: sticky; top: var(--pm-header-h); z-index: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: -1.25rem -1.25rem 0; padding: 0.7rem 1.25rem; border-radius: var(--pm-r-lg) var(--pm-r-lg) 0 0; background: rgb(var(--mk-stage)); color: rgb(var(--pm-c-white)); }
+.mk-live b { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.mk-live span { font-size: 0.8125rem; color: rgb(255 255 255 / 0.8); }
+@media (min-width: 64rem) { .mk-live { display: none; } }
 
 /* ---- A figure to set ---- */
 .mk-dial { min-width: 0; }
@@ -119,6 +127,7 @@
 .mk-side__fig { font-size: var(--pm-t-figure); font-weight: 600; letter-spacing: -0.025em; text-align: right; white-space: nowrap; }
 .mk-side [data-part='paid'], .mk-key [data-part='paid'] { background: rgb(var(--mk-kind) / 0.32); }
 .mk-side [data-part='grew'], .mk-key [data-part='grew'] { background: rgb(var(--mk-kind)); }
+.mk-side [data-part='pension'], .mk-key [data-part='pension'] { background: repeating-linear-gradient(90deg, rgb(var(--mk-kind)) 0 3px, rgb(var(--mk-kind) / 0.32) 3px 6px); }
 .mk-side [data-part='tax'], .mk-key [data-part='tax'] { background: repeating-linear-gradient(135deg, rgb(var(--pm-field)) 0 2px, rgb(var(--pm-sunken)) 2px 5px); }
 .mk-key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-top: 0.6rem; font-size: 0.8125rem; color: rgb(var(--pm-fg-muted)); }
 .mk-key span { display: inline-flex; align-items: center; gap: 0.4rem; }
@@ -126,7 +135,7 @@
 @media (min-width: 56rem) {
   .mk-side { padding: 1.5rem; }
   .mk-side__set { grid-template-columns: 1fr 1fr; }
-  .mk-side li button { grid-template-columns: 13rem minmax(0, 1fr) 9rem; }
+  .mk-side li button { grid-template-columns: 13rem minmax(0, 1fr) 10.5rem; }
   .mk-side__bar { grid-column: auto; grid-row: auto; }
 }
 
@@ -146,10 +155,11 @@
 .mk-hand__name { font-size: 1rem; font-weight: 600; color: rgb(255 255 255 / 0.82); margin-bottom: 0.6rem; }
 .mk-into { display: grid; gap: 0.9rem 1.5rem; align-items: center; padding: 1rem 1.15rem; border-radius: var(--pm-r-md); background: rgb(255 255 255 / 0.09); font-size: 1rem; line-height: 1.5; color: rgb(255 255 255 / 0.86); }
 .mk-into b { font-weight: 600; color: rgb(var(--pm-c-white)); }
-.mk-into a { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: var(--pm-r-pill); background: rgb(var(--mk-lit)); color: rgb(var(--pm-fg)); font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
+.mk-into a { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: var(--pm-r-pill); background: rgb(var(--mk-lit)); color: rgb(var(--pm-c-ink)); font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
 .mk-into a:hover { background: rgb(var(--pm-c-white)); }
 @media (min-width: 40rem) { .mk-into { grid-template-columns: minmax(0, 1fr) auto; } }
 
+.mk-cards { overflow: hidden; }
 .mk-cards li button { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1rem; width: 100%; padding: 0.8rem 1.25rem; border-top: 1px solid rgb(var(--pm-rule)); text-align: left; transition: background-color var(--pm-dur-ui) linear; }
 .mk-cards li:first-child button { border-top: 0; }
 .mk-cards li button:focus-visible { outline-offset: -3px; }
@@ -170,6 +180,13 @@
 @media (min-width: 56rem) {
   .mk-cards li button { grid-template-columns: 4.5rem 17rem minmax(0, 1fr) 7rem; }
   .mk-cards__bar { grid-column: auto; grid-row: auto; }
+}
+
+@media (max-width: 29.99rem) {
+  .mk-cards li button { grid-template-columns: 3.5rem minmax(0, 1fr) auto; }
+  .mk-cards__name { grid-column: 2 / -1; }
+  .mk-cards__bar { grid-column: 1 / 3; }
+  .mk-cards__fig { grid-area: 2 / 3; }
 }
 
 /* What a balance carried on a card costs, beside what saving pays. */
