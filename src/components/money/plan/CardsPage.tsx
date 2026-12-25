@@ -3,20 +3,21 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { CardFace } from '@/components/ui/CardFace'
+import { MONEY_SOURCES } from '@/config/money-sources'
 import { useWallet } from '@/lib/guide/store/wallet-store'
 import { cardYear, carriedFor, type CardBack } from '@/lib/money/plan/cards'
 import { fundPlan } from '@/lib/money/plan/plans'
 import { EPF, PPF } from '@/lib/money/plan/rules'
 import { rupees } from '../amount'
 import { MoneyNav } from '../MoneyNav'
-import { axisAmount, percent } from '../words'
-import { AMOUNT, Dial, MONTHLY } from './Dial'
+import { percent } from '../words'
+import { AMOUNT, Dial, MONTHLY, MOST_MONTHLY } from './Dial'
+import { said } from './said'
 import { usePlanMoney } from './use-plan-money'
 
 const YEARS = 15
 const FUND = 0.1
 const FIRST = 6
-const said = (paise: number): string => (Math.abs(paise) >= 1_00_000_00 ? `Rs\u00a0${axisAmount(Math.round(paise / 1000_00) * 1000_00)}` : rupees(paise))
 
 /** The cards, as part of the money: what each pays back a year, where that can go, and what carrying a balance undoes. */
 export function CardsPage({ cards }: { cards: CardBack[] }) {
@@ -36,7 +37,7 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
   const unknown = wallet.cards.length - held.length
   const at = rows.find((r) => r.card.slug === picked) ?? rows[0]
   const shown = all ? rows : rows.slice(0, Math.max(FIRST, held.length + 3))
-  const most = Math.max(...rows.map((r) => Math.max(r.year.back, r.year.fee)), 1)
+  const most = Math.max(...shown.map((r) => Math.max(0, r.year.net) + r.year.fee), 1)
   const value = (use === 'plain' ? at.card.plain : at.card.best) ?? at.card.best
   const waiting = held.reduce((n, r) => {
     const v = (use === 'plain' ? r.card.plain : r.card.best) ?? r.card.best
@@ -68,7 +69,7 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
             <div>
               <p className="mk-hand__name">{at.card.name}</p>
               <h2 id="mk-card-h" className="mk-pic__figure">{said(at.year.net)}</h2>
-              <p className="mk-pic__line" aria-live="polite">{at.year.net >= 0 ? 'a year, after the fee' : 'a year: the fee is more than it gives back'}, on {rupees(spend)} of ordinary spending a month.</p>
+              <p className="mk-pic__line" aria-live="polite">{spend ? <>{at.year.net >= 0 ? 'a year, after the fee' : 'a year: the fee is more than it gives back'}, on {rupees(spend)} of ordinary spending a month.</> : 'Set what you spend in a month to see what it earns.'}</p>
             </div>
             <span className="pm-cardpic pm-card__face" aria-hidden><CardFace card={at.card.face} priority /></span>
           </div>
@@ -77,7 +78,7 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
               <p>Put that into a fund, <b>{rupees(at.year.monthly)}</b> a month, and in {YEARS} years it could be <b>{said(grown)}</b>, at {percent(FUND, 0)} a year before tax.</p>
               <Link href={calc}>Add it to your plan</Link>
             </div>
-          ) : <div className="mk-into"><p>At this spending there is nothing left to invest. Try a card with a lower fee from the list.</p></div>}
+          ) : <div className="mk-into"><p>{spend ? 'At this spending there is nothing left to invest. Try a card with a lower fee from the list.' : 'What a card gives back can go straight into a fund.'}</p></div>}
           <dl className="mk-sums">
             <div><dt>Gives back</dt><dd>{said(at.year.back)}</dd></div>
             <div><dt>Yearly fee, with GST</dt><dd>{at.year.waived ? 'Waived' : at.card.fee === null ? 'Not stated' : at.card.fee ? rupees(at.year.fee) : 'None'}</dd></div>
@@ -86,7 +87,7 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
         </div>
 
         <div className="pm-panel mk-set">
-          <Dial kind="money" stops={MONTHLY.slice(1)} label="Spent on the card each month" value={spend} onChange={setTyped} hint={typed === null && own?.spends ? own.spends.from === 'card' ? `The usual card bill in ${example ? 'the example’s' : 'your'} statements.` : `The usual everyday spending in ${example ? 'the example’s' : 'your'} statements, as if it all went on a card.` : 'Ordinary spending. Fuel, rent and a few other things often earn nothing.'} />
+          <Dial kind="money" stops={MONTHLY.slice(1)} most={MOST_MONTHLY} label="Spent on the card each month" value={spend} onChange={setTyped} hint={typed === null && own?.spends ? own.spends.from === 'card' ? `The usual card bill in ${example ? 'the example’s' : 'your'} statements.` : `The usual everyday spending in ${example ? 'the example’s' : 'your'} statements, as if it all went on a card.` : 'Ordinary spending. Fuel, rent and a few other things often earn nothing.'} />
           <div className="mk-slab" role="group" aria-label="How you use the points">
             <span>Points are used</span>
             <div className="pm-chips">
@@ -137,8 +138,8 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
       <section className="mo-section" aria-labelledby="mk-pays-h">
         <h2 id="mk-pays-h" className="pm-h2">Can a card pay for it?</h2>
         <ul className="pm-panel mk-pays">
-          <li><strong>NPS, Tier I</strong><span className="pm-tag pm-tag--warn">Yes, at a cost</span><span>It costs 0.885% of what you pay in, and many cards, HDFC Infinia among them, give no points for it. Check yours first. <a className="pm-link" href="https://cardexpress.in/articles/best-credit-cards-nps-payments-rewards-2026" target="_blank" rel="noreferrer">CardExpress</a></span></li>
-          <li><strong>NPS, Tier II</strong><span className="pm-tag">No</span><span>Stopped in 2022. <a className="pm-link" href="https://www.moneylife.in/article/you-can-no-longer-use-credit-card-to-make-contributions-in-nps-tierii-accounts/67976.html" target="_blank" rel="noreferrer">Moneylife</a></span></li>
+          <li><strong>NPS, Tier I</strong><span className="pm-tag pm-tag--warn">Yes, at a cost</span><span>It costs about 0.9% of what you pay in, and many cards give no points for it. Check yours first. <a className="pm-link" href={MONEY_SOURCES.npsByCard.url} target="_blank" rel="noreferrer">{MONEY_SOURCES.npsByCard.name}</a></span></li>
+          <li><strong>NPS, Tier II</strong><span className="pm-tag">No</span><span>Stopped in 2022. <a className="pm-link" href={MONEY_SOURCES.npsTierTwo.url} target="_blank" rel="noreferrer">{MONEY_SOURCES.npsTierTwo.name}</a></span></li>
           <li><strong>Mutual funds</strong><span className="pm-tag">No</span><span>They are paid from your own bank account. A card can still help: pay the bill in full and send what it gives back to the fund.</span></li>
         </ul>
       </section>

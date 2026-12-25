@@ -11,6 +11,9 @@ export const MONTHLY = [0, ...run(500_00, 5 * thousand, 500_00), ...run(6 * thou
 export const AMOUNT = [0, ...run(10 * thousand, lakh, 10 * thousand), ...run(1.5 * lakh, 10 * lakh, 0.5 * lakh), ...run(12 * lakh, 50 * lakh, 2 * lakh), ...run(55 * lakh, 200 * lakh, 5 * lakh)]
 export const YEARLY = [500_00, ...run(5 * thousand, 1.5 * lakh, 5 * thousand)]
 
+/** Rs 1 crore a month: past this a typed amount is a slip of the finger. */
+export const MOST_MONTHLY = 100 * lakh
+
 type Common = { label: string; value: number; onChange(v: number): void; hint?: ReactNode }
 type Props = Common & ({ kind: 'money'; stops: number[]; most?: number } | { kind: 'percent' | 'years'; min: number; max: number; step: number })
 
@@ -27,7 +30,7 @@ export function Dial(props: Props) {
     const n = Number(text.replace(/[^\d.]/g, ''))
     if (!Number.isFinite(n)) return
     if (kind === 'money') {
-      const paise = Math.min(Math.round(n) * 100, props.most ?? 1_00_00_00_000_00)
+      const paise = Math.min(Math.round(n) * 100, props.most ?? 10_000 * lakh)
       onChange(paise)
       setDraft(null)
     } else {
@@ -44,7 +47,7 @@ export function Dial(props: Props) {
         <label htmlFor={id}>{label}</label>
         <span className="mk-dial__value" data-kind={kind}>
           {kind === 'money' ? <span aria-hidden>{unit}</span> : null}
-          <input id={id} inputMode={kind === 'percent' ? 'decimal' : 'numeric'} autoComplete="off" value={draft ?? shown} style={{ width: `${Math.max(2, (draft ?? shown).length) + 0.6}ch` }} onChange={(e) => type(e.target.value)} onBlur={() => setDraft(null)} />
+          <input id={id} inputMode={kind === 'percent' ? 'decimal' : 'numeric'} autoComplete="off" value={draft ?? shown} style={{ width: `${Math.max(2, (draft ?? shown).length) + 0.6}ch` }} onChange={(e) => type(e.target.value)} onBlur={() => { if (draft && kind !== 'money') { const n = Number(draft); onChange(Math.min(props.max, Math.max(props.min, kind === 'percent' ? n / 100 : Math.round(n)))) } setDraft(null) }} />
           {kind === 'percent' ? <span aria-hidden>%</span> : null}
         </span>
       </div>
