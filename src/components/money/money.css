@@ -241,8 +241,8 @@ html[data-money='own'] .mo:not([data-hydrated]) .mo-start { visibility: hidden; 
 @media (min-width: 56rem) {
   .mo-trips { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
   .mo-map text { font-size: 16px; }
-  .mo-map { height: 100%; min-height: 18rem; border-bottom: 0; border-right: 1px solid rgb(var(--pm-rule)); }
-  .mo-trips .mo-rows { align-self: center; }
+  .mo-map { height: 100%; min-height: 15rem; border-bottom: 0; border-right: 1px solid rgb(var(--pm-rule)); }
+  .mo-trips .mo-rows { align-self: start; }
 }
 
 .mo-facts li { padding: 0.95rem 1.25rem; border-top: 1px solid rgb(var(--pm-rule)); font-size: 0.9375rem; line-height: 1.5; color: rgb(var(--pm-fg-soft)); }

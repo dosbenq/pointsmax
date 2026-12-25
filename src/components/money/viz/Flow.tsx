@@ -72,11 +72,14 @@ function layOut(m: Month) {
   // Every end keeps room for its name, however thin its band.
   let top = 0
   const gone = new Map<PartId, number>()
+  // A refund can leave a part smaller than the payments in it: its bands then share the height it has.
+  const sums = new Map(used.map((p) => [p.id, list.filter((e) => e.part === p.id).reduce((n, e) => n + e.value, 0)]))
   const placed = list.map((e): Placed => {
-    const h = Math.max(2, e.value * scale)
+    const fit = e.value * scale * (v[e.part] / sums.get(e.part)!)
+    const h = Math.max(2, fit)
     const slot = Math.max(ROW, h + 4)
     const from = at.get(e.part)!.y + (gone.get(e.part) ?? 0)
-    gone.set(e.part, (gone.get(e.part) ?? 0) + e.value * scale)
+    gone.set(e.part, (gone.get(e.part) ?? 0) + fit)
     const out = { ...e, from, y: top + (slot - h) / 2, h }
     top += slot
     return out
@@ -95,7 +98,8 @@ export function Flow({ m }: { m: Month }) {
 
   const one = ends.find((e) => e.id === on)
   const part = PARTS.find((p) => p.id === on)
-  const biggest = [...ends].sort((a, b) => b.value - a.value)[0]
+  const biggest = ends.filter((e) => !e.id.endsWith('-rest')).sort((a, b) => b.value - a.value)[0]
+  const verb = biggest?.id === 'invested' ? 'was invested' : `went on ${biggest?.name.toLowerCase()}`
   const inBar = (parts.at(-1)?.y ?? 0) + (parts.at(-1)?.h ?? 0)
   const right = wide ? w - LABELS : w - BAR
   const middle = wide ? Math.round(right * 0.46) : right
@@ -105,9 +109,11 @@ export function Flow({ m }: { m: Month }) {
   return (
     <div className="mflow">
       <p className="mo-read" aria-live="polite">
-        {one && !part ? <><strong>{one.name}</strong> took <Amount paise={one.value} />, {percent(one.value / total, 0)} of the money that moved in {monthName(m.month)}.</>
+        {one && !part ? <><strong>{one.name}</strong> took <Amount paise={one.value} />{one.value <= total ? `, ${percent(one.value / total, 0)} of the money that moved in ${monthName(m.month)}` : ''}.</>
           : part ? <><strong>{part.name}</strong> came to <Amount paise={value[part.id]} />, {percent(value[part.id] / total, 0)} of the money that moved in {monthName(m.month)}.</>
-            : biggest ? <><Amount paise={m.in} /> came in. {biggest.id === 'left' ? <><Amount paise={biggest.value} /> of it was left over, more than went on any one thing.</> : biggest.id === 'invested' ? <>The biggest part, <Amount paise={biggest.value} />, was invested.</> : <>The biggest part, <Amount paise={biggest.value} />, went on {biggest.name.toLowerCase()}.</>}</> : 'Nothing moved this month.'}
+            : !biggest ? 'Nothing moved this month.'
+              : over > 0 || !m.in ? <>{m.in ? <><Amount paise={m.in} /> came in, and more went out. </> : null}The most, <Amount paise={biggest.value} />, {verb}.</>
+                : <><Amount paise={m.in} /> came in. {biggest.id === 'left' ? <><Amount paise={biggest.value} /> of it was left over, more than went on any one thing.</> : <>The biggest part, <Amount paise={biggest.value} />, {verb}.</>}</>}
       </p>
       <div className="mflow__pic" ref={box} style={{ height: tall }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setOn(null) }}>
         {w ? (

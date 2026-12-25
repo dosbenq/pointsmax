@@ -69,14 +69,16 @@ export function netWorth(money: Money, portfolio: Portfolio | null, own: OwnItem
   ]
   if (!parts.length) return null
   const loans = new Set(own.filter((o) => o.kind === 'loan').map((o) => `o:${o.id}`))
-  const has = parts.filter((p) => !loans.has(p.id)).sort((a, b) => b.value - a.value)
-  const owes = parts.filter((p) => loans.has(p.id)).sort((a, b) => b.value - a.value)
+  // An overdrawn account is money owed.
+  const owed = (p: WorthPart) => loans.has(p.id) || p.value < 0
+  const has = parts.filter((p) => !owed(p)).sort((a, b) => b.value - a.value)
+  const owes = parts.filter(owed).map((p) => ({ ...p, value: Math.abs(p.value) })).sort((a, b) => b.value - a.value)
   return { has, owes, total: has.reduce((n, p) => n + p.value, 0) - owes.reduce((n, p) => n + p.value, 0) }
 }
 
 /** What a usual month costs: the median of everything that went out over the last six whole months. */
 export function usualMonth(money: Money): number | null {
-  const whole = money.months.filter((m) => !(monthOf(money.last) === m.month && Number(money.last.slice(8)) < 25)).slice(-6).map((m) => m.out).sort((a, b) => a - b)
+  const whole = money.months.filter((m) => money.covered(`${m.month}-01`) && !(monthOf(money.last) === m.month && Number(money.last.slice(8)) < 25)).slice(-6).map((m) => m.out).sort((a, b) => a - b)
   if (whole.length < 3) return null
   const mid = whole.length >> 1
   return whole.length % 2 ? whole[mid] : Math.round((whole[mid - 1] + whole[mid]) / 2)
@@ -104,7 +106,7 @@ export function goalProgress(goal: Goal, money: Money, portfolio: Portfolio | nu
   }, 0)
   let left = 0
   if (goal.by) for (let m = monthOf(today); m < goal.by; m = addMonths(m, 1)) left++
-  return { goal, has, needs, share: needs ? Math.min(1, has / needs) : 0, monthly: goal.by && has < needs ? Math.ceil((needs - has) / Math.max(1, left)) : null, months: goal.unit === 'months' ? has / month! : null }
+  return { goal, has, needs, share: needs ? Math.max(0, Math.min(1, has / needs)) : 0, monthly: goal.by && has < needs ? Math.ceil((needs - has) / Math.max(1, left)) : null, months: goal.unit === 'months' ? Math.max(0, has / month!) : null }
 }
 
 /** Yearly growth to draw the range between. Not a forecast: a slow stretch and a good one. */

@@ -37,7 +37,7 @@ export function MonthsInvested({ portfolio, money }: { portfolio: Portfolio | nu
   return (
     <section aria-labelledby="mo-inv-h">
       <h2 id="mo-inv-h" className="pm-h2">Months you invested</h2>
-      <p className="mo-say">You put money in during {data.recent.did} of the last {data.recent.of} months.</p>
+      <p className="mo-say">{data.recent.did === data.recent.of && data.recent.of > 1 ? `You put money in every month for the last ${data.recent.of}.` : `You put money in during ${data.recent.did} of the last ${data.recent.of} months.`}</p>
       <div className="pm-panel mo-inv">
         <div className="mo-inv__grid" role="group" aria-label="Choose a month">
           <span aria-hidden />{MONTHS.map((m) => <span key={m} className="mo-inv__m" aria-hidden>{m[0]}<span>{m.slice(1)}</span></span>)}
@@ -72,7 +72,7 @@ function SixWeeks({ list, today }: { list: Coming[]; today: string }) {
       <div>
         {list.map((c) => <i key={`${c.on}${c.name}`} style={{ left: place(c.on), width: `${0.6 + 1.6 * Math.sqrt((c.amount ?? 0) / most)}rem`, background: c.category ? categoryColour(c.category) : c.kind === 'matures' ? worthColour('fd') : 'rgb(var(--pm-fg-muted))' }} />)}
       </div>
-      <p><span>Today</span><span>In three weeks</span><span>In six</span></p>
+      <p><span>Today</span><span>In three weeks</span><span>In six weeks</span></p>
     </div>
   )
 }
@@ -85,7 +85,7 @@ export function ComingUp({ money, own, today, state }: { money: Money; own: OwnI
   return (
     <section aria-labelledby="mo-next-h">
       <h2 id="mo-next-h" className="pm-h2">Coming up</h2>
-      <p className="mo-say">The next six weeks, from what repeats on your statements.</p>
+      <p className="mo-say">The next payment of each kind, from what repeats on your statements.</p>
       {short.map((s) => {
         const account = state.accounts.find((a) => a.id === s.account)!
         return <div key={s.account} className="pm-notice pm-notice--warn mo-short"><p>{sourceOf(account.source).name} ending {account.last4} had <Amount paise={s.balance} />, and <Amount paise={s.due} /> usually leaves it by {inShort(s.by)}.</p></div>
@@ -135,7 +135,7 @@ export function AtAGlance({ portfolio, worth, next, example }: { portfolio: Port
         <Link href={`/money/portfolio${query}`}>
           <span className="mo-glance__name">Portfolio</span>
           <strong><Amount paise={portfolio.total} /></strong>
-          <span className="mo-glance__note">{portfolio.points.length > 1 ? <>{last.grew >= 0 ? 'Up' : 'Down'} {percent(Math.abs(last.rate))} in {monthYear(last.asOf)}</> : <>On {inShort(last.asOf)}</>}</span>
+          <span className="mo-glance__note">{portfolio.points.length > 1 ? <>{last.grew >= 0 ? 'Up' : 'Down'} {percent(Math.abs(last.rate))} {last.missing.length ? 'since' : 'in'} {last.missing.length ? inShort(portfolio.points.at(-2)!.asOf) : monthYear(last.asOf)}</> : <>On {inShort(last.asOf)}</>}</span>
           {portfolio.points.length > 2 ? <Spark values={portfolio.points.map((x) => x.total)} /> : null}
         </Link>
       ) : null}

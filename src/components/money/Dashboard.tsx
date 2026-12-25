@@ -82,7 +82,7 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
       <HideAmounts value={hidden}>
         {month ? (
           <>
-            {head(<SpentAtAGlance month={month} money={money} partial={isPartMonth(money, month.month)} />)}
+            {head(<SpentAtAGlance month={month} money={money} />)}
             <div className="mo-section mo-pair">
               <WhereItWent key={month.month} month={month} />
               <EveryMonth repeats={money.repeats} />
@@ -117,7 +117,7 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
     )
   }
 
-  const glance = <AtAGlance portfolio={portfolio} worth={netWorth(money, portfolio, state.own)} next={comingUp(money.repeats, state.own, today).find((c) => c.kind !== 'tax')} example={example} />
+  const glance = <AtAGlance portfolio={portfolio} worth={netWorth(money, portfolio, state.own)} next={comingUp(money.repeats, state.own, today).find((c) => c.kind === 'bill' || c.kind === 'invest')} example={example} />
   return (
     <HideAmounts value={hidden}>
       {head(glance) ?? (

@@ -71,7 +71,7 @@
 .mo-inv__at { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgb(var(--pm-rule)); min-height: 12rem; }
 .mo-inv__at .mo-lines { margin-top: 0.4rem; }
 .mo-lines__two { display: grid; white-space: nowrap; justify-items: end; line-height: 1.35; }
-.mo-lines__two > span:last-child, .mo-lines__two > span:last-child .mo-amt { font-size: 0.8125rem; font-weight: 400; color: rgb(var(--pm-fg-muted)); }
+.mo-lines__two > span + span, .mo-lines__two > span + span .mo-amt { font-size: 0.8125rem; font-weight: 400; color: rgb(var(--pm-fg-muted)); }
 @media (min-width: 56rem) { .mo-inv { padding: 1.5rem; } .mo-inv__grid { gap: 6px; } .mo-inv__m > span { display: inline; } }
 
 /* ---- Coming up, and the bigger picture ---- */
@@ -270,9 +270,9 @@
 .mo-facts li, .mo-facts li:first-child { padding: 1.1rem 1.25rem; border: 0; border-radius: var(--pm-r-md); background: rgb(var(--tint)); font-size: 0.875rem; }
 .mo-facts strong { margin-bottom: 0.2rem; font-size: var(--pm-t-figure); letter-spacing: -0.025em; line-height: 1.2; }
 .mo-facts li:nth-child(4n + 1) { --tint: 253 233 222; }
-.mo-facts li:nth-child(4n + 2) { --tint: 253 242 214; }
-.mo-facts li:nth-child(4n + 3) { --tint: 226 241 234; }
-.mo-facts li:nth-child(4n) { --tint: 228 235 250; }
+.mo-facts li:nth-child(4n + 2) { --tint: 253 239 206; }
+.mo-facts li:nth-child(4n + 3) { --tint: 221 241 231; }
+.mo-facts li:nth-child(4n) { --tint: 226 233 250; }
 @media (min-width: 40rem) { .mo-facts { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 64rem) { .mo-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
 
@@ -383,6 +383,7 @@
 
 /* ---- The start: the same dark block, and a first look at the colours ---- */
 .mo-hero.mo-hero-block { margin-top: 0.5rem; padding: clamp(1.5rem, 0.8rem + 3vw, 3.25rem); align-items: center; }
+.mo-hero.mo-hero-block .pm-lead { margin-top: 1.1rem; }
 .mo-hero-block .pm-panel { --pm-fg: var(--pm-c-ink); --pm-fg-soft: 59 69 64; --pm-fg-muted: 93 104 98; --pm-focus: var(--pm-brand); color: rgb(var(--pm-fg)); box-shadow: none; }
 .mo-hero-block .pm-panel .pm-btn--quiet { background: rgb(var(--pm-raised)); color: rgb(var(--pm-fg)); box-shadow: inset 0 0 0 1px rgb(var(--pm-rule-strong)); }
 .mo-steps .mo-step:nth-child(1) .mo-step__pic { background: rgb(228 235 250); }

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { addDays, monthName, monthShort } from '@/lib/money/dates'
-import { everydayOn, type Money } from '@/lib/money/model'
+import type { Money } from '@/lib/money/model'
 import { Amount, useHidden } from '../amount'
 import { CategoryIcon } from '../look'
 import { axisAmount, axisSteps } from '../words'
@@ -23,8 +23,9 @@ function runOf(money: Money, month: string): number[] {
   for (let i = 0; i < daysIn(month); i++) {
     const day = addDays(`${month}-01`, i)
     if (day > money.last) break
-    sum += everydayOn(money, day)
-    out.push(sum)
+    // A refund bigger than the day's spending still counts, as it does in the month's own figure.
+    sum -= (money.byDay.get(day) ?? []).filter((r) => r.group === 'everyday').reduce((n, r) => n + r.amount, 0)
+    out.push(Math.max(0, sum))
   }
   return out
 }
@@ -42,7 +43,7 @@ export function Pace({ money, month }: { money: Money; month: string }) {
   const hidden = useHidden()
   const { mine, others, usual } = useMemo(() => {
     const runs = money.months.map((m) => ({ month: m.month, run: runOf(money, m.month) }))
-    const rest = runs.filter((r) => r.month !== month && r.run.length === daysIn(r.month)).map((r) => r.run)
+    const rest = runs.filter((r) => r.month !== month && r.run.length === daysIn(r.month) && money.covered(`${r.month}-01`)).map((r) => r.run)
     return {
       mine: runs.find((r) => r.month === month)?.run ?? [],
       others: rest,
@@ -67,7 +68,7 @@ export function Pace({ money, month }: { money: Money; month: string }) {
 
   return (
     <div className="mpace">
-      <p className="mo-read" aria-live="polite">
+      <p className="mo-read">
         <strong>{words}</strong> you had spent <Amount paise={mine[i]} /> on everyday things{usual ? Math.abs(diff) < 100_00 ? ', the same as usual' : <>, <Amount paise={Math.round(Math.abs(diff))} /> {over ? 'more' : 'less'} than usual</> : null}.
       </p>
       <div className="mpace__pic" ref={box} style={{ height: H }}>
@@ -88,7 +89,7 @@ export function Pace({ money, month }: { money: Money; month: string }) {
       </div>
       <div className="mpace__foot">
         <ul className="mo-key"><li><i data-line="mine" aria-hidden />{monthName(month)}</li>{usual ? <li><i data-line="usual" aria-hidden />A usual month</li> : null}{others.length ? <li><i data-line="other" aria-hidden />Your other months</li> : null}</ul>
-        <p className="mpace__day">{paid.length ? paid.slice(0, 3).map((r) => <span key={r.id ?? `${r.date}${r.text}${r.amount}`}><CategoryIcon id={r.category} small />{r.payee.name} <Amount paise={-r.amount} /></span>) : <span>Nothing on the {nth(i + 1)}</span>}{paid.length > 3 ? <span>and {paid.length - 3} more</span> : null}</p>
+        <p className="mpace__day">{paid.length ? paid.slice(0, 3).map((r) => <span key={r.id ?? `${r.date}${r.text}${r.amount}`}><CategoryIcon id={r.category} small />{r.payee.name} <Amount paise={-r.amount} /></span>) : <span>No payments on the {nth(i + 1)}</span>}{paid.length > 3 ? <span>and {paid.length - 3} more</span> : null}</p>
       </div>
     </div>
   )
