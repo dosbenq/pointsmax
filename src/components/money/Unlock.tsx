@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react'
 import { fieldLabel, ruleInWords, type Details, type FieldId, type FieldNeed } from '@/lib/money/passwords'
 import { SOURCES, sourceOf, type SourceId } from '@/lib/money/sources'
 import { monthOf, monthShort } from '@/lib/money/dates'
+import { ChoosePdfs } from './ChoosePdfs'
 import type { FileGroup, Reading } from './use-reading'
 
 const count = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`
@@ -143,17 +144,25 @@ export function Unlock({ reading, onDone }: { reading: Reading; onDone(): void }
             </div>
           )}
         </div>
+        <div className="mo-found__col">
         <ul className="pm-panel mo-found">
           {groups.map((g) => (
             <GroupRow key={g.key} g={g} tried={tried} opening={opening !== null} typed={typed[g.key] ?? ''} onType={(v) => setTyped((t) => ({ ...t, [g.key]: v }))} onSource={(s) => reading.setSource(g.files[0].id, s)} />
           ))}
         </ul>
+        {tried && left.length ? (
+          <div className="pm-panel mo-other">
+            <p><strong>Still locked?</strong> Your bank’s website or app can also give the same statement as a CSV file, with no password on it. Look for “Download” beside your account’s transactions.</p>
+            <ChoosePdfs onChoose={(files) => void reading.choose([...files])} className="pm-btn pm-btn--quiet pm-btn--sm">Choose a CSV instead</ChoosePdfs>
+          </div>
+        ) : null}
+        </div>
       </form>
     </div>
   )
 }
 
-/** While Gmail is searched. */
+/** While a mailbox is searched. */
 export function Finding() {
   return (
     <div className="mo-unlock">

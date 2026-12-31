@@ -6,6 +6,7 @@ import { breadcrumbList, JsonLd } from '@/lib/seo/structured-data'
 import { pageMetadata } from '@/lib/seo/meta'
 import '@/components/money/money.css'
 import '@/components/money/portfolio.css'
+import '@/components/money/today.css'
 
 export const dynamic = 'force-static'
 
@@ -25,7 +26,7 @@ export default function MoneyPage() {
   return (
     <SiteShell current="/money">
       <JsonLd data={breadcrumbList(siteOrigin(), [{ name: 'Money', path: '/money' }])} />
-      {/* Before anything else runs: Google's answer leaves the address, and a returning visitor's page is marked (money.css). */}
+      {/* Before anything else runs: a sign-in's answer leaves the address, and a returning visitor's page is marked (money.css). */}
       <script dangerouslySetInnerHTML={{ __html: moneyPrepaintScript() }} />
       <div className="pm-page">
         <MoneyApp page="home" />

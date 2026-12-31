@@ -112,9 +112,9 @@ export function readQuick(text: string, today: string, own: Record<string, Categ
   if (message) return message.amount && Math.abs(message.amount) <= MOST ? message : null
   let rest = ` ${text.replace(/\s+/g, ' ').trim()} `
   let date = today
-  const take = (pattern: RegExp, use: (m: RegExpMatchArray) => string | null) => {
+  const take = (pattern: RegExp, dayFrom: (m: RegExpMatchArray) => string | null) => {
     const m = rest.match(pattern)
-    const day = m ? use(m) : null
+    const day = m ? dayFrom(m) : null
     if (!m || !day) return
     date = day
     rest = rest.replace(m[0], ' ')

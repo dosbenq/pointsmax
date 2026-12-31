@@ -19,7 +19,7 @@
 //   banks: the explanation
 //   old URLs: /?w= forwards; /changes and /guides redirect; /kit is gone
 //   money: the example, through its four pages and one holding; a faked return from Google and a faked Gmail with
-//     locked, made-up statements; unlock, dashboard, change a category,
+//     locked, made-up statements; the same from Microsoft and Outlook; unlock, dashboard, change a category,
 //     reload, remove everything; PDFs by hand
 //   map: home, marks that persist, a place, the views, the share link read-only, Make it mine
 //
@@ -103,20 +103,25 @@ function statementOf(month, password) {
   })
 }
 
-/** Gmail, made up: two HDFC months locked with a customer ID, and an Axis month locked with a name and a birthday. */
-async function fakeGmail(context) {
+/** Emails, made up: two HDFC months locked with a customer ID, and an Axis month locked with a name and a birthday. */
+function fakeMails() {
   const axis = makeStatement({
     head: ['Axis Bank Ltd', 'Account No : 917010000000002', 'IFSC Code : UTIB0000007', 'Statement for the period (From : 01-11-2026 To : 30-11-2026)'],
     columns: [{ name: 'Tran Date', x: 30 }, { name: 'Particulars', x: 130 }, { name: 'Debit', x: 520, right: true }, { name: 'Credit', x: 640, right: true }, { name: 'Balance', x: 780, right: true }],
     rows: [['', 'OPENING BALANCE', '', '', '5,000.00'], ['30-11-2026', 'IMPS/P2A/530112345678/MY OTHER ACCOUNT', '100.00', '', '4,900.00'], ['30-11-2026', 'IMPS REVERSAL/530112345678/MY OTHER ACCOUNT', '', '100.00', '5,000.00']],
     password: 'ASHA1409',
   })
-  const mails = {
+  return {
     m1: { from: 'HDFC Bank <statements@hdfcbank.bank.in>', subject: 'Your account statement for November 2026', day: '2026-12-02', pdf: statementOf('11', '87654321'), says: 'Enter your Customer ID as the password.' },
     m2: { from: 'HDFC Bank <statements@hdfcbank.bank.in>', subject: 'Your account statement for October 2026', day: '2026-11-02', pdf: statementOf('10', '87654321'), says: 'Enter your Customer ID as the password.' },
     m3: { from: 'Axis Bank <statements@axis.bank.in>', subject: 'Account statement for November 2026', day: '2026-12-03', pdf: axis, says: 'Your password is the first four letters of your name in capital letters and your date of birth in DDMM format.' },
     m4: { from: 'Axis Bank <cards@axis.bank.in>', subject: 'Your Credit Card Statement', day: '2026-12-04', pdf: axis, says: '' },
   }
+}
+
+/** Those emails in a made-up Gmail. */
+async function fakeGmail(context) {
+  const mails = fakeMails()
   const asked = []
   const b64 = (data) => Buffer.from(data).toString('base64url')
   await context.route('https://gmail.googleapis.com/**', async (route) => {
@@ -132,6 +137,36 @@ async function fakeGmail(context) {
         ? { data: b64(m.pdf) }
         : { id, internalDate: String(Date.parse(m.day)), payload: { headers: [{ name: 'From', value: m.from }, { name: 'Subject', value: m.subject }], parts: [{ mimeType: 'text/plain', body: { data: b64(m.says) } }, { mimeType: 'application/octet-stream', filename: `${id}.pdf`, body: { attachmentId: 'a', size: m.pdf.length } }] } }
     return route.fulfill({ status: 200, headers, contentType: 'application/json', body: JSON.stringify(json) })
+  })
+  return asked
+}
+
+/** Those emails in a made-up Outlook, one to a page, with a friend's photo among them; and Microsoft's swap of a code for the access. */
+async function fakeOutlook(context) {
+  const mails = { m0: { from: 'Friend <friend@example.com>', subject: 'Photos', day: '2026-12-05' }, ...fakeMails() }
+  const asked = { swap: null, access: [], paths: [] }
+  const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, prefer' }
+  const send = (route, json) => route.fulfill({ status: 200, headers, contentType: 'application/json', body: JSON.stringify(json) })
+  await context.route('https://login.microsoftonline.com/**', (route) => {
+    asked.swap = new URLSearchParams(route.request().postData() ?? '')
+    return send(route, { token_type: 'Bearer', scope: 'https://graph.microsoft.com/Mail.Read', expires_in: 3600, access_token: 'made-up-outlook-token' })
+  })
+  await context.route('https://graph.microsoft.com/**', (route) => {
+    const request = route.request()
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers })
+    const url = new URL(request.url())
+    asked.access.push(request.headers().authorization)
+    asked.paths.push(url.pathname)
+    const [, id, files, file] = url.pathname.match(/\/messages(?:\/([^/]+))?(\/attachments)?(?:\/(.+))?$/) ?? []
+    const m = mails[id]
+    if (file) return send(route, { '@odata.type': '#microsoft.graph.fileAttachment', id: file, name: `${id}.pdf`, contentBytes: Buffer.from(m.pdf).toString('base64') })
+    if (files) return send(route, { value: [{ id: 'logo', name: 'logo.png' }, { id: 'a', name: `${id}.pdf` }] })
+    if (id) return send(route, { id, body: { contentType: 'text', content: m.says } })
+    const all = Object.keys(mails)
+    const at = Number(url.searchParams.get('$skip') ?? 0)
+    const next = at + 1 < all.length ? { '@odata.nextLink': `https://graph.microsoft.com/v1.0/me/messages?$skip=${at + 1}` } : {}
+    const x = mails[all[at]]
+    return send(route, { ...next, value: [{ id: all[at], internetMessageId: `<${all[at]}@example>`, subject: x.subject, receivedDateTime: `${x.day}T06:00:00Z`, from: { emailAddress: { address: x.from.match(/<(.+)>/)[1] } } }] })
   })
   return asked
 }
@@ -448,6 +483,27 @@ async function journey(browser, { width, height, label }) {
     check(!/Rs\s?\d/.test(await money.locator('main').innerText()), `${label}: an amount shows on the next page while amounts are hidden`)
     await money.getByRole('button', { name: 'Hide amounts' }).click()
     await money.getByRole('heading', { level: 1, name: 'You kept Rs 60,000' }).waitFor()
+  })
+  await step('money: back from Microsoft, Outlook statements are found and read', async () => {
+    const asked = await fakeOutlook(purse)
+    await money.getByRole('link', { name: 'Overview', exact: true }).click()
+    await money.getByRole('button', { name: 'Remove everything' }).click()
+    await money.getByRole('button', { name: 'Remove it all' }).click()
+    await money.evaluate(() => sessionStorage.setItem('pm.money.microsoft', 'twice made-up-verifier'))
+    await money.goto('about:blank')
+    await money.goto(`${BASE}/money#code=made-up-code&state=twice&session_state=x`)
+    await money.getByRole('heading', { level: 1, name: 'We found 3 statements' }).waitFor()
+    check(!money.url().includes('made-up-code'), `${label}: Microsoft's answer stayed in the address`)
+    check(asked.swap?.get('code') === 'made-up-code' && asked.swap.get('code_verifier') === 'made-up-verifier' && asked.swap.get('redirect_uri') === `${BASE}/money`, `${label}: the code was not swapped as Microsoft asks`)
+    await money.getByLabel('Name on the account').fill('Asha Rao')
+    await money.getByLabel('Date of birth').fill('1990-09-14')
+    await money.getByLabel('HDFC Bank customer ID').fill('87654321')
+    await money.getByRole('button', { name: 'Open 3 statements' }).click()
+    await money.getByRole('heading', { level: 1, name: 'You kept Rs 60,000' }).waitFor({ timeout: 20_000 })
+    check(asked.access.every((h) => h === 'Bearer made-up-outlook-token'), `${label}: Outlook was asked without the visitor's access`)
+    check(!asked.paths.some((p) => p.includes('/m0')), `${label}: an email that is not from a bank was opened`)
+    const saved = await savedMoney()
+    for (const secret of ['made-up-outlook-token', 'made-up-code', 'made-up-verifier', '87654321']) check(!saved.includes(secret), `${label}: "${secret}" was saved`)
   })
   await step('money: remove everything, then a PDF by hand', async () => {
     await money.getByRole('link', { name: 'Overview', exact: true }).click()

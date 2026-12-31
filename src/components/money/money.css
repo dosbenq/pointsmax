@@ -17,7 +17,8 @@ html[data-money='own'] .mo:not([data-hydrated]) .mo-start { visibility: hidden; 
 .mo-hero { display: grid; gap: 1.5rem; padding-top: clamp(2rem, 1.3rem + 2.8vw, 3.75rem); }
 .mo-hero__lead { margin-top: 1rem; max-width: 36rem; }
 .mo-way { display: grid; gap: 0.6rem; padding: 1.25rem; }
-.mo-way > .pm-btn { width: 100%; }
+.mo-way > .pm-btn, .mo-mailboxes > .pm-btn { width: 100%; }
+.mo-mailboxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; }
 .mo-way__note { margin-top: 0.35rem; font-size: 0.8125rem; line-height: 1.45; color: rgb(var(--pm-fg-muted)); }
 .mo-way__example { justify-self: start; min-height: 2.25rem; font-size: 0.9375rem; }
 .mo-problem { margin-top: 1.5rem; }

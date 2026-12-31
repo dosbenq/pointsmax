@@ -8,7 +8,7 @@ import type { MoneyState } from '@/lib/money/money-state'
 import { sourceOf } from '@/lib/money/sources'
 import { Amount } from './amount'
 import { Backup } from './Backup'
-import { ChoosePdfs } from './Start'
+import { ChoosePdfs } from './ChoosePdfs'
 
 const when = (d: string): string => `${monthShort(d.slice(0, 7))} ${d.slice(0, 4)}`
 
@@ -19,6 +19,7 @@ export function Accounts({ state, money, onChoose, onClear, onRestore, example }
     <section className="mo-section" aria-labelledby="mo-acc-h">
       <h2 id="mo-acc-h" className="pm-h2">What this is read from</h2>
       <div className="pm-panel">
+        {money.accounts.length || state.holdings.length ? null : <p className="mo-none">No statements yet. Everything here is what you typed.</p>}
         <ul className="mo-rows">
           {money.accounts.map((a) => {
             const account = state.accounts.find((x) => x.id === a.id)!
@@ -43,14 +44,14 @@ export function Accounts({ state, money, onChoose, onClear, onRestore, example }
             </li>
           ))}
         </ul>
-        <p className="mo-acc__note">“Adds up” means every payment we read leads to the balance the bank printed beside it.</p>
+        {money.accounts.length ? <p className="mo-acc__note">“Adds up” means every payment we read leads to the balance the bank printed beside it.</p> : null}
         {example ? null : (
           <div className="mo-acc__acts">
             <ChoosePdfs onChoose={onChoose} className="pm-btn pm-btn--quiet pm-btn--sm">Add statement files</ChoosePdfs>
             <a className="pm-btn pm-btn--quiet pm-btn--sm" href={GOOGLE_PERMISSIONS_URL} target="_blank" rel="noreferrer">Take back Google access</a>
             {asking ? (
               <span className="mo-acc__ask">
-                <span>Remove every payment and choice from this browser?</span>
+                <span>Remove every payment, plan and choice from this browser?</span>
                 <button type="button" className="pm-btn pm-btn--sm mo-remove" onClick={onClear}>Remove it all</button>
                 <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={() => setAsking(false)}>Keep it</button>
               </span>

@@ -9,9 +9,10 @@
  * - Sentry error reports, sent straight to Sentry's ingest hosts
  *   (o<id>.ingest.sentry.io or o<id>.ingest.<region>.sentry.io). The SDK
  *   itself is a chunk of our own, loaded after the page is interactive;
- * - Gmail's API, from the money page, once a visitor has connected it: the
- *   browser reads their statement emails itself. Google's sign-in is a page
- *   of its own, so no Google script is ever loaded here.
+ * - Gmail's API and Microsoft Graph, from the money page, once a visitor has
+ *   connected one: the browser reads their statement emails itself. Each
+ *   sign-in is a page of its own, so no script of theirs is ever loaded here;
+ *   Microsoft's sign-in host is asked once, to swap its code for the access.
  *
  * Inline scripts: script-src keeps 'unsafe-inline', deliberately. Next.js
  * streams each page's React Server Components payload as inline
@@ -27,6 +28,7 @@
  * code and rendered as text by React).
  */
 import { GMAIL_API_ORIGIN } from './google'
+import { GRAPH_API_ORIGIN, MICROSOFT_LOGIN_ORIGIN } from './microsoft'
 
 export const SENTRY_INGEST = 'https://*.sentry.io'
 
@@ -38,7 +40,7 @@ export function contentSecurityPolicy({ dev }: { dev: boolean }): string {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    `connect-src 'self' ${SENTRY_INGEST} ${GMAIL_API_ORIGIN}`,
+    `connect-src 'self' ${SENTRY_INGEST} ${GMAIL_API_ORIGIN} ${GRAPH_API_ORIGIN} ${MICROSOFT_LOGIN_ORIGIN}`,
     "frame-ancestors 'none'",
     "object-src 'none'",
     "base-uri 'self'",

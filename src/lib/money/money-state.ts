@@ -1,6 +1,6 @@
 // What the money page keeps in this browser, as plain data: the rows read from
 // statements, what is held, and the visitor's own choices. No passwords, no
-// full account numbers, no Google access. Pure: no React, no window.
+// full account numbers, no mailbox access. Pure: no React, no window.
 
 import { isCategory, type CategoryId } from './payees'
 import type { MonthPlan } from './month-plan'
@@ -24,7 +24,7 @@ export interface MoneyState {
   worth: Worth[]
   /** Email attachments already read, so the next look only fetches new ones. */
   seen: string[]
-  /** Every depository statement the last look in Gmail found, read or not. */
+  /** Every depository statement the last look in each mailbox found, read or not. */
   depository: string[]
   /** An older version kept only totals for past months, so depository statements are to be read once more. */
   reread: boolean

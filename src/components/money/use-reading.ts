@@ -2,14 +2,16 @@
 
 // Getting from a mailbox, or a handful of PDFs, to rows on the page: find,
 // ask for the few details that open them, read, keep. The files, the details
-// and the Google access live in this hook's memory only; what is saved is
+// and the mailbox access live in this hook's memory only; what is saved is
 // what money-state.ts lists.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { showToast } from '@/components/ui/Toast'
-import { connectGmail, fetchPdf, findStatements, GmailError, isDepository, inTurn, takeSignIn, type SignIn } from '@/lib/money/gmail'
+import { inTurn, isDepository, MailError, type SignIn } from '@/lib/money/mail'
+import { MAILBOXES, takeAnswer, type Answer, type MailboxId } from '@/lib/money/mailboxes'
 import { candidates, fieldsNeeded, rulesTried, type Details, type FieldNeed } from '@/lib/money/passwords'
 import { readPdf } from '@/lib/money/read'
+import { readTable } from '@/lib/money/table-file'
 import { sourceOf, sourceOfText, type SourceId } from '@/lib/money/sources'
 import type { ReadStatement } from '@/lib/money/types'
 import { readTradeFile } from '@/lib/money/trades'
@@ -22,7 +24,7 @@ export type FileState = 'waiting' | 'read' | 'locked' | 'broken' | 'unclear' | '
 export interface StatementFile {
   id: string
   source: SourceId | null
-  /** A chosen file's own name; null for one found in Gmail. */
+  /** A chosen file's own name; null for one found in a mailbox. */
   name: string | null
   date: string | null
   hint: string | null
@@ -40,7 +42,11 @@ export interface FileGroup {
   hint: string | null
 }
 
-export type Problem = 'refused' | 'no-gmail' | 'failed' | 'expired' | 'denied' | 'busy' | 'offline' | 'none'
+/** What went wrong, and with which mailbox. */
+export interface Problem {
+  why: Extract<SignIn, { ok: false }>['why'] | MailError['why'] | 'none'
+  mail: MailboxId
+}
 
 export type Stage =
   | { at: 'idle'; problem: Problem | null }
@@ -52,7 +58,7 @@ export interface Reading {
   stage: Stage
   groups: FileGroup[]
   needs: FieldNeed[]
-  connect(): void
+  connect(mail: MailboxId): void
   choose(files: FileList | File[]): Promise<void>
   setSource(id: string, source: SourceId): void
   open(details: Details, typed: Record<string, string>): Promise<void>
@@ -71,15 +77,46 @@ export function groupFiles(files: StatementFile[]): FileGroup[] {
   return [...groups.values()]
 }
 
+/** Reads the files that are tables and not pages: a bank's CSV, or a broker's trades. Says what came of them. */
+async function readTables(files: File[], store: MoneyStore): Promise<string> {
+  const before = store.getState()
+  let statements = 0
+  let excel = false
+  for (const f of files) {
+    const text = await f.text().catch(() => '')
+    // A real Excel file is packed. Some banks give plain text that ending, and that reads like any table.
+    if (/^(PK|\u00d0|\ufffd)/.test(text) || text.includes('\u0000')) {
+      excel = true
+      continue
+    }
+    const trades = readTradeFile(text)
+    if (trades) {
+      if (trades.length) store.set((s) => addTrades(s, trades))
+      continue
+    }
+    const found = readTable(text, sourceOfText(f.name)?.id ?? null).filter((r) => r.kind === 'account')
+    statements += found.length
+    if (found.length) store.set((s) => addRead(s, found))
+  }
+  const now = store.getState()
+  const [rows, trades] = [now.txns.length - before.txns.length, now.trades.length - before.trades.length]
+  if (rows) return `Added ${rows} ${rows === 1 ? 'payment' : 'payments'} from ${statements === 1 ? 'your statement' : `${statements} statements`}.`
+  if (trades) return `Added ${trades} ${trades === 1 ? 'trade' : 'trades'}.`
+  if (excel) return 'That is an Excel file. Open it, save it as CSV, and choose the CSV here.'
+  return statements ? 'Those payments were already here.' : 'We could not find payments or trades in that file. Try the PDF, or a CSV with a date, a description and an amount.'
+}
+
 const isDone = (f: StatementFile): boolean => f.state === 'read' || f.state === 'card' || f.state === 'unclear' || f.state === 'broken'
 
-// Google answers once, on the way back to the page; the answer is taken once too.
-let answer: SignIn | null | undefined
+// A sign-in answers once, on the way back to the page; the answer is taken once too.
+let answer: Answer | null | undefined
 
 export function useReading(store: MoneyStore, hydrated: boolean): Reading {
   const [stage, setStage] = useState<Stage>({ at: 'idle', problem: null })
   const [files, setFiles] = useState<StatementFile[]>([])
-  const token = useRef<string | null>(null)
+  const tokens = useRef<Partial<Record<MailboxId, string>>>({})
+  /** The mailbox the files on screen came from. */
+  const from = useRef<MailboxId>('gmail')
   const bytes = useRef(new Map<string, () => Promise<Uint8Array>>())
   const latest = useRef<StatementFile[]>([])
 
@@ -95,28 +132,31 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
     setStage({ at: 'idle', problem: null })
   }, [put])
 
-  const find = useCallback(async () => {
+  const find = useCallback(async (mail: MailboxId) => {
+    const box = MAILBOXES[mail]
+    const token = tokens.current[mail]!
+    from.current = mail
     setStage({ at: 'finding' })
     try {
       const before = store.getState()
-      const all = await findStatements(token.current!, new Set())
+      const all = await box.find(token, new Set())
       const depository = all.filter((f) => isDepository(f.source)).map((f) => f.id)
       // Past months were once kept as a total only: those statements get one more read.
       const again = new Set(before.reread ? depository : [])
       const seen = new Set(before.seen.filter((id) => !again.has(id)))
       const found = all.filter((f) => !seen.has(f.id))
-      store.set((s) => ({ ...s, seen: s.seen.filter((id) => !again.has(id)), depository, reread: false }))
+      store.set((s) => ({ ...s, seen: s.seen.filter((id) => !again.has(id)), depository: [...s.depository.filter((id) => !box.owns(id)), ...depository], reread: mail === 'gmail' ? false : s.reread }))
       if (!found.length) {
         const had = before.statements.length > 0 || before.holdings.length > 0
-        setStage({ at: 'idle', problem: had ? null : 'none' })
-        if (had) showToast({ text: 'No new statements in Gmail yet.' })
+        setStage({ at: 'idle', problem: had ? null : { why: 'none', mail } })
+        if (had) showToast({ text: `No new statements in ${box.name} yet.` })
         return
       }
       for (const f of found) {
         // Fetched once, and ahead of time, so opening them takes a moment and not a minute.
         let got: Promise<Uint8Array> | null = null
         bytes.current.set(f.id, () => {
-          got ??= fetchPdf(token.current!, f)
+          got ??= box.fetch(token, f)
           got.catch(() => {
             got = null
           })
@@ -127,28 +167,32 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
       setStage({ at: 'files', tried: false, opening: null })
       void inTurn(found, (f) => bytes.current.get(f.id)?.().catch(() => null) ?? Promise.resolve(null), 4)
     } catch (e) {
-      setStage({ at: 'idle', problem: e instanceof GmailError ? e.why : 'failed' })
+      const why = e instanceof MailError ? e.why : 'failed'
+      if (why === 'expired') delete tokens.current[mail]
+      setStage({ at: 'idle', problem: { why, mail } })
     }
   }, [put, store])
 
   useEffect(() => {
     if (!hydrated) return
-    if (answer === undefined) answer = takeSignIn()
+    if (answer === undefined) answer = takeAnswer()
     const now = answer
     answer = null
     if (!now) return
     // After this render, so the page is up before the search starts.
-    queueMicrotask(() => {
-      if (now.ok) {
-        token.current = now.token
-        void find()
-      } else setStage({ at: 'idle', problem: now.why })
+    queueMicrotask(async () => {
+      setStage({ at: 'finding' })
+      const got = await now.result
+      if (got.ok) {
+        tokens.current[now.from] = got.token
+        void find(now.from)
+      } else setStage({ at: 'idle', problem: { why: got.why, mail: now.from } })
     })
   }, [hydrated, find])
 
-  const connect = useCallback(() => {
-    if (token.current) void find()
-    else connectGmail()
+  const connect = useCallback((mail: MailboxId) => {
+    if (tokens.current[mail]) void find(mail)
+    else void MAILBOXES[mail].connect()
   }, [find])
 
   const open = useCallback(
@@ -159,7 +203,7 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
       const found: ReadStatement[] = []
       const seen: string[] = []
       let done = 0
-      let stopped: Problem | null = null
+      let stopped: MailError['why'] | null = null
       await inTurn(
         todo,
         async (f) => {
@@ -180,7 +224,7 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
               if (f.name === null && (useful.length || result.found.some((r) => r.kind === 'card'))) seen.push(f.id)
             }
           } catch (e) {
-            if (e instanceof GmailError) stopped = e.why
+            if (e instanceof MailError) stopped = e.why
             else mark(f.id, 'broken')
           }
           done++
@@ -192,17 +236,18 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
       if (found.length || seen.length) kept = store.set((s: MoneyState) => ({ ...addRead(s, found), seen: [...new Set([...s.seen, ...seen])] }))
       if (!kept) showToast({ text: 'This browser could not keep your money page, so it lasts until you close this tab.' })
       if (stopped) {
-        if (stopped === 'expired') token.current = null
+        const mail = from.current
+        if (stopped === 'expired') delete tokens.current[mail]
         put([])
         bytes.current.clear()
-        setStage({ at: 'idle', problem: stopped })
+        setStage({ at: 'idle', problem: { why: stopped, mail } })
         return
       }
       if (latest.current.every((f) => f.state === 'read' || f.state === 'card')) {
         const n = latest.current.filter((f) => f.state === 'read').length
         leave()
         if (n) showToast({ text: n === 1 ? 'Read 1 statement.' : `Read ${n} statements.` })
-        else setStage({ at: 'idle', problem: 'none' })
+        else setStage({ at: 'idle', problem: { why: 'none', mail: from.current } })
         return
       }
       setStage({ at: 'files', tried: true, opening: null })
@@ -212,18 +257,14 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
 
   const choose = useCallback(
     async (chosen: FileList | File[]) => {
-      const tables = [...chosen].filter((f) => /\.csv$/i.test(f.name))
+      const tables = [...chosen].filter((f) => /\.(csv|txt|tsv|xlsx?)$/i.test(f.name))
       if (tables.length) {
-        const trades = (await Promise.all(tables.map((f) => f.text().then(readTradeFile, () => null)))).flatMap((t) => t ?? [])
-        const before = store.getState().trades.length
-        if (trades.length) store.set((s) => addTrades(s, trades))
-        const added = store.getState().trades.length - before
-        showToast({ text: added ? `Added ${added} ${added === 1 ? 'trade' : 'trades'}.` : trades.length ? 'Those trades were already here.' : 'That file has no trades we can read. It needs ISIN, date, type, quantity and price.' })
+        showToast({ text: await readTables(tables, store) })
         if (tables.length === chosen.length) return
       }
       const list = [...chosen].filter((f) => /\.pdf$/i.test(f.name) || f.type === 'application/pdf')
       if (!list.length) {
-        showToast({ text: 'Those are not PDFs. Choose the statement files your bank sent.' })
+        showToast({ text: 'Those are not statements. Choose the PDF your bank sent, or a CSV from its site.' })
         return
       }
       const added = list.map((f): StatementFile => {
