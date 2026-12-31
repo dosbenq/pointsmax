@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { showToast } from '@/components/ui/Toast'
-import { canConnect } from '@/lib/money/gmail'
+import type { MailboxId } from '@/lib/money/mailboxes'
 import { netWorth, usualMonth } from '@/lib/money/own'
 import { buildPortfolio } from '@/lib/money/portfolio'
 import { buildMoney, isPartMonth, monthToShow, suggestLimit, type Row } from '@/lib/money/model'
@@ -16,7 +16,7 @@ import { LimitCalendar } from './LimitCalendar'
 import { MonthHead } from './MonthHead'
 import { Payments } from './Payments'
 import { EveryMonth, SpentAtAGlance, WhereItWent } from './Spending'
-import { ChoosePdfs } from './Start'
+import { ConnectMailbox } from './ConnectMailbox'
 import type { MoneyPage } from './MoneyNav'
 import { AtAGlance, ComingUp, MonthsInvested } from './Savings'
 import { useHideAmounts } from './use-hidden'
@@ -31,7 +31,7 @@ export interface DashboardProps {
   /** Changes the state shown: the visitor's own, or the example's for this visit. */
   onChange(next: (s: MoneyState) => MoneyState): void
   example: boolean
-  onConnect(): void
+  onConnect(mail: MailboxId): void
   onChoose(files: FileList): void
   onClear(): void
 }
@@ -64,11 +64,7 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
 
   const actions = (
     <>
-      {example ? null : canConnect() ? (
-        <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={onConnect}>Check for new statements</button>
-      ) : (
-        <ChoosePdfs onChoose={onChoose} className="pm-btn pm-btn--quiet pm-btn--sm">Add statement PDFs</ChoosePdfs>
-      )}
+      {example ? null : <ConnectMailbox again onConnect={onConnect} onChoose={onChoose} files="Add statement PDFs" />}
     </>
   )
 

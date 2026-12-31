@@ -8,9 +8,9 @@ function directives(csp: string): Record<string, string> {
 describe('Content-Security-Policy', () => {
   const prod = directives(contentSecurityPolicy({ dev: false }))
 
-  it('allows the site itself, Sentry and the Gmail API, and PostHog only through our own /ingest proxy', () => {
+  it('allows the site itself, Sentry, the Gmail API, Microsoft sign-in and mail, and PostHog only through our own /ingest proxy', () => {
     expect(prod['default-src']).toBe("default-src 'self'")
-    expect(prod['connect-src']).toBe("connect-src 'self' https://*.sentry.io https://gmail.googleapis.com")
+    expect(prod['connect-src']).toBe("connect-src 'self' https://*.sentry.io https://gmail.googleapis.com https://graph.microsoft.com https://login.microsoftonline.com")
   })
 
   it('names no leftover third parties', () => {

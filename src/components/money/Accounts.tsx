@@ -8,7 +8,7 @@ import type { MoneyState } from '@/lib/money/money-state'
 import { sourceOf } from '@/lib/money/sources'
 import { Amount } from './amount'
 import { Backup } from './Backup'
-import { ChoosePdfs } from './Start'
+import { ChoosePdfs } from './ChoosePdfs'
 
 const when = (d: string): string => `${monthShort(d.slice(0, 7))} ${d.slice(0, 4)}`
 

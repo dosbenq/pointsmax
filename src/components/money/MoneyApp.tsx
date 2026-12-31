@@ -2,15 +2,16 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { showToast } from '@/components/ui/Toast'
-import { canConnect } from '@/lib/money/gmail'
+import type { MailboxId } from '@/lib/money/mailboxes'
 import { replaceSearch, useSearch } from '@/lib/hooks/use-search'
 import { isEmptyMoney, type MoneyState } from '@/lib/money/money-state'
 import type { InsideData } from '@/lib/money/inside'
 import { useMoney } from '@/lib/money/money-store'
+import { ConnectMailbox, problemText } from './ConnectMailbox'
 import { Dashboard } from './Dashboard'
 import { MoneyNav, type MoneyPage } from './MoneyNav'
 import { PortfolioPage } from './Portfolio'
-import { ChoosePdfs, Start } from './Start'
+import { Start } from './Start'
 import { Finding, Unlock } from './Unlock'
 import { useReading } from './use-reading'
 
@@ -38,7 +39,7 @@ export function MoneyApp({ page }: { page: MoneyPage }) {
 
   const top = () => window.scrollTo({ top: 0 })
   const leaveExample = useCallback(() => replaceSearch(''), [])
-  const connect = () => reading.connect()
+  const connect = (mail: MailboxId) => reading.connect(mail)
   const choose = (files: FileList) => {
     if (wantsExample) leaveExample()
     void reading.choose([...files])
@@ -50,11 +51,7 @@ export function MoneyApp({ page }: { page: MoneyPage }) {
   const { stage } = reading
   const view = stage.at === 'finding' ? 'finding' : stage.at === 'files' ? 'files' : wantsExample ? 'example' : isEmptyMoney(state) ? 'start' : 'own'
   const changeExample = (next: (s: MoneyState) => MoneyState) => setExample((e) => (e ? { ...e, state: next(e.state) } : e))
-  const bring = canConnect() ? (
-    <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={connect}>Check for new statements</button>
-  ) : (
-    <ChoosePdfs onChoose={choose} className="pm-btn pm-btn--quiet pm-btn--sm">Add statement files</ChoosePdfs>
-  )
+  const bring = <ConnectMailbox again onConnect={connect} onChoose={choose} files="Add statement files" />
   const problem = stage.at === 'idle' ? stage.problem : null
 
   return (
@@ -76,7 +73,7 @@ export function MoneyApp({ page }: { page: MoneyPage }) {
       ) : null}
       {view === 'own' ? (
         <>
-          {problem ? <div className="pm-notice pm-notice--warn mo-example" role="alert"><p>{problem === 'expired' ? 'Your Google sign-in ran out. Check again to sign in.' : problem === 'refused' ? 'Google was told no, so nothing new was read.' : 'Gmail could not be read just now. What you have is safe; try again in a minute.'}</p></div> : null}
+          {problem ? <div className="pm-notice pm-notice--warn mo-example" role="alert"><p>{problemText(problem, true)}</p></div> : null}
           {page === 'portfolio' ? <PortfolioPage state={state} onChange={(next) => store.set(next)} index={null} inside={null} today={today} actions={bring} /> : <Dashboard
             page={page}
             today={today}
