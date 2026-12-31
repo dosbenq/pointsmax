@@ -9,8 +9,7 @@ export interface MoneySource {
 
 export const MONEY_SOURCES = {
   ppfRules: { name: 'State Bank of India', url: 'https://sbi.bank.in/web/faq-s/faq-public-provident-fund' },
-  ppf: { name: 'Angel One', url: 'https://www.angelone.in/news/personal-finance/finance-minister-announces-small-savings-interest-rates-for-october-december-2026-quarter' },
-  smallSavings: { name: 'Humainone', url: 'https://humainone.in/pf-pension/small-savings-interest-rates/' },
+  smallSavings: { name: 'Business Today', url: 'https://www.businesstoday.in/personal-finance/story/ppf-at-7-1-scss-and-sukanya-samriddhi-at-8-2-govt-keeps-small-savings-rates-unchanged-for-q4-576697-2026-12-31' },
   epf: { name: 'News on Air', url: 'https://newsonair.gov.in/govt-raises-epf-wage-ceiling-from-rs-15000-to-rs-25000-per-month/' },
   npsExit: { name: 'Press Information Bureau', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206763&reg=3&lang=1' },
   npsTax: { name: 'The Wealth Blog', url: 'https://thewealthblog.in/nps-withdrawal-rules-2026/' },
