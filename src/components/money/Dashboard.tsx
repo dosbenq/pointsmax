@@ -20,7 +20,9 @@ import { ChoosePdfs } from './Start'
 import type { MoneyPage } from './MoneyNav'
 import { AtAGlance, ComingUp, MonthsInvested } from './Savings'
 import { useHideAmounts } from './use-hidden'
-import { GoodToKnow, Trips } from './Wealth'
+import { TravelPage } from './travel/TravelPage'
+import { TripsLine } from './travel/TripsLine'
+import { GoodToKnow } from './Wealth'
 import { WorthPage } from './Worth'
 
 export interface DashboardProps {
@@ -77,6 +79,8 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
 
   if (page === 'worth') return <HideAmounts value={hidden}><WorthPage example={example} state={state} money={money} portfolio={portfolio} today={today} onChange={onChange} actions={actions} /></HideAmounts>
 
+  if (page === 'travel') return <HideAmounts value={hidden}><TravelPage example={example} state={state} money={money} today={today} onChange={onChange} actions={actions} /></HideAmounts>
+
   if (page === 'spending') {
     return (
       <HideAmounts value={hidden}>
@@ -89,7 +93,7 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
             </div>
             <Doorways only="cards" month={month} example={example} />
             <div className="mo-section"><GoodToKnow facts={money.facts} /></div>
-            <Trips trips={money.trips} example={example} />
+            <TripsLine trips={money.trips} example={example} />
             {state.limit === null ? (
               <section className="mo-section" aria-labelledby="mo-lim-h">
                 <h2 id="mo-lim-h" className="pm-h2">A daily limit, if you want one</h2>

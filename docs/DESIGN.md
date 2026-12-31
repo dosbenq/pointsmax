@@ -140,6 +140,12 @@ Its spending and net worth pages (`components/money/portfolio.css`) add these.
 | `mo-inv` | A square a month, a row a year: the more put in, the deeper the jade. A month without is a quiet gap. |
 | `mo-say` | One sentence under a heading that says what the chart shows, so no chart has to be decoded. |
 
+The travel page (`components/money/travel/travel.css`, prefix `mt-`) puts the world on the dark block:
+mint is a country been to, a paler India is home, an amber dot is a place on a trip. The line under
+the map says what is pointed at and holds the one action for it. Every country can also be added by
+name below. A trip's bar is blue for what was booked before and amber for what was paid there, the
+same two colours as a month.
+
 ### The portfolio page's pictures (`components/money/viz/`)
 
 This page may be louder than the rest of the site, because here the visitor's own money is the

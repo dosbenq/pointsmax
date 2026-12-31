@@ -6,6 +6,7 @@
 import { addDays, addMonths, monthOf, weekday } from './dates'
 import { exampleHoldings } from './example-holdings'
 import { addRead, EMPTY_MONEY, type MoneyState } from './money-state'
+import { NO_TRAVEL } from './trips'
 import type { ReadStatement, Txn } from './types'
 
 type Shop = [text: string, from: number, to: number]
@@ -123,6 +124,7 @@ export function exampleMoney(today: string): MoneyState {
       { id: 'fd', kind: 'fd', name: 'Fixed deposit', value: 100000_00, on: `${last}-28`, matures: `${addMonths(last, 2)}-12` },
       { id: 'loan', kind: 'loan', name: 'Education loan', value: 186000_00, on: `${last}-28`, matures: null },
     ],
+    travel: { ...NO_TRAVEL, been: ['524', '144', '784', '360'], trips: [{ id: 'europe', name: 'Paris and Zurich', from: `${addMonths(last, -29)}-06`, to: `${addMonths(last, -29)}-15` }] },
     goals: [
       { id: 'cushion', name: 'Emergency cushion', target: 6, unit: 'months', by: null, from: ['bank', 'h:INF000EX0010', 'o:fd'] },
       { id: 'home', name: 'Down payment on a home', target: 2500000_00, unit: 'amount', by: addMonths(last, 40), from: ['h:INF000EX0001', 'h:INF000EX0009'] },
