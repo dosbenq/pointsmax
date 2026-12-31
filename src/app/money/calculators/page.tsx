@@ -12,8 +12,8 @@ export const dynamic = 'force-static'
 
 export function generateMetadata() {
   return pageMetadata({
-    title: 'Mutual fund, PPF, NPS and EPF calculators | PointsMax',
-    description: 'What a SIP, PPF, NPS, EPF, fixed deposit or Sukanya Samriddhi becomes, year by year and after tax, at the rates in force now.',
+    title: 'SIP, PPF, NPS, home loan and retirement calculators | PointsMax',
+    description: 'What a SIP, PPF, NPS, EPF or deposit becomes after tax, what a home loan really costs, and the age your savings could let you stop working.',
     path: '/money/calculators',
   })
 }

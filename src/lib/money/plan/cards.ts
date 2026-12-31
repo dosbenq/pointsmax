@@ -4,6 +4,7 @@
 // so a card whose bank states no value has none here. Pure; amounts are paise.
 
 import type { CardFaceData } from '@/components/ui/CardFace'
+import { mixEarn, type CardLimits, type Mix, type MixEarn } from './spending'
 
 export interface CardValue {
   per100: number
@@ -23,6 +24,9 @@ export interface CardBack {
   fee: number | null
   /** Spend this in a year, in paise, and the fee is not charged. */
   waivedAt: number | null
+  limits: CardLimits
+  /** The bank's own list of what earns nothing. */
+  excluded: string[]
 }
 
 export interface CardYear {
@@ -36,11 +40,20 @@ export interface CardYear {
   monthly: number
 }
 
-export function cardYear(card: CardBack, monthlySpend: number, use: 'best' | 'plain'): CardYear {
-  const yearly = monthlySpend * 12
-  const rate = (use === 'plain' ? card.plain : card.best) ?? card.best
-  const back = Math.round((yearly * rate.per100) / 100)
-  const waived = card.waivedAt !== null && yearly >= card.waivedAt
+/** How a card values its points: the most they fetch, or the plainest way to use them. */
+export const cardValue = (card: CardBack, use: 'best' | 'plain'): CardValue => (use === 'plain' ? card.plain : card.best) ?? card.best
+
+/** What a month like this earns on a card, kind by kind. */
+export function cardMonth(card: CardBack, mix: Mix, use: 'best' | 'plain'): MixEarn {
+  const v = cardValue(card, use)
+  return mixEarn(mix, card.limits, v.per100, v.perPoint ?? 1)
+}
+
+/** A year of the same month. Only spending that earns is counted towards waiving the fee, to stay on the careful side. */
+export function cardYear(card: CardBack, mix: Mix, use: 'best' | 'plain'): CardYear {
+  const month = cardMonth(card, mix, use)
+  const back = Math.round(month.back * 12)
+  const waived = card.waivedAt !== null && month.earning * 12 >= card.waivedAt
   const fee = waived ? 0 : (card.fee ?? 0)
   return { back, fee, waived, net: back - fee, monthly: Math.max(0, Math.round((back - fee) / 12)) }
 }

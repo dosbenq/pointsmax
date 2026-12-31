@@ -17,6 +17,10 @@ export interface OwnFigures {
   pay: number | null
   /** A usual month's card bills, or everyday spending when no bill shows. */
   spends: { amount: number; from: 'card' | 'everyday' } | null
+  /** Groceries in a usual month, when they are part of `spends`. */
+  groceries: number | null
+  /** Still owed on a loan named as one for a home. */
+  homeLoan: number | null
   /** What a usual month costs, everything that went out. */
   month: number | null
   /** What was typed in on the net worth page, by kind. */
@@ -55,6 +59,8 @@ export function ownFigures(state: MoneyState): OwnFigures | null {
     fundIds: held.map((p) => `h:${p.key}`),
     pay: usual([...pay.values()].slice(-12)),
     spends: card ? { amount: card, from: 'card' } : everyday ? { amount: everyday, from: 'everyday' } : null,
+    groceries: card ? null : usual(months.map((m) => inCategory(m, 'groceries'))),
+    homeLoan: state.own.filter((o) => o.kind === 'loan' && /home|house|housing|flat|apartment/i.test(o.name)).reduce((n, o) => n + o.value, 0) || null,
     month: money.months.length ? usualMonth(money) : null,
     typed,
     typedIds,

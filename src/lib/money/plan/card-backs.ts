@@ -5,6 +5,7 @@ import { cardFacts } from '@/lib/guide/card-facts-data'
 import { data } from '@/lib/guide/client-data'
 import type { PointValue } from '@/lib/guide/calc/facts'
 import { faceData } from '@/components/ui/CardPic'
+import { cardLimits } from './card-limits'
 import type { CardBack } from './cards'
 
 const GST = 1.18
@@ -32,6 +33,8 @@ export function cardBacks(): CardBack[] {
       plain,
       fee: fee === null ? null : Math.round(fee * (facts.fees!.annual!.plusGst ? GST : 1) * 100),
       waivedAt: facts.fees?.waiver?.spend ? facts.fees.waiver.spend * 100 : null,
+      limits: cardLimits(card.slug, facts.earn!.excluded),
+      excluded: facts.earn!.excluded,
     }]
   }).sort((a, b) => a.name.localeCompare(b.name))
 }

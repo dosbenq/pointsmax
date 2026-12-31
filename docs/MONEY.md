@@ -9,7 +9,7 @@ server, database or account behind them. Six pages share one store:
 | `/money/portfolio` | What are my investments worth, and why? |
 | `/money/spending` | Where did it go? Categories, repeats, trips, every payment, an optional daily limit. |
 | `/money/worth` | What does it all come to, and what is it for? Typed items, goals, a range ahead. |
-| `/money/calculators` | What will saving become? Mutual funds, PPF, NPS, EPF, deposits and Sukanya Samriddhi, after tax. `?plan=fund`, `ppf`, `nps`, `epf`, `fd` or `ssy` opens one. |
+| `/money/calculators` | What will saving become? Mutual funds, PPF, NPS, EPF, deposits and Sukanya Samriddhi, after tax. What does a home loan cost, and when could work stop? `?plan=fund`, `ppf`, `nps`, `epf`, `fd`, `ssy`, `loan` or `retire` opens one. |
 | `/money/cards` | What do the cards pay back in rupees, and where can that go? |
 
 ## The way a statement travels
@@ -105,8 +105,20 @@ A result can be kept as a goal.
   spending to the fund calculator in the address (`card`, `spend`).
 - `plan/together.ts` adds every place up year by year in today's money, beside what a usual month costs.
   "Enough" is when 3.5% a year of the total (`TAKE`, a rule of thumb) pays for that month.
-- Left out: tax on gains a fund had made before today, how long a PPF or Sukanya account has already
-  run, points caps and spending that earns nothing.
+- A PPF or Sukanya account that is already open counts in April-to-March years from the year it was
+  opened: this year's payment is taken as made, and PPF comes free 15 years after the first 31 March.
+- `plan/loan.ts` pays a home loan off month by month. "Pay it off early, or invest?" compares the same
+  extra rupees on the day the loan was first due to end: into the loan and then the whole payment into
+  a fund, or into a fund all along. The growth at which the two are even is found by trying.
+- `plan/retire.ts` finds the first age savings last from: built up until work stops, then paying for
+  each month at the prices of that year. What is sold is taxed as if all of it were in share funds.
+  Growth is even every year, which real years are not; the page says so.
+- `plan/spending.ts` splits a month on a card by kind. `plan/card-limits.ts` holds what each card pays
+  nothing on and where its points stop, taken from the words in `card-facts.json`; a test holds the two
+  together. Fuel, and rent where a page prints no list, are left out for every card. Only spending
+  that earns counts towards waiving the fee. Until the visitor sets the split it is a guess, and says so.
+- Left out: tax on gains a fund had made before today, tax saved by a home loan under the old rules
+  (shown, not counted), a card's higher rates and yearly targets.
 
 Look (`components/money/plan/plan.css`, prefix `mk-`): one dark block holds the answer and its
 picture. Each place to save has its own colour, the same on the block, its sliders and its bars.
