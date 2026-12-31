@@ -1,7 +1,7 @@
 # The money pages (`/money`)
 
 A visitor's Indian bank and holdings statements, read in their own browser. There is no
-server, database or account behind them. Four pages share one store:
+server, database or account behind them. Six pages share one store:
 
 | Page | What it answers |
 | --- | --- |
@@ -9,6 +9,8 @@ server, database or account behind them. Four pages share one store:
 | `/money/portfolio` | What are my investments worth, and why? |
 | `/money/spending` | Where did it go? Categories, repeats, trips, every payment, an optional daily limit. |
 | `/money/worth` | What does it all come to, and what is it for? Typed items, goals, a range ahead. |
+| `/money/calculators` | What will saving become? Mutual funds, PPF, NPS, EPF, deposits and Sukanya Samriddhi, after tax. What does a home loan cost, and when could work stop? `?plan=fund`, `ppf`, `nps`, `epf`, `fd`, `ssy`, `loan` or `retire` opens one. |
+| `/money/cards` | What do the cards pay back in rupees, and where can that go? |
 
 ## The way a statement travels
 
@@ -83,6 +85,50 @@ is not wired up yet: only the example has it, and the section stays off without 
 
 Not yet tried on a real NSDL statement. The month's transaction list in it is not read.
 
+## The calculators and the cards page
+
+Both work with nothing added. With statements in the browser, `plan/own-figures.ts` fills them
+in: what a usual month invests, funds held, EPF, PPF and NPS typed on Net worth, usual spending.
+A result can be kept as a goal.
+
+- `plan/rules.ts` holds every rate, limit and tax rule and the day it was checked; the pages behind them
+  are in `src/config/money-sources.ts`. NPS by credit card is 0.75% and GST on it (CardExpress, 2026).
+  **Check it each quarter** (small savings rates), after each Budget, and when EPFO names a rate.
+- `plan/plans.ts` works each place out the way it credits interest: PPF monthly on what is there by
+  the 5th, added yearly; deposits quarterly and taxed yearly; a fund at one steady rate the visitor
+  guesses. EPF interest on your own payments above Rs 2.5 lakh a year is taxed. At least 20% of an
+  NPS account above Rs 8 lakh buys a pension, and side by side that part is not counted as money in hand.
+- "In today's money" puts each payment in the prices of the day it is made, so a deposit can show a loss.
+- `plan/cards.ts` gives a card's points only the rupee values its own bank prints, less the yearly
+  fee unless the spending waives it. A mile has no rupee value here, as on the rest of the site, so
+  cards whose bank prints none are left out. "Add it to your plan" passes the card and the monthly
+  spending to the fund calculator in the address (`card`, `spend`).
+- `plan/together.ts` adds every place up year by year in today's money, beside what a usual month costs.
+  "Enough" is when 3.5% a year of the total (`TAKE`, a rule of thumb) pays for that month.
+- A PPF or Sukanya account that is already open counts in April-to-March years from the year it was
+  opened: this year's payment is taken as made, and PPF comes free 15 years after the first 31 March.
+- `plan/loan.ts` pays a home loan off month by month. "Pay it off early, or invest?" compares the same
+  extra rupees on the day the loan was first due to end: into the loan and then the whole payment into
+  a fund, or into a fund all along. The growth at which the two are even is found by trying. Under the
+  old tax rules, what the interest takes off a year's tax goes into the fund as well, both ways.
+- `plan/retire.ts` finds the first age savings last from: built up until work stops, then paying for
+  each month at the prices of that year. What is sold is taxed as if all of it were in share funds.
+  Growth is even every year, which real years are not; the page says so.
+- `plan/spending.ts` splits a month on a card by kind. `plan/card-limits.ts` holds what each card pays
+  nothing on and where its points stop, taken from the words in `card-facts.json`; a test holds the two
+  together. Fuel, and rent where a page prints no list, are left out for every card. HDFC Bank's notice
+  to all its card holders (`hdfcCards` in the sources) is in there too: no points on rent, and groceries
+  stop at 1,000 or 2,000 points a month. Moving one kind changes the month's total, never the card
+  being looked at. Only spending
+  that earns counts towards waiving the fee. Until the visitor sets the split it is a guess, and says so.
+- Left out: tax on gains a fund had made before today, a card's higher rates and yearly targets.
+- "Hide amounts" blurs the figures here by CSS alone (end of `plan.css`), since they sit inside
+  sentences and boxes. A new figure outside the classes listed there needs `mk-hide`.
+
+Look (`components/money/plan/plan.css`, prefix `mk-`): one dark block holds the answer and its
+picture. Each place to save has its own colour, the same on the block, its sliders and its bars.
+A pale tint is what was put in, the full colour is growth, stripes are tax or a pension.
+
 ## Turning Gmail on
 
 Without `NEXT_PUBLIC_GOOGLE_CLIENT_ID` the page offers PDFs only. To add Gmail:
@@ -123,4 +169,4 @@ does not read, add a made-up statement with that layout to `read.test.ts` and te
 `statement.ts` the column names.
 
 Not covered yet: credit card statements (recognised and left out), scanned statements
-(pictures have no text to read), loans, and NPS.
+(pictures have no text to read), loans, and NPS statements.
