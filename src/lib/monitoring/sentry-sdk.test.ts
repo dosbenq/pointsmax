@@ -9,7 +9,8 @@ describe('what an error report may carry', () => {
     expect(keepBreadcrumb(click, undefined, '/cards')).toBe(click)
   })
 
-  it('keeps nothing about Gmail from anywhere', () => {
+  it('keeps nothing about a mailbox from anywhere', () => {
+    expect(keepBreadcrumb({ category: 'fetch', data: { url: 'https://graph.microsoft.com/v1.0/me/messages/1' } }, undefined, '/')).toBeNull()
     expect(keepBreadcrumb({ category: 'fetch', data: { url: 'https://gmail.googleapis.com/gmail/v1/users/me/messages/1' } }, undefined, '/')).toBeNull()
   })
 })

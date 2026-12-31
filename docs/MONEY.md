@@ -14,11 +14,15 @@ server, database or account behind them. Six pages share one store:
 
 ## The way a statement travels
 
-1. **Find** (`src/lib/money/gmail.ts`). The visitor signs in on Google's own page and
+1. **Find** (`src/lib/money/mailboxes.ts`: `gmail.ts`, `outlook.ts`, and `mail.ts` for what they share). The visitor signs in on Google's own page and
    comes back to `/money#access_token=...`. A script that runs before anything else
    (`prepaint.ts`) moves that answer out of the address. The browser then asks Gmail's API
    for PDFs from known senders over the last 13 months (five years for NSDL and CDSL, whose
-   statements each add a point to the value over time). Or the visitor chooses PDFs.
+   statements each add a point to the value over time). Outlook is the same, with two
+   differences: Microsoft comes back with a one-time code, which the browser swaps for the
+   access itself; and the browser lists every email with a file (sender, subject, day) and
+   picks out the banks, because Outlook's search is not documented to match a sender's
+   domain. Or the visitor chooses PDFs, which is also the way for Yahoo and the rest.
 2. **Unlock** (`passwords.ts`, `sources.ts`). Each bank publishes how it makes the password
    (say, four letters of the name and the birthday). The rule in the email itself comes
    first, then the bank's usual one. The page asks for the fewest details that fill in the
@@ -34,7 +38,7 @@ server, database or account behind them. Six pages share one store:
    targets, goals and what the visitor types in. A save from before this (`v: 1`) had only
    totals for past months, so it asks for depository statements to be read once more.
    `backup.ts` writes a copy locked with a password of the visitor's own.
-   Never kept: PDFs, passwords, the details typed, Google access, full account numbers.
+   Never kept: PDFs, passwords, the details typed, mailbox access, full account numbers.
 5. **Show** (`model.ts`, `payees.ts`, `src/components/money/`).
 
 What counts as what: **everyday** spending (food, shops, cabs) is what the daily limit is
@@ -114,7 +118,7 @@ A pale tint is what was put in, the full colour is growth, stripes are tax or a 
 
 ## Turning Gmail on
 
-Without `NEXT_PUBLIC_GOOGLE_CLIENT_ID` the page offers PDFs only. To add Gmail:
+Without `NEXT_PUBLIC_GOOGLE_CLIENT_ID` the page has no Gmail button. To add it:
 
 1. In [Google Cloud](https://console.cloud.google.com/), make a project and enable the
    **Gmail API**.
@@ -136,6 +140,33 @@ Limits to know (Google's rules, checked December 2026):
   Google script on the page. Google calls it legacy and prefers its own library, which our
   Content-Security-Policy would have to let in. If Google retires it, `connectGmail` and
   `readSignIn` are the only two functions to replace.
+
+## Turning Outlook on
+
+Without `NEXT_PUBLIC_MICROSOFT_CLIENT_ID` the page has no Outlook button. To add it:
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com). New apps must
+   live in a "directory". An account without one gets it by signing up for
+   [Azure](https://aka.ms/signUpForAzure); people report that it asks for a payment card.
+2. **Entra ID > App registrations > New registration**. Name it, and under "Supported account
+   types" choose **Personal accounts only**. The sign-in address in `src/config/microsoft.ts`
+   is the one for personal accounts, so another choice needs a change there.
+3. In the app: **Authentication > Add Redirect URI > Single-page application**. Add
+   `https://<the site>/money`, and `http://localhost:3000/money` for development. The kind
+   matters: with "Web" the last step of the sign-in is refused.
+4. Copy the **Application (client) ID** from the app's Overview page into
+   `NEXT_PUBLIC_MICROSOFT_CLIENT_ID` on Vercel and deploy again. It is public by design. Do
+   not make a client secret.
+
+The permission, `Mail.Read`, is asked for at sign-in, so nothing has to be added for it.
+
+Limits to know (Microsoft's documentation, checked December 2026):
+
+- Personal accounts only: Outlook.com, Hotmail, Live. Work mailboxes in general refuse an app
+  whose publisher is not verified, and that needs a company in Microsoft's partner programme.
+- An app registered with a personal Microsoft account cannot be publisher verified.
+- Emails whose only attachment is marked "inline" are not listed by Microsoft as having a file.
+- Built against the documentation and a stand-in; not yet tried on a real mailbox.
 
 ## Privacy rules for code on this page
 

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { LegalPage, LegalSection } from '@/components/LegalPage'
 import { GOOGLE_PERMISSIONS_URL, GOOGLE_USER_DATA_POLICY_URL } from '@/config/google'
+import { MICROSOFT_PERMISSIONS_URL } from '@/config/microsoft'
 import { CONTACT_EMAIL } from '@/config/site'
 
 export const dynamic = 'force-static'
@@ -15,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy"
-      updated="2026-12-22"
+      updated="2026-12-31"
       intro="PointsMax has no accounts and nothing to buy, so we never ask for your name, email address or card details. Your wallet and your bank statements stay in your browser. Two services help us run the site, and this page says what each one sees."
     >
       <LegalSection title="Your wallet">
@@ -26,7 +27,7 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Your money page and Gmail">
+      <LegalSection title="Your money page and your email">
         <p>
           The money pages read bank and holdings statements inside your browser. We have no server that receives them, so we never see your
           emails, your statements, your passwords or your payments.
@@ -37,6 +38,12 @@ export default function PrivacyPage() {
             (five years for NSDL and CDSL) for statement PDFs from the senders listed on that page, and downloads those from Google. It cannot send, change or delete
             an email. The access is held in memory, is never saved, and ends within an hour.
           </li>
+          <li>
+            If you connect Outlook, Microsoft asks the same, for personal accounts such as Outlook.com and Hotmail. Your browser goes through
+            the list of emails that have a file attached (who sent each one, its subject and its day) from the last five years, opens only those from the same senders
+            and for the same periods, and downloads the statement PDFs from Microsoft. It cannot send, change or delete an email. The access is held
+            in memory, is never saved, and ends after about an hour.
+          </li>
           <li>The details you type to unlock a file (such as your date of birth) are used in the page and forgotten when you leave it.</li>
           <li>
             What is saved, in your browser&apos;s local storage on this device only: each payment&apos;s date, amount, balance and the
@@ -45,7 +52,7 @@ export default function PrivacyPage() {
             Anyone who can use this browser can open the page and see it.
           </li>
           <li>A backup you save is a file on your device, locked with a password only you know.</li>
-          <li>&quot;Remove everything&quot; on the page deletes all of it. You can also take back access in your <a href={GOOGLE_PERMISSIONS_URL}>Google account</a>.</li>
+          <li>&quot;Remove everything&quot; on the page deletes all of it. You can also take back access in your <a href={GOOGLE_PERMISSIONS_URL}>Google account</a> or your <a href={MICROSOFT_PERMISSIONS_URL}>Microsoft account</a>.</li>
         </ul>
         <p>
           PointsMax&apos;s use of information received from Google APIs follows

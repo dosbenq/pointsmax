@@ -153,7 +153,7 @@ export function Unlock({ reading, onDone }: { reading: Reading; onDone(): void }
   )
 }
 
-/** While Gmail is searched. */
+/** While a mailbox is searched. */
 export function Finding() {
   return (
     <div className="mo-unlock">

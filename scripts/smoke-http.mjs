@@ -225,8 +225,8 @@ async function main() {
   const home = await fetch(`${BASE_URL}/`)
   const csp = home.headers.get('content-security-policy') ?? ''
   check(csp.split('default-src').length === 2, `/: expected exactly one Content-Security-Policy, got "${csp}"`)
-  // Gmail's API (the money page) is the one Google address allowed, and only to fetch from.
-  check(csp.includes("connect-src 'self' https://*.sentry.io https://gmail.googleapis.com;") && !/stripe|google/i.test(csp.replace('https://gmail.googleapis.com', '')), `/: unexpected CSP "${csp}"`)
+  // Gmail's API and Microsoft's mail and sign-in (the money page) are allowed to be fetched from, and nothing else of Google's is.
+  check(csp.includes("connect-src 'self' https://*.sentry.io https://gmail.googleapis.com https://graph.microsoft.com https://login.microsoftonline.com;") && !/stripe|google/i.test(csp.replace('https://gmail.googleapis.com', '')), `/: unexpected CSP "${csp}"`)
 
   for (const asset of ['/art/marks/singapore-krisflyer.svg', '/card-art/axis-atlas.svg']) {
     const res = await fetch(`${BASE_URL}${asset}`)

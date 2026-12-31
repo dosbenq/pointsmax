@@ -4,18 +4,19 @@ import { moneyPrepaintScript } from './prepaint'
 /** Runs the script against a stand-in for the browser and says what it left behind. */
 function run(href: string, saved: string | null) {
   const location = new URL(href)
-  const window: { __pmGoogle?: string } = {}
+  const window: { __pmSignIn?: string } = {}
   const document = { documentElement: { dataset: {} as Record<string, string> } }
   const replaceState = vi.fn()
   new Function('window', 'document', 'location', 'history', 'localStorage', moneyPrepaintScript())(window, document, location, { replaceState }, { getItem: () => saved })
-  return { google: window.__pmGoogle, mark: document.documentElement.dataset.money, replaced: replaceState.mock.calls.map((c) => c[2]) }
+  return { answer: window.__pmSignIn, mark: document.documentElement.dataset.money, replaced: replaceState.mock.calls.map((c) => c[2]) }
 }
 
 describe('before the money page paints', () => {
   afterEach(() => vi.restoreAllMocks())
 
-  it("takes Google's answer out of the address", () => {
-    expect(run('https://example.test/money#access_token=t&state=s', null)).toEqual({ google: '#access_token=t&state=s', mark: 'own', replaced: ['/money'] })
+  it("takes a sign-in's answer out of the address", () => {
+    expect(run('https://example.test/money#access_token=t&state=s', null)).toEqual({ answer: '#access_token=t&state=s', mark: 'own', replaced: ['/money'] })
+    expect(run('https://example.test/money#code=c&state=s', null)).toEqual({ answer: '#code=c&state=s', mark: 'own', replaced: ['/money'] })
     expect(run('https://example.test/money#error=access_denied&state=s', null).replaced).toEqual(['/money'])
   })
 
