@@ -4,12 +4,13 @@ import { buildCalendar, buildMoney } from './model'
 import { sanitizeMoney } from './money-state'
 
 describe('the example year', () => {
-  const state = exampleMoney('2026-12-22')
+  // The year on the statements; what was added by hand this month has its own tests (month-plan.test.ts).
+  const state = { ...exampleMoney('2026-12-22'), typed: [] }
   const money = buildMoney(state)
 
   it('is twelve whole months ending before today, the same every time', () => {
     expect([money.first, money.last, money.months.length]).toEqual(['2025-12-01', '2026-11-30', 12])
-    expect(exampleMoney('2026-12-31')).toEqual(state)
+    expect({ ...exampleMoney('2026-12-31'), typed: [] }).toEqual(state)
     expect(sanitizeMoney(state)).toEqual(state)
   })
 

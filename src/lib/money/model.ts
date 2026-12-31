@@ -6,6 +6,7 @@ import { PLACES, type Place } from '../geo/places'
 import { addDays, addMonths, monthOf, weekday } from './dates'
 import type { MoneyState } from './money-state'
 import { CATEGORIES, categoryOf, payeeOf, type CategoryId, type Group, type Payee } from './payees'
+import { typedKey } from './quick-add'
 import type { Holding, Txn } from './types'
 
 export interface Row extends Txn {
@@ -13,6 +14,9 @@ export interface Row extends Txn {
   category: CategoryId
   group: Group
 }
+
+/** The account of a payment the visitor added. */
+export const TYPED = 'typed'
 
 export interface CategoryTotal {
   id: CategoryId
@@ -94,6 +98,19 @@ const OPEN: CategoryId[] = ['income', 'people', 'other']
 const SMALLEST_MOVE = 100_00
 const SMALLEST_SALARY = 10_000_00
 
+/** Added payments no statement shows yet. Once one does (the same amount within three days), the statement's own row counts. */
+function typedRows(state: MoneyState, rows: Row[]): Row[] {
+  const used = new Set<Row>()
+  return [...state.typed].sort((a, b) => a.date.localeCompare(b.date)).flatMap((t): Row[] => {
+    const shown = rows.filter((r) => r.amount === t.amount && !used.has(r) && Math.abs(between(r.date, t.date)) <= 3).sort((a, b) => Math.abs(between(a.date, t.date)) - Math.abs(between(b.date, t.date)))[0]
+    if (shown) {
+      used.add(shown)
+      return []
+    }
+    return [{ id: t.id, account: TYPED, date: t.date, text: 'Added by you', amount: t.amount, balance: null, payee: { key: typedKey(t.name, t.amount), name: t.name, category: t.category }, category: t.category, group: categoryOf(t.category).group }]
+  })
+}
+
 function sortRows(state: MoneyState): Row[] {
   const rows: Row[] = state.txns.map((t) => {
     const payee = payeeOf(t.text, t.amount)
@@ -143,7 +160,7 @@ function sortRows(state: MoneyState): Row[] {
   return rows
 }
 
-function buildMonths(rows: Row[]): Month[] {
+function buildMonths(rows: Row[], last: string): Month[] {
   const months = [...new Set(rows.map((r) => monthOf(r.date)))].sort()
   const spentIn = new Map<string, Map<CategoryId, Row[]>>()
   for (const r of rows) {
@@ -158,7 +175,7 @@ function buildMonths(rows: Row[]): Month[] {
     const categories = CATEGORIES.filter((c) => (c.group === 'everyday' || c.group === 'planned') && mine.has(c.id))
       .map((c): CategoryTotal => {
         const list = mine.get(c.id)!
-        const others = months.filter((m) => m !== month).map((m) => -total(spentIn.get(m)?.get(c.id)))
+        const others = months.filter((m) => m !== month && m <= monthOf(last)).map((m) => -total(spentIn.get(m)?.get(c.id)))
         const payees = new Map<string, { key: string; name: string; spent: number; count: number }>()
         for (const r of list) {
           const p = payees.get(r.payee.key) ?? { key: r.payee.key, name: r.payee.name, spent: 0, count: 0 }
@@ -174,7 +191,7 @@ function buildMonths(rows: Row[]): Month[] {
 
 function buildRepeats(rows: Row[], last: string): Repeat[] {
   const payees = new Map<string, Row[]>()
-  for (const r of rows) if (r.amount < 0 && r.group !== 'moved' && r.category !== 'cash') payees.set(r.payee.key, [...(payees.get(r.payee.key) ?? []), r])
+  for (const r of rows) if (r.amount < 0 && r.account !== TYPED && r.group !== 'moved' && r.category !== 'cash') payees.set(r.payee.key, [...(payees.get(r.payee.key) ?? []), r])
   const repeats: Repeat[] = []
   for (const [key, all] of payees) {
     if (all.length < 3) continue
@@ -257,7 +274,8 @@ function buildFacts(rows: Row[], months: Month[], byDay: Map<string, Row[]>, day
 }
 
 export function buildMoney(state: MoneyState): Money {
-  const rows = sortRows(state)
+  const fromBank = sortRows(state)
+  const rows = [...fromBank, ...typedRows(state, fromBank)].sort((a, b) => a.date.localeCompare(b.date))
   const byDay = new Map<string, Row[]>()
   for (const r of rows) byDay.set(r.date, [...(byDay.get(r.date) ?? []), r])
   const first = state.statements.map((s) => s.from).sort()[0] ?? rows[0]?.date ?? ''
@@ -265,7 +283,7 @@ export function buildMoney(state: MoneyState): Money {
   const read = new Set<string>()
   for (const s of state.statements) for (let d = s.from; d <= s.to; d = addDays(d, 1)) read.add(d)
   const days = [...read].sort()
-  const months = buildMonths(rows)
+  const months = buildMonths(rows, last)
 
   const accounts = state.accounts.map((a) => {
     const own = state.statements.filter((s) => s.account === a.id)
@@ -301,8 +319,8 @@ export function buildMoney(state: MoneyState): Money {
   }
 }
 
-/** A month whose statements stop before its last week: its figures are still filling up. */
-export const isPartMonth = (money: Money, month: string): boolean => monthOf(money.last) === month && Number(money.last.slice(8)) < 25
+/** A month whose statements stop before its last week, or that only has payments added by hand: its figures are still filling up. */
+export const isPartMonth = (money: Money, month: string): boolean => month > monthOf(money.last) || (monthOf(money.last) === month && Number(money.last.slice(8)) < 25)
 
 /** The month to open on: the latest one that is whole, when there is one. */
 export function monthToShow(money: Money): Month | undefined {
