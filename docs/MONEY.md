@@ -152,16 +152,21 @@ A result can be kept as a goal.
   opened: this year's payment is taken as made, and PPF comes free 15 years after the first 31 March.
 - `plan/loan.ts` pays a home loan off month by month. "Pay it off early, or invest?" compares the same
   extra rupees on the day the loan was first due to end: into the loan and then the whole payment into
-  a fund, or into a fund all along. The growth at which the two are even is found by trying.
+  a fund, or into a fund all along. The growth at which the two are even is found by trying. Under the
+  old tax rules, what the interest takes off a year's tax goes into the fund as well, both ways.
 - `plan/retire.ts` finds the first age savings last from: built up until work stops, then paying for
   each month at the prices of that year. What is sold is taxed as if all of it were in share funds.
   Growth is even every year, which real years are not; the page says so.
 - `plan/spending.ts` splits a month on a card by kind. `plan/card-limits.ts` holds what each card pays
   nothing on and where its points stop, taken from the words in `card-facts.json`; a test holds the two
-  together. Fuel, and rent where a page prints no list, are left out for every card. Only spending
+  together. Fuel, and rent where a page prints no list, are left out for every card. HDFC Bank's notice
+  to all its card holders (`hdfcCards` in the sources) is in there too: no points on rent, and groceries
+  stop at 1,000 or 2,000 points a month. Moving one kind changes the month's total, never the card
+  being looked at. Only spending
   that earns counts towards waiving the fee. Until the visitor sets the split it is a guess, and says so.
-- Left out: tax on gains a fund had made before today, tax saved by a home loan under the old rules
-  (shown, not counted), a card's higher rates and yearly targets.
+- Left out: tax on gains a fund had made before today, a card's higher rates and yearly targets.
+- "Hide amounts" blurs the figures here by CSS alone (end of `plan.css`), since they sit inside
+  sentences and boxes. A new figure outside the classes listed there needs `mk-hide`.
 
 Look (`components/money/plan/plan.css`, prefix `mk-`): one dark block holds the answer and its
 picture. Each place to save has its own colour, the same on the block, its sliders and its bars.

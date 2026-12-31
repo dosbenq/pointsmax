@@ -3,6 +3,7 @@
 // amounts are paise, rates are yearly shares.
 
 import { gainsTax } from './plans'
+import { GAINS, HOME_LOAN } from './rules'
 
 export interface LoanInput {
   /** Borrowed, or still owed. */
@@ -63,6 +64,9 @@ export function loanPlan({ amount, rate, years, extra }: LoanInput): LoanPlan {
   return { emi, months, interest, years: out }
 }
 
+/** What a year's interest takes off that year's tax, for a home you live in under the old rules. `slab` 0: the new rules. */
+export const taxOff = (interest: number, slab: number): number => Math.min(interest, HOME_LOAN.interestOff) * slab * (1 + GAINS.cess)
+
 /** How long the same payment takes at another rate, in months; null when it no longer covers the interest. */
 export function monthsAt(amount: number, rate: number, payment: number): number | null {
   const r = rate / 12
@@ -98,16 +102,17 @@ export interface Either {
   even: number
 }
 
-/** The same extra rupees, two ways, over the loan's own years. */
-export function loanOrFund(i: LoanInput, growth: number): Either {
+/** The same extra rupees, two ways, over the loan's own years. Tax the interest saves goes into the fund as well, either way. */
+export function loanOrFund(i: LoanInput, growth: number, slab = 0): Either {
   const n = i.years * 12
   const plan = loanPlan(i)
+  const plain = loanPlan({ ...i, extra: 0 })
+  const off = (p: LoanPlan, m: number) => taxOff(p.years[Math.floor(m / 12)]?.interest ?? 0, slab) / 12
   const each = plan.emi + i.extra
   // The payment that clears the loan is smaller; what it leaves goes into the fund that month.
   const paidIn = plan.years.reduce((s, y) => s + y.interest + y.principal + y.extra, 0)
-  const after = Array.from({ length: n }, (_, m) => (m < plan.months - 1 ? 0 : m === plan.months - 1 ? each * plan.months - paidIn : each))
-  const along = Array.from({ length: n }, () => i.extra)
-  // Without the extra, the loan's own last payment leaves a few rupees too; they are nobody's gain here.
+  const after = Array.from({ length: n }, (_, m) => (m < plan.months - 1 ? 0 : m === plan.months - 1 ? each * plan.months - paidIn : each) + off(plan, m))
+  const along = Array.from({ length: n }, (_, m) => i.extra + off(plain, m))
   const at = (g: number) => ({ loanFirst: fundOf(after, g), fund: fundOf(along, g) })
   let low = 0
   let high = 0.4

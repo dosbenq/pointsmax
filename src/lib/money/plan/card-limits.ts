@@ -14,6 +14,10 @@ export const NOTHING: Record<Exclude<SpendKind, 'other' | 'groceries'>, RegExp> 
   school: /educat(?!.*third-party)|school/i,
 }
 
+/** HDFC Bank's notice to every card holder (`hdfcCards` in money-sources.ts): rent earns nothing on any card, and groceries stop at 1,000 points a month, or 2,000 on these. */
+const HDFC_TWO_THOUSAND = ['hdfc-diners-club-black', 'hdfc-diners-club-black-metal', 'hdfc-regalia', 'hdfc-diners-premium', 'hdfc-diners-clubmiles', 'hdfc-diners-privilege']
+const isHdfc = (slug: string): boolean => slug.startsWith('hdfc-')
+
 type Caps = Partial<Pick<CardLimits, 'points' | 'spend' | 'together' | 'all'>>
 
 /** The most points in a month (or a statement), and the most spending that earns, in paise. */
@@ -39,6 +43,7 @@ export function cardLimits(slug: string, excluded: string[]): CardLimits {
   const caps = CAPS[slug] ?? {}
   const listed = (Object.keys(NOTHING) as (keyof typeof NOTHING)[]).filter((k) => excluded.some((x) => NOTHING[k].test(x)) && caps.spend?.[k] === undefined)
   // Every other list here leaves out fuel, and nearly every one rent: so do cards whose page does not say.
-  const assumed = (excluded.length ? ['fuel' as const] : ['fuel' as const, 'rent' as const]).filter((k) => !listed.includes(k))
-  return { none: [...listed, ...assumed], assumed, points: caps.points ?? {}, spend: caps.spend ?? {}, together: caps.together ?? null, all: caps.all ?? null }
+  const assumed = (['fuel', 'rent'] as const).filter((k) => !listed.includes(k) && caps.spend?.[k] === undefined && (k === 'fuel' || !excluded.length || isHdfc(slug)))
+  const groceries = isHdfc(slug) ? { groceries: HDFC_TWO_THOUSAND.includes(slug) ? 2_000 : 1_000 } : {}
+  return { none: [...listed, ...assumed], assumed, points: { ...groceries, ...caps.points }, spend: caps.spend ?? {}, together: caps.together ?? null, all: caps.all ?? null }
 }

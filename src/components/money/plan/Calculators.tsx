@@ -38,6 +38,12 @@ const ASKS: { id: AskId; tab: string }[] = [{ id: 'loan', tab: 'Home loan' }, { 
 const isPlan = (x: string | null): x is PlanId => PLACES.some((p) => p.id === x)
 const isAsk = (x: string | null): x is AskId => ASKS.some((a) => a.id === x)
 
+/** What the visitor's own statements can fill in for each. */
+const USES: Record<PlanId | AskId, (keyof Inputs)[]> = {
+  fund: ['fundMonthly', 'fundStart'], ppf: ['ppfStart'], nps: ['npsStart'], epf: ['epfStart', 'basic'], fd: ['fdStart'], ssy: [],
+  loan: ['loanAmount'], retire: ['cost', 'saved', 'saves'],
+}
+
 const HEAD: Record<AskId | 'save', { title: string; lead: string }> = {
   save: { title: 'See what your saving becomes', lead: 'Each one is worked out the way it really pays, and the way it is really taxed.' },
   loan: { title: 'See what a home loan really costs', lead: 'What each payment is made of, and how much a little more each month takes away.' },
@@ -96,7 +102,7 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
     // EPF never reaches the bank, so it is guessed from the pay, as the EPF calculator does.
     const epfIn = own.typed.epf && f.basic ? epfMonth(f.basic) : null
     if (own.invests || epfIn) f.saves = Math.round(((own.invests ?? 0) + (epfIn ? epfIn.you + epfIn.employer : 0)) / 500_00) * 500_00
-    const saved = (own.funds ?? 0) + (['ppf', 'nps', 'epf', 'fd'] as const).reduce((n, k) => n + (own.typed[k] ?? 0), 0)
+    const saved = (own.portfolio ?? 0) + (['ppf', 'nps', 'epf', 'fd'] as const).reduce((n, k) => n + (own.typed[k] ?? 0), 0)
     if (saved) f.saved = saved
     return f
   }, [own])
@@ -126,10 +132,12 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
   const npsAt = { start: v.npsStart, monthly: v.npsMonthly, step: v.npsStep, age: v.age, until: Math.max(v.until, v.age + 1), rate: v.npsRate, pensionShare: v.npsPension, pensionRate: v.pensionRate, slab: v.slab }
   // An account that is running counts in April-to-March years, this one's payment made.
   const nowYear = moneyYear(today)
-  const opened = Math.min(nowYear - 1, v.ppfOpened || nowYear - 5)
+  const opened = Math.min(nowYear, v.ppfOpened || nowYear - 5)
   const ppfFree = ppfEnds(opened, nowYear)
   const ppfAt = v.ppfHave ? { start: v.ppfStart, yearly: v.ppfYearly, years: ppfFree - nowYear + v.ppfMore, running: true } : { start: 0, yearly: v.ppfYearly, years: v.ppfYears }
-  const ssyRun = v.ssyHave ? Math.min(SSY.years - 1, nowYear - Math.min(nowYear - 1, v.ssyOpened || nowYear - 5)) : null
+  const ssyRun = v.ssyHave ? Math.min(SSY.years - 1, nowYear - Math.min(nowYear, v.ssyOpened || nowYear - 5)) : null
+  // The scheme began in January 2015, so its first accounts all come back in 2036.
+  const ssyFirst = ssyRun !== null && nowYear - ssyRun === 2014
   const running = (plan === 'ppf' && v.ppfHave) || (plan === 'ssy' && v.ssyHave)
   const result: Plan = plan === 'fund' ? fundPlan(fundAt)
     : plan === 'ppf' ? ppfPlan({ ...ppfAt, when: 'april' })
@@ -141,8 +149,10 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
   const all = boosted ?? result
 
   const span = result.years.length
-  const now = (amount: number, year = span) => (real ? inTodaysMoney(amount, year, v.inflation) : amount)
-  const mid = plan === 'ppf' || plan === 'ssy' ? 0 : 0.5
+  // An account that is running is part of the way through its first year here.
+  const gone = running ? ((Number(today.slice(5, 7)) + 8) % 12) / 12 : 0
+  const now = (amount: number, year = span) => (real ? inTodaysMoney(amount, year - gone, v.inflation) : amount)
+  const mid = plan === 'ppf' || plan === 'ssy' ? -gone : 0.5
   const realPaid = paidInTodaysMoney(result, v.inflation, mid)
   const paidBy = (i: number) => (real ? (realPaid[i] ?? result.paid) : (result.years[i]?.paid ?? result.paid))
   const firstYear = running ? nowYear : Number(today.slice(0, 4))
@@ -163,7 +173,7 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
 
   const lead = plan === 'fund' ? `from a mutual fund in ${years(v.fundYears)}, after tax`
     : plan === 'ppf' ? v.ppfHave ? `from your PPF on 1 April ${nowYear + span}, with no tax to pay` : `from PPF in ${years(v.ppfYears)}, with no tax to pay`
-    : plan === 'ssy' ? v.ssyHave ? `for your daughter in ${nowYear + span}, with no tax to pay` : 'for your daughter after 21 years, with no tax to pay'
+    : plan === 'ssy' ? v.ssyHave ? `for your daughter from ${nowYear + span + (ssyFirst ? 1 : 0)}, with no tax to pay` : 'for your daughter after 21 years, with no tax to pay'
     : plan === 'epf' ? `in EPF after ${years(v.epfYears)} of work, yours and your employer’s`
     : plan === 'fd' ? `from a deposit in ${years(v.fdYears)}, after tax`
     : `at ${npsAt.until}, then ${said(now(nps!.pension))} a month for life`
@@ -176,13 +186,13 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
     { figure: said(now(fundPlan({ ...fundAt, monthly: v.fundMonthly + 1_000_00 }).keep - result.keep)), line: 'is what Rs 1,000 more a month would add.' },
     takes ? { figure: `Year ${takes.year}`, line: 'is when growth starts adding more in a year than you do.' } : { figure: percent(result.worth ? (result.worth - result.paid) / result.worth : 0, 0), line: 'of the end amount is growth. Give it longer and growth overtakes what you pay in.' },
   ] : plan === 'ppf' ? [
-    { figure: said(now(result.keep - ppfPlan({ ...ppfAt, when: 'monthly' }).keep)), line: 'more by paying the whole year in by 5 April, not month by month. This picture assumes April.' },
+    result.years.every((y) => !y.added) ? { figure: 'No more', line: 'payments to make before it comes free. This year’s is taken as made.' } : { figure: said(now(result.keep - ppfPlan({ ...ppfAt, when: 'monthly' }).keep)), line: 'more by paying the whole year in by 5 April, not month by month. This picture assumes April.' },
     { figure: said(now(ppfPlan({ ...ppfAt, when: 'april', years: ppfAt.years + PPF.block }).keep, ppfAt.years + PPF.block)), line: 'is what it becomes if you keep it going five years more.' },
-    v.ppfHave ? { figure: ppfPartFrom(opened) <= nowYear ? 'Now' : `April ${ppfPartFrom(opened)}`, line: `${ppfPartFrom(opened) <= nowYear ? 'you can' : 'is when you can first'} take part of it out, once a year: up to half of what was there last March or three Marches before that, whichever is less.` } : { figure: percent(PPF.rate / (1 - v.slab * (1 + GAINS.cess))), line: `is what a deposit would have to pay to match it, for someone taxed at ${percent(v.slab, 0)}.` },
+    v.ppfHave && opened + PPF.years + 1 <= nowYear ? { figure: '60%', line: 'of what was there when these five years began is the most you can take out during them, if you still pay in.' } : v.ppfHave ? { figure: ppfPartFrom(opened) <= nowYear ? 'Now' : `April ${ppfPartFrom(opened)}`, line: `${ppfPartFrom(opened) <= nowYear ? 'you can' : 'is when you can first'} take part of it out, once a year: up to half of what was there last March or three Marches before that, whichever is less.` } : { figure: percent(PPF.rate / (1 - v.slab * (1 + GAINS.cess))), line: `is what a deposit would have to pay to match it, for someone taxed at ${percent(v.slab, 0)}.` },
   ] : plan === 'ssy' ? [
     ssyRun !== null && ssyRun + 1 >= SSY.paysFor ? { figure: 'Nothing more', line: 'to pay in. The last six years grow on their own.' } : { figure: ssyRun === null ? '15 of 21' : `${SSY.paysFor - ssyRun - 1} more`, line: 'years are paid in. The last six grow on their own.' },
-    { figure: percent(SSY.rate), line: 'a year, the joint best of the small savings schemes today. An account can be opened for a girl under 10.' },
-    { figure: said(now(result.worth - result.paid)), line: 'of it is interest, and none of that is taxed.' },
+    { figure: percent(SSY.rate), line: `a year, the joint best of the small savings schemes today.${v.ssyHave ? '' : ' An account can be opened for a girl under 10.'}` },
+    { figure: said(now(result.worth) - paidBy(span - 1)), line: v.ssyHave ? 'of interest is still to come, and none of it is taxed.' : 'of it is interest, and none of that is taxed.' },
   ] : plan === 'epf' ? [
     { figure: rupees(epfMonth(v.basic).employer), line: <>a month is what your employer adds here. Another {rupees(epfMonth(v.basic).pension)} goes to the pension scheme.</> },
     { figure: said(epf!.employer), line: `is put in by your employer over ${years(v.epfYears)}, before any interest.` },
@@ -206,9 +216,12 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
     if (change((s) => ({ ...s, goals: [...s.goals, goal] }))) showToast({ text: example ? 'With your own money, this becomes a goal on Net worth.' : `${goal.name} is now a goal.`, link: example ? undefined : { label: 'See your goals', href: '/money/worth' } })
   }
   const keepGoal = () => addGoal(`${place.name} by ${firstYear + span}`, headline, running ? `${firstYear + span}-04` : `${firstYear + span}-${today.slice(5, 7)}`, ownKind ? (own?.typedIds[ownKind] ?? []) : (own?.fundIds ?? []))
-  const fills = own && usesOwn && Object.keys(known).length > 0
+  // Only what this one starts from: a line that says "your statements" has to be about these figures.
+  const uses = USES[ask ?? plan].filter((k) => known[k] !== undefined)
+  const fills = own !== null && usesOwn && uses.length > 0
   const filled = fills ? <p className="mk-own">Filled in from {example ? 'the example’s' : 'your'} statements. <button type="button" className="pm-textbtn" onClick={() => setUsesOwn(false)}>Start blank</button></p>
-    : own ? <p className="mk-own"><button type="button" className="pm-textbtn" onClick={() => { setTouched({}); setUsesOwn(true) }}>Fill in from {example ? 'the example’s' : 'your'} statements</button></p> : null
+    : own && uses.length ? <p className="mk-own"><button type="button" className="pm-textbtn" onClick={() => { setTouched({}); setUsesOwn(true) }}>Fill in from {example ? 'the example’s' : 'your'} statements</button></p>
+    : ask ? <p className="mk-own">These are figures to start from. Set your own.</p> : null
 
   return (
     <div className="mo mk ph-no-capture">
@@ -223,7 +236,7 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
       </div>
 
       {ask === 'loan' ? <Loan {...{ v, set, own, example, today, filled }} /> : null}
-      {ask === 'retire' ? <Retire {...{ v, set, own, example, today, filled }} savesNote={fills && known.saves === v.saves ? own.typed.epf && known.basic ? 'What you usually invest, and EPF guessed from your pay.' : 'What you usually invest. Add what goes into EPF.' : null} onGoal={(name, target, by) => addGoal(name, target, by, [...(own?.fundIds ?? []), ...(['ppf', 'nps', 'epf', 'fd'] as const).flatMap((k) => own?.typedIds[k] ?? [])])} /> : null}
+      {ask === 'retire' ? <Retire {...{ v, set, own, example, today, filled }} savesNote={fills && known.saves === v.saves ? own.typed.epf && known.basic ? 'What you usually invest, and EPF guessed from your pay.' : 'What you usually invest. Add what goes into EPF.' : null} onGoal={(name, target, by) => addGoal(name, target, by, [...(own?.portfolioIds ?? []), ...(['ppf', 'nps', 'epf', 'fd'] as const).flatMap((k) => own?.typedIds[k] ?? [])])} /> : null}
       {ask ? null : <>
       <section className="mk-stage" data-plan={plan} aria-labelledby="mk-what">
         <div className="mk-pic mo-hero-block">
@@ -264,7 +277,6 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
             ) : <p className="mk-own"><Link className="pm-link" href={`/money/cards${example ? '?example=1' : ''}`}>Let a card pay into it</Link></p>}
           </> : null}
           {plan === 'ppf' || plan === 'ssy' ? <>
-            <Dial kind="money" stops={YEARLY} most={PPF.most} label="Each year" value={v.ppfYearly} onChange={set('ppfYearly')} hint={`The most it takes in a year is Rs 1.5 lakh. That is ${rupees(Math.round(v.ppfYearly / 12))} a month.`} />
             <div className="mk-slab" role="group" aria-label="Which account">
               <span>{plan === 'ppf' ? 'Which account' : 'Her account'}</span>
               <div className="pm-chips">
@@ -272,14 +284,15 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
               </div>
             </div>
             {plan === 'ppf' && v.ppfHave ? <>
-              <Dial kind="money" stops={AMOUNT} label="In it now" value={v.ppfStart} onChange={set('ppfStart')} hint="With what you have paid in since April." />
-              <Dial kind="years" min={nowYear - 40} max={nowYear - 1} step={1} label="Opened in the year from April" value={opened} onChange={set('ppfOpened')} hint={ppfFree > opened + PPF.years + 1 ? `Its 15 years ended on 1 April ${opened + PPF.years + 1}. If you have kept it going, these five end on 1 April ${ppfFree}.` : `It comes free on 1 April ${ppfFree}, 15 years after the March that followed.`} />
-              <Dial kind="years" min={0} max={20} step={5} label="Then keep it going, years" value={v.ppfMore} onChange={(n) => set('ppfMore')(Math.round(n / 5) * 5)} hint="Five at a time. Ask within a year of its coming free." />
+              <Dial kind="money" stops={AMOUNT} label="In it now" value={v.ppfStart} onChange={set('ppfStart')} hint={v.ppfStart ? 'With what you have paid in since April.' : 'Add this first. Until you do, the answer leaves out what is already there.'} />
+              <Dial kind="years" min={nowYear - 40} max={nowYear} step={1} label="Year it was opened" value={opened} onChange={set('ppfOpened')} hint={`${v.ppfOpened ? '' : 'Our guess: the date is in your passbook. '}${ppfFree > opened + PPF.years + 1 ? `Its 15 years ended on 1 April ${opened + PPF.years + 1}. If you have kept it going, these five end on 1 April ${ppfFree}.` : `April ${opened} to March ${opened + 1}. It comes free on 1 April ${ppfFree}.`}`} />
+              <Dial kind="years" min={0} max={20} step={5} label="Years to keep it going after that" value={v.ppfMore} onChange={(n) => set('ppfMore')(Math.round(n / 5) * 5)} hint="Five at a time. Ask within a year of its coming free." />
             </> : plan === 'ppf' ? <Dial kind="years" min={15} max={40} step={5} label="Years" value={v.ppfYears} onChange={(n) => set('ppfYears')(Math.max(15, Math.round(n / 5) * 5))} hint={`15 payments, one a year. Opened today, it comes free on 1 April ${nowYear + PPF.years + 1}. After that, five more at a time.`} /> : null}
             {plan === 'ssy' && v.ssyHave ? <>
-              <Dial kind="money" stops={AMOUNT} label="In it now" value={v.ssyStart} onChange={set('ssyStart')} hint="With what you have paid in since April." />
-              <Dial kind="years" min={Math.max(2014, nowYear - SSY.years + 1)} max={nowYear - 1} step={1} label="Opened in the year from April" value={nowYear - ssyRun!} onChange={set('ssyOpened')} hint="It is paid into for 15 years and comes back 21 years after the day it was opened." />
+              <Dial kind="money" stops={AMOUNT} label="In it now" value={v.ssyStart} onChange={set('ssyStart')} hint={v.ssyStart ? 'With what you have paid in since April.' : 'Add this first. Until you do, the answer leaves out what is already there.'} />
+              <Dial kind="years" min={Math.max(2014, nowYear - SSY.years + 1)} max={nowYear} step={1} label="Year it was opened" value={nowYear - ssyRun!} onChange={set('ssyOpened')} hint={`${v.ssyOpened ? '' : 'Our guess: the date is in your passbook. '}${ssyFirst ? 'January' : 'April'} ${nowYear - ssyRun! + (ssyFirst ? 1 : 0)} to March ${nowYear - ssyRun! + 1}. It is paid into for 15 years and comes back 21 years after the day it was opened.`} />
             </> : null}
+            <Dial kind="money" stops={YEARLY} most={PPF.most} label="Each year" value={v.ppfYearly} onChange={set('ppfYearly')} hint={<>The most it takes in a year is Rs 1.5 lakh. That is <span className="mk-hide">{rupees(Math.round(v.ppfYearly / 12))}</span> a month.</>} />
             <p className="mk-fixed"><b>{percent(plan === 'ppf' ? PPF.rate : SSY.rate)}</b> a year, set by the government every quarter. This holds today’s rate throughout.</p>
           </> : null}
           {plan === 'nps' ? <>
@@ -306,7 +319,7 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
             <Dial kind="percent" min={0.03} max={0.09} step={0.0025} label="Interest a year" value={v.fdRate} onChange={set('fdRate')} hint="Use the rate your bank offers." />
             <Slab value={v.slab} onChange={set('slab')} />
           </> : null}
-          {own ? <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm mk-goal" onClick={keepGoal}>Make {said(headline)} a goal</button> : null}
+          {own ? <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm mk-goal" onClick={keepGoal}>Make <span className="mk-hide">{said(headline)}</span> a goal</button> : null}
         </div>
 
         <ul className="mk-notes">
@@ -344,7 +357,7 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
       </section>
 
       <Together
-        own={own} example={example} today={today} onAge={() => { choose('retire'); window.scrollTo({ top: 0 }) }}
+        own={own} example={example} today={today} onAge={(from) => { setTouched((t) => ({ ...t, ...from, stopAt: 0 })); choose('retire'); window.scrollTo({ top: 0 }) }}
         input={{
           inflation: v.inflation, slab: v.slab,
           fund: { start: v.fundStart, monthly: v.fundMonthly + (withCard ? cardPays : 0), step: v.fundStep, rate: v.fundRate },
@@ -359,7 +372,7 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
 
       <section className="mo-section" aria-labelledby="mk-rules-h">
         <h2 id="mk-rules-h" className="pm-h2">The rates and rules used</h2>
-        <p className="mo-say">Checked on {inFull(RULES_CHECKED)}. These are sums, not advice, and any of these can change.</p>
+        <p className="mo-say mk-plain">Checked on {inFull(RULES_CHECKED)}. These are sums, not advice, and any of these can change.</p>
         <ul className="pm-panel mk-rules">
           {RULES.filter((r) => (ask === 'loan' ? r.id.startsWith('loan') : ask === 'retire' ? ['fund', 'epf', 'nps', 'ppf'].includes(r.id) : !r.id.startsWith('loan'))).map((r) => <li key={r.id}><strong>{r.name}</strong><span>{r.value}<small>{r.since}. <a className="pm-link" href={r.source.url} target="_blank" rel="noreferrer">{r.source.name}</a></small></span></li>)}
         </ul>

@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from 'react'
 import { axisAmount, axisSteps } from '../words'
-import { named, reading } from './reading'
+import { everyFor, named, reading } from './reading'
 
 export interface GrowthBar {
   year: number
@@ -21,7 +21,7 @@ export interface GrowthBar {
 export function Growth({ bars, at, onAt, takeover, label }: { bars: GrowthBar[]; at: number | null; onAt(i: number | null): void; takeover: number | null; label: string }) {
   const steps = axisSteps(Math.max(...bars.map((b) => b.worth + b.cards), 1), 3)
   const top = steps.at(-1) || 1
-  const every = bars.length > 24 ? 5 : bars.length > 12 ? 3 : bars.length > 7 ? 2 : 1
+  const every = everyFor(bars.length)
   const shown = bars[at ?? bars.length - 1]
   return (
     <div className="mk-growth" data-reading={at !== null ? '' : undefined}>

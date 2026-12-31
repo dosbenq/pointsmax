@@ -12,7 +12,7 @@ export const DEFAULTS = {
   fdStart: 1_00_000_00, fdMonthly: 0, fdYears: 5, fdRate: 0.065,
   slab: 0.3, inflation: 0.05,
   sideMonthly: 10_000_00, sideYears: 15,
-  loanAmount: 50_00_000_00, loanRate: 0.086, loanYears: 20, loanExtra: 0,
+  loanAmount: 50_00_000_00, loanRate: 0.086, loanYears: 20, loanExtra: 0, oldTax: false,
   /** 0: the first age that lasts. */
   stopAt: 0,
   cost: 60_000_00, saved: 5_00_000_00, saves: 25_000_00, savesStep: 0.05, before: 0.1, after: 0.07, other: 0, lasts: 90,
@@ -27,7 +27,7 @@ export interface AskProps {
   own: OwnFigures | null
   example: boolean
   today: string
-  /** "Filled in from your statements", when any of it is. */
+  /** Where the figures came from, and the way back to blank ones. */
   filled: React.ReactNode
 }
 
