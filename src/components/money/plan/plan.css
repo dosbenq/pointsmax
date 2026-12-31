@@ -84,12 +84,12 @@
 }
 
 /* On a phone the answer stays in sight while its figures are being set. */
-.mk-live { position: sticky; top: calc(var(--pm-header-h) + var(--mo-top, 0px)); z-index: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: -1.25rem -1.25rem 0; padding: 0.7rem 1.25rem; border-radius: var(--pm-r-lg) var(--pm-r-lg) 0 0; background: rgb(var(--mk-stage)); color: rgb(var(--pm-c-white)); }
+.mk-live { position: sticky; top: var(--pm-header-h); z-index: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: -1.25rem -1.25rem 0; padding: 0.7rem 1.25rem; border-radius: var(--pm-r-lg) var(--pm-r-lg) 0 0; background: rgb(var(--mk-stage)); color: rgb(var(--pm-c-white)); }
 .mk-live b { white-space: nowrap; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .mk-live span { font-size: 0.8125rem; color: rgb(255 255 255 / 0.8); }
 @media (min-width: 64rem) { .mk-live { display: none; } }
-/* Under the money menu, where that stays in sight as well. */
-.mk:has(.mo-nav__row) .mk-live { top: calc(var(--pm-header-h) + var(--mo-top, 4.25rem)); }
+/* Under the money menu, where that stays in sight as well: a phone has it at the bottom. */
+@media (min-width: 48rem) { .mk:has(.mo-nav__row) .mk-live { top: calc(var(--pm-header-h) + 4.25rem); } }
 
 /* ---- A figure to set ---- */
 .mk-dial { min-width: 0; }
@@ -304,4 +304,4 @@
 /* "Hide amounts", the one switch in the money menu. Figures here sit inside
    sentences, pictures and boxes, so they are blurred where they stand. A box
    shows its figure while it is being typed in. */
-.mk:has(.mo-eye[aria-pressed='true']) :is(.mk-pic__figure, .mk-pic__line, .mk-growth__rule b, .mk-sums dd, .mk-into p, .mk-live b, .mk-live span, .mk-dial__value[data-kind='money']:not(:focus-within) input, .mk-dial__hint, .mk-fixed, .mk-notes strong, .mk-notes span, .mk-goal, .mk-cardrow small, .mk-target p, .mk-side__fig, .mk-side__name small, .mk-all__on b, .mk-all__rule b, .mk-all__need b, .mk-earns__what, .mk-earns__rest b, .mk-earns__sum b, .mk-earns__read, .mk-cards__fig, .mk-cards__name small, .mo-say) { filter: blur(0.45em); user-select: none; }
+.mk:has(.mo-eye[aria-pressed='true']) :is(.mk-pic__figure, .mk-pic__line, .mk-growth__rule b, .mk-sums dd, .mk-into p, .mk-live b, .mk-live span, .mk-dial__value[data-kind='money']:not(:focus-within) input, .mk-fixed, .mk-notes strong, .mk-notes span, .mk-hide, .mk-cardrow small, .mk-target p, .mk-side__fig, .mk-side__name small, .mk-all__on b, .mk-all__rule b, .mk-all__need b, .mk-earns__what, .mk-earns__rest b, .mk-earns__sum b, .mk-earns__read, .mk-cards__fig, .mk-cards__name small, .mo-say:not(.mk-plain)) { filter: blur(0.45em); user-select: none; }

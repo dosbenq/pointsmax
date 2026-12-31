@@ -292,7 +292,7 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
               <Dial kind="money" stops={AMOUNT} label="In it now" value={v.ssyStart} onChange={set('ssyStart')} hint={v.ssyStart ? 'With what you have paid in since April.' : 'Add this first. Until you do, the answer leaves out what is already there.'} />
               <Dial kind="years" min={Math.max(2014, nowYear - SSY.years + 1)} max={nowYear} step={1} label="Year it was opened" value={nowYear - ssyRun!} onChange={set('ssyOpened')} hint={`${v.ssyOpened ? '' : 'Our guess: the date is in your passbook. '}${ssyFirst ? 'January' : 'April'} ${nowYear - ssyRun! + (ssyFirst ? 1 : 0)} to March ${nowYear - ssyRun! + 1}. It is paid into for 15 years and comes back 21 years after the day it was opened.`} />
             </> : null}
-            <Dial kind="money" stops={YEARLY} most={PPF.most} label="Each year" value={v.ppfYearly} onChange={set('ppfYearly')} hint={`The most it takes in a year is Rs 1.5 lakh. That is ${rupees(Math.round(v.ppfYearly / 12))} a month.`} />
+            <Dial kind="money" stops={YEARLY} most={PPF.most} label="Each year" value={v.ppfYearly} onChange={set('ppfYearly')} hint={<>The most it takes in a year is Rs 1.5 lakh. That is <span className="mk-hide">{rupees(Math.round(v.ppfYearly / 12))}</span> a month.</>} />
             <p className="mk-fixed"><b>{percent(plan === 'ppf' ? PPF.rate : SSY.rate)}</b> a year, set by the government every quarter. This holds today’s rate throughout.</p>
           </> : null}
           {plan === 'nps' ? <>
@@ -319,7 +319,7 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
             <Dial kind="percent" min={0.03} max={0.09} step={0.0025} label="Interest a year" value={v.fdRate} onChange={set('fdRate')} hint="Use the rate your bank offers." />
             <Slab value={v.slab} onChange={set('slab')} />
           </> : null}
-          {own ? <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm mk-goal" onClick={keepGoal}>Make {said(headline)} a goal</button> : null}
+          {own ? <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm mk-goal" onClick={keepGoal}>Make <span className="mk-hide">{said(headline)}</span> a goal</button> : null}
         </div>
 
         <ul className="mk-notes">
@@ -372,7 +372,7 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
 
       <section className="mo-section" aria-labelledby="mk-rules-h">
         <h2 id="mk-rules-h" className="pm-h2">The rates and rules used</h2>
-        <p className="mo-say">Checked on {inFull(RULES_CHECKED)}. These are sums, not advice, and any of these can change.</p>
+        <p className="mo-say mk-plain">Checked on {inFull(RULES_CHECKED)}. These are sums, not advice, and any of these can change.</p>
         <ul className="pm-panel mk-rules">
           {RULES.filter((r) => (ask === 'loan' ? r.id.startsWith('loan') : ask === 'retire' ? ['fund', 'epf', 'nps', 'ppf'].includes(r.id) : !r.id.startsWith('loan'))).map((r) => <li key={r.id}><strong>{r.name}</strong><span>{r.value}<small>{r.since}. <a className="pm-link" href={r.source.url} target="_blank" rel="noreferrer">{r.source.name}</a></small></span></li>)}
         </ul>
