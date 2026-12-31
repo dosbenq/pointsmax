@@ -86,7 +86,7 @@ describe('the money model', () => {
         ['2026-11-22', 'UPI-DUBAI BAZAAR-2', -100],
       ]),
     ])
-    expect(buildMoney(trip).trips.map((t) => [t.place.id, t.from, t.to, t.spent])).toEqual([['BKK', '2026-11-15', '2026-11-18', rs(2800)]])
+    expect(buildMoney(trip).trips.map((t) => [t.stops[0].id, t.from, t.to, t.spent])).toEqual([['BKK', '2026-11-15', '2026-11-18', rs(2800)]])
   })
 })
 

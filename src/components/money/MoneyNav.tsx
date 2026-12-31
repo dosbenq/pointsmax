@@ -9,7 +9,7 @@ import { Line } from './look'
 import { QuickAdd, type ChangeMoney } from './QuickAdd'
 import { useHideAmounts } from './use-hidden'
 
-export type MoneyPage = 'home' | 'portfolio' | 'spending' | 'worth' | 'calculators' | 'cards'
+export type MoneyPage = 'home' | 'portfolio' | 'spending' | 'travel' | 'worth' | 'calculators' | 'cards'
 
 interface Entry {
   id: MoneyPage
@@ -24,6 +24,7 @@ interface Entry {
 const PAGES: Entry[] = [
   { id: 'home', href: '/money', name: 'Overview', bar: true, icon: 'M4 11l8-7 8 7M6 9.5V20h12V9.5' },
   { id: 'spending', href: '/money/spending', name: 'Spending', bar: true, icon: 'M5 20v-8M12 20V5M19 20v-5' },
+  { id: 'travel', href: '/money/travel', name: 'Travel', icon: 'M3 13l18-8-6 15-3.5-6L3 13zM11.5 14L21 5' },
   { id: 'portfolio', href: '/money/portfolio', name: 'Portfolio', icon: 'M4 18l5.5-6 4 3.5L20 8M15 8h5v5' },
   { id: 'worth', href: '/money/worth', name: 'Net worth', bar: true, icon: 'M12 4a8 8 0 1 0 8 8h-8V4zM15 3.5A8 8 0 0 1 20.5 9H15V3.5z' },
   { id: 'calculators', href: '/money/calculators', name: 'Calculators', tool: true, icon: 'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01' },

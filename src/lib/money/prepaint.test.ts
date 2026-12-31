@@ -24,6 +24,7 @@ describe('before the money page paints', () => {
     expect(run('https://example.test/money', null).mark).toBe('none')
     expect(run('https://example.test/money', '{"txns":[]}').mark).toBe('none')
     expect(run('https://example.test/money', '{"txns":[{}]}').mark).toBe('own')
+    expect(run('https://example.test/money/travel', '{"txns":[],"travel":{"been":["392"],"trips":[]}}').mark).toBe('own')
     expect(run('https://example.test/money', 'not json').mark).toBe('none')
     expect(run('https://example.test/money?example=1', null).mark).toBe('own')
   })

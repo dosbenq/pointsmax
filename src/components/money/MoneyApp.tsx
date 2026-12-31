@@ -5,6 +5,7 @@ import { showToast } from '@/components/ui/Toast'
 import type { MailboxId } from '@/lib/money/mailboxes'
 import { replaceSearch, useSearch } from '@/lib/hooks/use-search'
 import { todayHere } from '@/lib/money/dates'
+import { buildMoney } from '@/lib/money/model'
 import { isEmptyMoney, type MoneyState } from '@/lib/money/money-state'
 import type { InsideData } from '@/lib/money/inside'
 import { useMoney } from '@/lib/money/money-store'
@@ -14,6 +15,7 @@ import { MoneyNav, type MoneyPage } from './MoneyNav'
 import { PortfolioPage } from './Portfolio'
 import { Start } from './Start'
 import { Finding, Unlock } from './Unlock'
+import { TravelPage } from './travel/TravelPage'
 import { useReading } from './use-reading'
 
 const EXAMPLE_PARAM = 'example'
@@ -66,8 +68,10 @@ export function MoneyApp({ page }: { page: MoneyPage }) {
       {view === 'finding' ? <Finding /> : null}
       {view === 'files' ? <Unlock reading={reading} onDone={() => { reading.leave(); top() }} /> : null}
       {view === 'finding' || view === 'files' ? null : <MoneyNav page={page} example={view === 'example'} amounts={view !== 'start'} {...(view === 'example' ? { state: example?.state, onChange: changeExample } : {})} />}
-      {view === 'start' && page !== 'portfolio' ? <Start problem={problem} onConnect={connect} onChoose={choose} onExample={seeExample} onPlan={(plan) => { store.set((s) => ({ ...s, plan })); top(); showToast({ text: 'Your month is set. Add what you spend, and it counts down.' }) }} /> : null}
+      {view === 'start' && page !== 'portfolio' && page !== 'travel' ? <Start problem={problem} onConnect={connect} onChoose={choose} onExample={seeExample} onPlan={(plan) => { store.set((s) => ({ ...s, plan })); top(); showToast({ text: 'Your month is set. Add what you spend, and it counts down.' }) }} /> : null}
       {view === 'start' && page === 'portfolio' ? <PortfolioPage state={state} onChange={(next) => store.set(next)} index={null} inside={null} today={today} actions={<>{bring}<button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={seeExample}>See an example first</button></>} /> : null}
+      {/* Countries and trips can be added before any statement is. */}
+      {view === 'start' && page === 'travel' ? <TravelPage state={state} money={buildMoney(state)} onChange={(next) => store.set(next)} today={today} example={false} actions={<>{bring}<button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={seeExample}>See an example first</button></>} /> : null}
       {view === 'example' ? (
         <>
           <div className="pm-notice mo-example">
