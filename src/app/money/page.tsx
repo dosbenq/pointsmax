@@ -12,8 +12,8 @@ export const dynamic = 'force-static'
 
 export function generateMetadata() {
   return pageMetadata({
-    title: 'Your money: every bank statement on one clear page | PointsMax',
-    description: 'Connect Gmail or choose your statement PDFs, and see what came in, what went out, what you kept and where you travelled. For Indian banks. Read in your browser, sent nowhere.',
+    title: 'Your money: know what you can still spend this month | PointsMax',
+    description: 'Start with four rough numbers or your bank statements, and see what is left this month, where it went and what you own. For Indian banks. Read in your browser, sent nowhere.',
     path: '/money',
   })
 }

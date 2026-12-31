@@ -5,13 +5,31 @@ server, database or account behind them. Seven pages share one store:
 
 | Page | What it answers |
 | --- | --- |
-| `/money` | What did I do with this month's money? Months invested, what is coming up. |
+| `/money` | What can I still spend this month? A plan of four numbers, payments added in one line, what needs a look, what is coming up, and how last month went. |
 | `/money/portfolio` | What are my investments worth, and why? |
 | `/money/spending` | Where did it go? Categories, repeats, every payment, an optional daily limit. |
 | `/money/travel` | Where have I been, and what did each trip cost? A map of countries, trips found or typed in, a goal for the next one. |
 | `/money/worth` | What does it all come to, and what is it for? Typed items, goals, a range ahead. |
 | `/money/calculators` | What will saving become? Mutual funds, PPF, NPS, EPF, deposits and Sukanya Samriddhi, after tax. What does a home loan cost, and when could work stop? `?plan=fund`, `ppf`, `nps`, `epf`, `fd`, `ssy`, `loan` or `retire` opens one. |
 | `/money/cards` | What do the cards pay back in rupees, and where can that go? |
+
+## This month, without a statement
+
+A statement only says what happened, weeks later, and many will not open. So the page also
+works from the first minute, with nothing but four rough numbers.
+
+- **The plan** (`month-plan.ts`): what comes in, bills, invested, everyday. Until the visitor
+  sets one it is the median of their last six whole months. The overview's figure is the
+  everyday money less what is gone, and that over the days left, today included. Limits by
+  category are optional.
+- **A payment in one line** (`quick-add.ts`): "450 lunch", "1.2k shoes yesterday", "+5000 refund",
+  or a bank's text message pasted in. It shows what it understood before anything is added, and
+  keeps the name, day, amount and category, not the message.
+- **Counted once.** When a statement has a payment of the same amount within three days, the one
+  typed in gives way to it. The limit of that: cash taken from a machine and then typed in as
+  "200 chai" counts twice, as the statement only shows the cash.
+- **Worth a look** (`attention.ts`): only what the visitor alone can settle, such as what a payee is, a missing
+  month, or a subscription that went up. It empties, and says so.
 
 ## The way a statement travels
 
@@ -28,7 +46,9 @@ server, database or account behind them. Seven pages share one store:
    (say, four letters of the name and the birthday). The rule in the email itself comes
    first, then the bank's usual one. The page asks for the fewest details that fill in the
    rules it needs. It never guesses: when a rule does not fit, it shows the bank's own
-   words and a box for the password.
+   words and a box for the password. A bank's own CSV or text download has no password and is
+   the way round a PDF that will not open: `table-file.ts` lays its cells out as a page and
+   hands it to the same reader. Excel files are not read.
 3. **Read** (`pdf.ts`, `lines.ts`, `statement.ts`, `holdings.ts`). pdf.js opens the file in
    a worker. The table is found by its column names, not by the bank, so one reader covers
    the usual layouts. Every row is checked against the balance printed beside it; the page

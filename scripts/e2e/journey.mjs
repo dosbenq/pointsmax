@@ -543,7 +543,7 @@ async function journey(browser, { width, height, label }) {
     await money.getByRole('button', { name: 'Remove everything' }).click()
     await money.getByRole('button', { name: 'Remove it all' }).click()
     await money.getByRole('button', { name: 'Start with four numbers' }).click()
-    for (const [name, n] of [['Comes in each month', '100000'], ['Rent, bills and loans', '40000'], ['Invested', '20000'], ['For everyday things', '20000']]) await money.getByLabel(name, { exact: true }).fill(n)
+    for (const [name, n] of [['Comes in a month', '100000'], ['Rent, bills and loans', '40000'], ['Invested', '20000'], ['For everyday things', '20000']]) await money.getByLabel(name, { exact: true }).fill(n)
     await money.getByText('That leaves Rs 20,000 to keep each month.').waitFor()
     await money.getByRole('button', { name: 'See my month' }).click()
     await money.getByRole('heading', { level: 1, name: /^Rs 20,000 for everyday things in / }).waitFor()

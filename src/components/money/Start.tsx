@@ -60,7 +60,7 @@ export function Start({ problem, onConnect, onChoose, onExample, onPlan }: { /**
             </span>
             <span className="mo-step__n" aria-hidden>1</span>
             <h3 className="mo-step__title">{mail ? 'We find your statements' : 'Bring in your statements'}</h3>
-            <p className="mo-step__line">{mail ? 'The last 13 months, from' : 'PDFs or spreadsheets, a year of them if you can. It knows'} {BANKS.length} Indian banks and {HOLDINGS} places that hold shares and funds. {mail ? 'NSDL and CDSL go back five years.' : 'Drop the files anywhere on this page.'}</p>
+            <p className="mo-step__line">{mail ? 'The last 13 months, from' : 'PDF or CSV files, a year of them if you can. It knows'} {BANKS.length} Indian banks and {HOLDINGS} places that hold shares and funds. {mail ? 'NSDL and CDSL go back five years.' : 'Drop the files anywhere on this page.'}</p>
           </li>
           <li className="mo-step">
             <span className="mo-step__pic" aria-hidden>

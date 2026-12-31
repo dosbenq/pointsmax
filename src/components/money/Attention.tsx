@@ -107,9 +107,9 @@ export function SetUp({ state, onChange, bring }: { state: MoneyState; onChange:
   const left = steps.filter((s) => !s.done).length
   if (!left || state.done.includes('setup')) return null
   return (
-    <section className="mo-section" aria-labelledby="mu-h">
-      <div className="mu-head"><h2 id="mu-h" className="pm-h2">Complete the picture</h2><button type="button" className="pm-textbtn" onClick={() => onChange((s) => ({ ...s, done: [...s.done, 'setup'] }))}>Hide this</button></div>
-      <ul className="mu">
+    <section className="mo-section" aria-labelledby="mz-h">
+      <div className="mz-head"><h2 id="mz-h" className="pm-h2">Complete the picture</h2><button type="button" className="pm-textbtn" onClick={() => onChange((s) => ({ ...s, done: [...s.done, 'setup'] }))}>Hide this</button></div>
+      <ul className="mz">
         {steps.map((s) => (
           <li key={s.id} data-done={s.done ? '' : undefined}>
             <Line d={s.done ? 'M5 12.5l4.5 4.5L19 7.5' : STEPS[s.id].icon} size={22} />

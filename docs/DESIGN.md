@@ -134,11 +134,22 @@ Its spending and net worth pages (`components/money/portfolio.css`) add these.
 
 | Pattern | Look |
 | --- | --- |
-| `mo-nav` | The way between the money pages: pills that stay under the header, the current one on `--pm-hero`, the two tools after a hairline, and one switch at the end that hides every amount on every page. On phones the row scrolls and the current pill is brought into view. |
+| `mo-nav` | The way between the money pages: pills that stay under the header, the current one on `--pm-hero`, the two tools after a hairline, and one switch at the end that hides every amount on every page. One jade button adds a payment from any page. In a narrow window the row scrolls and the current pill is brought into view. |
+| `mo-tabs` | On phones, the same menu as a bar at the bottom: Overview, Spending, a round jade button to add a payment, Net worth, and More, which opens the rest in a sheet (`mo-sheet`). Anything sticky at the bottom sits above `--mo-bar`. |
 | `mo-blocks` | Net worth as one block cut into its parts (`--pm-w-*`), and under it how much is owed, hatched. |
 | `mo-stats` | Up to four figures in one panel: label, figure, one muted line that says what it allows for. |
 | `mo-inv` | A square a month, a row a year: the more put in, the deeper the jade. A month without is a quiet gap. |
 | `mo-say` | One sentence under a heading that says what the chart shows, so no chart has to be decoded. |
+
+The overview (`components/money/today.css`) opens on today, not on the past:
+
+| Pattern | Look |
+| --- | --- |
+| This month (`mn`) | The dark block says what is left and what that is a day. Under it a column a day: amber is spent, a mint dash is a day nothing was, hatched mint is what each day ahead can take, and the dashed line is an even month. On phones adding a payment comes before the picture. |
+| One line (`mq`) | One field, three examples to tap, and what was understood shown back with its category before Add. |
+| Worth a look (`ma`) | At most four rows, each one question with its answers as buttons. A payee is sorted by tapping a category. |
+| The rest of the picture (`mz`) | Up to four things still missing, each with its one button. It leaves when they are all there, or when told to. |
+| Goals (`mg`) | A ring a goal, and what a month gets there in time. |
 
 The travel page (`components/money/travel/travel.css`, prefix `mt-`) puts the world on the dark block:
 mint is a country been to, a paler India is home, an amber dot is a place on a trip. The line under

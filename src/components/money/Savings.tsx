@@ -86,7 +86,7 @@ export function ComingUp({ money, own, today, state }: { money: Money; own: OwnI
   return (
     <section aria-labelledby="mo-next-h">
       <h2 id="mo-next-h" className="pm-h2">Coming up</h2>
-      <p className="mo-say">The next payment of each kind, from what repeats on your statements.</p>
+      <p className="mo-say">{list.some((c) => c.kind === 'bill' || c.kind === 'invest') ? 'The next payment of each kind, from what repeats on your statements.' : 'Dates worth knowing. Payments that repeat join them once your statements are in.'}</p>
       {short.map((s) => {
         const account = state.accounts.find((a) => a.id === s.account)!
         return <div key={s.account} className="pm-notice pm-notice--warn mo-short"><p>{sourceOf(account.source).name} ending {account.last4} had <Amount paise={s.balance} />, and <Amount paise={s.due} /> usually leaves it by {inShort(s.by)}.</p></div>

@@ -10,10 +10,10 @@ const toPaise = (text: string): number => Math.round(Number(text.replace(/[^\d]/
 const toField = (paise: number): string => (paise ? (paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 }) : '')
 
 const FIELDS: { id: keyof MonthPlan; label: string; hint: string; like: string }[] = [
-  { id: 'income', label: 'Comes in each month', hint: 'Your pay, after tax', like: '80,000' },
+  { id: 'income', label: 'Comes in a month', hint: 'Your pay, after tax', like: '80,000' },
   { id: 'bills', label: 'Rent, bills and loans', hint: 'What is decided ahead', like: '30,000' },
   { id: 'invest', label: 'Invested', hint: 'SIPs, PPF, deposits', like: '15,000' },
-  { id: 'everyday', label: 'For everyday things', hint: 'Food, shops, cabs, going out', like: '20,000' },
+  { id: 'everyday', label: 'For everyday things', hint: 'Food, shops, cabs', like: '20,000' },
 ]
 
 /** The plan as one bar: what each part takes, and what is left to keep. */
