@@ -34,6 +34,7 @@
 .mk-pic__top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1.5rem; }
 .mk-pic__figure { font-size: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .mk-pic__line { min-height: 3em; margin-top: 0.6rem; max-width: 30rem; font-size: 1.0625rem; line-height: 1.45; color: rgb(255 255 255 / 0.82); }
+@media (max-width: 29.99rem) { .mk-pic__line { min-height: 4.4em; } }
 .mk-pic__line b { font-weight: 600; color: rgb(var(--pm-c-white)); }
 .mk-pic__small { margin-top: -0.4rem; font-size: 0.8125rem; line-height: 1.45; color: rgb(255 255 255 / 0.78); }
 .mk-real { flex: none; min-height: 2.25rem; padding: 0 0.9rem; border-radius: var(--pm-r-pill); font-size: 0.8125rem; font-weight: 600; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4); transition: background-color var(--pm-dur-ui) linear; }
@@ -54,7 +55,7 @@
 .mk-growth [data-part='interest'], .mk-sums [data-part='interest'] { background: rgb(var(--mk-lit)); }
 .mk-growth [data-part='principal'], .mk-sums [data-part='principal'] { background: rgb(var(--mk-lit) / 0.42); }
 .mk-growth [data-part='extra'], .mk-sums [data-part='extra'] { background: rgb(255 178 107); }
-.mk-growth [data-part='free'], .mk-sums [data-part='free'] { background: none; box-shadow: inset 0 0 0 1px rgb(var(--mk-lit) / 0.6); opacity: 0.7; }
+.mk-growth [data-part='free'], .mk-sums [data-part='free'] { background: none; box-shadow: inset 0 0 0 1px rgb(var(--mk-lit) / 0.8); }
 .mk-growth [data-part='out'] { height: 5px; background: rgb(255 140 120); }
 .mk [data-part='cards'] { background: rgb(255 178 107); margin-bottom: 2px; }
 .mk-growth[data-reading] .mk-growth__bar:not([data-at]) { opacity: 0.5; }
@@ -83,10 +84,12 @@
 }
 
 /* On a phone the answer stays in sight while its figures are being set. */
-.mk-live { position: sticky; top: var(--pm-header-h); z-index: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: -1.25rem -1.25rem 0; padding: 0.7rem 1.25rem; border-radius: var(--pm-r-lg) var(--pm-r-lg) 0 0; background: rgb(var(--mk-stage)); color: rgb(var(--pm-c-white)); }
-.mk-live b { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.mk-live { position: sticky; top: calc(var(--pm-header-h) + var(--mo-top, 0px)); z-index: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: -1.25rem -1.25rem 0; padding: 0.7rem 1.25rem; border-radius: var(--pm-r-lg) var(--pm-r-lg) 0 0; background: rgb(var(--mk-stage)); color: rgb(var(--pm-c-white)); }
+.mk-live b { white-space: nowrap; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .mk-live span { font-size: 0.8125rem; color: rgb(255 255 255 / 0.8); }
 @media (min-width: 64rem) { .mk-live { display: none; } }
+/* Under the money menu, where that stays in sight as well. */
+.mk:has(.mo-nav__row) .mk-live { top: calc(var(--pm-header-h) + var(--mo-top, 4.25rem)); }
 
 /* ---- A figure to set ---- */
 .mk-dial { min-width: 0; }
@@ -250,22 +253,30 @@
 
 /* A month on one card, kind by kind. */
 .mk-earns { display: grid; gap: 0.75rem; padding: 1.25rem; }
-.mk-earns .mk-key { margin: 0; }
-.mk-earns__bar { display: flex; gap: 2px; height: 1.75rem; border-radius: 5px; overflow: hidden; }
-.mk-earns__bar i { width: var(--w); min-width: 3px; transition: width var(--pm-dur-card) var(--pm-ease); }
+.mk-earns .mk-key { min-height: 1.4em; margin: 0; }
+.mk-earns__bar { display: flex; gap: 2px; height: 2.25rem; border-radius: 5px; overflow: hidden; }
+.mk-earns__bar i { width: var(--w); min-width: 6px; transition: width var(--pm-dur-card) var(--pm-ease), opacity var(--pm-dur-ui) linear; }
+.mk-earns__bar:hover i:not([data-on]) { opacity: 0.45; }
 .mk-earns i[data-state='earns'] { background: rgb(var(--pm-brand)); }
 .mk-earns i[data-state='capped'] { background: repeating-linear-gradient(90deg, rgb(var(--pm-brand)) 0 3px, rgb(var(--pm-brand) / 0.3) 3px 6px); }
 .mk-earns i[data-state='none'] { background: repeating-linear-gradient(135deg, rgb(var(--pm-field)) 0 2px, rgb(var(--pm-sunken)) 2px 5px); }
-.mk-earns ul { margin-top: 0.25rem; }
-.mk-earns li { display: grid; gap: 0.25rem 2.5rem; padding-block: 0.9rem 0.7rem; border-top: 1px solid rgb(var(--pm-rule)); }
+.mk-key .mk-earns__read { display: block; color: rgb(var(--pm-fg-soft)); }
+.mk-earns__read b { font-weight: 600; color: rgb(var(--pm-fg)); }
+.mk-earns li { display: grid; gap: 0.25rem 2.5rem; margin-inline: -0.75rem; padding: 0.9rem 0.75rem 0.7rem; border-top: 1px solid rgb(var(--pm-rule)); transition: background-color var(--pm-dur-ui) linear; }
+.mk-earns li[data-on] { background: rgb(var(--pm-sunken) / 0.6); }
 .mk-earns li[data-state='none'] .mk-range { --track: rgb(var(--pm-field)); }
-.mk-earns__rest { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.875rem; font-weight: 500; color: rgb(var(--pm-fg-soft)); }
-.mk-earns__rest b { font-size: 1.0625rem; font-weight: 600; color: rgb(var(--pm-fg)); font-variant-numeric: tabular-nums; }
+.mk-earns__rest, .mk-earns__sum { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 0.875rem; font-weight: 500; color: rgb(var(--pm-fg-soft)); }
+.mk-earns__rest b, .mk-earns__sum b { font-size: 1.0625rem; font-weight: 600; color: rgb(var(--pm-fg)); font-variant-numeric: tabular-nums; }
 .mk-earns__what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; }
 .mk-earns__what b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.mk-earns li[data-idle] .mk-earns__what b { font-size: 0.875rem; font-weight: 500; color: rgb(var(--pm-fg-muted)); }
 .mk-earns li[data-state='none'] .mk-earns__what b { color: rgb(var(--pm-fg-muted)); }
+.mk-earns li[data-idle] .mk-earns__what b { font-size: 0.875rem; font-weight: 500; color: rgb(var(--pm-fg-muted)); }
 .mk-earns__what small { font-size: 0.8125rem; line-height: 1.45; color: rgb(var(--pm-fg-soft)); }
+.mk-earns__add { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; padding-top: 0.9rem; border-top: 1px solid rgb(var(--pm-rule)); font-size: 0.875rem; color: rgb(var(--pm-fg-soft)); }
+.mk-earns__add > span { margin-right: 0.4rem; }
+.mk-earns__sum { padding-block: 0.9rem 0.25rem; border-top: 1px solid rgb(var(--pm-rule)); }
+.mk-earns__sum b { font-size: var(--pm-t-figure); letter-spacing: -0.025em; }
+.mk-earns__small { font-size: 0.8125rem; line-height: 1.55; color: rgb(var(--pm-fg-muted)); }
 .mk-sums dd small { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; color: rgb(255 255 255 / 0.78); }
 @media (min-width: 56rem) {
   .mk-earns { padding: 1.5rem; }
@@ -289,3 +300,8 @@
 .mk-pays .pm-tag { justify-self: start; align-self: start; }
 
 @media (prefers-reduced-motion: reduce) { .mk-growth__bar i, .mk-side__bar i, .mk-target__bar i, .mk-cards__bar i, .mk-owed__rows i, .mk-all__bars i, .mk-all__need, .mk-earns__bar i { transition: none; } }
+
+/* "Hide amounts", the one switch in the money menu. Figures here sit inside
+   sentences, pictures and boxes, so they are blurred where they stand. A box
+   shows its figure while it is being typed in. */
+.mk:has(.mo-eye[aria-pressed='true']) :is(.mk-pic__figure, .mk-pic__line, .mk-growth__rule b, .mk-sums dd, .mk-into p, .mk-live b, .mk-live span, .mk-dial__value[data-kind='money']:not(:focus-within) input, .mk-dial__hint, .mk-fixed, .mk-notes strong, .mk-notes span, .mk-goal, .mk-cardrow small, .mk-target p, .mk-side__fig, .mk-side__name small, .mk-all__on b, .mk-all__rule b, .mk-all__need b, .mk-earns__what, .mk-earns__rest b, .mk-earns__sum b, .mk-earns__read, .mk-cards__fig, .mk-cards__name small, .mo-say) { filter: blur(0.45em); user-select: none; }

@@ -51,7 +51,7 @@ export const RULES: Rule[] = [
   { id: 'nps-tax', name: 'Tax on NPS', value: '60% of the whole comes out free of tax. Anything more taken at once is taxed as income, and so is the pension.', since: 'Not raised when the 80% rule came in', source: MONEY_SOURCES.npsTax },
   { id: 'fund', name: 'Share funds', value: '12.5% on gains above Rs 1.25 lakh a year after 12 months, 20% before that, and 4% cess on the tax.', since: 'Unchanged for 2026-27', source: MONEY_SOURCES.gains },
   { id: 'loan', name: 'Home loan rates', value: 'SBI starts at 8% and HDFC Bank at 8.6%, for the borrowers they like best.', since: 'December 2026, after the Reserve Bank’s rate went up to 6%', source: MONEY_SOURCES.loanRates },
-  { id: 'loan-early', name: 'Paying a loan early', value: 'No charge on a floating rate loan to a person. A fixed rate loan can have one.', since: 'Loans given or renewed from 1 January 2026', source: MONEY_SOURCES.loanEarly },
+  { id: 'loan-early', name: 'Paying a loan early', value: 'No charge on a floating rate loan to a person. A loan at a fixed rate is not covered.', since: 'Loans given or renewed from 1 January 2026', source: MONEY_SOURCES.loanEarly },
   { id: 'loan-tax', name: 'Tax on a home loan', value: 'Under the old tax rules, up to Rs 2 lakh of interest a year comes off your income for a home you live in. Under the new rules, none does.', since: 'Unchanged for 2026-27', source: MONEY_SOURCES.loanTax },
   { id: 'card', name: 'NPS by credit card', value: 'Tier I only, and it costs about 0.9% of what you pay in.', since: '2026', source: MONEY_SOURCES.npsByCard },
 ]

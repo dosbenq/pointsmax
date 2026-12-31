@@ -18,6 +18,7 @@ export const MONEY_SOURCES = {
   loanRates: { name: 'Daily Financial', url: 'https://dailyfinancial.in/home-loan-rates-december-2026-why-from-7-40-is-already-out-of-date-and-what-24-banks-and-hfcs-charge-after-the-repo-hike/' },
   loanEarly: { name: 'Business Standard', url: 'https://www.business-standard.com/finance/news/rbi-no-prepayment-charges-loans-mse-bank-small-business-finance-125070201501_1.html' },
   loanTax: { name: 'ClearTax', url: 'https://cleartax.in/s/home-loan-tax-benefit' },
+  hdfcCards: { name: 'HDFC Bank', url: 'https://www.hdfcbank.com/personal/service-communication' },
   npsByCard: { name: 'ICICI Bank', url: 'https://www.icici.bank.in/personal-banking/blogs/investments/nps/nps-payment-through-credit-card' },
   npsTierTwo: { name: 'Moneylife', url: 'https://www.moneylife.in/article/you-can-no-longer-use-credit-card-to-make-contributions-in-nps-tierii-accounts/67976.html' },
 } as const satisfies Record<string, MoneySource>

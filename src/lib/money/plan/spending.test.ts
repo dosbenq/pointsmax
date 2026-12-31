@@ -63,8 +63,16 @@ describe('each card’s limits, against the words in the facts', () => {
     expect(none('hdfc-diners-privilege')).toEqual(['fuel', 'rent'])
     const assumed = (slug: string) => backs.find((c) => c.slug === slug)!.limits.assumed
     expect(assumed('hdfc-diners-privilege')).toEqual(['fuel', 'rent'])
-    // The one list that does not name fuel.
-    expect(backs.filter((c) => c.excluded.length && c.limits.assumed.length).map((c) => c.slug)).toEqual(['hdfc-shoppers-stop-black'])
+    // The one list that does not name fuel, and HDFC's own word that no card of its earns on rent.
+    expect(backs.filter((c) => c.excluded.length && c.limits.assumed.includes('fuel')).map((c) => c.slug)).toEqual(['hdfc-shoppers-stop-black'])
+    expect(backs.filter((c) => c.excluded.length && c.limits.assumed.includes('rent')).every((c) => c.slug.startsWith('hdfc-'))).toBe(true)
+    expect(backs.filter((c) => c.slug.startsWith('hdfc-') && !c.limits.none.includes('rent'))).toEqual([])
+  })
+  it('holds HDFC’s grocery limits: 2,000 points a month on the dearer cards, 1,000 on the rest', () => {
+    const cap = (slug: string) => backs.find((c) => c.slug === slug)?.limits.points.groceries
+    expect(['hdfc-infinia', 'hdfc-regalia-gold', 'hdfc-diners-club-black', 'hdfc-tata-neu-infinity'].map(cap)).toEqual([2_000, 2_000, 2_000, 2_000])
+    expect(['hdfc-millennia', 'hdfc-moneyback', 'hdfc-tata-neu-plus'].filter((x) => backs.some((c) => c.slug === x)).map(cap).every((n) => n === 1_000)).toBe(true)
+    expect(backs.filter((c) => !c.slug.startsWith('hdfc-') && c.limits.points.groceries)).toEqual([])
   })
   it('turns a card’s points limit into rupees at the value being used', () => {
     const millennia = backs.find((c) => c.slug === 'hdfc-millennia')!

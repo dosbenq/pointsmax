@@ -2,17 +2,18 @@
 
 import { useState, type CSSProperties } from 'react'
 import type { OwnFigures } from '@/lib/money/plan/own-figures'
+import { epfMonth } from '@/lib/money/plan/plans'
 import { enoughFor, paysOut, TAKE, together, TOGETHER, type TogetherId, type TogetherInput } from '@/lib/money/plan/together'
 import { rupees } from '../amount'
 import { axisAmount, axisSteps, percent } from '../words'
 import { Dial, MONTHLY, MOST_MONTHLY } from './Dial'
-import { named, reading } from './reading'
+import { everyFor, named, reading } from './reading'
 import { said } from './said'
 
 const NAMES: Record<TogetherId, string> = { fund: 'Mutual funds', nps: 'NPS', epf: 'EPF', ppf: 'PPF', fd: 'Deposits' }
 
 /** Every place at once, year by year, against the line where it could pay for a month like the visitor's own. */
-export function Together({ input, own, example, today, onAge }: { input: Omit<TogetherInput, 'years'>; own: OwnFigures | null; example: boolean; today: string; onAge(): void }) {
+export function Together({ input, own, example, today, onAge }: { input: Omit<TogetherInput, 'years'>; own: OwnFigures | null; example: boolean; today: string; onAge(from: { cost: number; saved: number; saves: number }): void }) {
   const [years, setYears] = useState(25)
   const [typed, setTyped] = useState<number | null>(null)
   const [chosen, setChosen] = useState<TogetherId[] | null>(null)
@@ -26,9 +27,13 @@ export function Together({ input, own, example, today, onAge }: { input: Omit<To
   const steps = axisSteps(Math.max(rows.at(-1)!.total, need, 1), 3)
   const top = steps.at(-1) || 1
   const first = Number(today.slice(0, 4))
-  const every = years > 24 ? 5 : years > 12 ? 3 : 2
+  const every = everyFor(years)
   const end = rows.at(-1)!
   const seen = at !== null ? rows[at] : null
+  // The same places, as one sum: what is in them, and what goes in each month.
+  const epfIn = epfMonth(input.epf.basic)
+  const starts: Record<TogetherId, [number, number]> = { fund: [input.fund.start, input.fund.monthly], nps: [input.nps.start, input.nps.monthly], ppf: [input.ppf.start, input.ppf.yearly / 12], epf: [input.epf.start, epfIn.you + epfIn.employer], fd: [input.fd.start, input.fd.monthly] }
+  const sum = (k: 0 | 1) => on.reduce((n, id) => n + starts[id][k], 0)
   const said1 = (r: typeof end) => `${first + r.year}: ${said(r.total)}, enough to pay ${rupees(paysOut(r.total))} a month`
   return (
     <section className="mo-section" aria-labelledby="mk-all-h">
@@ -70,7 +75,7 @@ export function Together({ input, own, example, today, onAge }: { input: Omit<To
           </div>
         </div>
       </div>
-      <p className="mo-note mk-after">In today’s money, with prices rising {percent(input.inflation, 0)} a year, before the tax due when it is taken out. “Enough” means taking out {percent(TAKE)} of it a year, a cautious rule of thumb for savings that have to last. It uses the figures set in each calculator above. EPF and NPS mostly stay locked until you stop work. <button type="button" className="pm-textbtn" onClick={onAge}>See the age you could stop, with the money being spent</button></p>
+      <p className="mo-note mk-after">In today’s money, with prices rising {percent(input.inflation, 0)} a year, before the tax due when it is taken out. “Enough” means taking out {percent(TAKE)} of it a year, a cautious rule of thumb for savings that have to last. It uses the figures set in each calculator above. EPF and NPS mostly stay locked until you stop work. <button type="button" className="pm-textbtn" onClick={() => onAge({ cost: month, saved: sum(0), saves: Math.round(sum(1) / 500_00) * 500_00 })}>See the age you could stop on this</button></p>
     </section>
   )
 }

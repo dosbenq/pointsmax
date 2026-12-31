@@ -59,7 +59,8 @@ export function retirePlan(i: RetireInput, stop: number): RetirePlan {
   let runsOut: number | null = null
   for (let age = i.age; age < i.until; age++) {
     const y = age - i.age
-    const prices = (1 + i.inflation) ** y
+    // Prices climb through the year, so a usual month in it is half a year on.
+    const prices = (1 + i.inflation) ** (y + 0.5)
     const working = age < stop
     if (working) {
       const pay = i.monthly * (1 + i.step) ** y
