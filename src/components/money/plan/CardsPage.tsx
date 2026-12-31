@@ -5,13 +5,15 @@ import { useState } from 'react'
 import { CardFace } from '@/components/ui/CardFace'
 import { MONEY_SOURCES } from '@/config/money-sources'
 import { useWallet } from '@/lib/guide/store/wallet-store'
-import { cardYear, carriedFor, type CardBack } from '@/lib/money/plan/cards'
+import { cardMonth, cardValue, cardYear, carriedFor, type CardBack } from '@/lib/money/plan/cards'
 import { fundPlan } from '@/lib/money/plan/plans'
 import { EPF, PPF } from '@/lib/money/plan/rules'
+import { mixOf, SPEND_KINDS, type Mix, type SpendKind } from '@/lib/money/plan/spending'
 import { rupees } from '../amount'
 import { MoneyNav } from '../MoneyNav'
 import { percent } from '../words'
 import { AMOUNT, Dial, MONTHLY, MOST_MONTHLY } from './Dial'
+import { Earns } from './Earns'
 import { said } from './said'
 import { usePlanMoney } from './use-plan-money'
 
@@ -24,6 +26,7 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
   const { example, own } = usePlanMoney()
   const { state: wallet } = useWallet()
   const [typed, setTyped] = useState<number | null>(null)
+  const [split, setSplit] = useState<Partial<Mix>>({})
   const [use, setUse] = useState<'best' | 'plain'>('best')
   const [picked, setPicked] = useState<string | null>(null)
   const [all, setAll] = useState(false)
@@ -31,20 +34,28 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
   const [charge, setCharge] = useState(0.035)
 
   const spend = typed ?? own?.spends?.amount ?? 40_000_00
+  const known: Partial<Mix> = typed === null && own?.groceries ? { groceries: own.groceries, bills: 0 } : {}
+  const mix = mixOf(spend, { ...known, ...split })
+  const setKind = (kind: SpendKind, amount: number) => {
+    // A kind that no longer fits makes the month bigger, and the others stay as they are.
+    const { other: free, ...kinds } = mix
+    const over = amount - mix[kind] - free
+    setSplit(over > 0 ? { ...kinds, [kind]: amount } : { ...split, [kind]: amount })
+    if (over > 0) setTyped(spend + over)
+  }
   const points = new Map(wallet.cards.map((w) => [w.card, w.balance]))
-  const rows = cards.map((card) => ({ card, held: points.has(card.slug), year: cardYear(card, spend, use) })).sort((a, b) => Number(b.held) - Number(a.held) || b.year.net - a.year.net)
+  const rows = cards.map((card) => ({ card, held: points.has(card.slug), year: cardYear(card, mix, use), dead: spend - cardMonth(card, mix, use).earning })).sort((a, b) => Number(b.held) - Number(a.held) || b.year.net - a.year.net)
   const held = rows.filter((r) => r.held)
   const unknown = wallet.cards.length - held.length
   const at = rows.find((r) => r.card.slug === picked) ?? rows[0]
   const shown = all ? rows : rows.slice(0, Math.max(FIRST, held.length + 3))
   const most = Math.max(...shown.map((r) => Math.max(0, r.year.net) + r.year.fee), 1)
-  const value = (use === 'plain' ? at.card.plain : at.card.best) ?? at.card.best
+  const value = cardValue(at.card, use)
   const waiting = held.reduce((n, r) => {
-    const v = (use === 'plain' ? r.card.plain : r.card.best) ?? r.card.best
-    return n + (points.get(r.card.slug) ?? 0) * (v.perPoint ?? 0) * 100
+    return n + (points.get(r.card.slug) ?? 0) * (cardValue(r.card, use).perPoint ?? 0) * 100
   }, 0)
   const grown = fundPlan({ start: 0, monthly: at.year.monthly, step: 0, years: YEARS, rate: FUND }).worth
-  const calc = `/money/calculators?plan=fund&card=${at.card.slug}&spend=${Math.round(spend / 100)}${example ? '&example=1' : ''}`
+  const calc = `/money/calculators?plan=fund&card=${at.card.slug}&spend=${Math.round(spend / 100)}&pays=${Math.round(at.year.monthly / 100)}${example ? '&example=1' : ''}`
 
   const cost = carriedFor(owed, charge)
   const yearly = carriedFor(1_00_000_00, charge) / 1_00_000_00
@@ -69,7 +80,7 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
             <div>
               <p className="mk-hand__name">{at.card.name}</p>
               <h2 id="mk-card-h" className="mk-pic__figure">{said(at.year.net)}</h2>
-              <p className="mk-pic__line" aria-live="polite">{spend ? <>{at.year.net >= 0 ? 'a year, after the fee' : 'a year: the fee is more than it gives back'}, on {rupees(spend)} of ordinary spending a month.</> : 'Set what you spend in a month to see what it earns.'}</p>
+              <p className="mk-pic__line" aria-live="polite">{spend ? <>{at.year.net >= 0 ? 'a year, after the fee' : 'a year: the fee is more than it gives back'}, on {rupees(spend)} of spending a month.</> : 'Set what you spend in a month to see what it earns.'}</p>
             </div>
             <span className="pm-cardpic pm-card__face" aria-hidden><CardFace card={at.card.face} priority /></span>
           </div>
@@ -82,12 +93,12 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
           <dl className="mk-sums">
             <div><dt>Gives back</dt><dd>{said(at.year.back)}</dd></div>
             <div><dt>Yearly fee, with GST</dt><dd>{at.year.waived ? 'Waived' : at.card.fee === null ? 'Not stated' : at.card.fee ? rupees(at.year.fee) : 'None'}</dd></div>
-            <div><dt>Back on Rs 100</dt><dd>Rs&nbsp;{Number(value.per100.toFixed(2))}</dd></div>
+            <div><dt>Earns nothing on</dt><dd>{at.dead ? <>{rupees(at.dead)} <small>a month</small></> : 'None of it'}</dd></div>
           </dl>
         </div>
 
         <div className="pm-panel mk-set">
-          <Dial kind="money" stops={MONTHLY.slice(1)} most={MOST_MONTHLY} label="Spent on the card each month" value={spend} onChange={setTyped} hint={typed === null && own?.spends ? own.spends.from === 'card' ? `The usual card bill in ${example ? 'the example’s' : 'your'} statements.` : `The usual everyday spending in ${example ? 'the example’s' : 'your'} statements, as if it all went on a card.` : 'Ordinary spending. Fuel, rent and a few other things often earn nothing.'} />
+          <Dial kind="money" stops={MONTHLY.slice(1)} most={MOST_MONTHLY} label="Spent on the card each month" value={spend} onChange={setTyped} hint={typed === null && own?.spends ? own.spends.from === 'card' ? `The usual card bill in ${example ? 'the example’s' : 'your'} statements.` : `The usual everyday spending in ${example ? 'the example’s' : 'your'} statements, as if it all went on a card.` : 'Everything the card pays for. What it is spent on is set further down.'} />
           <div className="mk-slab" role="group" aria-label="How you use the points">
             <span>Points are used</span>
             <div className="pm-chips">
@@ -95,22 +106,24 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
               <button type="button" className="pm-chip" aria-pressed={use === 'plain'} onClick={() => setUse('plain')}>The plainest way</button>
             </div>
           </div>
-          <p className="mk-fixed"><b>{value.use[0].toUpperCase() + value.use.slice(1)}</b>{value.perPoint ? `: Rs ${value.perPoint} a point, the bank’s own figure.` : ', at the bank’s own rate.'} Miles are left out, because a mile has no fixed price in rupees.</p>
+          <p className="mk-fixed"><b>{value.use[0].toUpperCase() + value.use.slice(1)}</b>{value.perPoint ? `: Rs ${value.perPoint} a point, the bank’s own figure,` : ', at the bank’s own rate,'} or Rs {Number(value.per100.toFixed(2))} on Rs 100. Miles are left out, because a mile has no fixed price in rupees.</p>
           {waiting > 0 ? <p className="mk-fixed"><b>{said(waiting)}</b> is waiting in the points you hold now. <Link className="pm-link" href="/wallet">Your wallet</Link></p>
             : <p className="mk-own"><Link className="pm-link" href="/wallet">{wallet.cards.length ? 'Add your points' : 'Add the cards you hold'}</Link> and they lead this page.</p>}
           {unknown ? <p className="mk-own">{unknown === 1 ? 'One card' : `${unknown} cards`} in your wallet {unknown === 1 ? 'is' : 'are'} not here: the bank gives no rupee value for the points.</p> : null}
         </div>
       </section>
 
+      <Earns card={at.card} mix={mix} use={use} cards={cards} held={held.map((r) => r.card)} guessed={SPEND_KINDS.map((k) => k.id).filter((id) => id !== 'other' && mix[id] > 0 && split[id] === undefined && known[id] === undefined)} onSet={setKind} />
+
       <section className="mo-section" aria-labelledby="mk-list-h">
         <h2 id="mk-list-h" className="pm-h2">The same spending on each card</h2>
-        <p className="mo-say">A year of {rupees(spend)} a month. {held.length ? 'Yours come first, then the rest by what is left after the fee.' : 'Sorted by what is left after the fee.'}</p>
+        <p className="mo-say">A year of the month above, {rupees(spend)}. {held.length ? 'Yours come first, then the rest by what is left after the fee.' : 'Sorted by what is left after the fee.'}</p>
         <ul className="pm-panel mk-cards">
-          {shown.map(({ card, held: mine, year }) => (
+          {shown.map(({ card, held: mine, year, dead }) => (
             <li key={card.slug}>
               <button type="button" aria-pressed={card.slug === at.card.slug} onClick={() => setPicked(card.slug)}>
                 <span className="pm-cardpic pm-card__face" aria-hidden><CardFace card={card.face} /></span>
-                <span className="mk-cards__name">{card.name}{mine ? <span className="pm-tag pm-tag--brand">Yours</span> : null}<small>{year.waived ? 'Fee waived at this spending' : card.fee === null ? 'Fee not stated' : card.fee ? `${rupees(card.fee)} fee${card.waivedAt ? `, waived at ${said(card.waivedAt)} a year` : ''}` : 'No yearly fee'}</small></span>
+                <span className="mk-cards__name">{card.name}{mine ? <span className="pm-tag pm-tag--brand">Yours</span> : null}<small>{year.waived ? 'Fee waived at this spending' : card.fee === null ? 'Fee not stated' : card.fee ? `${rupees(card.fee)} fee${card.waivedAt ? `, waived at ${said(card.waivedAt)} a year` : ''}` : 'No yearly fee'}{dead ? `. Nothing on ${rupees(dead)} a month` : ''}</small></span>
                 <span className="mk-cards__bar" aria-hidden><i data-part="net" style={{ width: `${(Math.max(0, year.net) / most) * 100}%` }} /><i data-part="fee" style={{ width: `${(year.fee / most) * 100}%` }} /></span>
                 <span className="mk-cards__fig" data-under={year.net < 0 ? '' : undefined}>{rupees(year.net)}</span>
               </button>

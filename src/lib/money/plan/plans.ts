@@ -47,6 +47,9 @@ export function growthTakesOver(plan: Plan): PlanYear | null {
   return plan.years.find((y) => y.added > 0 && y.grew > y.added) ?? null
 }
 
+/** Tax on share funds sold at once: gains held over a year, and gains of the last year. */
+export const gainsTax = (long: number, short: number): number => (Math.max(0, short) * GAINS.short + Math.max(0, Math.max(0, long) - GAINS.longFree) * GAINS.long) * (1 + GAINS.cess)
+
 export interface FundInput {
   /** Already invested. */
   start: number
@@ -79,9 +82,7 @@ export function fundPlan({ start, monthly, step, years, rate }: FundInput): Plan
   }
   // The last twelve payments have been held for a year or less.
   const short = Math.max(0, recentWorth - recentPaid)
-  const long = Math.max(0, worth - paid - short)
-  const tax = (short * GAINS.short + Math.max(0, long - GAINS.longFree) * GAINS.long) * (1 + GAINS.cess)
-  return finish(out, start, tax)
+  return finish(out, start, gainsTax(worth - paid - short, short))
 }
 
 /** What has to go in each month, to the next Rs 100, to have `target` left after tax. */
@@ -107,8 +108,25 @@ export interface PpfInput {
   when: 'april' | 'monthly'
   /** 15, or 5 more at a time. */
   years: number
+  /** An account that is running: this year's payment is in `start` already, and only its interest is still to come. */
+  running?: boolean
   rate?: number
 }
+
+/** The year a financial year began in: April 2026 to March 2027 is 2026. */
+export const moneyYear = (day: string): number => Number(day.slice(0, 4)) - (Number(day.slice(5, 7)) < 4 ? 1 : 0)
+
+/**
+ * The April a PPF account comes free: fifteen years from the end of the year it
+ * was opened in, or once that has passed, the end of the five years it is in.
+ */
+export function ppfEnds(opened: number, now: number): number {
+  const first = opened + PPF.years + 1
+  return first > now ? first : first + Math.ceil((now + 1 - first) / PPF.block) * PPF.block
+}
+
+/** The first April part of a PPF account can be taken out: five years from the end of the year it was opened in. */
+export const ppfPartFrom = (opened: number): number => opened + 6
 
 /** A government account: interest each month on what is there by the 5th, added once a year, to the rupee. */
 function credited(start: number, years: number, rate: number, pay: (year: number, month: number) => number): PlanYear[] {
@@ -132,15 +150,16 @@ function credited(start: number, years: number, rate: number, pay: (year: number
   return out
 }
 
-export function ppfPlan({ start, yearly, when, years, rate = PPF.rate }: PpfInput): Plan {
+export function ppfPlan({ start, yearly, when, years, running = false, rate = PPF.rate }: PpfInput): Plan {
   const each = Math.min(yearly, PPF.most)
-  return finish(credited(start, years, rate, (_, m) => (when === 'april' ? (m === 0 ? each : 0) : whole(each / 12))), start, 0)
+  return finish(credited(start, years, rate, (y, m) => (running && y === 1 ? 0 : when === 'april' ? (m === 0 ? each : 0) : whole(each / 12))), start, 0)
 }
 
-/** Sukanya Samriddhi: paid in for 15 years, left to grow for 6 more. */
-export function ssyPlan({ start, yearly, when, rate = SSY.rate }: Omit<PpfInput, 'years'>): Plan {
+/** Sukanya Samriddhi: paid in for 15 years, left to grow for 6 more. `run`: the years an account has already finished; null for a new one. */
+export function ssyPlan({ start, yearly, when, run = null, rate = SSY.rate }: Omit<PpfInput, 'years' | 'running'> & { run?: number | null }): Plan {
   const each = Math.min(yearly, SSY.most)
-  return finish(credited(start, SSY.years, rate, (y, m) => (y > SSY.paysFor ? 0 : when === 'april' ? (m === 0 ? each : 0) : whole(each / 12))), start, 0)
+  const done = Math.min(run ?? 0, SSY.years - 1)
+  return finish(credited(start, SSY.years - done, rate, (y, m) => (y + done > SSY.paysFor || (run !== null && y === 1) ? 0 : when === 'april' ? (m === 0 ? each : 0) : whole(each / 12))), start, 0)
 }
 
 export interface EpfInput {

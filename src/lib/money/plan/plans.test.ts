@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { cardBacks } from './card-backs'
 import { cardYear, carriedFor } from './cards'
-import { epfMonth, epfPlan, epfTax, fdPlan, fundPlan, growthTakesOver, inTodaysMoney, monthlyFor, npsLeast, npsPlan, paidInTodaysMoney, ppfPlan, sideBySide, ssyPlan } from './plans'
+import { epfMonth, epfPlan, epfTax, fdPlan, fundPlan, growthTakesOver, inTodaysMoney, moneyYear, monthlyFor, npsLeast, npsPlan, paidInTodaysMoney, ppfEnds, ppfPartFrom, ppfPlan, sideBySide, ssyPlan } from './plans'
+import { mixOf } from './spending'
 import { enoughFor, paysOut, together } from './together'
 
 const rs = (n: number) => n * 100
@@ -20,6 +21,24 @@ describe('PPF', () => {
     expect(monthly.paid).toBe(april.paid)
     expect(monthly.worth).toBeLessThan(april.worth)
     expect(ppfPlan({ start: 0, yearly: lakh(9), when: 'april', years: 15 }).paid).toBe(lakh(22.5))
+  })
+  it('knows when a running account comes free: fifteen years from the March after it was opened, then five at a time', () => {
+    expect([moneyYear('2026-12-31'), moneyYear('2027-03-31'), moneyYear('2027-04-01')]).toEqual([2026, 2026, 2027])
+    expect(ppfEnds(2019, 2026)).toBe(2035)
+    expect(ppfEnds(2011, 2026)).toBe(2027)
+    expect(ppfEnds(2010, 2026)).toBe(2031)
+    expect(ppfEnds(2005, 2026)).toBe(2031)
+    expect(ppfEnds(2004, 2026)).toBe(2030)
+    expect(ppfPartFrom(2019)).toBe(2025)
+  })
+  it('takes this year’s payment in a running account as made, and adds only its interest', () => {
+    const p = ppfPlan({ start: lakh(10), yearly: lakh(1.5), when: 'april', years: 3, running: true })
+    expect(p.years.map((y) => y.added)).toEqual([0, lakh(1.5), lakh(1.5)])
+    expect(p.years[0]).toMatchObject({ grew: rs(71_000), worth: rs(10_71_000) })
+    // The same as a new account of the same age.
+    const whole = ppfPlan({ start: 0, yearly: lakh(1.5), when: 'april', years: 15 })
+    const rest = ppfPlan({ start: whole.years[6].worth + lakh(1.5), yearly: lakh(1.5), when: 'april', years: 8, running: true })
+    expect(rest.worth).toBe(whole.worth)
   })
 })
 
@@ -109,6 +128,10 @@ describe('deposits and Sukanya Samriddhi', () => {
     expect(p.years).toHaveLength(21)
     expect(p.paid).toBe(lakh(22.5))
     expect(p.years[20].added).toBe(0)
+    const rest = ssyPlan({ start: p.years[4].worth + lakh(1.5), yearly: lakh(1.5), when: 'april', run: 5 })
+    expect(rest.years).toHaveLength(16)
+    expect(rest.worth).toBe(p.worth)
+    expect(ssyPlan({ start: lakh(40), yearly: lakh(1.5), when: 'april', run: 17 }).years.map((y) => y.added)).toEqual([0, 0, 0, 0])
   })
 })
 
@@ -151,6 +174,7 @@ describe('all of it together', () => {
 })
 
 describe('cards', () => {
+  const plain = (total: number) => mixOf(total, { groceries: 0, bills: 0, fuel: 0 })
   const backs = cardBacks()
   it('uses only what each bank states, never a value for a mile', () => {
     expect(backs.length).toBeGreaterThan(10)
@@ -162,10 +186,10 @@ describe('cards', () => {
   })
   it('takes the fee away until the year’s spending waives it', () => {
     const infinia = backs.find((c) => c.slug === 'hdfc-infinia')!
-    const some = cardYear(infinia, rs(50_000), 'best')
+    const some = cardYear(infinia, plain(rs(50_000)), 'best')
     expect(some).toMatchObject({ back: rs(20_000), fee: rs(14_750), waived: false, net: rs(5_250) })
-    expect(cardYear(infinia, lakh(1), 'best')).toMatchObject({ fee: 0, waived: true })
-    expect(cardYear(infinia, rs(1_000), 'best').monthly).toBe(0)
+    expect(cardYear(infinia, plain(lakh(1)), 'best')).toMatchObject({ fee: 0, waived: true })
+    expect(cardYear(infinia, plain(rs(1_000)), 'best').monthly).toBe(0)
   })
   it('shows what carrying a balance costs, with GST on the interest', () => {
     expect(carriedFor(rs(10_000), 0.035, 1)).toBe(rs(413))

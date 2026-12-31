@@ -31,7 +31,7 @@ const PAGES = {
   '/money/spending': { title: 'Your spending', h1: /^See where your money goes\.$/ },
   '/money/travel': { title: 'Your trips', h1: /^Colour in where you have been$/ },
   '/money/worth': { title: 'net worth', h1: /^See where your money goes\.$/ },
-  '/money/calculators': { title: 'Mutual fund, PPF, NPS and EPF calculators', h1: /^See what your saving becomes$/ },
+  '/money/calculators': { title: 'SIP, PPF, NPS, home loan and retirement calculators', h1: /^See what your saving becomes$/ },
   '/money/cards': { title: 'What your cards pay you', h1: /^See what your cards pay you$/ },
   // --- map (travel map lane) ---
   '/map': { title: 'travel map', h1: /^Your travel map$/ },
