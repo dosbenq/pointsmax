@@ -2,10 +2,10 @@
 // categories, what repeats, trips, what is held. Pure; components only lay
 // these out. Amounts are paise.
 
-import { PLACES, type Place } from '../geo/places'
 import { addDays, addMonths, monthOf, weekday } from './dates'
 import type { MoneyState } from './money-state'
 import { CATEGORIES, categoryOf, payeeOf, type CategoryId, type Group, type Payee } from './payees'
+import { buildTrips, type Travels } from './trips'
 import type { Holding, Txn } from './types'
 
 export interface Row extends Txn {
@@ -51,13 +51,6 @@ export interface Repeat {
   times: number
 }
 
-export interface Trip {
-  place: Place
-  from: string
-  to: string
-  spent: number
-}
-
 export interface Facts {
   favourite: { name: string; count: number; spent: number } | null
   weekday: { day: number; share: number } | null
@@ -73,7 +66,11 @@ export interface Money {
   first: string
   last: string
   repeats: Repeat[]
-  trips: Trip[]
+  /** Trips, latest first, and countries lived in (trips.ts). */
+  trips: Travels['trips']
+  lived: string[]
+  /** Every day a statement covers, in order. */
+  days: string[]
   facts: Facts
   accounts: { id: string; balance: number | null; from: string; to: string; statements: number; adds: boolean; gaps: string[] }[]
   holdings: { asOf: string; total: number; items: Holding[]; history: { asOf: string; total: number }[] } | null
@@ -194,44 +191,6 @@ function buildRepeats(rows: Row[], last: string): Repeat[] {
   return repeats.sort((a, b) => a.next.localeCompare(b.next) || b.amount - a.amount)
 }
 
-const plain = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '')
-const ALIASES: Record<string, string[]> = { MLE: ['Maldives'], DPS: ['Denpasar'], NYC: ['Brooklyn', 'Manhattan'], HKG: ['HK'], SGN: ['Saigon'], IST: ['Turkiye'], KWI: ['Kuwait'], MRU: ['Port Louis'] }
-const PLACE_WORDS: [RegExp, Place][] = PLACES.map((p) => {
-  // "Male" is a word of its own; the Maldives are not.
-  const names = [...(p.id === 'MLE' ? [] : [plain(p.name)]), ...(ALIASES[p.id] ?? [])]
-  return [new RegExp(`\\b(${names.join('|')})\\b`, 'i'), p]
-})
-
-/** Card payments made in a place: two or more there, days apart at most ten. */
-function buildTrips(rows: Row[]): Trip[] {
-  const there = new Map<string, { place: Place; rows: Row[] }>()
-  for (const r of rows) {
-    // UPI, bank transfers and online bookings name places the payer never went to.
-    if (r.amount >= 0 || /UPI|NEFT|IMPS|RTGS|ACH|NACH/i.test(r.text) || r.category === 'subscriptions' || r.category === 'travel') continue
-    const place = PLACE_WORDS.find(([words]) => words.test(r.text))?.[1]
-    if (!place) continue
-    const t = there.get(place.id) ?? { place, rows: [] }
-    t.rows.push(r)
-    there.set(place.id, t)
-  }
-  const trips: Trip[] = []
-  for (const { place, rows: list } of there.values()) {
-    let run: Row[] = []
-    const end = () => {
-      if (run.length >= 2) trips.push({ place, from: run[0].date, to: run.at(-1)!.date, spent: -run.reduce((n, r) => n + r.amount, 0) })
-    }
-    for (const r of list) {
-      if (run.length && between(run.at(-1)!.date, r.date) > 10) {
-        end()
-        run = []
-      }
-      run.push(r)
-    }
-    end()
-  }
-  return trips.sort((a, b) => b.from.localeCompare(a.from))
-}
-
 function buildFacts(rows: Row[], months: Month[], byDay: Map<string, Row[]>, days: string[]): Facts {
   const everyday = rows.filter((r) => r.group === 'everyday' && r.amount < 0)
   const visits = new Map<string, { name: string; count: number; spent: number }>()
@@ -286,15 +245,18 @@ export function buildMoney(state: MoneyState): Money {
   const places = [...new Set(state.worth.map((w) => w.source))]
   const history = places.map((p) => state.worth.filter((w) => w.source === p)).reduce((a, b) => (b.length > a.length ? b : a), []).map(({ asOf, total }) => ({ asOf, total }))
 
+  const repeats = buildRepeats(rows, last)
+
   return {
     rows,
     months,
     byDay,
+    days,
     covered: (day) => read.has(day),
     first,
     last,
-    repeats: buildRepeats(rows, last),
-    trips: buildTrips(rows),
+    repeats,
+    ...buildTrips(rows, state.travel, { months: months.length, covered: (day) => read.has(day), regular: new Set(repeats.map((r) => r.key)) }),
     facts: buildFacts(rows, months, byDay, days),
     accounts,
     holdings: items.length ? { asOf: state.holdings.map((h) => h.asOf).sort().at(-1)!, total: items.reduce((n, i) => n + i.value, 0), items, history } : null,

@@ -4,11 +4,12 @@ import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import { useHideAmounts } from './use-hidden'
 
-export type MoneyPage = 'home' | 'portfolio' | 'spending' | 'worth' | 'calculators' | 'cards'
+export type MoneyPage = 'home' | 'portfolio' | 'spending' | 'travel' | 'worth' | 'calculators' | 'cards'
 
 const PAGES: { id: MoneyPage; href: string; name: string; tool?: boolean }[] = [
   { id: 'home', href: '/money', name: 'Overview' },
   { id: 'spending', href: '/money/spending', name: 'Spending' },
+  { id: 'travel', href: '/money/travel', name: 'Travel' },
   { id: 'portfolio', href: '/money/portfolio', name: 'Portfolio' },
   { id: 'worth', href: '/money/worth', name: 'Net worth' },
   { id: 'calculators', href: '/money/calculators', name: 'Calculators', tool: true },

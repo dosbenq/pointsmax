@@ -1,13 +1,14 @@
 # The money pages (`/money`)
 
 A visitor's Indian bank and holdings statements, read in their own browser. There is no
-server, database or account behind them. Six pages share one store:
+server, database or account behind them. Seven pages share one store:
 
 | Page | What it answers |
 | --- | --- |
 | `/money` | What did I do with this month's money? Months invested, what is coming up. |
 | `/money/portfolio` | What are my investments worth, and why? |
-| `/money/spending` | Where did it go? Categories, repeats, trips, every payment, an optional daily limit. |
+| `/money/spending` | Where did it go? Categories, repeats, every payment, an optional daily limit. |
+| `/money/travel` | Where have I been, and what did each trip cost? A map of countries, trips found or typed in, a goal for the next one. |
 | `/money/worth` | What does it all come to, and what is it for? Typed items, goals, a range ahead. |
 | `/money/calculators` | What will saving become? Mutual funds, PPF, NPS, EPF, deposits and Sukanya Samriddhi, after tax. `?plan=fund`, `ppf`, `nps`, `epf`, `fd` or `ssy` opens one. |
 | `/money/cards` | What do the cards pay back in rupees, and where can that go? |
@@ -84,6 +85,24 @@ the company's name and the dates and is only followed when clicked.
 is not wired up yet: only the example has it, and the section stays off without it.
 
 Not yet tried on a real NSDL statement. The month's transaction list in it is not read.
+
+## How trips are found
+
+`trips.ts`. A card payment made in a shop often ends with the city's name. Two or more in one
+place, at most ten days apart, are a stay; stays within three days of each other are one trip.
+
+- UPI, transfers, standing instructions and online shops are ignored: they name places the payer
+  never went to. A trip paid by UPI is typed in, with its days.
+- A city paid in during five months, or without a break for over three weeks (45 days abroad), is
+  home, not a trip. A country lived in like this still counts as been to. Trips within India need
+  three months of statements, or home would look like one.
+- **Booked before** is every travel payment in the 90 days before a trip, given to the next trip.
+  **Paid on the trip** is everyday spending on its days, except payees paid every month. Both are
+  guesses, so each payment can be left out.
+- `MoneyState.travel` keeps what the visitor typed and corrected. A typed trip replaces a found one
+  on the same days. India is home and never counted as a country been to.
+- `geo/world.ts` lists the countries and the cities known. The boundary drawn is India's own
+  (`countries.test.ts` checks it).
 
 ## The calculators and the cards page
 

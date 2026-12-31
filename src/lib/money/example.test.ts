@@ -14,7 +14,7 @@ describe('the example year', () => {
   })
 
   it('shows every part of the page', () => {
-    expect(money.trips.map((t) => t.place.name)).toEqual(['Bangkok', 'Singapore'])
+    expect(money.trips.map((t) => t.name)).toEqual(['Bangkok', 'Singapore', 'Paris and Zurich'])
     expect(money.repeats.length).toBeGreaterThanOrEqual(5)
     expect(money.repeats.some((r) => r.change > 0 && r.category === 'subscriptions')).toBe(true)
     expect(money.holdings?.items.length).toBe(21)

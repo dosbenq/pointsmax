@@ -7,6 +7,7 @@ import { ASSETS, type AssetId } from './portfolio'
 import { OWN_KINDS, type Goal, type OwnItem } from './own'
 import { sourceOf } from './sources'
 import type { Trade } from './trades'
+import { NO_TRAVEL, type OwnTrip, type Travel } from './trips'
 import type { Account, HoldingsInfo, ReadStatement, StatementInfo, Txn, Worth } from './types'
 
 export const MONEY_STORAGE_KEY = 'pm.money'
@@ -37,9 +38,11 @@ export interface MoneyState {
   /** Typed in: what no statement covers. */
   own: OwnItem[]
   goals: Goal[]
+  /** Trips and countries: what the visitor added, and what they corrected. */
+  travel: Travel
 }
 
-export const EMPTY_MONEY: MoneyState = { v: 2, accounts: [], statements: [], txns: [], holdings: [], worth: [], seen: [], depository: [], reread: false, categories: {}, limit: null, targets: {}, trades: [], own: [], goals: [] }
+export const EMPTY_MONEY: MoneyState = { v: 2, accounts: [], statements: [], txns: [], holdings: [], worth: [], seen: [], depository: [], reread: false, categories: {}, limit: null, targets: {}, trades: [], own: [], goals: [], travel: NO_TRAVEL }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 const isText = (x: unknown): x is string => typeof x === 'string'
@@ -68,6 +71,8 @@ export function sanitizeMoney(raw: unknown): MoneyState {
     .filter((w) => isText(w.source) && isText(w.asOf) && DAY.test(w.asOf) && isWhole(w.total))
     .map((w): Worth => ({ source: sourceOf(w.source as Worth['source']).id, asOf: w.asOf as string, total: w.total as number }))
   const ids = (x: unknown) => (Array.isArray(x) ? x.filter(isText).slice(-2000) : [])
+  const travel = record(r.travel)
+  const codes = (x: unknown) => [...new Set(ids(x).filter((c) => /^\d{3}$/.test(c)))]
   const merged = mergeWorth([...holdings.map(worthOf), ...worth])
   return {
     v: 2,
@@ -86,6 +91,13 @@ export function sanitizeMoney(raw: unknown): MoneyState {
     trades: list(r.trades).filter((t) => isText(t.id) && isText(t.isin) && isText(t.date) && DAY.test(t.date) && isWhole(t.amount) && typeof t.units === 'number' && Number.isFinite(t.units)) as unknown as Trade[],
     own: list(r.own).filter((o) => isText(o.id) && isText(o.name) && OWN_KINDS.some((k) => k.id === o.kind) && isWhole(o.value) && o.value >= 0 && isText(o.on) && DAY.test(o.on) && (o.matures === null || (isText(o.matures) && DAY.test(o.matures)))) as unknown as OwnItem[],
     goals: list(r.goals).filter((g) => isText(g.id) && isText(g.name) && isWhole(g.target) && g.target > 0 && (g.unit === 'amount' || g.unit === 'months') && (g.by === null || (isText(g.by) && /^\d{4}-\d{2}$/.test(g.by))) && Array.isArray(g.from) && g.from.every(isText)) as unknown as Goal[],
+    travel: {
+      been: codes(travel.been),
+      not: codes(travel.not),
+      trips: list(travel.trips).filter((t) => isText(t.id) && isText(t.name) && t.name !== '' && isText(t.from) && DAY.test(t.from) && isText(t.to) && DAY.test(t.to) && t.from <= t.to).map((t) => ({ id: t.id, name: t.name, from: t.from, to: t.to }) as OwnTrip),
+      hidden: ids(travel.hidden),
+      out: ids(travel.out),
+    },
   }
 }
 
