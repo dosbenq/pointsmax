@@ -139,7 +139,10 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
       {month && state.statements.length ? head(null, null) : null}
       <div className="mo-section mo-pair">
         <MonthsInvested portfolio={portfolio} money={money} />
-        <GoalsInShort state={state} money={money} portfolio={portfolio} today={today} example={example} />
+        <div>
+          <GoalsInShort state={state} money={money} portfolio={portfolio} today={today} example={example} />
+          <TripsLine trips={money.trips} example={example} />
+        </div>
       </div>
       <Doorways month={month} invested={month && month.invested > 0 ? month.invested : undefined} example={example} />
       <Accounts state={state} money={money} onChoose={onChoose} onClear={onClear} onRestore={(kept) => onChange(() => kept)} example={example} />

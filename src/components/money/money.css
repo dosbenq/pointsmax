@@ -4,7 +4,7 @@
 
 .mo { padding-bottom: 1rem; }
 .mo-section { margin-top: var(--pm-section); }
-.mo-section > .pm-h2, .mo-pair > section > .pm-h2 { margin-bottom: 1rem; }
+.mo-section > .pm-h2, .mo-pair > section > .pm-h2, .mo-pair > div > section > .pm-h2 { margin-bottom: 1rem; }
 .mo-hidden { color: rgb(var(--pm-fg-muted)); white-space: nowrap; letter-spacing: 0.02em; }
 .mo-amt { white-space: nowrap; }
 .mo-none { padding: 1.25rem; font-size: 0.9375rem; color: rgb(var(--pm-fg-soft)); }

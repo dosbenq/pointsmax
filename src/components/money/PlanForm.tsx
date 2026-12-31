@@ -26,9 +26,9 @@ export function PlanBar({ plan }: { plan: MonthPlan }) {
     { id: 'left', name: 'To keep', n: Math.max(0, kept) },
   ]
   return (
-    <div className="mt-plan">
-      <div className="mt-plan__bar" aria-hidden>{parts.filter((p) => p.n > 0).map((p) => <i key={p.id} data-part={p.id} style={{ flexGrow: p.n }} />)}</div>
-      <dl className="mt-plan__key">{parts.map((p) => <div key={p.id}><dt><i data-part={p.id} aria-hidden />{p.name}</dt><dd><Amount paise={p.n} /></dd></div>)}</dl>
+    <div className="mn-plan">
+      <div className="mn-plan__bar" aria-hidden>{parts.filter((p) => p.n > 0).map((p) => <i key={p.id} data-part={p.id} style={{ flexGrow: p.n }} />)}</div>
+      <dl className="mn-plan__key">{parts.map((p) => <div key={p.id}><dt><i data-part={p.id} aria-hidden />{p.name}</dt><dd><Amount paise={p.n} /></dd></div>)}</dl>
     </div>
   )
 }
@@ -54,21 +54,21 @@ export function PlanForm({ plan, caps, usual, onSave, onCancel, save = 'Save the
     onSave(now, caps ? Object.fromEntries(Object.entries(limits).map(([id, t]) => [id, toPaise(t)]).filter(([, n]) => n)) : undefined)
   }
   return (
-    <form className="mt-form" onSubmit={submit}>
-      <div className="mt-form__four">
+    <form className="mn-form" onSubmit={submit}>
+      <div className="mn-form__four">
         {FIELDS.map((f, i) => (
           <div key={f.id} className="mo-field">
             <label className="pm-fieldlabel" htmlFor={`plan-${f.id}`}>{f.label}</label>
-            <span className="mt-rs"><span aria-hidden>Rs</span><input id={`plan-${f.id}`} className="pm-input pm-input--num" inputMode="numeric" autoComplete="off" autoFocus={i === 0} placeholder={f.like} aria-describedby={`plan-${f.id}-h`} value={text[f.id]} onChange={(e) => setText((t) => ({ ...t, [f.id]: toField(toPaise(e.target.value)) }))} /></span>
+            <span className="mn-rs"><span aria-hidden>Rs</span><input id={`plan-${f.id}`} className="pm-input pm-input--num" inputMode="numeric" autoComplete="off" autoFocus={i === 0} placeholder={f.like} aria-describedby={`plan-${f.id}-h`} value={text[f.id]} onChange={(e) => setText((t) => ({ ...t, [f.id]: toField(toPaise(e.target.value)) }))} /></span>
             <p id={`plan-${f.id}-h`} className="mo-note">{f.hint}</p>
           </div>
         ))}
       </div>
-      <p className="mt-form__say" role="status" data-short={now.income && kept < 0 ? '' : undefined}>{!now.income ? 'Rough numbers are fine. You can change them any time.' : kept < 0 ? <>That is <Amount paise={-kept} /> more than comes in.</> : <>That leaves <strong><Amount paise={kept} /></strong> to keep each month.</>}</p>
+      <p className="mn-form__say" role="status" data-short={now.income && kept < 0 ? '' : undefined}>{!now.income ? 'Rough numbers are fine. You can change them any time.' : kept < 0 ? <>That is <Amount paise={-kept} /> more than comes in.</> : <>That leaves <strong><Amount paise={kept} /></strong> to keep each month.</>}</p>
       {caps ? (
-        <details className="mt-limits" open={Object.keys(caps).length > 0}>
+        <details className="mn-limits" open={Object.keys(caps).length > 0}>
           <summary>Limits by kind, if you want them</summary>
-          <div className="mt-limits__list">
+          <div className="mn-limits__list">
             {CATEGORIES.filter((c) => c.group === 'everyday' && c.id !== 'cash').map((c) => (
               <label key={c.id}><CategoryIcon id={c.id} small /><span>{c.name}</span><input className="pm-input pm-input--num" inputMode="numeric" autoComplete="off" aria-label={`${c.name}, rupees a month`} placeholder={usual?.[c.id] ? toField(usual[c.id]!) : 'No limit'} value={limits[c.id] ?? ''} onChange={(e) => setLimits((l) => ({ ...l, [c.id]: toField(toPaise(e.target.value)) }))} /></label>
             ))}

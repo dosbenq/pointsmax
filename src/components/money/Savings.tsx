@@ -81,6 +81,7 @@ function SixWeeks({ list, today }: { list: Coming[]; today: string }) {
 export function ComingUp({ money, own, today, state }: { money: Money; own: OwnItem[]; today: string; state: MoneyState }) {
   const list = comingUp(money.repeats, own, today)
   const short = shortAccounts(money)
+  const [all, setAll] = useState(false)
   if (!list.length) return null
   return (
     <section aria-labelledby="mo-next-h">
@@ -93,7 +94,7 @@ export function ComingUp({ money, own, today, state }: { money: Money; own: OwnI
       <div className="pm-panel">
       <SixWeeks list={list} today={today} />
       <ul className="mo-next">
-        {list.map((c) => (
+        {list.slice(0, all ? undefined : 6).map((c) => (
           <li key={`${c.on}${c.name}`}>
             <span className="mo-next__day">{Number(c.on.slice(8))} {monthShort(c.on)}</span>
             {c.category ? <CategoryIcon id={c.category} small /> : <span className="mo-ico" data-small data-plain aria-hidden><Line d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4" size={14} /></span>}
@@ -102,6 +103,7 @@ export function ComingUp({ money, own, today, state }: { money: Money; own: OwnI
           </li>
         ))}
       </ul>
+      {list.length > 6 ? <p className="mo-acc__note"><button type="button" className="pm-textbtn" onClick={() => setAll((a) => !a)}>{all ? 'Show fewer' : `Show all ${list.length}`}</button></p> : null}
       </div>
     </section>
   )

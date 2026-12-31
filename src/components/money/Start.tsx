@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import type { MailboxId } from '@/lib/money/mailboxes'
+import { readyMailboxes, type MailboxId } from '@/lib/money/mailboxes'
 import { SOURCES } from '@/lib/money/sources'
 import type { MonthPlan } from '@/lib/money/month-plan'
 import { ConnectMailbox, problemText } from './ConnectMailbox'
@@ -17,6 +17,7 @@ const HOLDINGS = SOURCES.filter((s) => s.kind === 'holdings').length
 /** What a visitor with nothing here sees: what the page does, and the way in. */
 export function Start({ problem, onConnect, onChoose, onExample, onPlan }: { /** Starting without a statement. */ onPlan(plan: MonthPlan): void; problem: Problem | null; onConnect(mail: MailboxId): void; onChoose(files: FileList): void; onExample(): void }) {
   const [planning, setPlanning] = useState(false)
+  const mail = readyMailboxes().length > 0
   return (
     <div className="mo-start">
       {problem ? (
@@ -58,8 +59,8 @@ export function Start({ problem, onConnect, onChoose, onExample, onPlan }: { /**
               </span>
             </span>
             <span className="mo-step__n" aria-hidden>1</span>
-            <h3 className="mo-step__title">We find your statements</h3>
-            <p className="mo-step__line">The last 13 months, from {BANKS.length} Indian banks and {HOLDINGS} places that hold shares and funds. NSDL and CDSL go back five years.</p>
+            <h3 className="mo-step__title">{mail ? 'We find your statements' : 'Bring in your statements'}</h3>
+            <p className="mo-step__line">{mail ? 'The last 13 months, from' : 'PDFs or spreadsheets, a year of them if you can. It knows'} {BANKS.length} Indian banks and {HOLDINGS} places that hold shares and funds. {mail ? 'NSDL and CDSL go back five years.' : 'Drop the files anywhere on this page.'}</p>
           </li>
           <li className="mo-step">
             <span className="mo-step__pic" aria-hidden>
