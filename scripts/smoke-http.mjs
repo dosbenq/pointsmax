@@ -26,11 +26,12 @@ const PAGES = {
   '/compare': { title: 'Compare', h1: /^Compare cards$/ },
   '/news': { title: 'News', h1: /^News$/ },
   '/banks': { title: 'banks', h1: /^Banks$/ },
-  '/money': { title: 'Your money', h1: /^See where your money goes\.$/ },
+  '/money': { title: 'Your money', h1: /^Know what you can spend\.$/ },
   '/money/portfolio': { title: 'Your portfolio', h1: /^Your portfolio starts with one statement\.$/ },
-  '/money/spending': { title: 'Your spending', h1: /^See where your money goes\.$/ },
-  '/money/worth': { title: 'net worth', h1: /^See where your money goes\.$/ },
-  '/money/calculators': { title: 'Mutual fund, PPF, NPS and EPF calculators', h1: /^See what your saving becomes$/ },
+  '/money/spending': { title: 'Your spending', h1: /^Know what you can spend\.$/ },
+  '/money/travel': { title: 'Your trips', h1: /^Colour in where you have been$/ },
+  '/money/worth': { title: 'net worth', h1: /^Know what you can spend\.$/ },
+  '/money/calculators': { title: 'SIP, PPF, NPS, home loan and retirement calculators', h1: /^See what your saving becomes$/ },
   '/money/cards': { title: 'What your cards pay you', h1: /^See what your cards pay you$/ },
   // --- map (travel map lane) ---
   '/map': { title: 'travel map', h1: /^Your travel map$/ },
@@ -225,8 +226,8 @@ async function main() {
   const home = await fetch(`${BASE_URL}/`)
   const csp = home.headers.get('content-security-policy') ?? ''
   check(csp.split('default-src').length === 2, `/: expected exactly one Content-Security-Policy, got "${csp}"`)
-  // Gmail's API (the money page) is the one Google address allowed, and only to fetch from.
-  check(csp.includes("connect-src 'self' https://*.sentry.io https://gmail.googleapis.com;") && !/stripe|google/i.test(csp.replace('https://gmail.googleapis.com', '')), `/: unexpected CSP "${csp}"`)
+  // Gmail's API and Microsoft's mail and sign-in (the money page) are allowed to be fetched from, and nothing else of Google's is.
+  check(csp.includes("connect-src 'self' https://*.sentry.io https://gmail.googleapis.com https://graph.microsoft.com https://login.microsoftonline.com;") && !/stripe|google/i.test(csp.replace('https://gmail.googleapis.com', '')), `/: unexpected CSP "${csp}"`)
 
   for (const asset of ['/art/marks/singapore-krisflyer.svg', '/card-art/axis-atlas.svg']) {
     const res = await fetch(`${BASE_URL}${asset}`)

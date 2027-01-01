@@ -33,7 +33,7 @@ export interface Invested {
 /** What was bought in each month: from the holdings statements, and from the bank for months they do not cover. */
 export function investedMonths(portfolio: Portfolio | null, money: Money): Invested | null {
   const months = new Map<string, InvestedMonth>()
-  for (const m of money.months) months.set(m.month, { month: m.month, put: Math.max(0, m.invested), bought: [] })
+  for (const m of money.months) if (m.month <= monthOf(money.last)) months.set(m.month, { month: m.month, put: Math.max(0, m.invested), bought: [] })
   const positions = new Map([...(portfolio?.positions ?? []), ...(portfolio?.sold ?? [])].map((p) => [p.key, p]))
   portfolio?.points.forEach((point, i) => {
     // The first statement says what was held, not what was bought that month.

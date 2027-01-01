@@ -1,12 +1,15 @@
 // What the money page keeps in this browser, as plain data: the rows read from
 // statements, what is held, and the visitor's own choices. No passwords, no
-// full account numbers, no Google access. Pure: no React, no window.
+// full account numbers, no mailbox access. Pure: no React, no window.
 
 import { isCategory, type CategoryId } from './payees'
+import type { MonthPlan } from './month-plan'
 import { ASSETS, type AssetId } from './portfolio'
+import type { Typed } from './quick-add'
 import { OWN_KINDS, type Goal, type OwnItem } from './own'
 import { sourceOf } from './sources'
 import type { Trade } from './trades'
+import { NO_TRAVEL, type OwnTrip, type Travel } from './trips'
 import type { Account, HoldingsInfo, ReadStatement, StatementInfo, Txn, Worth } from './types'
 
 export const MONEY_STORAGE_KEY = 'pm.money'
@@ -22,7 +25,7 @@ export interface MoneyState {
   worth: Worth[]
   /** Email attachments already read, so the next look only fetches new ones. */
   seen: string[]
-  /** Every depository statement the last look in Gmail found, read or not. */
+  /** Every depository statement the last look in each mailbox found, read or not. */
   depository: string[]
   /** An older version kept only totals for past months, so depository statements are to be read once more. */
   reread: boolean
@@ -37,9 +40,19 @@ export interface MoneyState {
   /** Typed in: what no statement covers. */
   own: OwnItem[]
   goals: Goal[]
+  /** What a month is meant to do; null: go by the usual one. */
+  plan: MonthPlan | null
+  /** A month's limit for a category of everyday spending, in paise. */
+  caps: Partial<Record<CategoryId, number>>
+  /** Payments added by hand, or from a bank's message, until a statement shows them. */
+  typed: Typed[]
+  /** Things "Worth a look" was told to put away. */
+  done: string[]
+  /** Trips and countries: what the visitor added, and what they corrected. */
+  travel: Travel
 }
 
-export const EMPTY_MONEY: MoneyState = { v: 2, accounts: [], statements: [], txns: [], holdings: [], worth: [], seen: [], depository: [], reread: false, categories: {}, limit: null, targets: {}, trades: [], own: [], goals: [] }
+export const EMPTY_MONEY: MoneyState = { v: 2, accounts: [], statements: [], txns: [], holdings: [], worth: [], seen: [], depository: [], reread: false, categories: {}, limit: null, targets: {}, trades: [], own: [], goals: [], plan: null, caps: {}, typed: [], done: [], travel: NO_TRAVEL }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 const isText = (x: unknown): x is string => typeof x === 'string'
@@ -55,6 +68,12 @@ const mergeWorth = (all: Worth[]): Worth[] => [...new Map(all.map((w) => [`${w.s
 /** One full list per place and day, oldest first. */
 const mergeHoldings = (all: HoldingsInfo[]): HoldingsInfo[] => [...new Map(all.map((h) => [`${h.source} ${h.asOf}`, h])).values()].sort((a, b) => a.asOf.localeCompare(b.asOf))
 
+function planOf(x: unknown): MonthPlan | null {
+  const { income, bills, invest, everyday } = record(x)
+  const all = [income, bills, invest, everyday]
+  return all.every((n): n is number => isWhole(n) && n >= 0) && all.some((n) => n) ? { income: all[0], bills: all[1], invest: all[2], everyday: all[3] } : null
+}
+
 /** Turns anything (an older save, a hand edit) into a valid state. Never throws. */
 export function sanitizeMoney(raw: unknown): MoneyState {
   const r = record(raw)
@@ -68,6 +87,8 @@ export function sanitizeMoney(raw: unknown): MoneyState {
     .filter((w) => isText(w.source) && isText(w.asOf) && DAY.test(w.asOf) && isWhole(w.total))
     .map((w): Worth => ({ source: sourceOf(w.source as Worth['source']).id, asOf: w.asOf as string, total: w.total as number }))
   const ids = (x: unknown) => (Array.isArray(x) ? x.filter(isText).slice(-2000) : [])
+  const travel = record(r.travel)
+  const codes = (x: unknown) => [...new Set(ids(x).filter((c) => /^\d{3}$/.test(c)))]
   const merged = mergeWorth([...holdings.map(worthOf), ...worth])
   return {
     v: 2,
@@ -86,10 +107,21 @@ export function sanitizeMoney(raw: unknown): MoneyState {
     trades: list(r.trades).filter((t) => isText(t.id) && isText(t.isin) && isText(t.date) && DAY.test(t.date) && isWhole(t.amount) && typeof t.units === 'number' && Number.isFinite(t.units)) as unknown as Trade[],
     own: list(r.own).filter((o) => isText(o.id) && isText(o.name) && OWN_KINDS.some((k) => k.id === o.kind) && isWhole(o.value) && o.value >= 0 && isText(o.on) && DAY.test(o.on) && (o.matures === null || (isText(o.matures) && DAY.test(o.matures)))) as unknown as OwnItem[],
     goals: list(r.goals).filter((g) => isText(g.id) && isText(g.name) && isWhole(g.target) && g.target > 0 && (g.unit === 'amount' || g.unit === 'months') && (g.by === null || (isText(g.by) && /^\d{4}-\d{2}$/.test(g.by))) && Array.isArray(g.from) && g.from.every(isText)) as unknown as Goal[],
+    plan: planOf(r.plan),
+    caps: Object.fromEntries(Object.entries(record(r.caps)).filter((e): e is [CategoryId, number] => isCategory(e[0]) && isWhole(e[1]) && e[1] > 0)),
+    typed: list(r.typed).filter((t) => isText(t.id) && isText(t.name) && isText(t.date) && DAY.test(t.date) && isWhole(t.amount) && t.amount !== 0 && isCategory(t.category)).map((t) => ({ id: t.id, date: t.date, name: t.name, amount: t.amount, category: t.category }) as Typed),
+    done: ids(r.done),
+    travel: {
+      been: codes(travel.been),
+      not: codes(travel.not),
+      trips: list(travel.trips).filter((t) => isText(t.id) && isText(t.name) && t.name !== '' && isText(t.from) && DAY.test(t.from) && isText(t.to) && DAY.test(t.to) && t.from <= t.to).map((t) => ({ id: t.id, name: t.name, from: t.from, to: t.to }) as OwnTrip),
+      hidden: ids(travel.hidden),
+      out: ids(travel.out),
+    },
   }
 }
 
-export const isEmptyMoney = (s: MoneyState): boolean => s.txns.length === 0 && s.holdings.length === 0 && s.own.length === 0 && s.trades.length === 0
+export const isEmptyMoney = (s: MoneyState): boolean => s.txns.length === 0 && s.holdings.length === 0 && s.own.length === 0 && s.trades.length === 0 && s.typed.length === 0 && s.plan === null
 
 /** Adds what was read. A row or a statement read before is not added twice. */
 export function addRead(state: MoneyState, found: ReadStatement[]): MoneyState {

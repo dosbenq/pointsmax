@@ -15,7 +15,7 @@ export const YEARLY = [500_00, ...run(5 * thousand, 1.5 * lakh, 5 * thousand)]
 export const MOST_MONTHLY = 100 * lakh
 
 type Common = { label: string; value: number; onChange(v: number): void; hint?: ReactNode }
-type Props = Common & ({ kind: 'money'; stops: number[]; most?: number } | { kind: 'percent' | 'years'; min: number; max: number; step: number })
+type Props = Common & ({ kind: 'money'; stops: number[]; most?: number; /** Anything under this waits for more digits, and is dropped if none come. */ least?: number } | { kind: 'percent' | 'years'; min: number; max: number; step: number })
 
 const nearest = (stops: number[], v: number): number => stops.reduce((best, s, i) => (Math.abs(s - v) < Math.abs(stops[best] - v) ? i : best), 0)
 
@@ -31,6 +31,8 @@ export function Dial(props: Props) {
     if (!Number.isFinite(n)) return
     if (kind === 'money') {
       const paise = Math.min(Math.round(n) * 100, props.most ?? 10_000 * lakh)
+      // An emptied box is on its way to a new figure, not a nought.
+      if (!/\d/.test(text) || paise < (props.least ?? 0)) return setDraft(text.replace(/\D/g, ''))
       onChange(paise)
       setDraft(null)
     } else {

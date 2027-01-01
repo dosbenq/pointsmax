@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { fetchPdf, findStatements, fromBase64Url, GmailError, inTurn, readMessage, readSignIn, signInUrl, statementQueries } from './gmail'
+import { fromBase64Url, inTurn, MailError } from './mail'
+import { fetchPdf, findStatements, readMessage, readSignIn, signInUrl, statementQueries } from './gmail'
 
 const b64 = (t: string) => Buffer.from(t).toString('base64url')
 const message = (over: { id?: string; from?: string; subject?: string; file?: string; mime?: string; day?: string; body?: string } = {}) => ({
@@ -35,7 +36,7 @@ describe('sign-in with Google', () => {
 
   it('knows a refusal, an unticked permission, and an ordinary visit', () => {
     expect(readSignIn('#error=access_denied&state=once', 'once')).toEqual({ ok: false, why: 'refused' })
-    expect(readSignIn('#access_token=t&state=once&scope=openid', 'once')).toEqual({ ok: false, why: 'no-gmail' })
+    expect(readSignIn('#access_token=t&state=once&scope=openid', 'once')).toEqual({ ok: false, why: 'no-mail' })
     expect(readSignIn('#trips', 'once')).toBeNull()
   })
 })
@@ -104,7 +105,7 @@ describe('fetching from Gmail', () => {
     const saying = (status: number) => (async () => answer({}, status)) as unknown as typeof fetch
     await expect(findStatements('t', new Set(), saying(401))).rejects.toMatchObject({ why: 'expired' })
     await expect(findStatements('t', new Set(), saying(403))).rejects.toMatchObject({ why: 'denied' })
-    await expect(findStatements('t', new Set(), (async () => { throw new TypeError('x') }) as unknown as typeof fetch)).rejects.toBeInstanceOf(GmailError)
+    await expect(findStatements('t', new Set(), (async () => { throw new TypeError('x') }) as unknown as typeof fetch)).rejects.toBeInstanceOf(MailError)
   })
 
   it('works through a list a few at a time, in order', async () => {

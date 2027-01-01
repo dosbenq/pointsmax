@@ -13,10 +13,17 @@ export interface OwnFigures {
   funds: number | null
   /** The holdings those are, as goals name them. */
   fundIds: string[]
+  /** Everything in the portfolio, of any kind, and what goals name it by. */
+  portfolio: number | null
+  portfolioIds: string[]
   /** A usual month's pay. */
   pay: number | null
   /** A usual month's card bills, or everyday spending when no bill shows. */
   spends: { amount: number; from: 'card' | 'everyday' } | null
+  /** Groceries in a usual month, when they are part of `spends`. */
+  groceries: number | null
+  /** Still owed on a loan named as one for a home. */
+  homeLoan: number | null
   /** What a usual month costs, everything that went out. */
   month: number | null
   /** What was typed in on the net worth page, by kind. */
@@ -53,8 +60,12 @@ export function ownFigures(state: MoneyState): OwnFigures | null {
     invests: usual(portfolio?.points.slice(-12).map((p) => p.added) ?? []) ?? usual(months.map((m) => m.invested)),
     funds: held.length ? held.reduce((n, p) => n + p.value, 0) : null,
     fundIds: held.map((p) => `h:${p.key}`),
+    portfolio: portfolio?.total || null,
+    portfolioIds: portfolio?.positions.map((p) => `h:${p.key}`) ?? [],
     pay: usual([...pay.values()].slice(-12)),
     spends: card ? { amount: card, from: 'card' } : everyday ? { amount: everyday, from: 'everyday' } : null,
+    groceries: card ? null : usual(months.map((m) => inCategory(m, 'groceries'))),
+    homeLoan: state.own.filter((o) => o.kind === 'loan' && /home|house|housing|flat|apartment/i.test(o.name)).reduce((n, o) => n + o.value, 0) || null,
     month: money.months.length ? usualMonth(money) : null,
     typed,
     typedIds,

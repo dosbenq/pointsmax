@@ -81,11 +81,11 @@ function SixWeeks({ list, today }: { list: Coming[]; today: string }) {
 export function ComingUp({ money, own, today, state }: { money: Money; own: OwnItem[]; today: string; state: MoneyState }) {
   const list = comingUp(money.repeats, own, today)
   const short = shortAccounts(money)
+  const [all, setAll] = useState(false)
   if (!list.length) return null
   return (
     <section aria-labelledby="mo-next-h">
       <h2 id="mo-next-h" className="pm-h2">Coming up</h2>
-      <p className="mo-say">The next payment of each kind, from what repeats on your statements.</p>
       {short.map((s) => {
         const account = state.accounts.find((a) => a.id === s.account)!
         return <div key={s.account} className="pm-notice pm-notice--warn mo-short"><p>{sourceOf(account.source).name} ending {account.last4} had <Amount paise={s.balance} />, and <Amount paise={s.due} /> usually leaves it by {inShort(s.by)}.</p></div>
@@ -93,7 +93,7 @@ export function ComingUp({ money, own, today, state }: { money: Money; own: OwnI
       <div className="pm-panel">
       <SixWeeks list={list} today={today} />
       <ul className="mo-next">
-        {list.map((c) => (
+        {list.slice(0, all ? undefined : 6).map((c) => (
           <li key={`${c.on}${c.name}`}>
             <span className="mo-next__day">{Number(c.on.slice(8))} {monthShort(c.on)}</span>
             {c.category ? <CategoryIcon id={c.category} small /> : <span className="mo-ico" data-small data-plain aria-hidden><Line d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4" size={14} /></span>}
@@ -102,6 +102,7 @@ export function ComingUp({ money, own, today, state }: { money: Money; own: OwnI
           </li>
         ))}
       </ul>
+      {list.length > 6 ? <p className="mo-acc__note"><button type="button" className="pm-textbtn" onClick={() => setAll((a) => !a)}>{all ? 'Show fewer' : `Show all ${list.length}`}</button></p> : null}
       </div>
     </section>
   )
@@ -157,7 +158,7 @@ export function PaidToYou({ money }: { money: Money }) {
   return (
     <section className="mo-section" aria-labelledby="mo-paid-h">
       <h2 id="mo-paid-h" className="pm-h2">Dividends and interest</h2>
-      <p className="mo-say"><Amount paise={p.total} /> reached your bank from {inShort(p.from)} to {inShort(p.to)}. It is not part of the growth above.</p>
+      <p className="mo-say"><Amount paise={p.total} /> reached your bank from {inShort(p.from)} to {inShort(p.to)}.</p>
       <ul className="pm-panel mo-lines mo-lines--panel">{p.list.map((x) => <li key={x.key}><span>{x.name}<span className="pm-muted"> {x.times === 1 ? 'once' : `${x.times} times`}</span></span><Amount paise={x.amount} /></li>)}</ul>
     </section>
   )

@@ -39,7 +39,7 @@ function MonthPicker({ months, chosen, onChoose, both }: { months: Month[]; chos
 const Arrow = ({ back }: { back?: boolean }) => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={back ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} /></svg>
 
 /** The page's one headline, what this month came to, on the one dark block; under it, the picture that explains it. */
-export function MonthHead({ money, months, chosen, partial, onChoose, actions, about, salary, usual, children }: { money: Money; months: Month[]; chosen: string; partial: boolean; onChoose(m: string): void; actions: React.ReactNode; /** What the page is about: money kept, or money spent. */ about: 'kept' | 'spent'; /** A salary came in this month. */ salary: boolean; /** What a usual month costs. */ usual: number | null; /** More figures on the dark block. */ children?: React.ReactNode }) {
+export function MonthHead({ money, months, chosen, partial, onChoose, actions, about, salary, usual, quiet = false, children }: { /** Further down a page that has its own headline: a section, without the dark block. */ quiet?: boolean; money: Money; months: Month[]; chosen: string; partial: boolean; onChoose(m: string): void; actions: React.ReactNode; /** What the page is about: money kept, or money spent. */ about: 'kept' | 'spent'; /** A salary came in this month. */ salary: boolean; /** What a usual month costs. */ usual: number | null; /** More figures on the dark block. */ children?: React.ReactNode }) {
   const at = months.findIndex((m) => m.month === chosen)
   const m = months[at]
   const shown = months.slice(-12)
@@ -47,9 +47,10 @@ export function MonthHead({ money, months, chosen, partial, onChoose, actions, a
   // Only when it came out of this month's money: savings moved into funds are not this month's doing.
   const working = m.invested > 0 && left >= 0
   const than = usual === null || partial ? null : m.out - usual
+  const [Title, SubTitle] = quiet ? (['h2', 'h3'] as const) : (['h1', 'h2'] as const)
   return (
-    <section className="mo-head" aria-labelledby="mo-h">
-      <div className="mo-hero-block">
+    <section className={quiet ? 'mo-section mo-went' : 'mo-head'} aria-labelledby="mo-h">
+      <div className={quiet ? undefined : 'mo-hero-block'}>
         <div className="mo-head__bar">
           <div className="mo-turn">
             <button type="button" aria-label="Earlier month" disabled={at <= 0} onClick={() => onChoose(months[at - 1].month)}><Arrow back /></button>
@@ -58,20 +59,20 @@ export function MonthHead({ money, months, chosen, partial, onChoose, actions, a
           </div>
           <div className="mo-head__actions">{actions}</div>
         </div>
-        <h1 id="mo-h" className="pm-display" aria-live="polite">
+        <Title id="mo-h" className={quiet ? 'pm-h1' : 'pm-display'} aria-live="polite">
           {about === 'spent' ? <>You spent <span key={m.month} className="pm-settle"><Amount paise={m.out} /></span></> : working ? <>You put <span key={m.month} className="pm-settle"><Amount paise={m.invested} /></span> {salary ? 'of your salary ' : ''}to work</> : m.kept >= 0 ? <>You kept <span key={m.month} className="pm-settle"><Amount paise={m.kept} /></span></> : <>You spent <span key={m.month} className="pm-settle"><Amount paise={-m.kept} /></span> more than came in</>}
-        </h1>
-        {about === 'spent' ? <p className="pm-lead">{than !== null && Math.abs(than) >= 500_00 ? <>That is <Amount paise={Math.abs(than)} /> {than > 0 ? 'more' : 'less'} than a usual month. </> : null}<Amount paise={m.planned} /> went on bills, rent and trips, and <Amount paise={m.everyday} /> on everyday things.</p> : working ? <p className="pm-lead">That is {percent(m.invested / m.in, 0)} of what came in. Another <Amount paise={left} /> stayed in your bank.</p> : <p className="pm-lead"><Amount paise={m.in} /> came in and <Amount paise={m.out} /> went out.{m.invested > 0 && m.kept > 0 ? <> You invested <Amount paise={m.invested} />.</> : null}</p>}
+        </Title>
+        {about === 'spent' ? <p className="pm-lead">{than !== null && Math.abs(than) >= 500_00 ? <>That is <Amount paise={Math.abs(than)} /> {than > 0 ? 'more' : 'less'} than a usual month. </> : null}{m.planned > 0 ? <><Amount paise={m.planned} /> went on bills, rent and trips, and <Amount paise={m.everyday} /> on everyday things.</> : 'All of it on everyday things.'}</p> : working ? <p className="pm-lead">That is {percent(m.invested / m.in, 0)} of what came in. Another <Amount paise={left} /> stayed in your bank.</p> : <p className="pm-lead"><Amount paise={m.in} /> came in and <Amount paise={m.out} /> went out.{m.invested > 0 && m.kept > 0 ? <> You invested <Amount paise={m.invested} />.</> : null}</p>}
         {children}
       </div>
       <div className="pm-panel mo-head__panel">
         <div className="mo-head__pic">
-          <h2 className="pm-h3">{about === 'spent' ? 'How the month built up' : 'Where the money went'}</h2>
+          <SubTitle className="pm-h3">{about === 'spent' ? 'How the month built up' : 'Where the money went'}</SubTitle>
           {about === 'spent' ? <Pace key={m.month} money={money} month={m.month} /> : <Flow key={m.month} m={m} />}
         </div>
         {shown.length > 1 ? (
           <div className="mo-head__months">
-            <h2 className="pm-h3">Your year, month by month</h2>
+            <SubTitle className="pm-h3">Your year, month by month</SubTitle>
             <MonthPicker months={shown} chosen={chosen} onChoose={onChoose} both={about === 'kept'} />
           </div>
         ) : null}

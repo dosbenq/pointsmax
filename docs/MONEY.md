@@ -1,29 +1,54 @@
 # The money pages (`/money`)
 
 A visitor's Indian bank and holdings statements, read in their own browser. There is no
-server, database or account behind them. Six pages share one store:
+server, database or account behind them. Seven pages share one store:
 
 | Page | What it answers |
 | --- | --- |
-| `/money` | What did I do with this month's money? Months invested, what is coming up. |
+| `/money` | What can I still spend this month? A plan of four numbers, payments added in one line, what needs a look, what is coming up, and how last month went. |
 | `/money/portfolio` | What are my investments worth, and why? |
-| `/money/spending` | Where did it go? Categories, repeats, trips, every payment, an optional daily limit. |
+| `/money/spending` | Where did it go? Categories, repeats, every payment, an optional daily limit. |
+| `/money/travel` | Where have I been, and what did each trip cost? A map of countries, trips found or typed in, a goal for the next one. |
 | `/money/worth` | What does it all come to, and what is it for? Typed items, goals, a range ahead. |
-| `/money/calculators` | What will saving become? Mutual funds, PPF, NPS, EPF, deposits and Sukanya Samriddhi, after tax. `?plan=fund`, `ppf`, `nps`, `epf`, `fd` or `ssy` opens one. |
+| `/money/calculators` | What will saving become? Mutual funds, PPF, NPS, EPF, deposits and Sukanya Samriddhi, after tax. What does a home loan cost, and when could work stop? `?plan=fund`, `ppf`, `nps`, `epf`, `fd`, `ssy`, `loan` or `retire` opens one. |
 | `/money/cards` | What do the cards pay back in rupees, and where can that go? |
+
+## This month, without a statement
+
+A statement only says what happened, weeks later, and many will not open. So the page also
+works from the first minute, with nothing but four rough numbers.
+
+- **The plan** (`month-plan.ts`): what comes in, bills, invested, everyday. Until the visitor
+  sets one it is the median of their last six whole months. The overview's figure is the
+  everyday money less what is gone, and that over the days left, today included. Limits by
+  category are optional.
+- **A payment in one line** (`quick-add.ts`): "450 lunch", "1.2k shoes yesterday", "+5000 refund",
+  or a bank's text message pasted in. It shows what it understood before anything is added, and
+  keeps the name, day, amount and category, not the message.
+- **Counted once.** When a statement has a payment of the same amount within three days, the one
+  typed in gives way to it. The limit of that: cash taken from a machine and then typed in as
+  "200 chai" counts twice, as the statement only shows the cash.
+- **Worth a look** (`attention.ts`): only what the visitor alone can settle, such as what a payee is, a missing
+  month, or a subscription that went up. It empties, and says so.
 
 ## The way a statement travels
 
-1. **Find** (`src/lib/money/gmail.ts`). The visitor signs in on Google's own page and
+1. **Find** (`src/lib/money/mailboxes.ts`: `gmail.ts`, `outlook.ts`, and `mail.ts` for what they share). The visitor signs in on Google's own page and
    comes back to `/money#access_token=...`. A script that runs before anything else
    (`prepaint.ts`) moves that answer out of the address. The browser then asks Gmail's API
    for PDFs from known senders over the last 13 months (five years for NSDL and CDSL, whose
-   statements each add a point to the value over time). Or the visitor chooses PDFs.
+   statements each add a point to the value over time). Outlook is the same, with two
+   differences: Microsoft comes back with a one-time code, which the browser swaps for the
+   access itself; and the browser lists every email with a file (sender, subject, day) and
+   picks out the banks, because Outlook's search is not documented to match a sender's
+   domain. Or the visitor chooses PDFs, which is also the way for Yahoo and the rest.
 2. **Unlock** (`passwords.ts`, `sources.ts`). Each bank publishes how it makes the password
    (say, four letters of the name and the birthday). The rule in the email itself comes
    first, then the bank's usual one. The page asks for the fewest details that fill in the
    rules it needs. It never guesses: when a rule does not fit, it shows the bank's own
-   words and a box for the password.
+   words and a box for the password. A bank's own CSV or text download has no password and is
+   the way round a PDF that will not open: `table-file.ts` lays its cells out as a page and
+   hands it to the same reader. Excel files are not read.
 3. **Read** (`pdf.ts`, `lines.ts`, `statement.ts`, `holdings.ts`). pdf.js opens the file in
    a worker. The table is found by its column names, not by the bank, so one reader covers
    the usual layouts. Every row is checked against the balance printed beside it; the page
@@ -34,7 +59,7 @@ server, database or account behind them. Six pages share one store:
    targets, goals and what the visitor types in. A save from before this (`v: 1`) had only
    totals for past months, so it asks for depository statements to be read once more.
    `backup.ts` writes a copy locked with a password of the visitor's own.
-   Never kept: PDFs, passwords, the details typed, Google access, full account numbers.
+   Never kept: PDFs, passwords, the details typed, mailbox access, full account numbers.
 5. **Show** (`model.ts`, `payees.ts`, `src/components/money/`).
 
 What counts as what: **everyday** spending (food, shops, cabs) is what the daily limit is
@@ -85,6 +110,24 @@ is not wired up yet: only the example has it, and the section stays off without 
 
 Not yet tried on a real NSDL statement. The month's transaction list in it is not read.
 
+## How trips are found
+
+`trips.ts`. A card payment made in a shop often ends with the city's name. Two or more in one
+place, at most ten days apart, are a stay; stays within three days of each other are one trip.
+
+- UPI, transfers, standing instructions and online shops are ignored: they name places the payer
+  never went to. A trip paid by UPI is typed in, with its days.
+- A city paid in during five months, or without a break for over three weeks (45 days abroad), is
+  home, not a trip. A country lived in like this still counts as been to. Trips within India need
+  three months of statements, or home would look like one.
+- **Booked before** is every travel payment in the 90 days before a trip, given to the next trip.
+  **Paid on the trip** is everyday spending on its days, except payees paid every month. Both are
+  guesses, so each payment can be left out.
+- `MoneyState.travel` keeps what the visitor typed and corrected. A typed trip replaces a found one
+  on the same days. India is home and never counted as a country been to.
+- `geo/world.ts` lists the countries and the cities known. The boundary drawn is India's own
+  (`countries.test.ts` checks it).
+
 ## The calculators and the cards page
 
 Both work with nothing added. With statements in the browser, `plan/own-figures.ts` fills them
@@ -105,8 +148,25 @@ A result can be kept as a goal.
   spending to the fund calculator in the address (`card`, `spend`).
 - `plan/together.ts` adds every place up year by year in today's money, beside what a usual month costs.
   "Enough" is when 3.5% a year of the total (`TAKE`, a rule of thumb) pays for that month.
-- Left out: tax on gains a fund had made before today, how long a PPF or Sukanya account has already
-  run, points caps and spending that earns nothing.
+- A PPF or Sukanya account that is already open counts in April-to-March years from the year it was
+  opened: this year's payment is taken as made, and PPF comes free 15 years after the first 31 March.
+- `plan/loan.ts` pays a home loan off month by month. "Pay it off early, or invest?" compares the same
+  extra rupees on the day the loan was first due to end: into the loan and then the whole payment into
+  a fund, or into a fund all along. The growth at which the two are even is found by trying. Under the
+  old tax rules, what the interest takes off a year's tax goes into the fund as well, both ways.
+- `plan/retire.ts` finds the first age savings last from: built up until work stops, then paying for
+  each month at the prices of that year. What is sold is taxed as if all of it were in share funds.
+  Growth is even every year, which real years are not; the page says so.
+- `plan/spending.ts` splits a month on a card by kind. `plan/card-limits.ts` holds what each card pays
+  nothing on and where its points stop, taken from the words in `card-facts.json`; a test holds the two
+  together. Fuel, and rent where a page prints no list, are left out for every card. HDFC Bank's notice
+  to all its card holders (`hdfcCards` in the sources) is in there too: no points on rent, and groceries
+  stop at 1,000 or 2,000 points a month. Moving one kind changes the month's total, never the card
+  being looked at. Only spending
+  that earns counts towards waiving the fee. Until the visitor sets the split it is a guess, and says so.
+- Left out: tax on gains a fund had made before today, a card's higher rates and yearly targets.
+- "Hide amounts" blurs the figures here by CSS alone (end of `plan.css`), since they sit inside
+  sentences and boxes. A new figure outside the classes listed there needs `mk-hide`.
 
 Look (`components/money/plan/plan.css`, prefix `mk-`): one dark block holds the answer and its
 picture. Each place to save has its own colour, the same on the block, its sliders and its bars.
@@ -114,7 +174,7 @@ A pale tint is what was put in, the full colour is growth, stripes are tax or a 
 
 ## Turning Gmail on
 
-Without `NEXT_PUBLIC_GOOGLE_CLIENT_ID` the page offers PDFs only. To add Gmail:
+Without `NEXT_PUBLIC_GOOGLE_CLIENT_ID` the page has no Gmail button. To add it:
 
 1. In [Google Cloud](https://console.cloud.google.com/), make a project and enable the
    **Gmail API**.
@@ -136,6 +196,33 @@ Limits to know (Google's rules, checked December 2026):
   Google script on the page. Google calls it legacy and prefers its own library, which our
   Content-Security-Policy would have to let in. If Google retires it, `connectGmail` and
   `readSignIn` are the only two functions to replace.
+
+## Turning Outlook on
+
+Without `NEXT_PUBLIC_MICROSOFT_CLIENT_ID` the page has no Outlook button. To add it:
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com). New apps must
+   live in a "directory". An account without one gets it by signing up for
+   [Azure](https://aka.ms/signUpForAzure); people report that it asks for a payment card.
+2. **Entra ID > App registrations > New registration**. Name it, and under "Supported account
+   types" choose **Personal accounts only**. The sign-in address in `src/config/microsoft.ts`
+   is the one for personal accounts, so another choice needs a change there.
+3. In the app: **Authentication > Add Redirect URI > Single-page application**. Add
+   `https://<the site>/money`, and `http://localhost:3000/money` for development. The kind
+   matters: with "Web" the last step of the sign-in is refused.
+4. Copy the **Application (client) ID** from the app's Overview page into
+   `NEXT_PUBLIC_MICROSOFT_CLIENT_ID` on Vercel and deploy again. It is public by design. Do
+   not make a client secret.
+
+The permission, `Mail.Read`, is asked for at sign-in, so nothing has to be added for it.
+
+Limits to know (Microsoft's documentation, checked December 2026):
+
+- Personal accounts only: Outlook.com, Hotmail, Live. Work mailboxes in general refuse an app
+  whose publisher is not verified, and that needs a company in Microsoft's partner programme.
+- An app registered with a personal Microsoft account cannot be publisher verified.
+- Emails whose only attachment is marked "inline" are not listed by Microsoft as having a file.
+- Built against the documentation and a stand-in; not yet tried on a real mailbox.
 
 ## Privacy rules for code on this page
 

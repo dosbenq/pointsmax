@@ -53,9 +53,13 @@ const ROUTES = [
   ['portfolio', '/money/portfolio', {}],
   ['portfolio (example)', '/money/portfolio?example=1', { live: true }],
   ['spending (example)', '/money/spending?example=1', { live: true }],
+  ['travel', '/money/travel', {}],
+  ['travel (example)', '/money/travel?example=1', { live: true }],
   ['net worth (example)', '/money/worth?example=1', { live: true }],
   ['calculators', '/money/calculators', {}],
   ['calculators (example)', '/money/calculators?example=1&plan=nps', { live: true }],
+  ['home loan (example)', '/money/calculators?example=1&plan=loan', { live: true }],
+  ['stop working (example)', '/money/calculators?example=1&plan=retire', { live: true }],
   ['cards and money', '/money/cards', {}],
   // --- map (travel map lane) ---
   ['map', '/map', { live: true }],

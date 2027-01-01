@@ -386,10 +386,6 @@
 .mo-hero.mo-hero-block .pm-lead { margin-top: 1.1rem; }
 .mo-hero-block .pm-panel { --pm-fg: var(--pm-c-ink); --pm-fg-soft: 59 69 64; --pm-fg-muted: 93 104 98; --pm-focus: var(--pm-brand); color: rgb(var(--pm-fg)); box-shadow: none; }
 .mo-hero-block .pm-panel .pm-btn--quiet { background: rgb(var(--pm-raised)); color: rgb(var(--pm-fg)); box-shadow: inset 0 0 0 1px rgb(var(--pm-rule-strong)); }
-.mo-steps .mo-step:nth-child(1) .mo-step__pic { background: rgb(228 235 250); }
-.mo-steps .mo-step:nth-child(2) .mo-step__pic { background: rgb(253 239 206); }
-.mo-steps .mo-step:nth-child(3) .mo-step__pic { background: rgb(221 241 231); }
-.mo-peek { width: min(82%, 15rem); height: auto; }
 
 /* ---- The way about a long page ---- */
 .mo-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 1rem; }

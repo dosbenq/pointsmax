@@ -63,7 +63,7 @@ export function WhereItWent({ month }: { month: Month }) {
               </div>
             )
           })}
-          <p className="mo-cats__foot">Each part is drawn to its own scale.{list.some((c) => c.usual) ? <> <i aria-hidden /> marks what you usually spend.</> : null}</p>
+          {list.some((c) => c.usual) ? <p className="mo-cats__foot"><i aria-hidden /> Your usual month</p> : null}
         </div>
       ) : (
         <p className="pm-panel mo-none">Nothing went out this month.</p>
@@ -75,14 +75,16 @@ export function WhereItWent({ month }: { month: Month }) {
 /** Three figures on the dark block: the biggest thing, an average day, and what leaves by itself. */
 export function SpentAtAGlance({ month, money }: { month: Month; money: Money }) {
   const top = month.categories.filter((c) => c.spent > 0).sort((a, b) => b.spent - a.spent)[0]
-  // Only the days a statement covers: the first one may start in the middle of a month.
-  const days = Math.max(1, Array.from({ length: 31 }, (_, i) => `${month.month}-${String(i + 1).padStart(2, '0')}`).filter(money.covered).length)
+  // Only the days a statement covers, as the first one may start in the middle of a month, and those since then up to the last payment added.
+  const lastRow = money.rows.filter((r) => r.date.startsWith(month.month)).at(-1)?.date ?? ''
+  const readTo = money.days.at(-1) ?? ''
+  const days = Math.max(1, Array.from({ length: 31 }, (_, i) => `${month.month}-${String(i + 1).padStart(2, '0')}`).filter((d) => money.covered(d) || (d > readTo && d <= lastRow)).length)
   const all = month.categories.reduce((n, c) => n + Math.max(0, c.spent), 0)
   const fixed = money.repeats.reduce((n, r) => n + r.amount, 0)
   return (
     <dl className="mo-glance">
       {top ? <div><dt className="mo-glance__name">The biggest part</dt><dd><strong><Amount paise={top.spent} /></strong><span className="mo-glance__note">{categoryOf(top.id).name}, {Math.round((top.spent / (all || 1)) * 100)}% of it</span></dd></div> : null}
-      <div><dt className="mo-glance__name">An average day</dt><dd><strong><Amount paise={Math.round(month.everyday / days / 100) * 100} /></strong><span className="mo-glance__note">of food, shops, cabs and going out</span></dd></div>
+      <div><dt className="mo-glance__name">An average day</dt><dd><strong><Amount paise={Math.round(month.everyday / days / 100) * 100} /></strong><span className="mo-glance__note">on everyday things</span></dd></div>
       {fixed ? <div><dt className="mo-glance__name">Goes out by itself</dt><dd><strong><Amount paise={fixed} /></strong><span className="mo-glance__note">a month, investments included</span></dd></div> : null}
     </dl>
   )

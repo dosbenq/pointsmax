@@ -19,7 +19,7 @@
 //   banks: the explanation
 //   old URLs: /?w= forwards; /changes and /guides redirect; /kit is gone
 //   money: the example, through its four pages and one holding; a faked return from Google and a faked Gmail with
-//     locked, made-up statements; unlock, dashboard, change a category,
+//     locked, made-up statements; the same from Microsoft and Outlook; unlock, dashboard, change a category,
 //     reload, remove everything; PDFs by hand
 //   map: home, marks that persist, a place, the views, the share link read-only, Make it mine
 //
@@ -66,7 +66,12 @@ async function waitFor(url) {
 }
 
 /** A page that records errors, console errors and CSP violations. */
+// The journey checks dated facts (rates before and after a change, what is next in the news),
+// so it always runs on the same day. Timers still run.
+const TODAY = new Date('2026-12-18T12:00:00+05:30')
+
 async function watched(context, label) {
+  await context.clock.setFixedTime(TODAY)
   const page = await context.newPage()
   const problems = []
   await page.addInitScript(() => {
@@ -103,20 +108,25 @@ function statementOf(month, password) {
   })
 }
 
-/** Gmail, made up: two HDFC months locked with a customer ID, and an Axis month locked with a name and a birthday. */
-async function fakeGmail(context) {
+/** Emails, made up: two HDFC months locked with a customer ID, and an Axis month locked with a name and a birthday. */
+function fakeMails() {
   const axis = makeStatement({
     head: ['Axis Bank Ltd', 'Account No : 917010000000002', 'IFSC Code : UTIB0000007', 'Statement for the period (From : 01-11-2026 To : 30-11-2026)'],
     columns: [{ name: 'Tran Date', x: 30 }, { name: 'Particulars', x: 130 }, { name: 'Debit', x: 520, right: true }, { name: 'Credit', x: 640, right: true }, { name: 'Balance', x: 780, right: true }],
     rows: [['', 'OPENING BALANCE', '', '', '5,000.00'], ['30-11-2026', 'IMPS/P2A/530112345678/MY OTHER ACCOUNT', '100.00', '', '4,900.00'], ['30-11-2026', 'IMPS REVERSAL/530112345678/MY OTHER ACCOUNT', '', '100.00', '5,000.00']],
     password: 'ASHA1409',
   })
-  const mails = {
+  return {
     m1: { from: 'HDFC Bank <statements@hdfcbank.bank.in>', subject: 'Your account statement for November 2026', day: '2026-12-02', pdf: statementOf('11', '87654321'), says: 'Enter your Customer ID as the password.' },
     m2: { from: 'HDFC Bank <statements@hdfcbank.bank.in>', subject: 'Your account statement for October 2026', day: '2026-11-02', pdf: statementOf('10', '87654321'), says: 'Enter your Customer ID as the password.' },
     m3: { from: 'Axis Bank <statements@axis.bank.in>', subject: 'Account statement for November 2026', day: '2026-12-03', pdf: axis, says: 'Your password is the first four letters of your name in capital letters and your date of birth in DDMM format.' },
     m4: { from: 'Axis Bank <cards@axis.bank.in>', subject: 'Your Credit Card Statement', day: '2026-12-04', pdf: axis, says: '' },
   }
+}
+
+/** Those emails in a made-up Gmail. */
+async function fakeGmail(context) {
+  const mails = fakeMails()
   const asked = []
   const b64 = (data) => Buffer.from(data).toString('base64url')
   await context.route('https://gmail.googleapis.com/**', async (route) => {
@@ -132,6 +142,36 @@ async function fakeGmail(context) {
         ? { data: b64(m.pdf) }
         : { id, internalDate: String(Date.parse(m.day)), payload: { headers: [{ name: 'From', value: m.from }, { name: 'Subject', value: m.subject }], parts: [{ mimeType: 'text/plain', body: { data: b64(m.says) } }, { mimeType: 'application/octet-stream', filename: `${id}.pdf`, body: { attachmentId: 'a', size: m.pdf.length } }] } }
     return route.fulfill({ status: 200, headers, contentType: 'application/json', body: JSON.stringify(json) })
+  })
+  return asked
+}
+
+/** Those emails in a made-up Outlook, one to a page, with a friend's photo among them; and Microsoft's swap of a code for the access. */
+async function fakeOutlook(context) {
+  const mails = { m0: { from: 'Friend <friend@example.com>', subject: 'Photos', day: '2026-12-05' }, ...fakeMails() }
+  const asked = { swap: null, access: [], paths: [] }
+  const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization, prefer' }
+  const send = (route, json) => route.fulfill({ status: 200, headers, contentType: 'application/json', body: JSON.stringify(json) })
+  await context.route('https://login.microsoftonline.com/**', (route) => {
+    asked.swap = new URLSearchParams(route.request().postData() ?? '')
+    return send(route, { token_type: 'Bearer', scope: 'https://graph.microsoft.com/Mail.Read', expires_in: 3600, access_token: 'made-up-outlook-token' })
+  })
+  await context.route('https://graph.microsoft.com/**', (route) => {
+    const request = route.request()
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers })
+    const url = new URL(request.url())
+    asked.access.push(request.headers().authorization)
+    asked.paths.push(url.pathname)
+    const [, id, files, file] = url.pathname.match(/\/messages(?:\/([^/]+))?(\/attachments)?(?:\/(.+))?$/) ?? []
+    const m = mails[id]
+    if (file) return send(route, { '@odata.type': '#microsoft.graph.fileAttachment', id: file, name: `${id}.pdf`, contentBytes: Buffer.from(m.pdf).toString('base64') })
+    if (files) return send(route, { value: [{ id: 'logo', name: 'logo.png' }, { id: 'a', name: `${id}.pdf` }] })
+    if (id) return send(route, { id, body: { contentType: 'text', content: m.says } })
+    const all = Object.keys(mails)
+    const at = Number(url.searchParams.get('$skip') ?? 0)
+    const next = at + 1 < all.length ? { '@odata.nextLink': `https://graph.microsoft.com/v1.0/me/messages?$skip=${at + 1}` } : {}
+    const x = mails[all[at]]
+    return send(route, { ...next, value: [{ id: all[at], internetMessageId: `<${all[at]}@example>`, subject: x.subject, receivedDateTime: `${x.day}T06:00:00Z`, from: { emailAddress: { address: x.from.match(/<(.+)>/)[1] } } }] })
   })
   return asked
 }
@@ -370,21 +410,40 @@ async function journey(browser, { width, height, label }) {
   // Money: the example, then the whole way from Google's answer to a page of one's own.
   const purse = await browser.newContext({ viewport: { width, height } })
   const money = await watched(purse, `${label} money`)
+  // On a phone some pages, and the switch for amounts, are in a sheet behind the bar at the bottom.
+  const onPhone = width < 768
+  const goTo = async (name) => {
+    const bar = money.getByRole('navigation', { name: onPhone ? 'Your money, at the bottom' : 'Your money', exact: true })
+    if (onPhone && !(await bar.getByRole('link', { name, exact: true }).count())) {
+      await bar.getByRole('button').last().click()
+      await money.getByRole('dialog', { name: 'More' }).getByRole('link', { name, exact: true }).click()
+    } else await bar.getByRole('link', { name, exact: true }).click()
+  }
+  const switchAmounts = async () => {
+    if (!onPhone) return money.getByRole('button', { name: 'Hide amounts' }).click()
+    await money.getByRole('navigation', { name: 'Your money, at the bottom' }).getByRole('button').last().click()
+    const sheet = money.getByRole('dialog', { name: 'More' })
+    await sheet.getByRole('button', { name: /^(Hide|Show) amounts$/ }).click()
+    await sheet.getByRole('button', { name: 'Close' }).click()
+  }
   const savedMoney = () => money.evaluate(() => localStorage.getItem('pm.money') ?? '')
   await step('money: the example opens and says it is one', async () => {
     await money.goto(`${BASE}/money`)
     await hydrated(money)
     await money.getByRole('button', { name: 'See an example first' }).click()
     await money.getByText('This is an example.').waitFor()
-    await money.getByRole('heading', { level: 1, name: /^You put Rs.*to work$/ }).waitFor()
-    await money.getByRole('button', { name: /^September 2025, / }).click()
-    await money.getByRole('link', { name: 'Portfolio', exact: true }).click()
+    await money.getByRole('heading', { level: 1, name: /^Rs [\d,]+ (left|over) for / }).waitFor()
+    await money.getByRole('heading', { level: 2, name: /^You put Rs.*to work$/ }).waitFor()
+    await money.getByRole('button', { name: /^\w+ 20\d\d, about usual$/ }).first().click()
+    await goTo('Portfolio')
     await money.getByText('Return a year').first().waitFor()
     await money.getByRole('button', { name: '1 year', exact: true }).click()
     await money.getByRole('button', { name: /^Shares/ }).click()
-    await money.getByText(/^Shares, \d+ \w+ \d{4}$/).waitFor()
+    const sharesOn = money.getByText(/^Shares, \d+ \w+ \d{4}$/)
+    await sharesOn.waitFor()
+    const newest = await sharesOn.textContent()
     await money.getByRole('slider', { name: /^Shares, month by month/ }).press('ArrowLeft')
-    await money.getByText(/^Shares, 31 October 2026$/).waitFor()
+    check((await sharesOn.textContent()) !== newest, `${label}: the month pointed at did not change`)
     await money.getByRole('slider', { name: /^(Drag to move|If) the market/ }).fill('-30')
     await money.getByText('If the market fell 30%').waitFor()
     await money.getByRole('button', { name: /^Motors/ }).first().click()
@@ -397,14 +456,14 @@ async function journey(browser, { width, height, label }) {
     await money.getByRole('button', { name: /^Motors/ }).first().click()
     await money.getByRole('button', { name: 'Back to your portfolio' }).click()
     await money.getByRole('heading', { name: /^You hold \d+ things/ }).waitFor()
-    await money.getByRole('link', { name: 'Net worth', exact: true }).click()
+    await goTo('Net worth')
     await money.getByRole('heading', { name: 'If you keep going' }).waitFor()
-    await money.getByRole('link', { name: 'Spending', exact: true }).click()
+    await goTo('Spending')
     await money.getByRole('button', { name: 'Raise the limit by Rs 100' }).click()
     await money.getByText('Rs 1,100').first().waitFor()
     check((await savedMoney()) === '', `${label}: the example was saved as the visitor's own`)
     await money.getByRole('button', { name: 'Start with yours' }).click()
-    await money.getByRole('heading', { level: 1, name: 'See where your money goes.' }).waitFor()
+    await money.getByRole('heading', { level: 1, name: 'Know what you can spend.' }).waitFor()
   })
   await step('money: back from Google, statements are found, unlocked and read', async () => {
     const asked = await fakeGmail(purse)
@@ -423,12 +482,12 @@ async function journey(browser, { width, height, label }) {
     await money.getByText('These did not open all of them: your customer ID.').waitFor()
     await money.getByLabel('HDFC Bank customer ID').fill('87654321')
     await money.getByRole('button', { name: 'Try again' }).click()
-    await money.getByRole('heading', { level: 1, name: 'You kept Rs 60,000' }).waitFor({ timeout: 20_000 })
+    await money.getByRole('heading', { level: 2, name: 'You kept Rs 60,000' }).waitFor({ timeout: 20_000 })
     check(asked.every((h) => h === 'Bearer made-up-token'), `${label}: Gmail was asked without the visitor's access`)
   })
   await step('money: the figures, a changed category, and a reload', async () => {
     await money.getByText('Rs 1,00,000 came in and Rs 40,000 went out.').waitFor()
-    await money.getByRole('link', { name: 'Spending', exact: true }).click()
+    await goTo('Spending')
     await money.getByRole('heading', { level: 1, name: 'You spent Rs 40,000' }).waitFor()
     await money.getByRole('button', { name: 'October 2026' }).click()
     await money.getByRole('heading', { name: 'Where it went in October' }).waitFor()
@@ -440,20 +499,41 @@ async function journey(browser, { width, height, label }) {
     check((await money.getByLabel('What Swiggy is').first().inputValue()) === 'groceries', `${label}: the changed category was not kept`)
     const saved = await savedMoney()
     for (const secret of ['made-up-token', '87654321', '1990', '14 09', '1409', '50100']) check(!saved.includes(secret), `${label}: "${secret}" was saved`)
-    await money.getByRole('button', { name: 'Hide amounts' }).click()
+    await switchAmounts()
     check(!/Rs\s?\d/.test(await money.locator('main').innerText()), `${label}: an amount shows while amounts are hidden`)
     // One switch for every page: it holds on the next one, until it is turned back.
-    await money.getByRole('link', { name: 'Overview', exact: true }).click()
-    await money.getByRole('heading', { level: 1, name: /^You kept/ }).waitFor()
+    await goTo('Overview')
+    await money.getByRole('heading', { level: 2, name: /^You kept/ }).waitFor()
     check(!/Rs\s?\d/.test(await money.locator('main').innerText()), `${label}: an amount shows on the next page while amounts are hidden`)
-    await money.getByRole('button', { name: 'Hide amounts' }).click()
-    await money.getByRole('heading', { level: 1, name: 'You kept Rs 60,000' }).waitFor()
+    await switchAmounts()
+    await money.getByRole('heading', { level: 2, name: 'You kept Rs 60,000' }).waitFor()
   })
-  await step('money: remove everything, then a PDF by hand', async () => {
-    await money.getByRole('link', { name: 'Overview', exact: true }).click()
+  await step('money: back from Microsoft, Outlook statements are found and read', async () => {
+    const asked = await fakeOutlook(purse)
+    await goTo('Overview')
     await money.getByRole('button', { name: 'Remove everything' }).click()
     await money.getByRole('button', { name: 'Remove it all' }).click()
-    await money.getByRole('heading', { level: 1, name: 'See where your money goes.' }).waitFor()
+    await money.evaluate(() => sessionStorage.setItem('pm.money.microsoft', 'twice made-up-verifier'))
+    await money.goto('about:blank')
+    await money.goto(`${BASE}/money#code=made-up-code&state=twice&session_state=x`)
+    await money.getByRole('heading', { level: 1, name: 'We found 3 statements' }).waitFor()
+    check(!money.url().includes('made-up-code'), `${label}: Microsoft's answer stayed in the address`)
+    check(asked.swap?.get('code') === 'made-up-code' && asked.swap.get('code_verifier') === 'made-up-verifier' && asked.swap.get('redirect_uri') === `${BASE}/money`, `${label}: the code was not swapped as Microsoft asks`)
+    await money.getByLabel('Name on the account').fill('Asha Rao')
+    await money.getByLabel('Date of birth').fill('1990-09-14')
+    await money.getByLabel('HDFC Bank customer ID').fill('87654321')
+    await money.getByRole('button', { name: 'Open 3 statements' }).click()
+    await money.getByRole('heading', { level: 2, name: 'You kept Rs 60,000' }).waitFor({ timeout: 20_000 })
+    check(asked.access.every((h) => h === 'Bearer made-up-outlook-token'), `${label}: Outlook was asked without the visitor's access`)
+    check(!asked.paths.some((p) => p.includes('/m0')), `${label}: an email that is not from a bank was opened`)
+    const saved = await savedMoney()
+    for (const secret of ['made-up-outlook-token', 'made-up-code', 'made-up-verifier', '87654321']) check(!saved.includes(secret), `${label}: "${secret}" was saved`)
+  })
+  await step('money: remove everything, then a PDF by hand', async () => {
+    await goTo('Overview')
+    await money.getByRole('button', { name: 'Remove everything' }).click()
+    await money.getByRole('button', { name: 'Remove it all' }).click()
+    await money.getByRole('heading', { level: 1, name: 'Know what you can spend.' }).waitFor()
     check((await savedMoney()) === '', `${label}: something was left after removing everything`)
     await money.locator('input[type=file]').setInputFiles([
       { name: 'november.pdf', mimeType: 'application/pdf', buffer: Buffer.from(statementOf('11', 'secret')) },
@@ -462,7 +542,37 @@ async function journey(browser, { width, height, label }) {
     await money.getByRole('heading', { level: 1, name: '1 statement is still locked' }).waitFor({ timeout: 20_000 })
     await money.getByLabel('Or type its password').fill('secret')
     await money.getByRole('button', { name: 'Try again' }).click()
-    await money.getByRole('heading', { level: 1, name: 'You kept Rs 60,000' }).waitFor({ timeout: 20_000 })
+    await money.getByRole('heading', { level: 2, name: 'You kept Rs 60,000' }).waitFor({ timeout: 20_000 })
+  })
+  await step('money: four numbers, a payment in one line, a bank text message and a bank spreadsheet', async () => {
+    await money.getByRole('button', { name: 'Remove everything' }).click()
+    await money.getByRole('button', { name: 'Remove it all' }).click()
+    await money.getByRole('button', { name: 'Start with four numbers' }).click()
+    for (const [name, n] of [['Comes in a month', '100000'], ['Rent, bills and loans', '40000'], ['Invested', '20000'], ['For everyday things', '20000']]) await money.getByLabel(name, { exact: true }).fill(n)
+    await money.getByText('That leaves Rs 20,000 to keep each month.').waitFor()
+    await money.getByRole('button', { name: 'See my month' }).click()
+    await money.getByRole('heading', { level: 1, name: /^Rs 20,000 for everyday things in / }).waitFor()
+    const field = money.locator('main').getByLabel('What did you pay for?').first()
+    await field.fill('450 lunch')
+    await field.press('Enter')
+    await money.getByRole('heading', { level: 1, name: /^Rs 19,550 left for / }).waitFor()
+    // From any page: the button that is always there.
+    await goTo('Net worth')
+    await money.getByRole('button', { name: 'Add a payment' }).first().click()
+    const sheet = money.getByRole('dialog', { name: 'Add a payment' })
+    await sheet.getByLabel('What did you pay for?').fill('Rs.550.00 debited from A/c XX1234 to VPA swiggy@example. Ref 630112345678. Not you? Call 18002586161')
+    await sheet.getByRole('button', { name: 'Add', exact: true }).click()
+    await goTo('Overview')
+    await money.getByRole('heading', { level: 1, name: /^Rs 19,000 left for / }).waitFor()
+    await money.getByRole('button', { name: /^Remove Lunch/ }).click()
+    await money.getByRole('heading', { level: 1, name: /^Rs 19,450 left for / }).waitFor()
+    await money.getByRole('button', { name: 'Undo' }).last().click()
+    await money.reload()
+    await money.getByRole('heading', { level: 1, name: /^Rs 19,000 left for / }).waitFor()
+    check(!/1234|630112345678|swiggy@/.test(await savedMoney()), `${label}: a detail from the bank's message was saved`)
+    const rows = ['Account No,50100123450001', 'IFSC,HDFC0000123', '', 'Date,Narration,Withdrawal Amt.,Deposit Amt.,Closing Balance', '01/11/26,NEFT CR-EXAMPLE STUDIOS-SALARY,,100000.00,150000.00', '02/11/26,UPI-FLAT RENT-HOME@EXAMPLE,39000.00,,111000.00', '05/11/26,UPI-SWIGGY-SWIGGY@EXAMPLE,1000.00,,110000.00']
+    await money.locator('input[type=file]').first().setInputFiles([{ name: 'hdfc.csv', mimeType: 'text/csv', buffer: Buffer.from(rows.join('\n')) }])
+    await money.getByRole('heading', { level: 2, name: 'You kept Rs 60,000' }).waitFor({ timeout: 20_000 })
   })
   money.done()
   await purse.close()

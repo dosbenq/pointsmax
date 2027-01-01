@@ -20,9 +20,11 @@ const nth = (n: number): string => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 
 function runOf(money: Money, month: string): number[] {
   const out: number[] = []
   let sum = 0
+  // A month with only payments added by hand runs to the last of them.
+  const end = month > money.last.slice(0, 7) ? (money.rows.at(-1)?.date ?? money.last) : money.last
   for (let i = 0; i < daysIn(month); i++) {
     const day = addDays(`${month}-01`, i)
-    if (day > money.last) break
+    if (day > end) break
     // A refund bigger than the day's spending still counts, as it does in the month's own figure.
     sum -= (money.byDay.get(day) ?? []).filter((r) => r.group === 'everyday').reduce((n, r) => n + r.amount, 0)
     out.push(Math.max(0, sum))

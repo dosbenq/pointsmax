@@ -123,7 +123,7 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
     return (
       <div className="mo-head mo-start">
         <h1 className="pm-display">Your portfolio starts with one statement.</h1>
-        <p className="pm-lead">NSDL or CDSL emails you a consolidated account statement that lists every share and fund you hold. Bring in all of them, and this page shows how it has grown and why.</p>
+        <p className="pm-lead">Add the statements NSDL or CDSL emails you.</p>
         <div className="mo-head__actions mo-head__actions--below">{actions}</div>
       </div>
     )
@@ -156,7 +156,7 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
   return (
     <HideAmounts value={hidden}>
       <section aria-labelledby="mo-p-h">
-        {older ? <div className="pm-notice mo-older"><p><strong>{read.read} of {read.read + older} statements are fully read.</strong> The rest hold the earlier months of this page.</p>{actions}</div> : null}
+        {older ? <div className="pm-notice mo-older"><p><strong>{read.read} of {read.read + older} statements are fully read.</strong></p>{actions}</div> : null}
         <River
           tracks={single ? all.tracks.map(level) : all.tracks}
           points={single ? [points[0], points[0]] : points}
@@ -178,11 +178,11 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
           <p className="pm-eyebrow">{what}, {inFull(here.asOf)}</p>
           <h1 id="mo-p-h" className="pm-display mp-total"><Amount paise={mine.total} /></h1>
           <p className="pm-lead mp-story">
-            {points.length < 2 ? <>This is from one statement. Bring in the older ones to see how it grew.</>
+            {points.length < 2 ? <>This is from one statement. Add older ones to see how it grew.</>
             : view === 'mix' && !only ? <>{drift.name} went from {percent(drift.was, 0)} of the total in {monthYear(points[start].asOf)} to {percent(drift.now, 0)}{at === null ? ' now' : ''}.</>
             : view === 'race' && racers.length > 1 ? <>Every holding, from the same start. {racers[0].t.short} is ahead, {signed(racers[0].times - 1)}. {racers.at(-1)!.t.short} is last, {signed(racers.at(-1)!.times - 1)}.</>
             : at === null ? (
-              p.points.length > 1 ? <>Since {monthYear(p.points[0].asOf)} the market has {p.grew >= 0 ? 'added' : 'taken'} <Amount paise={Math.abs(p.grew)} />, and you {p.added >= 0 ? 'added' : 'took out'} <Amount paise={Math.abs(p.added)} />.</> : <>This is from one statement. Bring in the older ones to see how it grew.</>
+              p.points.length > 1 ? <>Since {monthYear(p.points[0].asOf)} the market has {p.grew >= 0 ? 'added' : 'taken'} <Amount paise={Math.abs(p.grew)} />, and you {p.added >= 0 ? 'added' : 'took out'} <Amount paise={Math.abs(p.added)} />.</> : <>This is from one statement. Add older ones to see how it grew.</>
             ) : mine.moves.length ? (
               <>The market {mine.grew >= 0 ? 'added' : 'took'} <Amount paise={Math.abs(mine.grew)} /> that month{mine.added ? <>, and you {mine.added > 0 ? 'added' : 'took out'} <Amount paise={Math.abs(mine.added)} /></> : null}.{biggest && moved ? <> {biggest.short} moved it most: <Amount paise={moved.grew} plus />.</> : null}</>
             ) : <>This is where your statements begin.</>}
@@ -196,7 +196,7 @@ export function PortfolioPage({ state, onChange, index, inside, today, example =
           {single ? null : <button type="button" className="pm-textbtn" onClick={() => setTint(tint === 'gain' ? 'kind' : 'gain')}>{tint === 'gain' ? 'Colour by kind' : 'Colour by growth'}</button>}
         </div>
         {single ? null : <dl className="pm-panel mo-stats">
-          <div><dt>Return a year</dt><dd className="pm-num">{p.rate === null ? percent(p.change) : percent(p.rate)}</dd><dd className="mo-stats__note">{p.rate === null ? `since ${inShort(p.points[0].asOf)}, under a year` : 'allows for when money went in'}</dd></div>
+          <div><dt>Return a year</dt><dd className="pm-num">{p.rate === null ? percent(p.change) : percent(p.rate)}</dd><dd className="mo-stats__note">{p.rate === null ? `since ${inShort(p.points[0].asOf)}, under a year` : `since ${inShort(p.points[0].asOf)}`}</dd></div>
           {against ? <div><dt>Same money in a Nifty 50 index fund</dt><dd className="pm-num">{against.rate === null ? <Amount paise={against.total} /> : percent(against.rate)}</dd><dd className="mo-stats__note"><Amount paise={Math.abs(p.total - against.total)} /> {p.total >= against.total ? 'less' : 'more'} than you have</dd></div> : null}
           <div><dt>Biggest fall</dt><dd className="pm-num">{p.fall ? percent(p.fall.depth) : 'None'}</dd><dd className="mo-stats__note">{p.fall ? `lowest in ${inShort(p.fall.low)}, ${p.fall.back ? `made up by ${inShort(p.fall.back)}` : 'not made up yet'}` : 'between month ends'}</dd></div>
           <div><dt>Statements read</dt><dd className="pm-num">{read.read}{read.unread ? ` of ${read.found}` : ''}</dd><dd className="mo-stats__note">{read.checked === 0 ? 'none prints a total to check' : read.matched === read.checked ? 'every total matches the statement' : `${read.checked - read.matched} do not match the printed total`}</dd></div>
@@ -245,7 +245,7 @@ const Below = memo(function Below({ all, money, state, onChange, inside, today, 
         </div>
       </details>
       <div className="mp-foot">
-        <p className="mo-note">Growth is the change in price on the units you already held. Anything bought or sold inside a month counts at that month’s closing price, so returns are close estimates. Dividends paid to your bank are not in them.{read.gaps.length ? ` No statement was found for ${read.gaps.length === 1 ? monthYear(read.gaps[0]) : `${read.gaps.length} months`}; NSDL sends one only for months with a transaction, and otherwise every six months.` : ''}</p>
+        <p className="mo-note">Returns are close estimates, without dividends.{read.gaps.length ? ` No statement was found for ${read.gaps.length === 1 ? monthYear(read.gaps[0]) : `${read.gaps.length} months`}.` : ''}</p>
         {actions}
       </div>
     </>

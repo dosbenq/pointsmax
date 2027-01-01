@@ -6,6 +6,9 @@
 import { addDays, addMonths, monthOf, weekday } from './dates'
 import { exampleHoldings } from './example-holdings'
 import { addRead, EMPTY_MONEY, type MoneyState } from './money-state'
+import { payeeOf } from './payees'
+import type { Typed } from './quick-add'
+import { NO_TRAVEL } from './trips'
 import type { ReadStatement, Txn } from './types'
 
 type Shop = [text: string, from: number, to: number]
@@ -106,6 +109,18 @@ export function exampleMoney(today: string): MoneyState {
       return { kind: 'account', account: { id, source, last4 }, info: { id: `${id}:${m}`, account: id, from: `${m}-01`, to: addDays(`${addMonths(m, 1)}-01`, -1), rows: txns.length, adds: true }, txns }
     })
   }
+  // This month so far, as someone who adds payments when they make them. Its own dice, so the year before stays as it is.
+  const now = dice(7)
+  const typed: Typed[] = []
+  for (let d = `${monthOf(today)}-01`; d <= today; d = addDays(d, 1)) {
+    const times = now() < 0.3 ? 0 : 1 + Math.floor(now() * 2)
+    for (let n = 0; n < times; n++) {
+      const [text, from, to] = EVERYDAY[Math.floor(now() * EVERYDAY.length)]
+      const amount = -Math.round(from + (Math.min(to, from + 420) - from) * now()) * 100
+      const { name, category } = payeeOf(text, amount)
+      typed.push({ id: `typed:${d}:${n}`, date: d, name, amount, category })
+    }
+  }
   const invested = exampleHoldings(today)
   const state = addRead(EMPTY_MONEY, [
     ...statements('example-1', 'hdfc', '0001', 64000, main),
@@ -114,6 +129,8 @@ export function exampleMoney(today: string): MoneyState {
   ])
   return {
     ...state,
+    typed,
+    caps: { food: 7000_00, groceries: 4000_00, transport: 3000_00 },
     limit: 1000_00,
     targets: { equity: 50, shares: 20, debt: 15, gold: 10, cash: 5 },
     trades: invested.trades,
@@ -123,6 +140,7 @@ export function exampleMoney(today: string): MoneyState {
       { id: 'fd', kind: 'fd', name: 'Fixed deposit', value: 100000_00, on: `${last}-28`, matures: `${addMonths(last, 2)}-12` },
       { id: 'loan', kind: 'loan', name: 'Education loan', value: 186000_00, on: `${last}-28`, matures: null },
     ],
+    travel: { ...NO_TRAVEL, been: ['524', '144', '784', '360'], trips: [{ id: 'europe', name: 'Paris and Zurich', from: `${addMonths(last, -29)}-06`, to: `${addMonths(last, -29)}-15` }] },
     goals: [
       { id: 'cushion', name: 'Emergency cushion', target: 6, unit: 'months', by: null, from: ['bank', 'h:INF000EX0010', 'o:fd'] },
       { id: 'home', name: 'Down payment on a home', target: 2500000_00, unit: 'amount', by: addMonths(last, 40), from: ['h:INF000EX0001', 'h:INF000EX0009'] },
