@@ -2,11 +2,12 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ifMarket, type Behaviours, type Track } from '@/lib/money/insight'
-import { assetName, type AssetId } from '@/lib/money/portfolio'
+import { type AssetId } from '@/lib/money/portfolio'
 import { Amount } from '../amount'
 import { percent, signed } from '../words'
 import { byMouse, calm, clamp, kindColour, useSeen, useSize } from './kit'
 import { scatter, step, type Bubble } from './pack'
+import { useWords } from '../region'
 
 export interface TogetherProps {
   tracks: Track[]
@@ -159,6 +160,7 @@ export function Together({ tracks, b, onOpen }: TogetherProps) {
 
 /** Money on top, ups and downs below: a ribbon that widens on its way down gives you more of a ride than its size suggests. */
 export function Swings({ tracks, b, onOpen }: TogetherProps) {
+  const write = useWords()
   const [box, { w }] = useSize<HTMLDivElement>()
   const [on, setOn] = useState<string | null>(null)
   const seen = useSeen(box)
@@ -180,7 +182,7 @@ export function Swings({ tracks, b, onOpen }: TogetherProps) {
   return (
     <section className="mo-section" aria-labelledby="mo-sw">
       <h2 id="mo-sw" className="pm-h2">Where your ups and downs come from</h2>
-      <p className="mo-sub mb__line" aria-live="polite">{x ? <><strong>{x.t.short}</strong> is {percent(x.t.share, x.t.share < 0.1 ? 1 : 0)} of your money and {x.risk < 0 ? 'takes some of the swing out of the rest.' : `${percent(x.risk, x.risk < 0.1 ? 1 : 0)} of the swings.`}</> : <>{assetName(loud.asset)}: {percent(loud.share, 0)} of your money, {percent(loud.risk, 0)} of your swings.{calmest.risk < 0 ? ` ${calmest.t.short} steadies the rest.` : ''}</>}</p>
+      <p className="mo-sub mb__line" aria-live="polite">{x ? <><strong>{x.t.short}</strong> is {percent(x.t.share, x.t.share < 0.1 ? 1 : 0)} of your money and {x.risk < 0 ? 'takes some of the swing out of the rest.' : `${percent(x.risk, x.risk < 0.1 ? 1 : 0)} of the swings.`}</> : <>{write.asset(loud.asset)}: {percent(loud.share, 0)} of your money, {percent(loud.risk, 0)} of your swings.{calmest.risk < 0 ? ` ${calmest.t.short} steadies the rest.` : ''}</>}</p>
       <div ref={box} className="ms" data-seen={seen ? '' : undefined} onPointerLeave={() => setOn(null)}>
         {w ? (
           <svg width={w} height={H} role="img" aria-label="Each holding’s part of your money, joined to its part of your ups and downs">

@@ -7,12 +7,13 @@ import type { Money } from '@/lib/money/model'
 import type { NetWorth, OwnItem } from '@/lib/money/own'
 import type { Portfolio } from '@/lib/money/portfolio'
 import { comingUp, investedMonths, payouts, shortAccounts, type Coming, type InvestedMonth } from '@/lib/money/savings'
-import { sourceOf } from '@/lib/money/sources'
+import { accountName } from '@/lib/money/sources'
 import type { MoneyState } from '@/lib/money/money-state'
 import { Amount } from './amount'
 import { categoryColour, CategoryIcon, Line, worthColour } from './look'
 import { curve } from './viz/kit'
 import { inShort, monthYear, percent } from './words'
+import { useRegion, useWords } from './region'
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => monthShort(`2026-${String(i + 1).padStart(2, '0')}`))
 
@@ -79,7 +80,9 @@ function SixWeeks({ list, today }: { list: Coming[]; today: string }) {
 
 /** What is about to leave the bank by itself, and dates worth knowing. */
 export function ComingUp({ money, own, today, state }: { money: Money; own: OwnItem[]; today: string; state: MoneyState }) {
-  const list = comingUp(money.repeats, own, today)
+  const write = useWords()
+  const region = useRegion().id
+  const list = comingUp(money.repeats, own, today, region)
   const short = shortAccounts(money)
   const [all, setAll] = useState(false)
   if (!list.length) return null
@@ -88,14 +91,14 @@ export function ComingUp({ money, own, today, state }: { money: Money; own: OwnI
       <h2 id="mo-next-h" className="pm-h2">Coming up</h2>
       {short.map((s) => {
         const account = state.accounts.find((a) => a.id === s.account)!
-        return <div key={s.account} className="pm-notice pm-notice--warn mo-short"><p>{sourceOf(account.source).name} ending {account.last4} had <Amount paise={s.balance} />, and <Amount paise={s.due} /> usually leaves it by {inShort(s.by)}.</p></div>
+        return <div key={s.account} className="pm-notice pm-notice--warn mo-short"><p>{accountName(account)} had <Amount paise={s.balance} />, and <Amount paise={s.due} /> usually leaves it by {inShort(s.by)}.</p></div>
       })}
       <div className="pm-panel">
       <SixWeeks list={list} today={today} />
       <ul className="mo-next">
         {list.slice(0, all ? undefined : 6).map((c) => (
           <li key={`${c.on}${c.name}`}>
-            <span className="mo-next__day">{Number(c.on.slice(8))} {monthShort(c.on)}</span>
+            <span className="mo-next__day">{write.dayShort(c.on)}</span>
             {c.category ? <CategoryIcon id={c.category} small /> : <span className="mo-ico" data-small data-plain aria-hidden><Line d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4" size={14} /></span>}
             <span className="mo-next__name">{c.name}{c.kind === 'invest' ? <span className="pm-tag pm-tag--brand">Investing</span> : null}</span>
             {c.amount === null ? <span className="pm-muted">Date only</span> : <Amount paise={c.amount} />}
@@ -118,6 +121,8 @@ function Spark({ values }: { values: number[] }) {
 
 /** What everything comes to, on the dark block: each figure is the way to its own page. */
 export function AtAGlance({ portfolio, worth, next, example }: { portfolio: Portfolio | null; worth: NetWorth | null; /** What leaves the bank next. */ next: Coming | undefined; example: boolean }) {
+  const write = useWords()
+  const { base } = useRegion()
   const query = example ? '?example=1' : ''
   const last = portfolio?.points.at(-1)
   if (!portfolio && !worth && !next) return null
@@ -125,7 +130,7 @@ export function AtAGlance({ portfolio, worth, next, example }: { portfolio: Port
   return (
     <div className="mo-glance">
       {worth ? (
-        <Link href={`/money/worth${query}`}>
+        <Link href={`${base}/worth${query}`}>
           <span className="mo-glance__name">Net worth</span>
           <strong><Amount paise={worth.total} /></strong>
           <span className="mo-glance__note">{worth.owes.length ? 'What you own, less what you owe' : 'Everything you own'}</span>
@@ -133,7 +138,7 @@ export function AtAGlance({ portfolio, worth, next, example }: { portfolio: Port
         </Link>
       ) : null}
       {portfolio && last ? (
-        <Link href={`/money/portfolio${query}`}>
+        <Link href={`${base}/portfolio${query}`}>
           <span className="mo-glance__name">Portfolio</span>
           <strong><Amount paise={portfolio.total} /></strong>
           <span className="mo-glance__note">{portfolio.points.length > 1 ? <>{last.grew >= 0 ? 'Up' : 'Down'} {percent(Math.abs(last.rate))} {last.missing.length ? 'since' : 'in'} {last.missing.length ? inShort(portfolio.points.at(-2)!.asOf) : monthYear(last.asOf)}</> : <>On {inShort(last.asOf)}</>}</span>
@@ -144,7 +149,7 @@ export function AtAGlance({ portfolio, worth, next, example }: { portfolio: Port
         <a href="#mo-next-h">
           <span className="mo-glance__name">Next to leave your bank</span>
           <strong>{next.amount === null ? next.name : <Amount paise={next.amount} />}</strong>
-          <span className="mo-glance__note">{next.name}, {Number(next.on.slice(8))} {monthShort(next.on)}</span>
+          <span className="mo-glance__note">{next.name}, {write.dayShort(next.on)}</span>
         </a>
       ) : null}
     </div>

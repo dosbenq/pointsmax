@@ -1,9 +1,20 @@
 // The few ways the money pages write a day, a month, a share and a long amount.
 
+import { formatNumber } from '@/lib/guide/calc/format'
 import { monthName, monthShort } from '@/lib/money/dates'
+
+/** Paise → "Rs 1,234", to the rupee. */
+export const rupees = (paise: number): string => `${paise < 0 ? '−' : ''}Rs\u00a0${formatNumber(Math.abs(paise) / 100)}`
 
 /** "30 November 2026". */
 export const inFull = (day: string): string => `${Number(day.slice(8))} ${monthName(day)} ${day.slice(0, 4)}`
+/** "9 to 14 October 2026", "28 October to 2 November 2026". */
+export function span(from: string, to: string): string {
+  if (from === to) return inFull(to)
+  if (from.slice(0, 7) === to.slice(0, 7)) return `${Number(from.slice(8))} to ${inFull(to)}`
+  return `${from.slice(0, 4) === to.slice(0, 4) ? `${Number(from.slice(8))} ${monthName(from)}` : inFull(from)} to ${inFull(to)}`
+}
+
 /** "Nov 2026". */
 export const inShort = (day: string): string => `${monthShort(day)} ${day.slice(0, 4)}`
 /** "November 2026". */

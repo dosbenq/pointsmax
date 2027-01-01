@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState, type CSSProperties, type ReactNode } from 'react'
+import { useWords } from '../region'
 
 const lakh = 1_00_000_00
 const thousand = 1_000_00
@@ -14,6 +15,13 @@ export const YEARLY = [500_00, ...run(5 * thousand, 1.5 * lakh, 5 * thousand)]
 /** Rs 1 crore a month: past this a typed amount is a slip of the finger. */
 export const MOST_MONTHLY = 100 * lakh
 
+/** The same in dollars. */
+const usd = (from: number, to: number, by: number): number[] => run(from * 100, to * 100, by * 100)
+export const US_MONTHLY = [0, ...usd(25, 500, 25), ...usd(550, 2000, 50), ...usd(2100, 5000, 100), ...usd(5250, 10_000, 250), ...usd(10_500, 20_000, 500)]
+export const US_AMOUNT = [0, ...usd(500, 5000, 500), ...usd(6000, 50_000, 1000), ...usd(55_000, 200_000, 5000), ...usd(210_000, 1_000_000, 10_000), ...usd(1_050_000, 3_000_000, 50_000)]
+/** $50,000 a month. */
+export const US_MOST_MONTHLY = 50_000_00
+
 type Common = { label: string; value: number; onChange(v: number): void; hint?: ReactNode }
 type Props = Common & ({ kind: 'money'; stops: number[]; most?: number; /** Anything under this waits for more digits, and is dropped if none come. */ least?: number } | { kind: 'percent' | 'years'; min: number; max: number; step: number })
 
@@ -22,9 +30,10 @@ const nearest = (stops: number[], v: number): number => stops.reduce((best, s, i
 /** One figure to set: type it exactly, or slide it. */
 export function Dial(props: Props) {
   const { label, value, onChange, hint, kind } = props
+  const write = useWords()
   const id = useId()
   const [draft, setDraft] = useState<string | null>(null)
-  const shown = kind === 'money' ? Math.round(value / 100).toLocaleString('en-IN') : kind === 'percent' ? String(Number((value * 100).toFixed(2))) : String(value)
+  const shown = kind === 'money' ? Math.round(value / 100).toLocaleString(write.locale) : kind === 'percent' ? String(Number((value * 100).toFixed(2))) : String(value)
   const range = kind === 'money' ? { min: 0, max: props.stops.length - 1, step: 1, at: nearest(props.stops, value) } : kind === 'percent' ? { min: props.min * 100, max: props.max * 100, step: props.step * 100, at: value * 100 } : { min: props.min, max: props.max, step: props.step, at: value }
   const type = (text: string) => {
     const n = Number(text.replace(/[^\d.]/g, ''))
@@ -42,7 +51,7 @@ export function Dial(props: Props) {
     }
   }
   const fill = ((Math.min(range.max, Math.max(range.min, range.at)) - range.min) / (range.max - range.min || 1)) * 100
-  const unit = kind === 'money' ? 'Rs' : kind === 'percent' ? '%' : null
+  const unit = kind === 'money' ? write.sign : kind === 'percent' ? '%' : null
   return (
     <div className="mk-dial">
       <div className="mk-dial__top">
@@ -55,7 +64,7 @@ export function Dial(props: Props) {
       </div>
       <input
         type="range" className="mk-range" aria-label={label} min={range.min} max={range.max} step={range.step} value={range.at}
-        aria-valuetext={kind === 'money' ? `Rs ${shown}` : kind === 'percent' ? `${shown}%` : shown}
+        aria-valuetext={kind === 'money' ? `${write.sign}${write.sign === '$' ? '' : ' '}${shown}` : kind === 'percent' ? `${shown}%` : shown}
         style={{ '--fill': `${fill}%` } as CSSProperties}
         onChange={(e) => { setDraft(null); const n = Number(e.target.value); onChange(kind === 'money' ? props.stops[n] : kind === 'percent' ? Math.round(n * 100) / 10_000 : n) }}
       />

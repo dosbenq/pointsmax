@@ -224,6 +224,22 @@ Limits to know (Microsoft's documentation, checked December 2026):
 - Emails whose only attachment is marked "inline" are not listed by Microsoft as having a file.
 - Built against the documentation and a stand-in; not yet tried on a real mailbox.
 
+## The American pages (`/us/money`)
+
+The same seven pages and components in dollars, with their own saved data (`pm.money.us`).
+`RegionProvider` (`src/components/money/region.tsx`) says which country a page is for, and
+`useWords()` writes its money and dates. `src/lib/money/region.ts` holds what differs; the amounts
+named `paise` are cents there. What only America has is in `src/lib/money/us` and
+`src/components/money/us`.
+
+- Files come from the visitor: CSV from banks, cards and brokers, and QFX, QBO or OFX
+  (`us/files.ts`). There is no Gmail or Outlook there, because American banks do not email statements.
+  The layouts have only been tried with made-up files.
+- `us/rules.ts` holds the limits, brackets and mortgage rates, `us/cards.ts` the cards, each with its
+  source. **Check them each November**, when the IRS names the next year's, and the mortgage rate monthly.
+- Tax is federal only. Cards are cash back only.
+- `/us/money` is left out of the old `/us/*` redirects in `src/config/redirects.ts`.
+
 ## Privacy rules for code on this page
 
 - Everything renders inside `ph-no-capture`, so PostHog's autocapture ignores it.

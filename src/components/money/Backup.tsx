@@ -4,11 +4,13 @@ import { useRef, useState, type FormEvent } from 'react'
 import { showToast } from '@/components/ui/Toast'
 import { lockBackup, openBackup } from '@/lib/money/backup'
 import type { MoneyState } from '@/lib/money/money-state'
+import { useRegion } from './region'
 
 const LEAST = 8
 
 /** A locked copy of everything, to keep or to move to another browser. */
 export function Backup({ state, onRestore }: { state: MoneyState; onRestore(kept: MoneyState): void }) {
+  const region = useRegion().id
   const [mode, setMode] = useState<'save' | 'open' | null>(null)
   const [password, setPassword] = useState('')
   const [file, setFile] = useState<File | null>(null)
@@ -35,12 +37,12 @@ export function Backup({ state, onRestore }: { state: MoneyState; onRestore(kept
       showToast({ text: 'Saved. Without the password no one can open it, and that includes us.' })
       close()
     } else if (file) {
-      const opened = await openBackup(await file.text(), password)
+      const opened = await openBackup(await file.text(), password, region)
       if (opened.ok) {
         onRestore(opened.state)
         showToast({ text: 'Your backup is open.' })
         close()
-      } else setProblem(opened.why === 'password' ? 'That password does not open this file.' : 'That is not a backup from this page.')
+      } else setProblem(opened.why === 'password' ? 'That password does not open this file.' : opened.why === 'elsewhere' ? `That backup is from the ${region === 'us' ? 'Indian' : 'American'} version.` : 'That is not a backup from this page.')
     }
     setBusy(false)
   }

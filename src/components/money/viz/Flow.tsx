@@ -8,6 +8,7 @@ import { Amount } from '../amount'
 import { categoryColour, PARTS, partColour, type PartId } from '../look'
 import { percent } from '../words'
 import { useSize } from './kit'
+import { useWords, type Words } from '../region'
 
 interface End {
   id: string
@@ -34,7 +35,7 @@ const LABELS = 196
 export const partsOf = (m: Month): Record<PartId, number> => ({ planned: Math.max(0, m.planned), everyday: Math.max(0, m.everyday), invested: Math.max(0, m.invested), left: Math.max(0, m.in - m.out - m.invested) })
 
 /** The bands' ends on the right: the biggest categories by name, the rest of each part together. */
-function endsOf(m: Month): End[] {
+function endsOf(m: Month, write: Words): End[] {
   const value = partsOf(m)
   return PARTS.flatMap(({ id, name }): End[] => {
     if (!value[id]) return []
@@ -45,7 +46,7 @@ function endsOf(m: Month): End[] {
     const rest = own.slice(shown.length)
     const quiet: CategoryId = 'other'
     return [
-      ...shown.map((c): End => ({ id: c.id, part: id, name: categoryOf(c.id).name, colour: categoryColour(c.id), value: c.spent })),
+      ...shown.map((c): End => ({ id: c.id, part: id, name: write.category(c.id), colour: categoryColour(c.id), value: c.spent })),
       ...(rest.length ? [{ id: `${id}-rest`, part: id, name: `${rest.length} smaller`, colour: categoryColour(quiet), value: rest.reduce((n, c) => n + c.spent, 0) }] : []),
     ]
   })
@@ -57,9 +58,9 @@ const band = (x0: number, a: number, x1: number, b: number, h0: number, h1: numb
 }
 
 /** Where every band starts and lands, in pixels down the picture. */
-function layOut(m: Month) {
+function layOut(m: Month, write: Words) {
   const v = partsOf(m)
-  const list = endsOf(m)
+  const list = endsOf(m, write)
   const all = PARTS.reduce((n, p) => n + v[p.id], 0) || 1
   const used = PARTS.filter((p) => v[p.id] > 0)
   const scale = (TALL - GAP * (used.length - 1)) / all
@@ -90,10 +91,11 @@ function layOut(m: Month) {
 /** Where a month's money went: what came in on the left, flowing to what it became. As thick as the rupees in it. */
 export function Flow({ m }: { m: Month }) {
   const [box, { w }] = useSize<HTMLDivElement>()
+  const write = useWords()
   const [on, setOn] = useState<string | null>(null)
   const value = partsOf(m)
   const wide = w >= 520
-  const { ends, parts, height, total, over } = useMemo(() => layOut(m), [m])
+  const { ends, parts, height, total, over } = useMemo(() => layOut(m, write), [m, write])
   const tall = wide ? height : TALL
 
   const one = ends.find((e) => e.id === on)

@@ -6,6 +6,7 @@ describe('what an error report may carry', () => {
 
   it('keeps nothing from the money page', () => {
     expect(keepBreadcrumb(click, undefined, '/money')).toBeNull()
+    expect(keepBreadcrumb(click, undefined, '/us/money/spending')).toBeNull()
     expect(keepBreadcrumb(click, undefined, '/cards')).toBe(click)
   })
 

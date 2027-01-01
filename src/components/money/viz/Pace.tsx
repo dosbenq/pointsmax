@@ -1,13 +1,14 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { addDays, monthName, monthShort } from '@/lib/money/dates'
+import { addDays, monthName } from '@/lib/money/dates'
 import type { Money } from '@/lib/money/model'
 import { Amount, useHidden } from '../amount'
 import { CategoryIcon } from '../look'
-import { axisAmount, axisSteps } from '../words'
+import { axisSteps } from '../words'
 import { useSize } from './kit'
 import { Scrub } from './Scrub'
+import { useRegion, useWords } from '../region'
 
 const H = 236
 const PAD = { left: 4, right: 14, top: 14, bottom: 24 }
@@ -40,6 +41,8 @@ const middle = (list: number[]): number => {
 
 /** Everyday spending as it built up through the month, against the other months and the usual one. */
 export function Pace({ money, month }: { money: Money; month: string }) {
+  const write = useWords()
+  const { size } = useRegion()
   const [box, { w }] = useSize<HTMLDivElement>()
   const [at, setAt] = useState<number | null>(null)
   const hidden = useHidden()
@@ -71,12 +74,12 @@ export function Pace({ money, month }: { money: Money; month: string }) {
   return (
     <div className="mpace">
       <p className="mo-read">
-        <strong>{words}</strong> you had spent <Amount paise={mine[i]} /> on everyday things{usual ? Math.abs(diff) < 100_00 ? ', the same as usual' : <>, <Amount paise={Math.round(Math.abs(diff))} /> {over ? 'more' : 'less'} than usual</> : null}.
+        <strong>{words}</strong> you had spent <Amount paise={mine[i]} /> on everyday things{usual ? Math.abs(diff) < size(100_00) ? ', the same as usual' : <>, <Amount paise={Math.round(Math.abs(diff))} /> {over ? 'more' : 'less'} than usual</> : null}.
       </p>
       <div className="mpace__pic" ref={box} style={{ height: H }}>
         {w ? (
           <svg width={w} height={H} aria-hidden>
-            {steps.map((s) => <g key={s}><line x1={PAD.left} x2={w - PAD.right} y1={y(s)} y2={y(s)} data-grid />{hidden ? null : <text x={PAD.left} y={y(s) - 4}>{axisAmount(s)}</text>}</g>)}
+            {steps.map((s) => <g key={s}><line x1={PAD.left} x2={w - PAD.right} y1={y(s)} y2={y(s)} data-grid />{hidden ? null : <text x={PAD.left} y={y(s) - 4}>{write.axisAmount(s)}</text>}</g>)}
             {others.map((r, n) => <path key={n} d={stair(r)} data-line="other" />)}
             {usual ? <path d={stair(usual)} data-line="usual" /> : null}
             <path d={`${stair(mine)}V${y(0)}H${x(0)}Z`} data-area />
@@ -84,10 +87,10 @@ export function Pace({ money, month }: { money: Money; month: string }) {
             <line x1={x(i)} x2={x(i)} y1={PAD.top - 6} y2={y(0)} data-here />
             {usual ? <circle cx={x(i)} cy={y(usual[i])} r="4" data-dot="usual" /> : null}
             <circle cx={x(i)} cy={y(mine[i])} r="6" data-dot="mine" />
-            {[0, 7, 14, 21, 28].map((d) => <text key={d} x={x(d)} y={H - 6} textAnchor={d ? 'middle' : 'start'}>{d + 1} {monthShort(month)}</text>)}
+            {[0, 7, 14, 21, 28].map((d) => <text key={d} x={x(d)} y={H - 6} textAnchor={d ? 'middle' : 'start'}>{write.dayShort(`${month}-${String(d + 1).padStart(2, '0')}`)}</text>)}
           </svg>
         ) : null}
-        <Scrub count={DAYS} at={i} onAt={(d) => setAt(d === null ? null : Math.min(d, mine.length - 1))} label="Everyday spending, day by day" text={hidden ? words : `${words}, ${axisAmount(mine[i])} rupees`} left={PAD.left} right={PAD.right} />
+        <Scrub count={DAYS} at={i} onAt={(d) => setAt(d === null ? null : Math.min(d, mine.length - 1))} label="Everyday spending, day by day" text={hidden ? words : `${words}, ${write.spoken(mine[i])}`} left={PAD.left} right={PAD.right} />
       </div>
       <div className="mpace__foot">
         <ul className="mo-key"><li><i data-line="mine" aria-hidden />{monthName(month)}</li>{usual ? <li><i data-line="usual" aria-hidden />A usual month</li> : null}{others.length ? <li><i data-line="other" aria-hidden />Your other months</li> : null}</ul>

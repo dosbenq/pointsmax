@@ -1,9 +1,10 @@
 'use client'
 
 import { useMemo, useState, type PointerEvent } from 'react'
-import { addDays, dayName, monthOf, monthShort } from '@/lib/money/dates'
-import { buildCalendar, LIMIT_STEP, type CalendarDay, type DayState, type Money } from '@/lib/money/model'
+import { addDays, monthOf, monthShort } from '@/lib/money/dates'
+import { buildCalendar, limitStep, type CalendarDay, type DayState, type Money } from '@/lib/money/model'
 import { Amount, useHidden } from './amount'
+import { useRegion, useWords } from './region'
 
 const WORDS: Record<DayState, string> = {
   nothing: 'Nothing spent',
@@ -54,6 +55,8 @@ function Grid({ weeks, chosen, onPoint, onChoose }: { weeks: (CalendarDay | null
 
 /** The year, one square a day: kept to the everyday limit, or not. */
 export function LimitCalendar({ money, limit, onLimit }: { money: Money; limit: number; onLimit(next: number): void }) {
+  const write = useWords()
+  const step = limitStep(useRegion().id)
   const calendar = useMemo(() => buildCalendar(money, limit), [money, limit])
   const [picked, setPicked] = useState<string | null>(null)
   const [under, setUnder] = useState<string | null>(null)
@@ -72,9 +75,9 @@ export function LimitCalendar({ money, limit, onLimit }: { money: Money; limit: 
       <div className="pm-panel mo-limit">
         <div className="mo-limit__top">
           <div className="mo-limit__set">
-            <button type="button" className="mo-step-b" aria-label="Lower the limit by Rs 100" disabled={limit <= LIMIT_STEP} onClick={() => onLimit(limit - LIMIT_STEP)}>−</button>
+            <button type="button" className="mo-step-b" aria-label={`Lower the limit by ${write.rupees(step)}`} disabled={limit <= step} onClick={() => onLimit(limit - step)}>−</button>
             <p aria-live="polite"><span className="mo-limit__n"><Amount paise={limit} /></span> a day</p>
-            <button type="button" className="mo-step-b" aria-label="Raise the limit by Rs 100" onClick={() => onLimit(limit + LIMIT_STEP)}>+</button>
+            <button type="button" className="mo-step-b" aria-label={`Raise the limit by ${write.rupees(step)}`} onClick={() => onLimit(limit + step)}>+</button>
           </div>
           <dl className="mo-figs">
             <div><dt>{running ? 'In a row now' : 'Last run'}</dt><dd>{running ? dayCount(calendar.now) : 'Over'}</dd></div>
@@ -83,7 +86,7 @@ export function LimitCalendar({ money, limit, onLimit }: { money: Money; limit: 
           </dl>
         </div>
 
-        <p className="pm-sr">In the year to {dayName(money.last)}, {calendar.keptDays} of {calendar.readDays} days stayed within the limit. Use the buttons below to go through it day by day.</p>
+        <p className="pm-sr">In the year to {write.dayName(money.last)}, {calendar.keptDays} of {calendar.readDays} days stayed within the limit. Use the buttons below to go through it day by day.</p>
         <div className="mo-cal" data-wide>
           <Grid weeks={calendar.weeks} chosen={chosen} onPoint={setUnder} onChoose={setPicked} />
         </div>
@@ -104,7 +107,7 @@ export function LimitCalendar({ money, limit, onLimit }: { money: Money; limit: 
             <button type="button" className="mo-step-b" aria-label="The day after" disabled={chosen >= money.last} onClick={() => setPicked(addDays(chosen, 1))}>›</button>
           </div>
           <div className="mo-day__text" aria-live="polite">
-            <p className="mo-day__name">{dayName(shown.day)}</p>
+            <p className="mo-day__name">{write.dayName(shown.day)}</p>
             <p className="mo-day__sum">
               {shown.state === 'nothing' || shown.state === 'unread' ? WORDS[shown.state] : <><Amount paise={shown.spent} />, {WORDS[shown.state].toLowerCase()}</>}
               {rows.length ? <span className="mo-day__rows">{rows.slice(0, 4).map((r) => <span key={r.id}>{r.payee.name}{hidden ? '' : <> <Amount paise={-r.amount} /></>}</span>)}{rows.length > 4 ? <span>and {rows.length - 4} more</span> : null}</span> : null}

@@ -5,9 +5,10 @@ import type { Money } from '@/lib/money/model'
 import { flowOf, payday, type Stream } from '@/lib/money/payday'
 import type { Portfolio } from '@/lib/money/portfolio'
 import { monthShort } from '@/lib/money/dates'
-import { Amount, rupees, useHidden } from '../amount'
+import { Amount, useHidden } from '../amount'
 import { monthYear, percent, signed } from '../words'
 import { kindColour, useSize } from './kit'
+import { useRegion, useWords } from '../region'
 
 const count = (n: number): string => `${n} ${n === 1 ? 'day' : 'days'}`
 
@@ -18,13 +19,15 @@ interface Band { id: string; from: [number, number]; to: [number, number]; colou
 
 /** Pay beside the market, month by month, and then the way each rupee of it went, down to the holding it bought. */
 export function PaydayFlow({ money, p, onOpen }: { money: Money; p: Portfolio; onOpen(key: string): void }) {
+  const write = useWords()
+  const region = useRegion()
   const day = useMemo(() => payday(money, p), [money, p])
   const [month, setMonth] = useState<string | null>(null)
   const [on, setOn] = useState<string | null>(null)
   const [box, { w }] = useSize<HTMLDivElement>()
   const hidden = useHidden()
   const months = useMemo(() => (day ? day.months.slice(Math.max(day.months.length - 12, day.months.findIndex((m) => m.grew !== null))) : []), [day])
-  const flow = useMemo(() => flowOf(money, p, month ? [month] : months.map((m) => m.month)), [money, p, month, months])
+  const flow = useMemo(() => flowOf(money, p, month ? [month] : months.map((m) => m.month), region.id), [money, p, month, months, region.id])
   if (!day) return null
 
   const one = months.find((m) => m.month === month)
@@ -56,9 +59,9 @@ export function PaydayFlow({ money, p, onOpen }: { money: Money; p: Portfolio; o
       return node
     })
   }
-  const money_ = (n: number) => (hidden ? '' : rupees(n))
+  const money_ = (n: number) => (hidden ? '' : write.rupees(n))
   const ins = lay(flow.in.map((s) => ({ id: s.id, name: s.name, note: money_(s.amount), colour: TONE.in, size: s.amount })), H, 17)
-  const outs = lay(flow.out.map((s) => ({ id: s.id, name: s.name, note: `${percent(s.amount / total, 0)}${hidden ? '' : `, ${rupees(s.amount)}`}`, colour: TONE[s.kind], size: s.amount })), H, 17)
+  const outs = lay(flow.out.map((s) => ({ id: s.id, name: s.name, note: `${percent(s.amount / total, 0)}${hidden ? '' : `, ${write.rupees(s.amount)}`}`, colour: TONE[s.kind], size: s.amount })), H, 17)
   const put = outs.find((n) => n.id === 'invested')
   const top = flow.bought.slice(0, wide ? 8 : 0)
   const holdings = put && top.length ? lay(top.map((b) => ({ id: b.key, name: b.short, note: `${percent(b.paid / boughtAll, 0)} of it, ${signed(b.now / b.paid - 1)} since`, colour: kindColour(b.asset), size: b.paid })), Math.min(H, top.length * 62), 27) : []

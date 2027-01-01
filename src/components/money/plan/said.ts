@@ -1,5 +1,5 @@
 import { formatNumber } from '@/lib/guide/calc/format'
-import { rupees } from '../amount'
+import { rupees } from '../words'
 
 const decimals = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 })
 

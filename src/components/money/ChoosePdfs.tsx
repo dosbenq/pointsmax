@@ -1,9 +1,11 @@
 'use client'
 
 import { useRef } from 'react'
+import { useRegion } from './region'
 
 /** Opens the file chooser: statement PDFs, the table files a bank's site gives, and a broker's trade file. The field itself stays out of sight, so the button can look like every other button. */
 export function ChoosePdfs({ onChoose, className, children }: { onChoose(files: FileList): void; className: string; children: React.ReactNode }) {
+  const us = useRegion().id === 'us'
   const field = useRef<HTMLInputElement>(null)
   return (
     <>
@@ -11,7 +13,7 @@ export function ChoosePdfs({ onChoose, className, children }: { onChoose(files: 
       <input
         ref={field}
         type="file"
-        accept="application/pdf,.pdf,.csv,.txt,.tsv,.xls,.xlsx,text/csv"
+        accept={us ? '.csv,.qfx,.qbo,.ofx,.txt,.tsv,text/csv' : 'application/pdf,.pdf,.csv,.txt,.tsv,.xls,.xlsx,text/csv'}
         multiple
         hidden
         aria-label="Statement files"

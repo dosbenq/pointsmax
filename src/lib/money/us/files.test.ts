@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { addRead, EMPTY_MONEY } from '../money-state'
-import { accountName, cents, fitRead, readOfx, readPositions, readUsFile, readUsTable, readUsTrades, usDate } from './files'
+import { accountName } from '../sources'
+import { cents, fitRead, readOfx, readPositions, readUsFile, readUsTable, readUsTrades, usDate } from './files'
 
 // Every name, number and amount is made up; the columns are the ones each bank uses.
 const one = (text: string, name = '') => {

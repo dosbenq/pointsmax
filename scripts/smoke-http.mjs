@@ -33,6 +33,13 @@ const PAGES = {
   '/money/worth': { title: 'net worth', h1: /^Know what you can spend\.$/ },
   '/money/calculators': { title: 'SIP, PPF, NPS, home loan and retirement calculators', h1: /^See what your saving becomes$/ },
   '/money/cards': { title: 'What your cards pay you', h1: /^See what your cards pay you$/ },
+  '/us/money': { title: 'Your money', h1: /^Know what you can spend\.$/ },
+  '/us/money/portfolio': { title: 'Your portfolio', h1: /^Your portfolio starts with one statement\.$/ },
+  '/us/money/spending': { title: 'Your spending', h1: /^Know what you can spend\.$/ },
+  '/us/money/travel': { title: 'Your trips', h1: /^Color in where you have been$/ },
+  '/us/money/worth': { title: 'net worth', h1: /^Know what you can spend\.$/ },
+  '/us/money/calculators': { title: '401(k), IRA, HSA, mortgage and retirement calculators', h1: /^See what your saving becomes$/ },
+  '/us/money/cards': { title: 'What your cash back cards pay you', h1: /^See what your cards pay you$/ },
   // --- map (travel map lane) ---
   '/map': { title: 'travel map', h1: /^Your travel map$/ },
   // --- end map ---
@@ -45,7 +52,7 @@ const UNLISTED = []
 // --- map (travel map lane): a shared map is the same static page ---
 const MAP_STATES = ['/map?m=1~h:BOM~b:DXB.SIN.LON~w:TYO.DPS']
 // --- end map ---
-const STATES = [...MAP_STATES, '/money?example=1', '/money/portfolio?example=1', '/wallet?w=1~hdfc-infinia.150000_axis-atlas', '/wallet?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand', '/wallet?card=axis-atlas&points=50000', '/cards?bank=hdfc', '/compare?cards=axis-atlas,hdfc-infinia']
+const STATES = [...MAP_STATES, '/money?example=1', '/money/portfolio?example=1', '/us/money?example=1', '/wallet?w=1~hdfc-infinia.150000_axis-atlas', '/wallet?w=1~hdfc-infinia.150000_axis-atlas~g:singapore-krisflyer.80000~m:marble-stand', '/wallet?card=axis-atlas&points=50000', '/cards?bank=hdfc', '/compare?cards=axis-atlas,hdfc-infinia']
 
 // Old app URLs: permanent redirect to the closest page of the guide.
 const REDIRECTS = {

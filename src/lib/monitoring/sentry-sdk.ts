@@ -18,12 +18,12 @@ import {
 import { GMAIL_API_ORIGIN } from '@/config/google'
 import { GRAPH_API_ORIGIN, MICROSOFT_LOGIN_ORIGIN } from '@/config/microsoft'
 
-/** Nothing from the money page, and nothing about a mailbox, wherever it is seen from. */
+/** Nothing from the money pages of either country, and nothing about a mailbox, wherever it is seen from. */
 const MAIL = [GMAIL_API_ORIGIN, GRAPH_API_ORIGIN, MICROSOFT_LOGIN_ORIGIN]
 
 export function keepBreadcrumb(crumb: Breadcrumb, _hint?: BreadcrumbHint, path = window.location.pathname): Breadcrumb | null {
   const about = [crumb.data?.url, crumb.data?.from, crumb.data?.to].join(' ')
-  return path.startsWith('/money') || MAIL.some((origin) => about.includes(origin)) ? null : crumb
+  return /^(\/us)?\/money/.test(path) || MAIL.some((origin) => about.includes(origin)) ? null : crumb
 }
 
 /**

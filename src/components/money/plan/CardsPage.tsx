@@ -9,9 +9,9 @@ import { cardMonth, cardValue, cardYear, carriedFor, type CardBack } from '@/lib
 import { fundPlan } from '@/lib/money/plan/plans'
 import { EPF, PPF } from '@/lib/money/plan/rules'
 import { mixOf, type Mix, type SpendKind } from '@/lib/money/plan/spending'
-import { rupees } from '../amount'
+import { Countries } from '../Countries'
 import { MoneyNav } from '../MoneyNav'
-import { percent } from '../words'
+import { percent, rupees } from '../words'
 import { AMOUNT, Dial, MONTHLY, MOST_MONTHLY } from './Dial'
 import { Earns } from './Earns'
 import { said } from './said'
@@ -162,6 +162,7 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
           <li><strong>Mutual funds</strong><span className="pm-tag">No</span><span>Only from your bank account.</span></li>
         </ul>
       </section>
+      <Countries path="/cards" />
     </div>
   )
 }

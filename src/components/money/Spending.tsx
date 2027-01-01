@@ -6,6 +6,7 @@ import type { CategoryTotal, Money, Month, Repeat } from '@/lib/money/model'
 import { categoryOf } from '@/lib/money/payees'
 import { Amount } from './amount'
 import { categoryColour, CategoryIcon } from './look'
+import { useRegion, useWords } from './region'
 
 const PARTS = [
   { part: 'everyday', name: 'Everyday' },
@@ -13,14 +14,16 @@ const PARTS = [
 ] as const
 
 function CategoryRow({ c, most }: { c: CategoryTotal; most: number }) {
+  const { size } = useRegion()
+  const write = useWords()
   const [open, setOpen] = useState(false)
   const diff = c.usual === null ? 0 : c.spent - c.usual
-  const far = c.usual !== null && Math.abs(diff) > Math.max(500_00, c.usual * 0.25)
+  const far = c.usual !== null && Math.abs(diff) > Math.max(size(500_00), c.usual * 0.25)
   return (
     <li>
       <button type="button" className="mo-cat" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <CategoryIcon id={c.id} />
-        <span className="mo-cat__name">{categoryOf(c.id).name}</span>
+        <span className="mo-cat__name">{write.category(c.id)}</span>
         <span className="mo-cat__amt"><Amount paise={c.spent} /></span>
         <span className="mo-cat__bar" aria-hidden>
           <i style={{ width: `${(c.spent / most) * 100}%`, background: categoryColour(c.id) }} />
@@ -74,6 +77,7 @@ export function WhereItWent({ month }: { month: Month }) {
 
 /** Three figures on the dark block: the biggest thing, an average day, and what leaves by itself. */
 export function SpentAtAGlance({ month, money }: { month: Month; money: Money }) {
+  const write = useWords()
   const top = month.categories.filter((c) => c.spent > 0).sort((a, b) => b.spent - a.spent)[0]
   // Only the days a statement covers, as the first one may start in the middle of a month, and those since then up to the last payment added.
   const lastRow = money.rows.filter((r) => r.date.startsWith(month.month)).at(-1)?.date ?? ''
@@ -83,7 +87,7 @@ export function SpentAtAGlance({ month, money }: { month: Month; money: Money })
   const fixed = money.repeats.reduce((n, r) => n + r.amount, 0)
   return (
     <dl className="mo-glance">
-      {top ? <div><dt className="mo-glance__name">The biggest part</dt><dd><strong><Amount paise={top.spent} /></strong><span className="mo-glance__note">{categoryOf(top.id).name}, {Math.round((top.spent / (all || 1)) * 100)}% of it</span></dd></div> : null}
+      {top ? <div><dt className="mo-glance__name">The biggest part</dt><dd><strong><Amount paise={top.spent} /></strong><span className="mo-glance__note">{write.category(top.id)}, {Math.round((top.spent / (all || 1)) * 100)}% of it</span></dd></div> : null}
       <div><dt className="mo-glance__name">An average day</dt><dd><strong><Amount paise={Math.round(month.everyday / days / 100) * 100} /></strong><span className="mo-glance__note">on everyday things</span></dd></div>
       {fixed ? <div><dt className="mo-glance__name">Goes out by itself</dt><dd><strong><Amount paise={fixed} /></strong><span className="mo-glance__note">a month, investments included</span></dd></div> : null}
     </dl>

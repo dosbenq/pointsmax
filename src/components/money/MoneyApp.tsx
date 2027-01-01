@@ -8,22 +8,24 @@ import { todayHere } from '@/lib/money/dates'
 import { buildMoney } from '@/lib/money/model'
 import { isEmptyMoney, type MoneyState } from '@/lib/money/money-state'
 import type { InsideData } from '@/lib/money/inside'
-import { useMoney } from '@/lib/money/money-store'
 import { ConnectMailbox, problemText } from './ConnectMailbox'
+import { Countries } from './Countries'
 import { Dashboard } from './Dashboard'
 import { MoneyNav, type MoneyPage } from './MoneyNav'
 import { PortfolioPage } from './Portfolio'
 import { Start } from './Start'
 import { Finding, Unlock } from './Unlock'
 import { TravelPage } from './travel/TravelPage'
+import { useMoney, useRegion } from './region'
 import { useReading } from './use-reading'
 
 const EXAMPLE_PARAM = 'example'
 
 /** The money pages: the way in, the opening of statements, or what they add up to. All share one store. */
 export function MoneyApp({ page }: { page: MoneyPage }) {
+  const region = useRegion().id
   const { state, store, hydrated } = useMoney()
-  const reading = useReading(store, hydrated)
+  const reading = useReading(store, hydrated, region)
   const [today] = useState(() => todayHere())
   const search = useSearch()
   const wantsExample = new URLSearchParams(search).has(EXAMPLE_PARAM)
@@ -32,13 +34,14 @@ export function MoneyApp({ page }: { page: MoneyPage }) {
   useEffect(() => {
     if (!wantsExample || example) return
     let here = true
-    void Promise.all([import('@/lib/money/example'), import('@/lib/money/example-holdings')]).then(([money, holdings]) => {
-      if (here) setExample({ state: money.exampleMoney(today), index: holdings.exampleIndex(today), inside: holdings.exampleInside(today) })
-    })
+    const made = region === 'us'
+      ? Promise.all([import('@/lib/money/us/example'), import('@/lib/money/example-holdings')]).then(([us, holdings]) => ({ state: us.usExampleMoney(today), index: holdings.exampleIndex(today), inside: us.usExampleInside(today) }))
+      : Promise.all([import('@/lib/money/example'), import('@/lib/money/example-holdings')]).then(([money, holdings]) => ({ state: money.exampleMoney(today), index: holdings.exampleIndex(today), inside: holdings.exampleInside(today) }))
+    void made.then((m) => { if (here) setExample(m) })
     return () => {
       here = false
     }
-  }, [wantsExample, example, today])
+  }, [wantsExample, example, today, region])
 
   /** Files are being dragged over the page. */
   const [over, setOver] = useState(false)
@@ -56,7 +59,7 @@ export function MoneyApp({ page }: { page: MoneyPage }) {
   const { stage } = reading
   const view = stage.at === 'finding' ? 'finding' : stage.at === 'files' ? 'files' : wantsExample ? 'example' : isEmptyMoney(state) ? 'start' : 'own'
   const changeExample = (next: (s: MoneyState) => MoneyState) => setExample((e) => (e ? { ...e, state: next(e.state) } : e))
-  const bring = <ConnectMailbox again onConnect={connect} onChoose={choose} files="Add statement files" />
+  const bring = <ConnectMailbox again onConnect={connect} onChoose={choose} files={region === 'us' ? 'Add files' : 'Add statement files'} />
   const problem = stage.at === 'idle' ? stage.problem : null
 
   return (
@@ -100,6 +103,7 @@ export function MoneyApp({ page }: { page: MoneyPage }) {
           />}
         </>
       ) : null}
+      {view === 'finding' || view === 'files' ? null : <Countries path={page === 'home' ? '' : `/${page}`} />}
     </div>
   )
 }

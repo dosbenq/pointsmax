@@ -5,10 +5,12 @@ import type { MailboxId } from '@/lib/money/mailboxes'
 import type { MonthPlan } from '@/lib/money/month-plan'
 import { ConnectMailbox, problemText } from './ConnectMailbox'
 import { PlanForm } from './PlanForm'
+import { useRegion } from './region'
 import type { Problem } from './use-reading'
 
 /** What a visitor with nothing here sees: what the page does, and the way in. */
 export function Start({ problem, onConnect, onChoose, onExample, onPlan }: { /** Starting without a statement. */ onPlan(plan: MonthPlan): void; problem: Problem | null; onConnect(mail: MailboxId): void; onChoose(files: FileList): void; onExample(): void }) {
+  const us = useRegion().id === 'us'
   const [planning, setPlanning] = useState(false)
   return (
     <div className="mo-start">
@@ -31,8 +33,8 @@ export function Start({ problem, onConnect, onChoose, onExample, onPlan }: { /**
           ) : (
             <>
               <button type="button" className="pm-btn" onClick={() => setPlanning(true)}>Start with four numbers</button>
-              <p className="mo-way__or"><span>or bring in your statements</span></p>
-              <ConnectMailbox onConnect={onConnect} onChoose={onChoose} quiet />
+              <p className="mo-way__or"><span>{us ? 'or bring in your accounts' : 'or bring in your statements'}</span></p>
+              <ConnectMailbox onConnect={onConnect} onChoose={onChoose} quiet files={us ? 'Choose files' : undefined} />
               <button type="button" className="pm-textbtn mo-way__example" onClick={onExample}>See an example first</button>
             </>
           )}

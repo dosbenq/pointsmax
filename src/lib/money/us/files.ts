@@ -4,7 +4,7 @@
 // are called. Pure; amounts are cents, negative out.
 
 import { cellsIn } from '../table-file'
-import { sourceOf, type SourceId } from '../sources'
+import type { SourceId } from '../sources'
 import type { Account, Holding, HoldingsInfo, ReadStatement, StatementInfo, Txn } from '../types'
 import type { Trade } from '../trades'
 import type { MoneyState } from '../money-state'
@@ -359,6 +359,4 @@ export function fitRead(state: MoneyState, found: ReadStatement[]): ReadStatemen
   })
 }
 
-/** What the page calls an account: "Chase ending 1234", "Amex card". */
-export const accountName = (a: Account): string => `${sourceOf(a.source).name}${a.card && !/card/i.test(sourceOf(a.source).name) ? ' card' : ''}${a.last4 && a.last4 !== '0000' ? ` ending ${a.last4}` : ''}`
 

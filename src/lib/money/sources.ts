@@ -12,6 +12,7 @@
 // statement usually says how it is locked, and passwords.ts reads that first.
 
 import { US_SOURCES, type UsSourceId } from './us/sources'
+import type { Account } from './types'
 
 export type SourceId = UsSourceId
   | 'hdfc' | 'icici' | 'sbi' | 'axis' | 'kotak' | 'idfc' | 'indusind' | 'yes' | 'bob' | 'pnb'
@@ -78,3 +79,6 @@ export function sourceOfText(text: string): Source | null {
   const plain = text.toLowerCase().replace(/\s+/g, ' ')
   return SOURCES.find((s) => s.kind === 'bank' && plain.includes(s.name.toLowerCase())) ?? null
 }
+
+/** What the page calls an account: "Chase ending 1234", "Amex card". */
+export const accountName = (a: Account): string => `${sourceOf(a.source).name}${a.card && !/card/i.test(sourceOf(a.source).name) ? ' card' : ''}${a.last4 && a.last4 !== '0000' ? ` ending ${a.last4}` : ''}`

@@ -233,3 +233,9 @@ html[data-money='own'] .mo:not([data-hydrated]) .mo-start { visibility: hidden; 
 .mo-nav a { flex: none; padding: 0.6rem 0; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 0.9375rem; font-weight: 500; color: rgb(var(--pm-fg-soft)); }
 .mo-nav a:hover { color: rgb(var(--pm-fg)); }
 .mo-nav a[aria-current='page'] { color: rgb(var(--pm-fg)); font-weight: 600; border-color: rgb(var(--pm-fg)); }
+
+/* The same page for the other country. */
+.mo-countries { display: flex; justify-content: center; gap: 0.25rem; margin-top: 3rem; }
+.mo-countries a { padding: 0.65rem 0.9rem; border-radius: var(--pm-radius-sm, 0.5rem); font-size: 0.875rem; color: rgb(var(--pm-fg-muted)); text-decoration: none; }
+.mo-countries a:hover { color: rgb(var(--pm-fg)); text-decoration: underline; }
+.mo-countries a[aria-current] { color: rgb(var(--pm-fg)); font-weight: 600; }

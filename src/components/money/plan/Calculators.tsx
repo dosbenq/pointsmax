@@ -11,9 +11,9 @@ import { cardYear, type CardBack } from '@/lib/money/plan/cards'
 import { epfMonth, epfPlan, fdPlan, fundPlan, growthTakesOver, inTodaysMoney, moneyYear, monthlyFor, npsPlan, paidInTodaysMoney, ppfEnds, ppfPartFrom, ppfPlan, sideBySide, ssyPlan, type NpsPlan, type Plan, type PlanId } from '@/lib/money/plan/plans'
 import { EPF, GAINS, PPF, RULES, RULES_CHECKED, SSY } from '@/lib/money/plan/rules'
 import { mixOf } from '@/lib/money/plan/spending'
-import { rupees } from '../amount'
+import { Countries } from '../Countries'
 import { MoneyNav } from '../MoneyNav'
-import { inFull, percent } from '../words'
+import { inFull, percent, rupees } from '../words'
 import { said } from './said'
 import { AMOUNT, Dial, MONTHLY, MOST_MONTHLY, YEARLY } from './Dial'
 import { Growth } from './Growth'
@@ -377,6 +377,7 @@ export function Calculators({ cards }: { cards: CardBack[] }) {
         </ul>
         {own ? null : <p className="mo-note mk-after"><Link className="pm-link" href={`/money/calculators?plan=${ask ?? plan}&example=1`}>See an example</Link></p>}
       </section>
+      <Countries path="/calculators" />
     </div>
   )
 }

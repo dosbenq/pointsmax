@@ -2,12 +2,12 @@
 
 import { useState, type CSSProperties } from 'react'
 import { loanOrFund, loanPlan, monthsAt, taxOff, type LoanPlan } from '@/lib/money/plan/loan'
-import { rupees } from '../amount'
-import { axisAmount, axisSteps, percent } from '../words'
+import { axisSteps, percent, rupees } from '../words'
 import { AMOUNT, Dial, MONTHLY, MOST_MONTHLY } from './Dial'
 import { rate, spell, years, type AskProps } from './inputs'
 import { everyFor, named, reading } from './reading'
 import { said } from './said'
+import { useWords } from '../region'
 
 /** Half a point, what the Reserve Bank’s own rate went up by in December 2026. */
 const RISE = 0.005
@@ -15,7 +15,8 @@ const RISE = 0.005
 const OLD_SLABS = [0.05, 0.2, 0.3]
 
 /** A bar a year of payments: the loan at the foot, the bank's interest above, and the years that paying more takes away. */
-function Payments({ plan, term, at, onAt, first }: { plan: LoanPlan; term: number; at: number | null; onAt(i: number | null): void; first: number }) {
+export function Payments({ plan, term, at, onAt, first }: { plan: LoanPlan; term: number; at: number | null; onAt(i: number | null): void; first: number }) {
+  const write = useWords()
   const each = plan.emi * 12
   const steps = axisSteps(Math.max(...plan.years.map((y) => y.interest + y.principal + y.extra), each), 3)
   const top = steps.at(-1) || 1
@@ -26,10 +27,10 @@ function Payments({ plan, term, at, onAt, first }: { plan: LoanPlan; term: numbe
   return (
     <div className="mk-growth" data-reading={at !== null ? '' : undefined}>
       <div className="mk-growth__plot">
-        {steps.slice(1).map((s) => <span key={s} className="mk-growth__rule" style={{ bottom: `${(s / top) * 100}%` }} aria-hidden><b>{axisAmount(s)}</b></span>)}
+        {steps.slice(1).map((s) => <span key={s} className="mk-growth__rule" style={{ bottom: `${(s / top) * 100}%` }} aria-hidden><b>{write.axisAmount(s)}</b></span>)}
         <div
           className="mk-growth__bars" style={{ '--n': term } as CSSProperties} aria-label="What each year’s payments go to"
-          aria-valuetext={y ? `${first + i + 1}: Rs ${axisAmount(y.interest)} interest, Rs ${axisAmount(y.principal + y.extra)} off the loan, Rs ${axisAmount(y.left)} still owed` : `${first + i + 1}: nothing to pay`}
+          aria-valuetext={y ? `${first + i + 1}: ${write.axisSaid(y.interest)} interest, ${write.axisSaid(y.principal + y.extra)} off the loan, ${write.axisSaid(y.left)} still owed` : `${first + i + 1}: nothing to pay`}
           {...reading(term, at, onAt, rest)}
         >
           {Array.from({ length: term }, (_, n) => {

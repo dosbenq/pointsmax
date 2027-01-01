@@ -44,10 +44,10 @@ export const US_RULES: Rule[] = [
   { id: 'ira', name: 'IRA', value: '$7,500, and $1,100 more from 50. Roth shrinks from $158,000 to $173,000 of income, or $250,000 to $260,000 for a couple.', since: '2027', source: IRS_401K },
   { id: 'hsa', name: 'HSA', value: '$4,500 for yourself or $9,000 for a family, with a high-deductible health plan. $1,000 more from 55.', since: '2027', source: src('IRS', 'https://www.irs.gov/pub/irs-drop/rp-26-24.pdf') },
   { id: 'tax', name: 'Income tax', value: 'Seven rates from 10% to 37%, after a standard deduction of $16,600, or $33,200 for a couple.', since: '2027', source: IRS_TAX },
-  { id: 'fund', name: 'Gains held over a year', value: '0%, 15% or 20%. 15% starts at $51,050 of taxable income, or $102,100 for a couple.', since: '2027', source: src('Millan CPA', 'https://millancpa.com/insights/2027-irs-tax-brackets-standard-deductions-capital-gains-amt') },
+  { id: 'fund', name: 'Gains held over a year', value: '0%, 15% or 20%. 15% starts at $51,050 of taxable income, or $102,100 for a couple.', since: '2027', source: src('Kiplinger', 'https://www.kiplinger.com/taxes/irs-updates-capital-gains-tax-thresholds-for-2027') },
   { id: 'c529', name: '529 plan', value: 'No yearly limit from the IRS. Up to $20,000 a giver a year stays clear of gift tax paperwork.', since: '2027', source: IRS_TAX },
   { id: 'retire', name: 'Social Security', value: 'Counts pay up to $192,300 a year. Full age is 67 for anyone born in 1960 or later.', since: '2027', source: src('Social Security', 'https://www.ssa.gov/news/en/cola/factsheets/2027.html') },
-  { id: 'loan', name: 'Mortgage rates', value: '7.25% for 30 years and 6.63% for 15, on average.', since: '31 December 2026', source: src('Freddie Mac', 'https://www.globenewswire.com/news-release/2026/12/31/3428921/0/en/mortgage-rates-average-7-25.html') },
+  { id: 'loan', name: 'Mortgage rates', value: '7.25% for 30 years and 6.63% for 15, on average.', since: 'December 31, 2026', source: src('Freddie Mac', 'https://www.globenewswire.com/news-release/2026/12/31/3428921/0/en/mortgage-rates-average-7-25.html') },
   { id: 'card', name: 'Card interest', value: '22.36% a year on average, for people who carry a balance.', since: 'August 2026', source: src('Federal Reserve', 'https://www.federalreserve.gov/releases/G19/current/default.htm') },
 ]
 

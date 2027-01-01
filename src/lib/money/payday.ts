@@ -2,10 +2,11 @@
 // where it went, what the invested part bought, and how the market's month
 // compares with a day's pay. Pure; amounts are paise.
 
-import { categoryOf, type CategoryId } from './payees'
+import { categoryName, categoryOf, type CategoryId } from './payees'
 import { isPartMonth, type Money } from './model'
 import type { AssetId, Portfolio } from './portfolio'
 import { shortName } from './names'
+import type { RegionId } from './region'
 
 export interface PaydayMonth {
   month: string
@@ -74,7 +75,7 @@ export interface Flow {
 const MOST = 6
 
 /** Where the money of these months came from and went, and what the invested part bought. */
-export function flowOf(money: Money, p: Portfolio | null, months: string[]): Flow {
+export function flowOf(money: Money, p: Portfolio | null, months: string[], region: RegionId = 'in'): Flow {
   const mine = money.months.filter((m) => months.includes(m.month))
   const sum = (f: (m: Money['months'][number]) => number) => mine.reduce((n, m) => n + f(m), 0)
   const salary = money.rows.filter((r) => r.category === 'salary' && months.includes(r.date.slice(0, 7))).reduce((n, r) => n + r.amount, 0)
@@ -87,7 +88,7 @@ export function flowOf(money: Money, p: Portfolio | null, months: string[]): Flo
   const rest = unsorted + list.slice(top.length).reduce((n, [, v]) => n + v, 0)
   const out: Stream[] = [
     ...(invested ? [{ id: 'invested', name: 'Invested', amount: invested, kind: 'invested' as const }] : []),
-    ...top.map(([id, amount]) => ({ id, name: categoryOf(id).name, amount, kind: 'spent' as const })),
+    ...top.map(([id, amount]) => ({ id, name: categoryName(id, region), amount, kind: 'spent' as const })),
     ...(rest > 0 ? [{ id: 'rest', name: 'Everything else', amount: rest, kind: 'spent' as const }] : []),
   ]
   const left = all - out.reduce((n, s) => n + s.amount, 0)

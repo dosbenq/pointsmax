@@ -1,9 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { assetName, type Portfolio } from '@/lib/money/portfolio'
+import { type Portfolio } from '@/lib/money/portfolio'
 import { Amount } from './amount'
-import { inFull, percent } from './words'
+import { percent } from './words'
+import { useWords } from './region'
 
 type Sort = 'value' | 'gain' | 'rate'
 const SORTS: { id: Sort; name: string }[] = [
@@ -13,6 +14,7 @@ const SORTS: { id: Sort; name: string }[] = [
 ]
 
 export function AllHoldings({ p, onOpen }: { p: Portfolio; onOpen(key: string): void }) {
+  const write = useWords()
   const [sort, setSort] = useState<Sort>('value')
   const [sold, setSold] = useState(false)
   const list = [...(sold ? p.sold : p.positions)].sort((a, b) => (sort === 'rate' ? (b.rate ?? -9) - (a.rate ?? -9) : b[sort] - a[sort]))
@@ -34,7 +36,7 @@ export function AllHoldings({ p, onOpen }: { p: Portfolio; onOpen(key: string): 
         <tbody>
           {list.map((x) => (
             <tr key={x.key}>
-              <td data-head><button type="button" className="mo-hold__open" onClick={() => onOpen(x.key)}>{x.name}</button><span className="mo-row__meta">{assetName(x.asset)}{x.plan === 'regular' ? <span className="pm-tag">Regular plan</span> : null}</span></td>
+              <td data-head><button type="button" className="mo-hold__open" onClick={() => onOpen(x.key)}>{x.name}</button><span className="mo-row__meta">{write.asset(x.asset)}{x.plan === 'regular' ? <span className="pm-tag">Regular plan</span> : null}</span></td>
               <td className="pm-table__num" data-label="Worth"><Amount paise={x.value} /></td>
               <td className="pm-table__num" data-label="Share">{percent(x.share)}</td>
               <td className="pm-table__num" data-label="Gain"><Amount paise={x.gain} plus /></td>
@@ -48,6 +50,7 @@ export function AllHoldings({ p, onOpen }: { p: Portfolio; onOpen(key: string): 
 }
 
 export function YearTable({ p }: { p: Portfolio }) {
+  const write = useWords()
   if (!p.years.length) return null
   return (
     <section className="mo-section" aria-labelledby="mo-year-t">
@@ -57,7 +60,7 @@ export function YearTable({ p }: { p: Portfolio }) {
         <tbody>
           {[...p.years].reverse().map((y) => (
             <tr key={y.year}>
-              <td data-head>{y.year}{y.to.slice(5, 7) !== '12' ? <span className="mo-row__meta">to {inFull(y.to)}</span> : y.from.slice(0, 4) === y.year ? <span className="mo-row__meta">from {inFull(y.from)}</span> : null}</td>
+              <td data-head>{y.year}{y.to.slice(5, 7) !== '12' ? <span className="mo-row__meta">to {write.inFull(y.to)}</span> : y.from.slice(0, 4) === y.year ? <span className="mo-row__meta">from {write.inFull(y.from)}</span> : null}</td>
               <td className="pm-table__num" data-label="You added"><Amount paise={y.added} /></td>
               <td className="pm-table__num" data-label="The market"><Amount paise={y.grew} plus /></td>
               <td className="pm-table__num" data-label="Growth">{percent(y.rate)}</td>

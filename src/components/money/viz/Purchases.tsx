@@ -3,8 +3,9 @@
 import { useMemo, useRef, useState, type PointerEvent } from 'react'
 import { beats, type Purchase } from '@/lib/money/insight'
 import { Amount } from '../amount'
-import { inFull, monthYear, signed } from '../words'
+import { monthYear, signed } from '../words'
 import { byMouse, clamp, useSeen, useSize } from './kit'
+import { useWords } from '../region'
 
 const YEAR = 365 * 86_400_000
 /** Past this many, purchases of one thing in one month are drawn as one. */
@@ -24,6 +25,7 @@ function gathered(list: Purchase[]): Purchase[] {
 
 /** Every purchase ever made, by its day and by what it became, with a steady yearly rate to pull across them. */
 export function Purchases({ purchases, today, onOpen }: { purchases: Purchase[]; today: string; onOpen(key: string): void }) {
+  const write = useWords()
   const [box, { w, h }] = useSize<HTMLDivElement>()
   const [rate, setRate] = useState(0.07)
   const [on, setOn] = useState<number | null>(null)
@@ -105,7 +107,7 @@ export function Purchases({ purchases, today, onOpen }: { purchases: Purchase[];
         {one ? (
           <div className="mr__tip" style={{ transform: `translate(${ox + (ox > w - 240 ? -16 : 16)}px, ${clamp(oy - 50, 0, h - 120)}px)` }} data-flip={ox > w - 240 ? '' : undefined}>
             <div>
-              <strong>{one.short}, {one.exact ? inFull(one.on) : monthYear(one.on)}</strong>
+              <strong>{one.short}, {one.exact ? write.inFull(one.on) : monthYear(one.on)}</strong>
               <span className="mr__tip-big">{signed(one.times - 1)}</span>
               <span><Amount paise={one.paid} /> is now <Amount paise={one.now} /></span>
             </div>
