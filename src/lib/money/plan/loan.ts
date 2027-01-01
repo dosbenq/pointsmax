@@ -76,7 +76,7 @@ export function monthsAt(amount: number, rate: number, payment: number): number 
 }
 
 /** Payments into a fund, one a month, all sold after the last: what is left after tax. */
-function fundOf(payments: number[], rate: number): number {
+function fundOf(payments: number[], rate: number, taxOn: (long: number, short: number) => number): number {
   const r = (1 + rate) ** (1 / 12) - 1
   let worth = 0
   let recent = 0
@@ -90,7 +90,7 @@ function fundOf(payments: number[], rate: number): number {
   })
   const paid = payments.reduce((n, p) => n + p, 0)
   const short = Math.max(0, recent - recentPaid)
-  return Math.round(worth - gainsTax(worth - paid - short, short))
+  return Math.round(worth - taxOn(worth - paid - short, short))
 }
 
 export interface Either {
@@ -103,7 +103,7 @@ export interface Either {
 }
 
 /** The same extra rupees, two ways, over the loan's own years. Tax the interest saves goes into the fund as well, either way. */
-export function loanOrFund(i: LoanInput, growth: number, slab = 0): Either {
+export function loanOrFund(i: LoanInput, growth: number, slab = 0, taxOn: (long: number, short: number) => number = gainsTax): Either {
   const n = i.years * 12
   const plan = loanPlan(i)
   const plain = loanPlan({ ...i, extra: 0 })
@@ -113,7 +113,7 @@ export function loanOrFund(i: LoanInput, growth: number, slab = 0): Either {
   const paidIn = plan.years.reduce((s, y) => s + y.interest + y.principal + y.extra, 0)
   const after = Array.from({ length: n }, (_, m) => (m < plan.months - 1 ? 0 : m === plan.months - 1 ? each * plan.months - paidIn : each) + off(plan, m))
   const along = Array.from({ length: n }, (_, m) => i.extra + off(plain, m))
-  const at = (g: number) => ({ loanFirst: fundOf(after, g), fund: fundOf(along, g) })
+  const at = (g: number) => ({ loanFirst: fundOf(after, g, taxOn), fund: fundOf(along, g, taxOn) })
   let low = 0
   let high = 0.4
   for (let k = 0; k < 40; k++) {

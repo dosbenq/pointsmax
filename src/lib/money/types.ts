@@ -22,6 +22,8 @@ export interface Account {
   source: SourceId
   /** The last four digits only. The full number is never kept. */
   last4: string
+  /** A credit card read from its own list: what it owes counts as owed. */
+  card?: boolean
 }
 
 /** One statement that was read. */
@@ -42,10 +44,14 @@ export interface Holding {
   units: number
   /** Paise. */
   value: number
+  /** What was paid for it, where the broker's list says. */
+  cost?: number
 }
 
 export interface HoldingsInfo {
   source: SourceId
+  /** Which of several accounts there, for a broker that lists each alone. */
+  place?: string
   asOf: string
   items: Holding[]
   /** The total the statement itself prints, in paise; null when none was found. */
@@ -55,6 +61,7 @@ export interface HoldingsInfo {
 /** What one holdings statement came to. Older saves kept only this for all but the latest. */
 export interface Worth {
   source: SourceId
+  place?: string
   asOf: string
   /** Paise. */
   total: number

@@ -22,6 +22,10 @@ export interface RetireInput {
   /** What comes in anyway from 60, at today's prices: a pension, rent. */
   other: number
   inflation: number
+  /** The age `other` starts, when it is not 60. */
+  otherFrom?: number
+  /** The share of whatever is taken out that goes in tax. Left out: gains are taxed as Indian share funds are. */
+  takeTax?: number
 }
 
 export interface RetireYear {
@@ -67,10 +71,10 @@ export function retirePlan(i: RetireInput, stop: number): RetirePlan {
       for (let m = 0; m < 12; m++) worth = (worth + pay) * (1 + grow)
       cost += pay * 12
     } else if (runsOut === null) {
-      const need = Math.max(0, i.cost - (age >= OTHER_FROM ? i.other : 0)) * 12 * prices
+      const need = Math.max(0, i.cost - (age >= (i.otherFrom ?? OTHER_FROM) ? i.other : 0)) * 12 * prices
       // What has to be sold for `need` to be left after the tax on its gain.
       const gain = worth > 0 ? Math.max(0, 1 - cost / worth) : 0
-      const sell = need * gain <= GAINS.longFree ? need : (need - GAINS.longFree * TAX) / (1 - gain * TAX)
+      const sell = i.takeTax !== undefined ? need / (1 - i.takeTax) : need * gain <= GAINS.longFree ? need : (need - GAINS.longFree * TAX) / (1 - gain * TAX)
       if (worth > 0) cost *= Math.max(0, 1 - sell / worth)
       for (let m = 0; m < 12 && runsOut === null; m++) {
         worth -= sell / 12

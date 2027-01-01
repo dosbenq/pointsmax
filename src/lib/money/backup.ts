@@ -3,6 +3,7 @@
 // opened in the browser; the password is never kept.
 
 import { sanitizeMoney, type MoneyState } from './money-state'
+import type { RegionId } from './region'
 
 const ROUNDS = 600_000
 const FORMAT = 'pointsmax-money'
@@ -27,9 +28,9 @@ export async function lockBackup(state: MoneyState, password: string): Promise<s
   return JSON.stringify({ format: FORMAT, v: 1, rounds: ROUNDS, salt: toText(salt), iv: toText(iv), data: toText(new Uint8Array(data)) })
 }
 
-export type Opened = { ok: true; state: MoneyState } | { ok: false; why: 'password' | 'file' }
+export type Opened = { ok: true; state: MoneyState } | { ok: false; why: 'password' | 'file' | 'elsewhere' }
 
-export async function openBackup(text: string, password: string): Promise<Opened> {
+export async function openBackup(text: string, password: string, region: RegionId = 'in'): Promise<Opened> {
   let file: { format?: string; rounds?: number; salt?: string; iv?: string; data?: string }
   try {
     file = JSON.parse(text)
@@ -40,7 +41,9 @@ export async function openBackup(text: string, password: string): Promise<Opened
   try {
     const key = await keyFrom(password, toBytes(file.salt), file.rounds!, 'decrypt')
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: toBytes(file.iv) }, key, toBytes(file.data))
-    return { ok: true, state: sanitizeMoney(JSON.parse(new TextDecoder().decode(plain))) }
+    const state = sanitizeMoney(JSON.parse(new TextDecoder().decode(plain)))
+    // Rupees opened as dollars would be wrong in every figure.
+    return state.region === region ? { ok: true, state } : { ok: false, why: 'elsewhere' }
   } catch {
     return { ok: false, why: 'password' }
   }

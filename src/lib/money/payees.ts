@@ -2,6 +2,9 @@
 // words. Banks string these together ("UPI-SWIGGY-SWIGGY@YBL-YESB0YBLUPI-..."):
 // the name is what is left once the codes are taken away.
 
+import { REGIONS, type RegionId } from './region'
+import { usPayeeOf } from './us/payees'
+
 export type CategoryId =
   | 'salary' | 'interest' | 'income'
   | 'food' | 'groceries' | 'transport' | 'shopping' | 'fun' | 'health' | 'people' | 'cash' | 'other'
@@ -47,6 +50,8 @@ export const CATEGORIES: Category[] = [
 ]
 const byId = new Map(CATEGORIES.map((c) => [c.id, c]))
 export const categoryOf = (id: CategoryId): Category => byId.get(id)!
+/** What a page calls it: "Salary" in India, "Paychecks" in the US. */
+export const categoryName = (id: CategoryId, region: RegionId = 'in'): string => REGIONS[region].categories[id] ?? categoryOf(id).name
 export const isCategory = (id: unknown): id is CategoryId => typeof id === 'string' && byId.has(id as CategoryId)
 
 export interface Payee {
@@ -199,8 +204,9 @@ const PERSON = /\bP2A\b|\bIMPS\b|\bTPT\b|UPI/i
 /** Two or three plain words with nothing that sounds like a business. */
 const looksLikePerson = (name: string): boolean => /^[A-Z][a-z]+(\s[A-Z][a-z]*){1,3}$/.test(name) && !/(store|shop|mart|trader|enterprise|service|agency|hotel|studio|salon|tech|solution|centre|center|works|motors|garage|foods?|express|online|retail|india|global|labs?|media|school|academy|society|trust|foundation|corp|company)/i.test(name)
 
-/** Reads one row: whom it was with, and the kind of payment. `amount` in paise, negative out. */
-export function payeeOf(text: string, amount: number): Payee {
+/** Reads one row: whom it was with, and the kind of payment. `amount` in paise, negative out. `card`: a row of a credit card's own list. */
+export function payeeOf(text: string, amount: number, region: RegionId = 'in', card = false): Payee {
+  if (region === 'us') return usPayeeOf(text, amount, card)
   const out = amount < 0
   const make = (name: string, category: CategoryId): Payee => ({ key: `${name.toUpperCase()}${out ? '' : '+'}`, name, category })
 

@@ -11,7 +11,9 @@
 // December 2026). A bank can change its rule; the email that carries a
 // statement usually says how it is locked, and passwords.ts reads that first.
 
-export type SourceId =
+import { US_SOURCES, type UsSourceId } from './us/sources'
+
+export type SourceId = UsSourceId
   | 'hdfc' | 'icici' | 'sbi' | 'axis' | 'kotak' | 'idfc' | 'indusind' | 'yes' | 'bob' | 'pnb'
   | 'union' | 'canara' | 'federal' | 'rbl' | 'indian' | 'boi' | 'au' | 'idbi'
   | 'nsdl' | 'cdsl' | 'cams' | 'kfin' | 'other'
@@ -59,7 +61,7 @@ export const SOURCES: Source[] = [
 
 export const OTHER_SOURCE: Source = { id: 'other', name: 'Another bank', kind: 'bank', domains: [], passwords: [] }
 
-const byId = new Map(SOURCES.map((s) => [s.id, s]))
+const byId = new Map([...SOURCES, ...US_SOURCES].map((s) => [s.id, s]))
 export const sourceOf = (id: SourceId): Source => byId.get(id) ?? OTHER_SOURCE
 
 /** Who an address belongs to: the domain itself or anything under it. */

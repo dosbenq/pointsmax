@@ -4,18 +4,21 @@
 
 import { isCategory, type CategoryId } from './payees'
 import type { MonthPlan } from './month-plan'
+import { isRegion, REGIONS, type RegionId } from './region'
 import { ASSETS, type AssetId } from './portfolio'
 import type { Typed } from './quick-add'
-import { OWN_KINDS, type Goal, type OwnItem } from './own'
+import { isOwnKind, type Goal, type OwnItem } from './own'
 import { sourceOf } from './sources'
 import type { Trade } from './trades'
 import { NO_TRAVEL, type OwnTrip, type Travel } from './trips'
 import type { Account, HoldingsInfo, ReadStatement, StatementInfo, Txn, Worth } from './types'
 
-export const MONEY_STORAGE_KEY = 'pm.money'
+export const MONEY_STORAGE_KEY = REGIONS.in.storageKey
 
 export interface MoneyState {
   v: 2
+  /** Whose banks, currency and rules this is about. Older saves do not say: they are Indian. */
+  region: RegionId
   accounts: Account[]
   statements: StatementInfo[]
   txns: Txn[]
@@ -52,7 +55,10 @@ export interface MoneyState {
   travel: Travel
 }
 
-export const EMPTY_MONEY: MoneyState = { v: 2, accounts: [], statements: [], txns: [], holdings: [], worth: [], seen: [], depository: [], reread: false, categories: {}, limit: null, targets: {}, trades: [], own: [], goals: [], plan: null, caps: {}, typed: [], done: [], travel: NO_TRAVEL }
+export const EMPTY_MONEY: MoneyState = { v: 2, region: 'in', accounts: [], statements: [], txns: [], holdings: [], worth: [], seen: [], depository: [], reread: false, categories: {}, limit: null, targets: {}, trades: [], own: [], goals: [], plan: null, caps: {}, typed: [], done: [], travel: NO_TRAVEL }
+
+const EMPTY_US: MoneyState = { ...EMPTY_MONEY, region: 'us' }
+export const emptyMoney = (region: RegionId): MoneyState => (region === 'us' ? EMPTY_US : EMPTY_MONEY)
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 const isText = (x: unknown): x is string => typeof x === 'string'
@@ -60,13 +66,13 @@ const isWhole = (x: unknown): x is number => typeof x === 'number' && Number.isS
 const record = (x: unknown): Record<string, unknown> => (x && typeof x === 'object' ? (x as Record<string, unknown>) : {})
 const list = (x: unknown): Record<string, unknown>[] => (Array.isArray(x) ? x.map(record) : [])
 
-const worthOf = (h: HoldingsInfo): Worth => ({ source: h.source, asOf: h.asOf, total: h.items.reduce((n, i) => n + i.value, 0) })
+const worthOf = (h: HoldingsInfo): Worth => ({ source: h.source, ...(h.place ? { place: h.place } : {}), asOf: h.asOf, total: h.items.reduce((n, i) => n + i.value, 0) })
 
 /** One total per place and day, oldest first. */
-const mergeWorth = (all: Worth[]): Worth[] => [...new Map(all.map((w) => [`${w.source} ${w.asOf}`, w])).values()].sort((a, b) => a.asOf.localeCompare(b.asOf))
+const mergeWorth = (all: Worth[]): Worth[] => [...new Map(all.map((w) => [`${w.source}${w.place ?? ''} ${w.asOf}`, w])).values()].sort((a, b) => a.asOf.localeCompare(b.asOf))
 
 /** One full list per place and day, oldest first. */
-const mergeHoldings = (all: HoldingsInfo[]): HoldingsInfo[] => [...new Map(all.map((h) => [`${h.source} ${h.asOf}`, h])).values()].sort((a, b) => a.asOf.localeCompare(b.asOf))
+const mergeHoldings = (all: HoldingsInfo[]): HoldingsInfo[] => [...new Map(all.map((h) => [`${h.source}${h.place ?? ''} ${h.asOf}`, h])).values()].sort((a, b) => a.asOf.localeCompare(b.asOf))
 
 function planOf(x: unknown): MonthPlan | null {
   const { income, bills, invest, everyday } = record(x)
@@ -82,17 +88,18 @@ export function sanitizeMoney(raw: unknown): MoneyState {
   const own = (x: Record<string, unknown>) => isText(x.account) && known.has(x.account)
   const holdings = list(r.holdings)
     .filter((h) => isText(h.source) && isText(h.asOf) && DAY.test(h.asOf))
-    .map((h): HoldingsInfo => ({ source: sourceOf(h.source as HoldingsInfo['source']).id, asOf: h.asOf as string, items: list(h.items).filter((i) => isText(i.isin) && isText(i.name) && isWhole(i.value) && typeof i.units === 'number') as unknown as HoldingsInfo['items'], printed: isWhole(h.printed) ? h.printed : null }))
+    .map((h): HoldingsInfo => ({ source: sourceOf(h.source as HoldingsInfo['source']).id, ...(isText(h.place) ? { place: h.place } : {}), asOf: h.asOf as string, items: list(h.items).filter((i) => isText(i.isin) && isText(i.name) && isWhole(i.value) && typeof i.units === 'number') as unknown as HoldingsInfo['items'], printed: isWhole(h.printed) ? h.printed : null }))
   const worth = list(r.worth)
     .filter((w) => isText(w.source) && isText(w.asOf) && DAY.test(w.asOf) && isWhole(w.total))
-    .map((w): Worth => ({ source: sourceOf(w.source as Worth['source']).id, asOf: w.asOf as string, total: w.total as number }))
+    .map((w): Worth => ({ source: sourceOf(w.source as Worth['source']).id, ...(isText(w.place) ? { place: w.place } : {}), asOf: w.asOf as string, total: w.total as number }))
   const ids = (x: unknown) => (Array.isArray(x) ? x.filter(isText).slice(-2000) : [])
   const travel = record(r.travel)
   const codes = (x: unknown) => [...new Set(ids(x).filter((c) => /^\d{3}$/.test(c)))]
   const merged = mergeWorth([...holdings.map(worthOf), ...worth])
   return {
     v: 2,
-    accounts: accounts.map((a) => ({ id: a.id, source: sourceOf(a.source).id, last4: a.last4 })),
+    region: isRegion(r.region) ? r.region : 'in',
+    accounts: accounts.map((a) => ({ id: a.id, source: sourceOf(a.source).id, last4: a.last4, ...(a.card === true ? { card: true } : {}) })),
     statements: list(r.statements).filter((s) => own(s) && isText(s.id) && isText(s.from) && DAY.test(s.from) && isText(s.to) && DAY.test(s.to) && isWhole(s.rows)) as unknown as StatementInfo[],
     txns: list(r.txns).filter((t) => own(t) && isText(t.id) && isText(t.date) && DAY.test(t.date) && isText(t.text) && isWhole(t.amount) && (t.balance === null || isWhole(t.balance))) as unknown as Txn[],
     holdings: mergeHoldings(holdings),
@@ -105,7 +112,7 @@ export function sanitizeMoney(raw: unknown): MoneyState {
     limit: isWhole(r.limit) && r.limit >= 0 ? r.limit : null,
     targets: Object.fromEntries(Object.entries(record(r.targets)).filter(([id, n]) => ASSETS.some((a) => a.id === id) && isWhole(n) && n > 0 && n <= 100)),
     trades: list(r.trades).filter((t) => isText(t.id) && isText(t.isin) && isText(t.date) && DAY.test(t.date) && isWhole(t.amount) && typeof t.units === 'number' && Number.isFinite(t.units)) as unknown as Trade[],
-    own: list(r.own).filter((o) => isText(o.id) && isText(o.name) && OWN_KINDS.some((k) => k.id === o.kind) && isWhole(o.value) && o.value >= 0 && isText(o.on) && DAY.test(o.on) && (o.matures === null || (isText(o.matures) && DAY.test(o.matures)))) as unknown as OwnItem[],
+    own: list(r.own).filter((o) => isText(o.id) && isText(o.name) && isOwnKind(o.kind) && isWhole(o.value) && o.value >= 0 && isText(o.on) && DAY.test(o.on) && (o.matures === null || (isText(o.matures) && DAY.test(o.matures)))) as unknown as OwnItem[],
     goals: list(r.goals).filter((g) => isText(g.id) && isText(g.name) && isWhole(g.target) && g.target > 0 && (g.unit === 'amount' || g.unit === 'months') && (g.by === null || (isText(g.by) && /^\d{4}-\d{2}$/.test(g.by))) && Array.isArray(g.from) && g.from.every(isText)) as unknown as Goal[],
     plan: planOf(r.plan),
     caps: Object.fromEntries(Object.entries(record(r.caps)).filter((e): e is [CategoryId, number] => isCategory(e[0]) && isWhole(e[1]) && e[1] > 0)),

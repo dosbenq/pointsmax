@@ -1,11 +1,12 @@
 'use client'
 
 // The money store: everything the money page knows, kept in this browser under
-// its own key ("pm.money"). Same pattern as map-store.ts.
+// a key of its own for each region ("pm.money", "pm.money.us"). Same pattern as map-store.ts.
 
 import { useSyncExternalStore } from 'react'
 import { useHydrated } from '../hooks/use-hydrated'
-import { EMPTY_MONEY, MONEY_STORAGE_KEY, sanitizeMoney, type MoneyState } from './money-state'
+import { emptyMoney, sanitizeMoney, type MoneyState } from './money-state'
+import { REGIONS, type RegionId } from './region'
 
 type Listener = () => void
 
@@ -31,17 +32,18 @@ function safeStorage(): StorageLike | null {
   }
 }
 
-function load(storage: StorageLike | null): MoneyState {
+function load(storage: StorageLike | null, region: RegionId): MoneyState {
   try {
-    const text = storage?.getItem(MONEY_STORAGE_KEY)
-    return text ? sanitizeMoney(JSON.parse(text)) : EMPTY_MONEY
+    const text = storage?.getItem(REGIONS[region].storageKey)
+    return text ? { ...sanitizeMoney(JSON.parse(text)), region } : emptyMoney(region)
   } catch {
-    return EMPTY_MONEY
+    return emptyMoney(region)
   }
 }
 
-export function createMoneyStore(storage: StorageLike | null): MoneyStore & { reload(): void } {
-  let state = load(storage)
+export function createMoneyStore(storage: StorageLike | null, region: RegionId = 'in'): MoneyStore & { reload(): void } {
+  const key = REGIONS[region].storageKey
+  let state = load(storage, region)
   const listeners = new Set<Listener>()
   const tell = () => listeners.forEach((l) => l())
   return {
@@ -54,7 +56,7 @@ export function createMoneyStore(storage: StorageLike | null): MoneyStore & { re
       state = next(state)
       let kept = true
       try {
-        if (storage) storage.setItem(MONEY_STORAGE_KEY, JSON.stringify(state))
+        if (storage) storage.setItem(key, JSON.stringify(state))
         else kept = false
       } catch {
         kept = false
@@ -63,37 +65,37 @@ export function createMoneyStore(storage: StorageLike | null): MoneyStore & { re
       return kept
     },
     clear: () => {
-      state = EMPTY_MONEY
+      state = emptyMoney(region)
       try {
-        storage?.removeItem(MONEY_STORAGE_KEY)
+        storage?.removeItem(key)
       } catch {
         // Blocked storage held nothing to begin with.
       }
       tell()
     },
     reload: () => {
-      state = load(storage)
+      state = load(storage, region)
       tell()
     },
   }
 }
 
-let shared: ReturnType<typeof createMoneyStore> | null = null
+const shared: Partial<Record<RegionId, ReturnType<typeof createMoneyStore>>> = {}
 
-function getMoneyStore(): MoneyStore {
-  if (typeof window === 'undefined') return createMoneyStore(null)
-  if (!shared) {
-    shared = createMoneyStore(safeStorage())
-    window.addEventListener('storage', (e) => {
-      if (e.key === MONEY_STORAGE_KEY || e.key === null) shared?.reload()
-    })
-  }
-  return shared
+function getMoneyStore(region: RegionId): MoneyStore {
+  if (typeof window === 'undefined') return createMoneyStore(null, region)
+  const had = shared[region]
+  if (had) return had
+  const store = createMoneyStore(safeStorage(), region)
+  window.addEventListener('storage', (e) => {
+    if (e.key === REGIONS[region].storageKey || e.key === null) store.reload()
+  })
+  return (shared[region] = store)
 }
 
-/** The visitor's own money: empty on the server and during hydration, the saved one right after. */
-export function useMoney(): { state: MoneyState; store: MoneyStore; hydrated: boolean } {
-  const store = getMoneyStore()
-  const state = useSyncExternalStore(store.subscribe, store.getState, () => EMPTY_MONEY)
+/** The visitor's own money in one region: empty on the server and during hydration, the saved one right after. */
+export function useMoneyIn(region: RegionId): { state: MoneyState; store: MoneyStore; hydrated: boolean } {
+  const store = getMoneyStore(region)
+  const state = useSyncExternalStore(store.subscribe, store.getState, () => emptyMoney(region))
   return { state, store, hydrated: useHydrated() }
 }
