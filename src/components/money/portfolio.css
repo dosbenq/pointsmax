@@ -298,7 +298,7 @@
 .mo-blocks__row > span:last-child { border-radius: 0 var(--pm-r-md) var(--pm-r-md) 0; }
 .mo-blocks__row > span:only-child { border-radius: var(--pm-r-md); }
 .mo-blocks__row [data-quiet] { opacity: 0.35; }
-.mo-blocks__row [data-kind='fd'], .mo-blocks__row [data-kind='bank'], .mo-blocks__row [data-kind='gold'], .mo-blocks__row [data-kind='ppf'], .mo-blocks__row [data-kind='property'], .mo-blocks__row [data-kind='other'] { color: rgb(var(--pm-c-ink)); }
+.mo-blocks__row [data-kind='fd'], .mo-blocks__row [data-kind='bank'], .mo-blocks__row [data-kind='gold'], .mo-blocks__row [data-kind='ppf'], .mo-blocks__row [data-kind='property'], .mo-blocks__row :is([data-kind='hsa'], [data-kind='529'], [data-kind='savings'], [data-kind='cd'], [data-kind='home'], [data-kind='other']) { color: rgb(var(--pm-c-ink)); }
 .mo-blocks__row b { font-size: 0.875rem; font-weight: 600; line-height: 1.25; }
 .mo-blocks__row em { font-style: normal; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; }
 .mo-blocks__row b, .mo-blocks__row em { padding-left: 0.7rem; overflow: hidden; text-overflow: ellipsis; }

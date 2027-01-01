@@ -142,7 +142,7 @@ const isDepository = (id: SourceId) => id === 'nsdl' || id === 'cdsl'
  * holds, so adding them up would count it twice: the place with the most
  * statements is used, and the other depository only fills its gaps.
  */
-export function snapshots(state: Pick<MoneyState, 'holdings' | 'region'>): Snapshot[] {
+export function snapshots(state: Pick<MoneyState, 'holdings'> & Partial<Pick<MoneyState, 'region'>>): Snapshot[] {
   if (state.region === 'us') return addedUp(state.holdings)
   const count = new Map<SourceId, number>()
   for (const h of state.holdings) count.set(h.source, (count.get(h.source) ?? 0) + 1)
@@ -259,7 +259,7 @@ export interface Scope {
 }
 
 /** Everything the portfolio page says about a stretch of time, for all of it or for one kind of holding. */
-export function buildPortfolio(state: Pick<MoneyState, 'holdings' | 'region'>, { from, asset }: Scope = {}): Portfolio | null {
+export function buildPortfolio(state: Pick<MoneyState, 'holdings'> & Partial<Pick<MoneyState, 'region'>>, { from, asset }: Scope = {}): Portfolio | null {
   const all = snapshots(state)
   const followed = follow(all)
   let first = from ? all.findIndex((s) => s.month >= from) : 0
