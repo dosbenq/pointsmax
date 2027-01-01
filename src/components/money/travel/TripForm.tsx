@@ -39,7 +39,7 @@ export function TripForm({ trip, today, onSave, onCancel }: { trip: { name: stri
           <input id={`${id}t`} className="pm-input" type="date" min={from || undefined} value={to} onChange={(e) => setTo(e.target.value)} />
         </div>
       </div>
-      <p id={`${id}k`} className="mo-form__note">{name.trim().length > 2 ? (stops.length ? `On your map: ${stops.map((s) => (countryById.get(s.isoN)?.name === s.name ? s.name : `${s.name}, ${countryById.get(s.isoN)?.name}`)).join('; ')}.` : 'We do not know this place, so it stays off the map. Add its country after a comma to colour it in.') : 'Everyday payments on these days, UPI too, are added up for you, with the flights and stays booked before.'}</p>
+      <p id={`${id}k`} className="mo-form__note">{name.trim().length > 2 ? (stops.length ? `On your map: ${stops.map((s) => (countryById.get(s.isoN)?.name === s.name ? s.name : `${s.name}, ${countryById.get(s.isoN)?.name}`)).join('; ')}.` : 'Not on the map. Add its country after a comma.') : null}</p>
       {tried && problem ? <p className="mt-form__problem" role="alert">{problem}</p> : null}
       <div className="mo-form__acts">
         <button type="submit" className="pm-btn pm-btn--sm">Save the trip</button>

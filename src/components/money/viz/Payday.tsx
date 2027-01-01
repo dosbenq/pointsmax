@@ -34,7 +34,6 @@ export function PaydayFlow({ money, p, onOpen }: { money: Money; p: Portfolio; o
   const each = Math.min(9, Math.max(1, Math.floor(196 / (up + down))))
   const zero = up * each + 24
   const days = inDays(one ? (one.grew ?? 0) : months.reduce((n, m) => n + (m.grew ?? 0), 0))
-  const invested = flow.out.find((s) => s.id === 'invested')
   const total = flow.in.reduce((n, s) => n + s.amount, 0) || 1
   const boughtAll = flow.bought.reduce((n, b) => n + b.paid, 0)
 
@@ -97,7 +96,7 @@ export function PaydayFlow({ money, p, onOpen }: { money: Money; p: Portfolio; o
   return (
     <section className="mo-section" aria-labelledby="mo-pay">
       <h2 id="mo-pay" className="pm-h2">{one ? <>In {monthYear(`${one.month}-01`)} the market {one.grew === null ? 'is not known' : days >= 0 ? `paid you ${count(days)} of salary` : `took ${count(-days)} of salary`}.</> : days >= 0 ? <>Your holdings earned {days} days of your pay in {months.length} months.</> : <>Your holdings lost {-days} days of your pay in {months.length} months.</>}</h2>
-      <p className="mo-sub" aria-live="polite">{one ? <>You were paid <Amount paise={one.pay} />, and your holdings moved by <Amount paise={one.grew ?? 0} plus />.</> : <>Each line is a day of pay, about <Amount paise={Math.round(day.day)} />. Point at a month to follow its money.</>}</p>
+      <p className="mo-sub" aria-live="polite">{one ? <>You were paid <Amount paise={one.pay} />, and your holdings moved by <Amount paise={one.grew ?? 0} plus />.</> : <>A day of pay is about <Amount paise={Math.round(day.day)} />.</>}</p>
       <div className="my__strip" style={{ '--n': months.length, '--zero': `${zero}px`, '--each': `${each}px`, '--rest': each > 2 ? '1px' : '0px', height: (up + down) * each + 52 } as React.CSSProperties} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setMonth(null) }}>
         {months.map((m) => {
           const n = inDays(m.grew ?? 0)
@@ -120,7 +119,6 @@ export function PaydayFlow({ money, p, onOpen }: { money: Money; p: Portfolio; o
           </svg>
         ) : null}
       </div>
-      <p className="mo-note">{invested && holdings.length ? 'How the invested part was shared out comes from your holdings statements, which list what you bought; the rest comes from your bank.' : 'From your bank statements.'} The market’s part is price growth on what you already held.</p>
     </section>
   )
 }

@@ -76,7 +76,7 @@ export function Purchases({ purchases, today, onOpen }: { purchases: Purchase[];
       <div className="mu__head">
         <div>
           <h2 id="mo-pu" className="pm-h2">Every time you bought</h2>
-          <p className="mo-sub" aria-live="polite"><strong>{won.length} of {list.length}</strong> have grown faster than {said} a year. Drag the line to ask for more.</p>
+          <p className="mo-sub" aria-live="polite"><strong>{won.length} of {list.length}</strong> have grown faster than {said} a year.</p>
         </div>
         <label className="mu__rate">
           <span>Yearly rate</span>
@@ -113,7 +113,6 @@ export function Purchases({ purchases, today, onOpen }: { purchases: Purchase[];
           </div>
         ) : null}
       </div>
-      <p className="mo-note">A dot is a purchase, larger for more money, placed by its day and by what it has become. Pointing at one lights up every other purchase of the same thing.</p>
     </section>
   )
 }

@@ -104,8 +104,7 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
               <section className="mo-section" aria-labelledby="mo-lim-h">
                 <h2 id="mo-lim-h" className="pm-h2">A daily limit, if you want one</h2>
                 <div className="pm-panel mo-ask">
-                  <p>Pick an amount for everyday spending, and see each day of the year against it. It stays off until you choose.</p>
-                  <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={() => onChange((s) => ({ ...s, limit: suggestLimit(money) }))}>Set a daily limit</button>
+                                    <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={() => onChange((s) => ({ ...s, limit: suggestLimit(money) }))}>Set a daily limit</button>
                 </div>
               </section>
             ) : (
@@ -118,7 +117,7 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
         ) : (
           <div className="mo-head">
             <h1 className="pm-display">Spending comes from your bank.</h1>
-            <p className="pm-lead">Add a bank statement and this page shows where each month went, what repeats, and every payment.</p>
+            <p className="pm-lead">Add a bank statement to begin.</p>
             <div className="mo-head__actions mo-head__actions--below">{actions}</div>
           </div>
         )}
@@ -130,7 +129,7 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
   const glance = <AtAGlance portfolio={portfolio} worth={netWorth(money, portfolio, state.own)} next={comingUp(money.repeats, state.own, today).find((c) => c.kind === 'bill' || c.kind === 'invest')} example={example} />
   return (
     <HideAmounts value={hidden}>
-      <Today state={state} money={money} today={today} onChange={onChange} actions={actions} glance={glance} example={example} />
+      <Today state={state} money={money} today={today} onChange={onChange} actions={actions} glance={glance} />
       <div className="mo-section mo-pair">
         <WorthALook state={state} money={money} today={today} onPick={pick} onChange={onChange} bring={actions} example={example} />
         <ComingUp money={money} own={state.own} today={today} state={state} />

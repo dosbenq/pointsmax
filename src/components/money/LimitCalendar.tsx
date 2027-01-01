@@ -76,7 +76,6 @@ export function LimitCalendar({ money, limit, onLimit }: { money: Money; limit: 
             <p aria-live="polite"><span className="mo-limit__n"><Amount paise={limit} /></span> a day</p>
             <button type="button" className="mo-step-b" aria-label="Raise the limit by Rs 100" onClick={() => onLimit(limit + LIMIT_STEP)}>+</button>
           </div>
-          <p className="mo-limit__what">For food, shops, cabs and going out. Rent, bills, trips and investing never count against a day.</p>
           <dl className="mo-figs">
             <div><dt>{running ? 'In a row now' : 'Last run'}</dt><dd>{running ? dayCount(calendar.now) : 'Over'}</dd></div>
             <div><dt>Best run</dt><dd>{dayCount(calendar.best)}</dd></div>

@@ -63,7 +63,7 @@ export function WhereItWent({ month }: { month: Month }) {
               </div>
             )
           })}
-          <p className="mo-cats__foot">Each part is drawn to its own scale.{list.some((c) => c.usual) ? <> <i aria-hidden /> marks what you usually spend.</> : null}</p>
+          {list.some((c) => c.usual) ? <p className="mo-cats__foot"><i aria-hidden /> Your usual month</p> : null}
         </div>
       ) : (
         <p className="pm-panel mo-none">Nothing went out this month.</p>
@@ -84,7 +84,7 @@ export function SpentAtAGlance({ month, money }: { month: Month; money: Money })
   return (
     <dl className="mo-glance">
       {top ? <div><dt className="mo-glance__name">The biggest part</dt><dd><strong><Amount paise={top.spent} /></strong><span className="mo-glance__note">{categoryOf(top.id).name}, {Math.round((top.spent / (all || 1)) * 100)}% of it</span></dd></div> : null}
-      <div><dt className="mo-glance__name">An average day</dt><dd><strong><Amount paise={Math.round(month.everyday / days / 100) * 100} /></strong><span className="mo-glance__note">of food, shops, cabs and going out</span></dd></div>
+      <div><dt className="mo-glance__name">An average day</dt><dd><strong><Amount paise={Math.round(month.everyday / days / 100) * 100} /></strong><span className="mo-glance__note">on everyday things</span></dd></div>
       {fixed ? <div><dt className="mo-glance__name">Goes out by itself</dt><dd><strong><Amount paise={fixed} /></strong><span className="mo-glance__note">a month, investments included</span></dd></div> : null}
     </dl>
   )

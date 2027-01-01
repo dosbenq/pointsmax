@@ -66,7 +66,12 @@ async function waitFor(url) {
 }
 
 /** A page that records errors, console errors and CSP violations. */
+// The journey checks dated facts (rates before and after a change, what is next in the news),
+// so it always runs on the same day. Timers still run.
+const TODAY = new Date('2026-12-18T12:00:00+05:30')
+
 async function watched(context, label) {
+  await context.clock.setFixedTime(TODAY)
   const page = await context.newPage()
   const problems = []
   await page.addInitScript(() => {

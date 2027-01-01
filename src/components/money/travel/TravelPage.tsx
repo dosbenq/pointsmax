@@ -89,7 +89,7 @@ export function TravelPage({ state, money, today, onChange, actions, example }: 
 
   const at = over ?? chosen
   const here = at ? been.find((b) => b.isoN === at) : undefined
-  const line = !at ? null : at === INDIA ? <><strong>India</strong> is home, so it is not counted.</> : here?.trips.length ? <><strong>{here.name}</strong>: {here.trips.length > 1 ? `${here.trips.length} trips, the last in` : 'your trip in'} {monthYear(here.trips[0].from)}{here.trips[0].read && here.trips[0].spent ? <>, <Amount paise={here.trips[0].spent} /></> : null}.</> : here ? <><strong>{here.name}</strong> is on your map.</> : <><strong>{countryById.get(at)!.name}</strong> is not on your map yet.</>
+  const line = !at ? null : at === INDIA ? <><strong>India</strong> is home.</> : here?.trips.length ? <><strong>{here.name}</strong>: {here.trips.length > 1 ? `${here.trips.length} trips, the last in` : 'your trip in'} {monthYear(here.trips[0].from)}{here.trips[0].read && here.trips[0].spent ? <>, <Amount paise={here.trips[0].spent} /></> : null}.</> : here ? <><strong>{here.name}</strong> is on your map.</> : <><strong>{countryById.get(at)!.name}</strong> is not on your map yet.</>
   const act = chosen && chosen !== INDIA && !(over && over !== chosen) ? (
     ids.has(chosen) ? (
       <>
@@ -126,12 +126,12 @@ export function TravelPage({ state, money, today, onChange, actions, example }: 
             <div className="mo-head__actions">{actions}</div>
           </div>
           <h1 id="mt-h" className="pm-display" aria-live="polite">{been.length ? <>You have been to <span key={been.length} className="pm-settle">{count(been.length, 'country', 'countries')}</span></> : trips.length ? <>{count(trips.length, 'trip')} within India so far</> : 'Colour in where you have been'}</h1>
-          <p className="pm-lead">{been.length ? <>On {count(continents.length, 'continent')}{cost.year.spent ? <>. A year of trips came to <Amount paise={cost.year.spent} />, flights and stays included</> : null}.</> : 'Tap a country to add it. Trips paid by card are found in your bank statements, with what each one cost.'}</p>
+          <p className="pm-lead">{been.length ? <>On {count(continents.length, 'continent')}{cost.year.spent ? <>. A year of trips came to <Amount paise={cost.year.spent} />, flights and stays included</> : null}.</> : 'Tap a country to add it.'}</p>
           <div className="mt-stage" onPointerLeave={() => setOver(null)}>
             <WorldMap view={shown} been={ids} spots={spots} chosen={chosen} onOver={setOver} onChoose={(id) => { setOver(null); setChosen((c) => (c === id ? null : id)) }} label={been.length ? `A world map with ${joined(been.map((b) => b.name))} coloured in` : 'A world map with nothing coloured in yet'} />
           </div>
           <div className="mt-under">
-            <div className="mt-under__say"><p aria-live="polite">{line ?? (been.length ? 'Choose any country to see it or add it.' : 'India is home. Everywhere else is waiting.')}</p>{act}</div>
+            <div className="mt-under__say"><p aria-live="polite">{line ?? null}</p>{act}</div>
             <div className="mt-views" role="group" aria-label="Part of the world">{VIEWS.map((v) => <button key={v.id} type="button" aria-pressed={shown === v.id} onClick={() => setView(v.id)}>{v.name}</button>)}</div>
           </div>
           {cost.year.trips ? (
@@ -184,7 +184,6 @@ export function TravelPage({ state, money, today, onChange, actions, example }: 
               </ul>
             </div>
           ))}
-          <p className="mo-acc__note">{example ? 'With your own statements, places' : 'Places'} marked as been on <Link className="pm-link" href="/map">the points map</Link> count here too.</p>
         </div>
       </section>
 
@@ -198,7 +197,6 @@ export function TravelPage({ state, money, today, onChange, actions, example }: 
         </section>
       ) : null}
 
-      <p className="mo-section mo-note">Trips are found from card payments that name a place. Flights and stays paid in the 90 days before a trip are counted with it. Rent and other monthly payments never are. Correct anything that is wrong and it stays corrected.</p>
     </>
   )
 }

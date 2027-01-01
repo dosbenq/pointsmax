@@ -60,8 +60,8 @@ function GroupRow({ g, tried, opening, typed, onType, onSource }: { g: FileGroup
         </div>
         <span className={`pm-tag${status === 'Read' ? ' pm-tag--brand' : stuck || broken || unclear ? ' pm-tag--warn' : ''}`}>{status}</span>
       </div>
-      {card ? <p className="mo-found__note">{card === total ? 'This is a credit card statement.' : `${count(card, 'credit card statement')} left out.`} Cards will get a page of their own.</p> : null}
-      {unclear ? <p className="mo-found__note">{count(unclear, 'file')} opened, but the layout is one we have not learned yet, so nothing was taken from {unclear === 1 ? 'it' : 'them'}.</p> : null}
+      {card ? <p className="mo-found__note">{card === total ? 'This is a credit card statement.' : `${count(card, 'credit card statement')} left out.`}</p> : null}
+      {unclear ? <p className="mo-found__note">{count(unclear, 'file')} opened but could not be read.</p> : null}
       {broken ? <p className="mo-found__note">{count(broken, 'file')} could not be opened as a PDF.</p> : null}
       {stuck ? (
         <div className="mo-found__fix">
@@ -114,18 +114,18 @@ export function Unlock({ reading, onDone }: { reading: Reading; onDone(): void }
         : 'Done, with a few left out'
       : `We found ${count(files.length, 'statement')}`
   const lead = opening
-    ? 'Each file is opened and read here, in your browser.'
+    ? null
     : tried
       ? left.length
-        ? `${read ? `The other ${read === 1 ? 'one is' : `${read} are`} read and saved. ` : ''}${mail ? 'Check the details against what the bank’s email says, or type the password itself.' : 'Tell us the bank, and we will ask only for what its password is made of.'}`
-        : `${count(read, 'statement')} read. Here is what happened to the rest.`
-      : 'They are locked, and each bank makes its password from details you know. Type each detail once. It opens the files here, in your browser, and is never saved.'
+        ? `${read ? `The other ${read === 1 ? 'one is' : `${read} are`} read and saved. ` : ''}${mail ? 'Check the details, or type the password itself.' : 'Choose the bank, or type the password itself.'}`
+        : `${count(read, 'statement')} read.`
+      : 'These details make up the passwords. They are never saved.'
 
   return (
     <div className="mo-unlock">
       <div className="mo-unlock__head">
         <h1 className="pm-h1" aria-live="polite">{title}</h1>
-        <p className="pm-lead">{lead}</p>
+        {lead ? <p className="pm-lead">{lead}</p> : null}
       </div>
       <form className="mo-unlock__body" onSubmit={submit} autoComplete="on">
         <div className="mo-unlock__side">
@@ -139,7 +139,7 @@ export function Unlock({ reading, onDone }: { reading: Reading; onDone(): void }
               {needs.map((n, i) => <FieldFor key={n.field} need={n} value={details[n.field] ?? ''} onChange={(v) => set(n.field, v)} first={i === 0 && !tried} />)}
               {left.length ? <button type="submit" className="pm-btn" disabled={!ready}>{tried ? 'Try again' : `Open ${count(left.length, 'statement')}`}</button> : null}
               {tried ? <button type="button" className={left.length ? 'pm-btn pm-btn--quiet' : 'pm-btn'} onClick={onDone}>{read ? 'See your money' : 'Go back'}</button> : null}
-              {!tried ? <p className="mo-form__note">You can leave one empty. The files it opens will wait.</p> : null}
+              {!tried ? <p className="mo-form__note">You can leave one empty.</p> : null}
               {!tried ? <button type="button" className="pm-textbtn mo-form__leave" onClick={onDone}>Not now</button> : null}
             </div>
           )}
@@ -152,8 +152,8 @@ export function Unlock({ reading, onDone }: { reading: Reading; onDone(): void }
         </ul>
         {tried && left.length ? (
           <div className="pm-panel mo-other">
-            <p><strong>Still locked?</strong> Your bank’s website or app can also give the same statement as a CSV file, with no password on it. Look for “Download” beside your account’s transactions.</p>
-            <ChoosePdfs onChoose={(files) => void reading.choose([...files])} className="pm-btn pm-btn--quiet pm-btn--sm">Choose a CSV instead</ChoosePdfs>
+            <p><strong>Still locked?</strong> Download it as a CSV from your bank instead.</p>
+            <ChoosePdfs onChoose={(files) => void reading.choose([...files])} className="pm-btn pm-btn--quiet pm-btn--sm">Choose a CSV</ChoosePdfs>
           </div>
         ) : null}
         </div>
@@ -168,7 +168,6 @@ export function Finding() {
     <div className="mo-unlock">
       <div className="mo-unlock__head">
         <h1 className="pm-h1" role="status">Looking for your statements</h1>
-        <p className="pm-lead">Searching 13 months of email from your banks, and five years of NSDL and CDSL statements. This takes a few seconds.</p>
       </div>
       <div className="mo-progress mo-progress--busy" aria-hidden><span /></div>
     </div>

@@ -104,10 +104,7 @@ export function Weave({ tracks, points, b, onOpen }: { tracks: Track[]; points: 
   return (
     <section className="mo-section" aria-labelledby="mo-weave-h">
       <h2 id="mo-weave-h" className="pm-h2">What each one was doing</h2>
-      <p className="mo-say">
-        A square a month: green rose, clay fell, a dot is where you bought.
-        {wide && wide.fell >= 3 ? <> {monthYear(wide.p.asOf)} hit {wide.fell} of the {wide.of} things you held{wide.best ? <>; {wide.best.t.short} went up {percent(wide.best.r)}</> : null}.</> : null}
-      </p>
+      {wide && wide.fell >= 3 ? <p className="mo-say">{monthYear(wide.p.asOf)} hit {wide.fell} of the {wide.of} things you held{wide.best ? <>; {wide.best.t.short} went up {percent(wide.best.r)}</> : null}.</p> : null}
       <div className="mo-pick-row">
         <div className="mp-switch" role="group" aria-label="Order">{ORDERS.map((o) => <button key={o.id} type="button" aria-pressed={order === o.id} onClick={() => { setOrder(o.id); setSpot(null) }}>{o.name}</button>)}</div>
         <p className="mw__key" aria-hidden><span>−{percent(0.13, 0)}</span><i data-key="weave" /><span>+{percent(0.13, 0)} in a month</span></p>

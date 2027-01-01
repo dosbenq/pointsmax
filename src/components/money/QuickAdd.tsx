@@ -73,7 +73,7 @@ export function QuickAdd({ state, today, onChange, onAdded, focus = false }: { s
         ) : text.trim() ? <p>Add an amount, such as “{text.trim().slice(0, 24)} 250”.</p> : (
           <div className="mq__try">
             <div className="pm-chips">{TRY.map((t) => <button key={t} type="button" className="mq__eg" onClick={() => { type(t); field.current?.focus() }}>{t}</button>)}</div>
-            <p>Or paste the text message your bank sent. Start with + for money that came in.</p>
+            <p>Or paste your bank’s text message.</p>
           </div>
         )}
       </div>

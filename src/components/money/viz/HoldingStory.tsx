@@ -103,10 +103,10 @@ export function HoldingStory({ track: t, tracks, points, b, trades, example, onO
         {x.value ? <Part t={t} own={own} tracks={tracks} b={b} /> : null}
         {own.months >= 6 ? <BigMonths t={t} b={b} points={points} example={example} /> : null}
         {own.months >= 3 ? <Below t={t} own={own} points={points} /> : null}
-        {own.others.length >= 3 ? <Company t={t} own={own} tracks={tracks} onOpen={onOpen} /> : null}
+        {own.others.length >= 3 ? <Company own={own} tracks={tracks} onOpen={onOpen} /> : null}
       </div>
       {x.splits.length ? <p className="mo-note mo-section">{x.splits.map((s) => `Its shares were split or a bonus was given by ${inFull(s.asOf)}: one became ${Number(s.by.toFixed(2))}.`).join(' ')} Earlier prices are shown in today’s shares.</p> : null}
-      <p className="mo-note mh__full">{x.name}. {x.isin}. {x.value ? `${x.units.toLocaleString('en-IN', { maximumFractionDigits: 3 })} held.` : ''} Prices are month ends, from your statements.</p>
+      <p className="mo-note mh__full">{x.name}. {x.isin}. {x.value ? `${x.units.toLocaleString('en-IN', { maximumFractionDigits: 3 })} held.` : ''}</p>
     </article>
   )
 }
@@ -293,7 +293,6 @@ function Months({ t, own, b, points }: { t: Track; own: ReturnType<Behaviours['a
         {dots.map((m) => <circle key={m.i} cx={W / 2 + (m.bin + 0.5) * (W / (bins * 2))} cy={134 - (m.high + 0.5) * size} r={Math.max(1.5, size / 2 - 0.9)} data-way={m.r < 0 ? 'down' : 'up'} data-on={on === m.i ? '' : undefined} data-latest={m.i === latest ? '' : undefined} onPointerEnter={() => setOn(m.i)} />)}
         <text x={2} y={156}>−{percent(bins * step, step < 0.01 ? 1 : 0)}</text><text x={W / 2} y={156} textAnchor="middle">0</text><text x={W - 2} y={156} textAnchor="end">+{percent(bins * step, step < 0.01 ? 1 : 0)}</text>
       </svg>
-      <p className="mo-note">A dot is a month. The ringed one is the latest.</p>
     </section>
   )
 }
@@ -335,7 +334,7 @@ function Below({ t, own, points }: { t: Track; own: { below: number }; points: P
 }
 
 /** What it moves with, on a line from opposite to in step. Each one is a way to that holding. */
-function Company({ t, own, tracks, onOpen }: { t: Track; own: { others: { key: string; r: number }[] }; tracks: Track[]; onOpen(key: string): void }) {
+function Company({ own, tracks, onOpen }: { own: { others: { key: string; r: number }[] }; tracks: Track[]; onOpen(key: string): void }) {
   const [on, setOn] = useState<string | null>(null)
   const byKey = new Map(tracks.map((o) => [o.key, o]))
   const list = own.others.filter((o) => byKey.get(o.key)!.value > 0)
@@ -352,7 +351,6 @@ function Company({ t, own, tracks, onOpen }: { t: Track; own: { others: { key: s
       <ul className="mh__near">
         {named.map((o) => <li key={o.key}><button type="button" onClick={() => onOpen(o.key)} onPointerEnter={() => setOn(o.key)} onPointerLeave={() => setOn(null)} onFocus={() => setOn(o.key)} onBlur={() => setOn(null)}><i style={{ background: kindColour(byKey.get(o.key)!.asset) }} aria-hidden /><span>{byKey.get(o.key)!.short}</span><b>{o.r > 0.8 ? 'In step' : o.r > 0.5 ? 'Mostly together' : o.r > 0.2 ? 'A little' : o.r > -0.2 ? 'Unrelated' : 'Opposite'}</b></button></li>)}
       </ul>
-      <p className="mo-note">From the months you held both, {t.short} and each.</p>
     </section>
   )
 }
@@ -390,7 +388,6 @@ function BigMonths({ t, b, points, example }: { t: Track; b: Behaviours; points:
   return (
     <section className="pm-panel mh__card" data-span="2">
       <h2 className="pm-h3">The months that mattered</h2>
-      <p className="mh__say">Its five biggest moves, and whether the whole market moved with it.</p>
       <ul className="mh__big">
         {months.map((m) => (
           <li key={m.i}>
@@ -402,7 +399,7 @@ function BigMonths({ t, b, points, example }: { t: Track; b: Behaviours; points:
           </li>
         ))}
       </ul>
-      {news ? <p className="mo-note">{example ? 'With your own shares, each of these months links to the news from then.' : 'News opens on Google, which sees the company’s name and nothing else from here.'}</p> : null}
+      {news && !example ? <p className="mo-note">News opens on Google, which sees the company’s name and nothing else from here.</p> : null}
     </section>
   )
 }

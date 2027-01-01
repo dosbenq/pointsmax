@@ -49,7 +49,7 @@ export function Levels({ mix, total, targets, onTargets }: { mix: Portfolio['mix
     <section className="mo-section" aria-labelledby="mo-mix-h">
       <h2 id="mo-mix-h" className="pm-h2">Your mix, and the one you want</h2>
       <p className="mo-sub mb__line" aria-live="polite">
-        {has && sum !== 100 ? `Your lines add up to ${sum}%. ${sum < 100 ? `${100 - sum}% is still to place.` : `That is ${sum - 100}% too much.`}` : far && Math.abs(far.off) >= 0.03 ? <>{far.name} are furthest from your line: <Amount paise={Math.abs(Math.round(far.off * total))} /> {far.off > 0 ? 'over' : 'under'} it.</> : has ? 'Everything is within 3 points of your lines.' : 'Set a line for each kind, and see how far off it you are.'}
+        {has && sum !== 100 ? `Your lines add up to ${sum}%. ${sum < 100 ? `${100 - sum}% is still to place.` : `That is ${sum - 100}% too much.`}` : far && Math.abs(far.off) >= 0.03 ? <>{far.name} are furthest from your line: <Amount paise={Math.abs(Math.round(far.off * total))} /> {far.off > 0 ? 'over' : 'under'} it.</> : has ? 'Everything is within 3 points of your lines.' : null}
       </p>
       <div ref={box} className="ml" data-wide={wide ? '' : undefined} data-seen={seen ? '' : undefined} style={{ '--n': rows.length } as React.CSSProperties}>
         {rows.map((r, i) => {
@@ -77,7 +77,7 @@ export function Levels({ mix, total, targets, onTargets }: { mix: Portfolio['mix
           )
         })}
       </div>
-      {has ? <p className="mo-note">Drag a line, or use the arrow keys on it. <button type="button" className="pm-textbtn" onClick={() => { onTargets({}); setOpen(false) }}>Clear the lines</button></p> : <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm ml__start" onClick={() => { setOpen(true); onTargets(Object.fromEntries(rounded(rows).map((r) => [r.id, r.n]))) }}>Start from today’s mix</button>}
+      {has ? <p className="mo-note"><button type="button" className="pm-textbtn" onClick={() => { onTargets({}); setOpen(false) }}>Clear the lines</button></p> : <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm ml__start" onClick={() => { setOpen(true); onTargets(Object.fromEntries(rounded(rows).map((r) => [r.id, r.n]))) }}>Start from today’s mix</button>}
     </section>
   )
 }

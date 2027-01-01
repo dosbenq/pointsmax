@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { MAILBOXES, readyMailboxes, type MailboxId } from '@/lib/money/mailboxes'
 import { ChoosePdfs } from './ChoosePdfs'
 import type { Problem } from './use-reading'
@@ -48,8 +49,7 @@ export function ConnectMailbox({ onConnect, onChoose, again = false, quiet = fal
       ) : null}
       <ChoosePdfs onChoose={onChoose} className={quiet || boxes.length ? 'pm-btn pm-btn--quiet' : 'pm-btn'}>{files}</ChoosePdfs>
       <p className="mo-way__note">
-        {boxes.length ? 'Read-only, and only your banks’ emails are opened. ' : ''}Everything is read in this browser. Nothing is sent to us.
-        {boxes.length ? ' On Yahoo or another mailbox? Save the PDFs from your bank’s emails and choose them here.' : ''}
+        {boxes.length ? 'Read-only. ' : ''}Nothing leaves this browser. <Link className="pm-link" href="/privacy">Privacy</Link>
       </p>
     </>
   )

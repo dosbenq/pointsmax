@@ -3,7 +3,7 @@
 import { useState, type CSSProperties } from 'react'
 import { earliestStop, OTHER_FROM, retirePlan, type RetirePlan } from '@/lib/money/plan/retire'
 import { rupees } from '../amount'
-import { axisAmount, axisSteps, percent } from '../words'
+import { axisAmount, axisSteps } from '../words'
 import { AMOUNT, Dial, MONTHLY, MOST_MONTHLY } from './Dial'
 import { rate, years, type AskProps } from './inputs'
 import { everyFor, named, reading } from './reading'
@@ -85,7 +85,7 @@ export function Retire({ v, set, own, example, today, filled, savesNote, onGoal 
             <h2 id="mk-what" className="mk-pic__figure"><span className="pm-settle">{seen ? said(seen.worth) : answer}</span></h2>
             <p className="mk-pic__line" aria-live="polite">
               {seen ? seen.out ? <>at {seen.age}. The money has run out.</> : <>saved at {seen.age}, {seen.working ? 'still working' : 'living on it'}.</>
-                : plan.runsOut !== null ? !v.saved && !v.saves ? <>Nothing is saved or put in yet. Set either one and see how far it goes.</> : first === null ? <>At this pace the money does not last to {lasts}, whenever you stop. Stop at {stop} and it runs out at <b>{plan.runsOut}</b>.</> : <>Stop at {stop} and the money runs out at <b>{plan.runsOut}</b>, living on {rupees(v.cost)} a month.</>
+                : plan.runsOut !== null ? !v.saved && !v.saves ? <>Nothing is saved or put in yet.</> : first === null ? <>At this pace the money does not last to {lasts}, whenever you stop. Stop at {stop} and it runs out at <b>{plan.runsOut}</b>.</> : <>Stop at {stop} and the money runs out at <b>{plan.runsOut}</b>, living on {rupees(v.cost)} a month.</>
                 : <>{early && stop === v.age ? 'your savings could already' : 'your savings could'} pay for {rupees(v.cost)} a month, every month, until you are <b>{lasts}</b>.</>}
             </p>
           </div>
@@ -96,21 +96,21 @@ export function Retire({ v, set, own, example, today, filled, savesNote, onGoal 
           <div><dt><i data-part="grew" />Left at {lasts}</dt><dd>{plan.runsOut === null ? said(plan.left) : 'Nothing'}</dd></div>
           <div><dt>Years of work left</dt><dd>{stop - v.age}</dd></div>
         </dl>
-        <p className="mk-pic__small">All in today’s money, with prices rising {rate(v.inflation)} a year.</p>
+        <p className="mk-pic__small">In today’s money, prices rising {rate(v.inflation)} a year.</p>
       </div>
 
       <div className="pm-panel mk-set">
         <p className="mk-live" aria-hidden><b>{answer}</b><span>{plan.runsOut === null ? `Lasts to ${lasts}` : `Stop at ${stop}, runs out at ${plan.runsOut}`}</span></p>
         {filled}
         <Dial kind="years" min={18} max={75} step={1} label="Your age" value={v.age} onChange={put('age')} />
-        <Dial kind="money" stops={MONTHLY.slice(1)} most={MOST_MONTHLY} least={1_000_00} label="A month will cost, at today’s prices" value={v.cost} onChange={put('cost')} hint={own?.month === v.cost ? `The usual month in ${example ? 'the example’s' : 'your'} statements. Take out what will have ended by then, such as a loan.` : undefined} />
-        <Dial kind="money" stops={AMOUNT} label="Saved already" value={v.saved} onChange={put('saved')} hint="Funds, shares, EPF, PPF, NPS and deposits. Not the home you live in." />
-        <Dial kind="money" stops={MONTHLY} most={MOST_MONTHLY} label="Put in each month" value={v.saves} onChange={put('saves')} hint={savesNote ?? 'With what goes into EPF from you and your employer.'} />
-        <Dial kind="years" min={v.age} max={lasts - 1} step={1} label="Stop working at" value={stop} onChange={put('stopAt')} hint={chosen !== null && chosen !== first ? <button type="button" className="pm-textbtn" onClick={() => put('stopAt')(0)}>{first === null ? 'Start again' : `Back to the soonest, ${first}`}</button> : first === null ? 'No age lasts yet. Try putting in more, or living on less.' : 'The soonest that lasts. Slide it to try another.'} />
+        <Dial kind="money" stops={MONTHLY.slice(1)} most={MOST_MONTHLY} least={1_000_00} label="A month will cost, at today’s prices" value={v.cost} onChange={put('cost')} hint={own?.month === v.cost ? `The usual month in ${example ? 'the example’s' : 'your'} statements.` : undefined} />
+        <Dial kind="money" stops={AMOUNT} label="Saved already" value={v.saved} onChange={put('saved')} hint="Without the home you live in." />
+        <Dial kind="money" stops={MONTHLY} most={MOST_MONTHLY} label="Put in each month" value={v.saves} onChange={put('saves')} hint={savesNote ?? 'With EPF.'} />
+        <Dial kind="years" min={v.age} max={lasts - 1} step={1} label="Stop working at" value={stop} onChange={put('stopAt')} hint={chosen !== null && chosen !== first ? <button type="button" className="pm-textbtn" onClick={() => put('stopAt')(0)}>{first === null ? 'Start again' : `Back to the soonest, ${first}`}</button> : first === null ? 'No age lasts yet.' : 'The soonest that lasts.'} />
         <details className="mk-assume">
           <summary>What this assumes</summary>
-          <Dial kind="percent" min={0} max={0.15} step={0.005} label="Growth a year until you stop" value={v.before} onChange={put('before')} hint="Your guess. No fund can promise one." />
-          <Dial kind="percent" min={0} max={0.12} step={0.005} label="Growth a year after" value={v.after} onChange={put('after')} hint="Lower, because money you live on is usually kept somewhere calmer." />
+          <Dial kind="percent" min={0} max={0.15} step={0.005} label="Growth a year until you stop" value={v.before} onChange={put('before')} hint="Your guess." />
+          <Dial kind="percent" min={0} max={0.12} step={0.005} label="Growth a year after" value={v.after} onChange={put('after')} hint="Your guess." />
           <Dial kind="percent" min={0} max={0.25} step={0.01} label="Pay in more each year" value={v.savesStep} onChange={put('savesStep')} />
           <Dial kind="percent" min={0.02} max={0.1} step={0.005} label="Prices rise, a year" value={v.inflation} onChange={put('inflation')} />
           <Dial kind="money" stops={MONTHLY} most={MOST_MONTHLY} label={`A pension or rent, a month, from ${OTHER_FROM}`} value={v.other} onChange={put('other')} hint="At today’s prices." />
@@ -122,7 +122,7 @@ export function Retire({ v, set, own, example, today, filled, savesNote, onGoal 
       <ul className="mk-notes">
         {moves.map((m) => <li key={m.line} className="pm-panel"><strong>{m.figure ?? 'Still not enough'}</strong><span>{m.line}</span></li>)}
       </ul>
-      <p className="mo-note mk-stage__note">Tax on what you sell is counted as if all of it were in share funds, {percent(0.125)} on gains above Rs 1.25 lakh a year. Growth never comes evenly: a few bad years just after you stop do more harm than the same years later. EPF and NPS have their own rules for when they can be taken out.</p>
+      <p className="mo-note mk-stage__note">An estimate. Bad years just after you stop do the most harm.</p>
     </section>
   )
 }

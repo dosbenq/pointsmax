@@ -44,7 +44,6 @@ export function Accounts({ state, money, onChoose, onClear, onRestore, example }
             </li>
           ))}
         </ul>
-        {money.accounts.length ? <p className="mo-acc__note">“Adds up” means every payment we read leads to the balance the bank printed beside it.</p> : null}
         {example ? null : (
           <div className="mo-acc__acts">
             <ChoosePdfs onChoose={onChoose} className="pm-btn pm-btn--quiet pm-btn--sm">Add statement files</ChoosePdfs>

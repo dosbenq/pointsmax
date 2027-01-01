@@ -126,7 +126,7 @@ function WhatIf({ now, usual }: { now: number; usual: number }) {
           <Scrub count={years + 1} at={i} onAt={setAt} label="Year by year" text={hidden ? `Year ${i}` : `Year ${i}: ${axisAmount(slow[i])} to ${axisAmount(good[i])} rupees`} left={4} right={8} />
         </div>
         <ul className="mo-key"><li><i data-if="good" aria-hidden />A good stretch, {percent(GOOD, 0)} a year</li><li><i data-if="slow" aria-hidden />A slow one, {percent(SLOW, 0)} a year</li><li><i data-if="paid" aria-hidden />What you have and put in, no growth</li></ul>
-        <p className="mo-note">Markets can do worse than this, and prices rise too, so the same rupees will buy less.</p>
+        <p className="mo-note">Markets can do worse than this.</p>
       </div>
     </section>
   )
@@ -183,7 +183,7 @@ export function WorthPage({ state, money, portfolio, today, onChange, actions, e
         <div className="mo-hero-block" data-alone={all.length ? undefined : ''}>
           <div className="mo-head__bar"><p className="pm-eyebrow">Net worth</p><div className="mo-head__actions">{actions}</div></div>
           <h1 id="mo-w-h" className="pm-display">{worth ? <Amount paise={worth.total} /> : 'What it all comes to'}</h1>
-          <p className="pm-lead">{worth ? worth.owes.length ? 'Everything you own, less what you owe.' : 'Everything below, added up.' : 'Add what no statement covers, such as EPF, PPF or a loan.'}</p>
+          <p className="pm-lead">{worth ? null : 'Add EPF, PPF, gold or a loan.'}</p>
           {worth ? (
             <dl className="mo-glance">
               <div><dt className="mo-glance__name">You own</dt><dd><strong><Amount paise={worth.has.reduce((n, p) => n + p.value, 0)} /></strong><span className="mo-glance__note">in {worth.has.length} {worth.has.length === 1 ? 'place' : 'places'}</span></dd></div>
@@ -216,7 +216,7 @@ export function WorthPage({ state, money, portfolio, today, onChange, actions, e
 
       <section className="mo-section" aria-labelledby="mo-goals-h">
         <h2 id="mo-goals-h" className="pm-h2">Your goals</h2>
-        <p className="mo-say">{month ? <>A usual month costs you <Amount paise={month} />, so a six-month cushion is <Amount paise={month * 6} />.</> : 'Set a goal and tie holdings to it, and see how far along it is.'}</p>
+        <p className="mo-say">{month ? <>A usual month costs you <Amount paise={month} />, so a six-month cushion is <Amount paise={month * 6} />.</> : null}</p>
         {state.goals.length ? (
           <ul className="mo-goals">
             {state.goals.map((g) => {
@@ -230,7 +230,7 @@ export function WorthPage({ state, money, portfolio, today, onChange, actions, e
                       {p.share >= 1 ? <p><Amount paise={p.has} />, past your goal of <Amount paise={p.needs} /></p> : <p><Amount paise={p.has} /> of <Amount paise={p.needs} />, {percent(p.share, 0)}</p>}
                       <p className="mo-note">{p.months !== null ? <>That covers {p.months.toFixed(1)} months of your spending. The goal is {g.target}.</> : p.monthly ? <><Amount paise={p.monthly} /> a month gets there by {monthYear(g.by!)}, before any growth.</> : p.share >= 1 ? 'You are there.' : 'No date set.'}</p>
                     </>
-                  ) : <p className="mo-note">This needs three whole months of bank statements, to know what a month costs you.</p>}
+                  ) : <p className="mo-note">Needs three whole months of bank statements.</p>}
                 </li>
               )
             })}

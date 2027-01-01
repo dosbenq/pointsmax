@@ -41,7 +41,7 @@ function One({ m, onPick, onDone, bring, example }: { m: Matter; onPick(row: Row
             <select className="mo-pick" aria-label={`Another kind for ${payee.name}`} value="" onChange={(e) => onPick(payee.last, e.target.value as CategoryId)}><option value="" disabled>More</option>{REST.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
             <button type="button" className="pm-textbtn" onClick={() => onDone(m.id)}>Skip</button>
           </div>
-          {m.more ? <p className="mo-note">{m.more} more to sort after this. One answer covers every payment to that place.</p> : null}
+          {m.more ? <p className="mo-note">{m.more} more to sort.</p> : null}
         </div>
       </li>
     )
@@ -61,7 +61,7 @@ function One({ m, onPick, onDone, bring, example }: { m: Matter; onPick(row: Row
     )
   }
   const say = {
-    old: () => <p><strong>Your statements stop at {inFull((m as Extract<Matter, { kind: 'old' }>).to)}.</strong> A newer one should be in your email or your bank’s app by now.</p>,
+    old: () => <p><strong>Your statements stop at {inFull((m as Extract<Matter, { kind: 'old' }>).to)}.</strong></p>,
     gap: () => { const g = m as Extract<Matter, { kind: 'gap' }>; return <p><strong>{g.months.length > 2 ? `${g.months.length} months are missing` : `${listed(g.months.map(monthName))} ${g.months.length > 1 ? 'are' : 'is'} missing`}</strong> from {sourceOf(g.source).name} ending {g.last4}, so {g.months.length > 1 ? 'those months read' : 'that month reads'} low.</p> },
     dearer: () => { const d = m as Extract<Matter, { kind: 'dearer' }>; return <p><strong>{d.name} went up by <Amount paise={d.change} />.</strong> It is <Amount paise={d.amount} /> a month now, or <Amount paise={d.amount * 12} /> a year.</p> },
     stale: () => { const s = m as Extract<Matter, { kind: 'stale' }>; return <p><strong>Is {s.item.name} still <Amount paise={s.item.value} />?</strong> You typed it on {inFull(s.item.on)}.</p> },
