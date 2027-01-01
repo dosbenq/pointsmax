@@ -1,11 +1,12 @@
 'use client'
 
 import { useDeferredValue, useMemo, useState } from 'react'
-import { dayName, monthName, monthShort } from '@/lib/money/dates'
+import { monthName } from '@/lib/money/dates'
 import type { Money, Row } from '@/lib/money/model'
 import { CATEGORIES, categoryOf, type CategoryId } from '@/lib/money/payees'
 import { Amount } from './amount'
 import { CategoryIcon } from './look'
+import { useWords } from './region'
 
 const PAGE = 10
 type Way = 'all' | 'out' | 'in'
@@ -14,18 +15,20 @@ const OUT = CATEGORIES.filter((c) => c.group !== 'in')
 const IN = CATEGORIES.filter((c) => c.group === 'in' || c.id === 'moved' || c.id === 'invested')
 
 function CategoryPick({ row, onPick }: { row: Row; onPick(id: CategoryId): void }) {
+  const write = useWords()
   const list = row.amount < 0 ? OUT : IN
   // A refund keeps the category of what it refunds, which the list for money in does not have.
   const options = list.some((c) => c.id === row.category) ? list : [categoryOf(row.category), ...list]
   return (
     <select className="mo-pick" aria-label={`What ${row.payee.name} is`} value={row.category} onChange={(e) => onPick(e.target.value as CategoryId)}>
-      {options.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+      {options.map((c) => <option key={c.id} value={c.id}>{write.category(c.id)}</option>)}
     </select>
   )
 }
 
 /** Every payment of the chosen month; a search looks through all of them. */
 export function Payments({ money, month, onCategory }: { money: Money; month: string; onCategory(row: Row, id: CategoryId): void }) {
+  const write = useWords()
   const [text, setText] = useState('')
   const [way, setWay] = useState<Way>('all')
   const [more, setMore] = useState({ of: '', pages: 1 })
@@ -36,11 +39,11 @@ export function Payments({ money, month, onCategory }: { money: Money; month: st
       .filter((r) => (words.length ? true : r.date.startsWith(month)) && (way === 'all' || (way === 'out') === r.amount < 0))
       .filter((r) => {
         if (!words.length) return true
-        const about = `${r.payee.name} ${r.text} ${categoryOf(r.category).name}`.toLowerCase()
+        const about = `${r.payee.name} ${r.text} ${write.category(r.category)}`.toLowerCase()
         return words.every((w) => about.includes(w))
       })
       .reverse()
-  }, [money, month, query, way])
+  }, [money, month, query, way, write])
   // A new list starts from its top.
   const of = `${month}/${query}/${way}`
   const pages = more.of === of ? more.pages : 1
@@ -64,7 +67,7 @@ export function Payments({ money, month, onCategory }: { money: Money; month: st
           <tbody>
             {shown.map((r) => (
               <tr key={r.id}>
-                <td data-label="Day"><span title={dayName(r.date)}>{Number(r.date.slice(8))} {monthShort(r.date.slice(0, 7))}</span></td>
+                <td data-label="Day"><span title={write.dayName(r.date)}>{write.dayShort(r.date)}</span></td>
                 <td data-head><span className="mo-table__who">{r.payee.name}</span><span className="pm-table__sub mo-table__text">{r.text}</span></td>
                 <td data-label="What"><span className="mo-table__pick"><CategoryIcon id={r.category} small /><CategoryPick row={r} onPick={(id) => onCategory(r, id)} /></span></td>
                 <td className="pm-table__num" data-in={r.amount > 0 ? '' : undefined}><Amount paise={r.amount} exact plus /></td>

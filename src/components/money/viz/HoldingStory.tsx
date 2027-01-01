@@ -4,11 +4,13 @@ import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type P
 import { GOOGLE_NEWS_SEARCH_URL } from '@/config/google'
 import { averagePaid, purchasesOf, type Behaviours, type Purchase, type Track } from '@/lib/money/insight'
 import { addMonths } from '@/lib/money/dates'
-import { assetName, type Point } from '@/lib/money/portfolio'
+import { type Point } from '@/lib/money/portfolio'
+import type { RegionId } from '@/lib/money/region'
 import type { Trade } from '@/lib/money/trades'
 import { Amount, useHidden } from '../amount'
-import { axisSteps, inFull, inShort, monthYear, percent, signed } from '../words'
+import { axisSteps, inShort, monthYear, percent, signed } from '../words'
 import { clamp, curve, kindColour, useSeen, useSize } from './kit'
+import { useRegion, useWords } from '../region'
 
 export interface HoldingStoryProps {
   track: Track
@@ -25,11 +27,12 @@ export interface HoldingStoryProps {
 type Look = 'price' | 'market'
 const time = (day: string): number => Date.parse(day)
 
-/** A price in rupees, for an axis. */
-const priceText = (paise: number): string => (paise / 100).toLocaleString('en-IN', { maximumFractionDigits: paise < 100_00 ? 1 : 0 })
+/** A price without its currency, for an axis. */
+const priceText = (paise: number, locale: string): string => (paise / 100).toLocaleString(locale, { maximumFractionDigits: paise < 100_00 ? 1 : 0 })
 
 /** One holding, in full: its price against what was paid, and everything its months say about it. */
 export function HoldingStory({ track: t, tracks, points, b, trades, example, onOpen, onBack }: HoldingStoryProps) {
+  const write = useWords()
   const x = t.position
   const own = b.all.get(t.key)!
   const buys = useMemo(() => purchasesOf(x, trades), [x, trades])
@@ -85,9 +88,9 @@ export function HoldingStory({ track: t, tracks, points, b, trades, example, onO
           )
         }
       >
-        <p className="pm-eyebrow mh__kind"><i style={{ background: kindColour(t.asset) }} aria-hidden />{assetName(t.asset)}{x.plan ? `, ${x.plan} plan` : ''}{x.value ? '' : ', sold'}</p>
+        <p className="pm-eyebrow mh__kind"><i style={{ background: kindColour(t.asset) }} aria-hidden />{write.asset(t.asset)}{x.plan ? `, ${x.plan} plan` : ''}{x.value ? '' : ', sold'}</p>
         <h1 className="pm-h1" tabIndex={-1} ref={title}>{t.short}</h1>
-        <p className="mh__worth"><Amount paise={at === null && x.value ? x.value : point.value} />{at === null ? x.value ? null : <span>when you last held it</span> : <span>{inFull(point.asOf)}</span>}</p>
+        <p className="mh__worth"><Amount paise={at === null && x.value ? x.value : point.value} />{at === null ? x.value ? null : <span>when you last held it</span> : <span>{write.inFull(point.asOf)}</span>}</p>
         <p className="pm-lead mp-story">
           {at === null ? (
             x.value ? <>{lastAverage ? <>{Math.abs(total) < 0.005 ? 'Level with' : <>{percent(Math.abs(total), 0)} {total < 0 ? 'below' : 'above'}</>} what you paid{paid.exact ? '' : ', counting from your first statement'}. </> : null}{own.below > 0.03 ? <>It is {percent(own.below, 0)} under its high of {monthYear(points[t.prices.indexOf(own.high)].asOf)}.</> : 'It is at or near its highest yet.'}</> : <>You sold this. It {x.gain >= 0 ? 'gained' : 'lost'} <Amount paise={Math.abs(x.gain)} /> while you held it.</>
@@ -105,8 +108,8 @@ export function HoldingStory({ track: t, tracks, points, b, trades, example, onO
         {own.months >= 3 ? <Below t={t} own={own} points={points} /> : null}
         {own.others.length >= 3 ? <Company own={own} tracks={tracks} onOpen={onOpen} /> : null}
       </div>
-      {x.splits.length ? <p className="mo-note mo-section">{x.splits.map((s) => `Its shares were split or a bonus was given by ${inFull(s.asOf)}: one became ${Number(s.by.toFixed(2))}.`).join(' ')} Earlier prices are shown in today’s shares.</p> : null}
-      <p className="mo-note mh__full">{x.name}. {x.isin}. {x.value ? `${x.units.toLocaleString('en-IN', { maximumFractionDigits: 3 })} held.` : ''}</p>
+      {x.splits.length ? <p className="mo-note mo-section">{x.splits.map((s) => `Its shares were split or a bonus was given by ${write.inFull(s.asOf)}: one became ${Number(s.by.toFixed(2))}.`).join(' ')} Earlier prices are shown in today’s shares.</p> : null}
+      <p className="mo-note mh__full">{x.name}. {x.isin}. {x.value ? `${x.units.toLocaleString(write.locale, { maximumFractionDigits: 3 })} held.` : ''}</p>
     </article>
   )
 }
@@ -114,6 +117,7 @@ export function HoldingStory({ track: t, tracks, points, b, trades, example, onO
 interface Dot { x: number; y: number; buy: Purchase }
 
 function PriceStory({ t, list, average, buys, market, marketName, look, at, onAt, children, tools }: { t: Track; list: Track['position']['points']; average: (number | null)[]; buys: Purchase[]; market: number[]; marketName: string; look: Look; at: number | null; onAt(i: number | null): void; children: React.ReactNode; tools: React.ReactNode }) {
+  const write = useWords()
   const [stage, { w, h }] = useSize<HTMLDivElement>()
   const [words, clear] = useSize<HTMLDivElement>()
   const [buy, setBuy] = useState<number | null>(null)
@@ -187,7 +191,7 @@ function PriceStory({ t, list, average, buys, market, marketName, look, at, onAt
         aria-valuemin={0}
         aria-valuemax={end}
         aria-valuenow={here}
-        aria-valuetext={`${inShort(list[here].asOf)}, ${priceText(list[here].price)} rupees each`}
+        aria-valuetext={`${inShort(list[here].asOf)}, ${write.sign === '$' ? `$${priceText(list[here].price, write.locale)}` : `${priceText(list[here].price, write.locale)} rupees`} each`}
         onKeyDown={keys}
         onPointerMove={move}
         onPointerDown={move}
@@ -211,21 +215,21 @@ function PriceStory({ t, list, average, buys, market, marketName, look, at, onAt
             <circle cx={xs[here]} cy={ys[here]} r={6} className="mh-now" />
           </svg>
         ) : null}
-        {ticks.map((v) => <span key={v} className="mr__tick" style={{ top: y(v), left: wide ? undefined : 'auto', right: wide ? undefined : 8 }} aria-hidden>{look === 'price' ? priceText(v) : `${v}×`}</span>)}
+        {ticks.map((v) => <span key={v} className="mr__tick" style={{ top: y(v), left: wide ? undefined : 'auto', right: wide ? undefined : 8 }} aria-hidden>{look === 'price' ? priceText(v, write.locale) : `${v}×`}</span>)}
         <div className="mr__years" style={{ top: floor + 8 }} aria-hidden>{years.map((v) => <span key={v.n} style={{ left: v.x }}>{v.n}</span>)}</div>
         {wide && w ? (
           <div className="mh__ends" style={{ left: right + 16 }} aria-hidden>
-            <span style={{ top: ys[end] - (Math.abs(ys[end] - y(line[end] ?? own[end])) < 34 && ys[end] > y(line[end] ?? own[end]) ? -8 : 0) }}><b>{look === 'price' ? priceText(own[end]) : t.short}</b>{look === 'price' ? t.value ? 'price now' : 'last price seen' : signed(own[end] - 1)}</span>
-            {line[end] === null ? null : <span style={{ top: y(line[end]!) + (Math.abs(ys[end] - y(line[end]!)) < 36 ? (ys[end] <= y(line[end]!) ? 36 : -36) : 0) }}><b>{look === 'price' ? priceText(line[end]!) : 'The market'}</b>{look === 'price' ? 'you paid, on average' : `${signed(market[end] - 1)}, ${marketName}`}</span>}
+            <span style={{ top: ys[end] - (Math.abs(ys[end] - y(line[end] ?? own[end])) < 34 && ys[end] > y(line[end] ?? own[end]) ? -8 : 0) }}><b>{look === 'price' ? priceText(own[end], write.locale) : t.short}</b>{look === 'price' ? t.value ? 'price now' : 'last price seen' : signed(own[end] - 1)}</span>
+            {line[end] === null ? null : <span style={{ top: y(line[end]!) + (Math.abs(ys[end] - y(line[end]!)) < 36 ? (ys[end] <= y(line[end]!) ? 36 : -36) : 0) }}><b>{look === 'price' ? priceText(line[end]!, write.locale) : 'The market'}</b>{look === 'price' ? 'you paid, on average' : `${signed(market[end] - 1)}, ${marketName}`}</span>}
           </div>
         ) : null}
         {shown ? (
           <div className="mr__tip" style={{ transform: `translate(${shown.x + (shown.x > right - 240 ? -14 : 14)}px, ${clamp(shown.y - 90, 4, h - 130)}px)` }} data-flip={shown.x > right - 240 ? '' : undefined}>
             <div>
-              <strong>You bought, {shown.buy.exact ? inFull(shown.buy.on) : monthYear(shown.buy.on)}</strong>
+              <strong>You bought, {shown.buy.exact ? write.inFull(shown.buy.on) : monthYear(shown.buy.on)}</strong>
               <span className="mr__tip-big">{signed(shown.buy.times - 1)}</span>
               <span><Amount paise={shown.buy.paid} /> is now <Amount paise={shown.buy.now} /></span>
-              {hidden ? null : <span className="pm-muted">at Rs {priceText(shown.buy.price)} each</span>}
+              {hidden ? null : <span className="pm-muted">at {write.sign}{write.sign === '$' ? '' : ' '}{priceText(shown.buy.price, write.locale)} each</span>}
             </div>
           </div>
         ) : null}
@@ -236,6 +240,7 @@ function PriceStory({ t, list, average, buys, market, marketName, look, at, onAt
 
 /** Every purchase as a column: what went in, and what it gained or lost since. */
 function Buys({ buys, exact, units }: { buys: Purchase[]; exact: boolean; units: number }) {
+  const write = useWords()
   const [on, setOn] = useState<number | null>(null)
   const shown = buys.slice(-60)
   const most = Math.max(...shown.map((x) => Math.max(x.paid, x.now)))
@@ -245,7 +250,7 @@ function Buys({ buys, exact, units }: { buys: Purchase[]; exact: boolean; units:
   return (
     <section className="pm-panel mh__card" data-span="2">
       <h2 className="pm-h3">What each purchase became</h2>
-      <p className="mh__say">{x ? <><strong>{exact ? inFull(x.on) : monthYear(x.on)}:</strong> <Amount paise={x.paid} /> is now <Amount paise={x.now} />, {signed(x.times - 1)}.</> : shown.length === 1 ? <>One purchase, {signed(best.times - 1)} since.</> : <>{won} of {shown.length} are worth more than you paid. The best was {monthYear(best.on)}, {signed(best.times - 1)}.</>}{units ? '' : ' You have since sold it.'}</p>
+      <p className="mh__say">{x ? <><strong>{exact ? write.inFull(x.on) : monthYear(x.on)}:</strong> <Amount paise={x.paid} /> is now <Amount paise={x.now} />, {signed(x.times - 1)}.</> : shown.length === 1 ? <>One purchase, {signed(best.times - 1)} since.</> : <>{won} of {shown.length} are worth more than you paid. The best was {monthYear(best.on)}, {signed(best.times - 1)}.</>}{units ? '' : ' You have since sold it.'}</p>
       <div className="mh__cols" data-few={shown.length <= 8 ? '' : undefined} onPointerLeave={() => setOn(null)} style={{ '--n': shown.length } as React.CSSProperties}>
         {shown.map((y, i) => (
           <button key={y.on + i} type="button" data-on={on === i ? '' : undefined} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)} onBlur={() => setOn(null)} onClick={() => setOn(i)} aria-label={`${monthYear(y.on)}, ${signed(y.times - 1)}`}>
@@ -375,13 +380,14 @@ function Part({ t, own, tracks, b }: { t: Track; own: { risk: number }; tracks: 
   )
 }
 
-const newsFor = (name: string, day: string): string => {
+const newsFor = (name: string, day: string, region: RegionId): string => {
   const month = day.slice(0, 7)
-  return `${GOOGLE_NEWS_SEARCH_URL}?q=${encodeURIComponent(`"${name}" after:${month}-01 before:${addMonths(month, 1)}-08`)}&hl=en-IN&gl=IN&ceid=IN:en`
+  return `${GOOGLE_NEWS_SEARCH_URL}?q=${encodeURIComponent(`"${name}" after:${month}-01 before:${addMonths(month, 1)}-08`)}&${region === 'us' ? 'hl=en-US&gl=US&ceid=US:en' : 'hl=en-IN&gl=IN&ceid=IN:en'}`
 }
 
 /** The months that did the most, and the way to what happened in them. */
 function BigMonths({ t, b, points, example }: { t: Track; b: Behaviours; points: Point[]; example: boolean }) {
+  const region = useRegion().id
   const months = t.rates.flatMap((r, i) => (r === null ? [] : [{ i, r, own: t.key === b.marketKey ? r : r - (b.market[i] ?? 0) * (b.all.get(t.key)!.pull ?? 1) }])).sort((p, q) => Math.abs(q.r) - Math.abs(p.r)).slice(0, 5).sort((p, q) => q.i - p.i)
   const most = Math.max(...months.map((m) => Math.abs(m.r)))
   const news = t.asset === 'shares'
@@ -395,7 +401,7 @@ function BigMonths({ t, b, points, example }: { t: Track; b: Behaviours; points:
             <span className="mh__big-bar" aria-hidden><i data-way={m.r < 0 ? 'down' : 'up'} style={{ width: `${(Math.abs(m.r) / most) * 50}%` }} /></span>
             <b>{signed(m.r)}</b>
             <span className="mh__big-why">{t.key === b.marketKey ? 'The market itself' : Math.abs(m.own) > Math.abs(m.r) * 0.6 ? 'Mostly its own news' : 'Mostly the market'}</span>
-            {news && !example ? <a className="pm-link" href={newsFor(t.short, points[m.i].asOf)} target="_blank" rel="noopener noreferrer">News from then</a> : null}
+            {news && !example ? <a className="pm-link" href={newsFor(t.short, points[m.i].asOf, region)} target="_blank" rel="noopener noreferrer">News from then</a> : null}
           </li>
         ))}
       </ul>

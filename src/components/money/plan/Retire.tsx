@@ -2,15 +2,16 @@
 
 import { useState, type CSSProperties } from 'react'
 import { earliestStop, OTHER_FROM, retirePlan, type RetirePlan } from '@/lib/money/plan/retire'
-import { rupees } from '../amount'
-import { axisAmount, axisSteps } from '../words'
+import { axisSteps, rupees } from '../words'
 import { AMOUNT, Dial, MONTHLY, MOST_MONTHLY } from './Dial'
 import { rate, years, type AskProps } from './inputs'
 import { everyFor, named, reading } from './reading'
 import { said } from './said'
+import { useWords } from '../region'
 
 /** A bar for every year of a life: savings going up while work lasts, and down after it. */
-function Life({ plan, at, onAt }: { plan: RetirePlan; at: number | null; onAt(i: number | null): void }) {
+export function Life({ plan, at, onAt }: { plan: RetirePlan; at: number | null; onAt(i: number | null): void }) {
+  const write = useWords()
   const n = plan.years.length
   const most = Math.max(...plan.years.map((y) => y.worth))
   const steps = most > 0 ? axisSteps(most, 3) : [0]
@@ -24,8 +25,8 @@ function Life({ plan, at, onAt }: { plan: RetirePlan; at: number | null; onAt(i:
   return (
     <div className="mk-growth mk-life" data-reading={at !== null ? '' : undefined}>
       <div className="mk-growth__plot">
-        {steps.slice(1).map((s) => <span key={s} className="mk-growth__rule" style={{ bottom: `${(s / top) * 100}%` }} aria-hidden><b>{axisAmount(s)}</b></span>)}
-        <div className="mk-growth__bars" style={{ '--n': n } as CSSProperties} aria-label="Your savings, year by year of your life" aria-valuetext={`At ${y.age}: ${y.out ? 'nothing left' : `Rs ${axisAmount(y.worth)}`}`} {...reading(n, at, onAt, rest)}>
+        {steps.slice(1).map((s) => <span key={s} className="mk-growth__rule" style={{ bottom: `${(s / top) * 100}%` }} aria-hidden><b>{write.axisAmount(s)}</b></span>)}
+        <div className="mk-growth__bars" style={{ '--n': n } as CSSProperties} aria-label="Your savings, year by year of your life" aria-valuetext={`At ${y.age}: ${y.out ? 'nothing left' : write.axisSaid(y.worth)}`} {...reading(n, at, onAt, rest)}>
           {plan.years.map((x, i) => (
             <span key={x.age} className="mk-growth__bar" data-at={at === i ? '' : undefined}>
               {x.out ? <i data-part="out" /> : <i data-part={x.working ? 'paid' : 'grew'} style={{ height: `${(x.worth / top) * 100}%` }} />}

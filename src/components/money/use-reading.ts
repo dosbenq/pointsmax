@@ -17,6 +17,9 @@ import type { ReadStatement } from '@/lib/money/types'
 import { readTradeFile } from '@/lib/money/trades'
 import { addRead, addTrades, type MoneyState } from '@/lib/money/money-state'
 import type { MoneyStore } from '@/lib/money/money-store'
+import type { RegionId } from '@/lib/money/region'
+import { todayHere } from '@/lib/money/dates'
+import { fitRead, readUsFile } from '@/lib/money/us/files'
 
 /** waiting: not opened yet. unclear: it opened, but it is not a statement we can read. card: a credit card statement, left for its own page. */
 export type FileState = 'waiting' | 'read' | 'locked' | 'broken' | 'unclear' | 'card'
@@ -106,12 +109,43 @@ async function readTables(files: File[], store: MoneyStore): Promise<string> {
   return statements ? 'Those payments were already here.' : 'We could not find payments or trades in that file. Try the PDF, or a CSV with a date, a description and an amount.'
 }
 
+/** The same for the files America's banks, cards and brokers give. */
+async function readUsFiles(files: File[], store: MoneyStore): Promise<string> {
+  const before = store.getState()
+  const day = todayHere()
+  const not = { pdf: 0, excel: 0, unknown: 0 }
+  for (const f of files) {
+    const text = /\.pdf$/i.test(f.name) ? '%PDF' : await f.text().catch(() => '')
+    if (text.startsWith('%PDF')) not.pdf++
+    else if (/^(PK|\u00d0|\ufffd)/.test(text) || text.includes('\u0000')) not.excel++
+    else {
+      const file = readUsFile(text, f.name, day)
+      if (file.kind === 'read') store.set((s) => addRead(s, fitRead(s, file.found)))
+      else if (file.kind === 'trades') store.set((s) => addTrades(s, file.trades))
+      else not.unknown++
+    }
+  }
+  const now = store.getState()
+  const many = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`
+  const held = now.holdings.length > before.holdings.length || now.holdings.some((h, i) => h !== before.holdings[i])
+  const added = [
+    now.txns.length > before.txns.length ? many(now.txns.length - before.txns.length, 'payment') : '',
+    now.trades.length > before.trades.length ? many(now.trades.length - before.trades.length, 'trade') : '',
+    held ? 'what you hold' : '',
+  ].filter(Boolean)
+  const missed = not.pdf ? 'A PDF cannot be read here. Download the CSV or QFX from your bank’s site.'
+    : not.excel ? 'An Excel file has to be saved as CSV first.'
+    : not.unknown ? `We could not read ${not.unknown === 1 ? 'one file' : `${not.unknown} files`}. Try the CSV or QFX from your bank’s site.` : ''
+  if (added.length) return `Added ${added.join(' and ')}.${missed ? ` ${missed}` : ''}`
+  return missed || 'Those payments were already here.'
+}
+
 const isDone = (f: StatementFile): boolean => f.state === 'read' || f.state === 'card' || f.state === 'unclear' || f.state === 'broken'
 
 // A sign-in answers once, on the way back to the page; the answer is taken once too.
 let answer: Answer | null | undefined
 
-export function useReading(store: MoneyStore, hydrated: boolean): Reading {
+export function useReading(store: MoneyStore, hydrated: boolean, region: RegionId): Reading {
   const [stage, setStage] = useState<Stage>({ at: 'idle', problem: null })
   const [files, setFiles] = useState<StatementFile[]>([])
   const tokens = useRef<Partial<Record<MailboxId, string>>>({})
@@ -174,7 +208,8 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
   }, [put, store])
 
   useEffect(() => {
-    if (!hydrated) return
+    // Only the Indian page sends anyone to sign in to a mailbox.
+    if (!hydrated || region === 'us') return
     if (answer === undefined) answer = takeAnswer()
     const now = answer
     answer = null
@@ -188,7 +223,7 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
         void find(now.from)
       } else setStage({ at: 'idle', problem: { why: got.why, mail: now.from } })
     })
-  }, [hydrated, find])
+  }, [hydrated, find, region])
 
   const connect = useCallback((mail: MailboxId) => {
     if (tokens.current[mail]) void find(mail)
@@ -257,6 +292,10 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
 
   const choose = useCallback(
     async (chosen: FileList | File[]) => {
+      if (region === 'us') {
+        showToast({ text: await readUsFiles([...chosen], store) })
+        return
+      }
       const tables = [...chosen].filter((f) => /\.(csv|txt|tsv|xlsx?)$/i.test(f.name))
       if (tables.length) {
         showToast({ text: await readTables(tables, store) })
@@ -278,7 +317,7 @@ export function useReading(store: MoneyStore, hydrated: boolean): Reading {
       // Files that are not locked open straight away; the rest stay, and ask for what opens them.
       await open({}, {})
     },
-    [open, put, store],
+    [open, put, region, store],
   )
 
   const setSource = useCallback((id: string, source: SourceId) => put(latest.current.map((f) => (f.id === id ? { ...f, source } : f))), [put])

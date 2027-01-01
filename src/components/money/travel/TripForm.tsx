@@ -1,11 +1,13 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { PLACE_NAMES, stopsIn, type OwnTrip } from '@/lib/money/trips'
+import { placesFor, stopsIn, type OwnTrip } from '@/lib/money/trips'
 import { countryById } from '@/lib/geo/world'
+import { useRegion } from '../region'
 
 /** Where and when. The payments of those days come along by themselves. */
 export function TripForm({ trip, today, onSave, onCancel }: { trip: { name: string; from: string; to: string } | null; today: string; onSave(t: Omit<OwnTrip, 'id'>): void; onCancel(): void }) {
+  const region = useRegion().id
   const id = useId()
   const [name, setName] = useState(trip?.name ?? '')
   const [from, setFrom] = useState(trip?.from ?? '')
@@ -27,8 +29,8 @@ export function TripForm({ trip, today, onSave, onCancel }: { trip: { name: stri
       <div className="mt-form__row">
         <div className="mo-field">
           <label className="pm-fieldlabel" htmlFor={`${id}w`}>Where</label>
-          <input id={`${id}w`} className="pm-input" list={`${id}l`} value={name} onChange={(e) => setName(e.target.value)} placeholder="Goa, or Paris and Zurich" autoComplete="off" autoFocus aria-describedby={`${id}k`} />
-          <datalist id={`${id}l`}>{PLACE_NAMES.map((n) => <option key={n} value={n} />)}</datalist>
+          <input id={`${id}w`} className="pm-input" list={`${id}l`} value={name} onChange={(e) => setName(e.target.value)} placeholder={region === 'us' ? 'Austin, or Paris and Zurich' : 'Goa, or Paris and Zurich'} autoComplete="off" autoFocus aria-describedby={`${id}k`} />
+          <datalist id={`${id}l`}>{placesFor(region).map((n) => <option key={n} value={n} />)}</datalist>
         </div>
         <div className="mo-field">
           <label className="pm-fieldlabel" htmlFor={`${id}f`}>First day</label>

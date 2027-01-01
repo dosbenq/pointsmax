@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { MAILBOXES, readyMailboxes, type MailboxId } from '@/lib/money/mailboxes'
 import { ChoosePdfs } from './ChoosePdfs'
+import { useRegion } from './region'
 import type { Problem } from './use-reading'
 
 /** What went wrong with a mailbox, and what to do about it. `had`: the page already shows statements read before. */
@@ -33,7 +34,9 @@ export function problemText({ why, mail }: Problem, had: boolean): string {
  * for everyone else; `again` is the small one, for fetching what is new.
  */
 export function ConnectMailbox({ onConnect, onChoose, again = false, quiet = false, files = 'Choose statement files' }: { onConnect(mail: MailboxId): void; onChoose(files: FileList): void; again?: boolean; /** Something else on the panel is the one jade action. */ quiet?: boolean; files?: string }) {
-  const boxes = readyMailboxes()
+  const us = useRegion().id === 'us'
+  // American banks do not email statements: their files come from the bank's own site.
+  const boxes = us ? [] : readyMailboxes()
   if (again) {
     if (!boxes.length) return <ChoosePdfs onChoose={onChoose} className="pm-btn pm-btn--quiet pm-btn--sm">{files}</ChoosePdfs>
     return boxes.map((b) => (
@@ -49,7 +52,7 @@ export function ConnectMailbox({ onConnect, onChoose, again = false, quiet = fal
       ) : null}
       <ChoosePdfs onChoose={onChoose} className={quiet || boxes.length ? 'pm-btn pm-btn--quiet' : 'pm-btn'}>{files}</ChoosePdfs>
       <p className="mo-way__note">
-        {boxes.length ? 'Read-only. ' : ''}Nothing leaves this browser. <Link className="pm-link" href="/privacy">Privacy</Link>
+        {us ? 'CSV, QFX, QBO or OFX from your bank, card or broker. ' : boxes.length ? 'Read-only. ' : ''}Nothing leaves this browser. <Link className="pm-link" href="/privacy">Privacy</Link>
       </p>
     </>
   )

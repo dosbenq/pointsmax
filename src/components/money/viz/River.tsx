@@ -4,10 +4,11 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEve
 import type { Track } from '@/lib/money/insight'
 import type { AssetId, Point } from '@/lib/money/portfolio'
 import { Amount, useHidden } from '../amount'
-import { axisAmount, inShort, percent, signed } from '../words'
+import { inShort, percent, signed } from '../words'
 import { byMouse, calm, clamp, kindColour, moveRgb, readPaint, useSize, type Paint } from './kit'
 import { bedOrder, riverLayout, type View } from './river-layout'
 import { RiverPainter } from './river-paint'
+import { useWords } from '../region'
 
 export type Tint = 'gain' | 'kind'
 
@@ -38,6 +39,7 @@ const [TOP, AXIS, TIDE] = [64, 26, 84]
  * to the last. Pointing reads a month and a holding; a click opens it.
  */
 export function River({ tracks, points, start, view, tint, only, at, onAt, onOpen, children, tools, label }: RiverProps) {
+  const write = useWords()
   const [stage, size] = useSize<HTMLDivElement>()
   const [words, clear] = useSize<HTMLDivElement>()
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -154,7 +156,7 @@ export function River({ tracks, points, start, view, tint, only, at, onAt, onOpe
         aria-valuemin={start}
         aria-valuemax={points.length - 1}
         aria-valuenow={here}
-        aria-valuetext={`${inShort(points[here].asOf)}${hidden ? '' : `, ${axisAmount(points[here].total)} rupees`}`}
+        aria-valuetext={`${inShort(points[here].asOf)}${hidden ? '' : `, ${write.spoken(points[here].total)}`}`}
         data-over={held ? '' : undefined}
         onKeyDown={keys}
         onPointerMove={move}
@@ -190,7 +192,7 @@ export function River({ tracks, points, start, view, tint, only, at, onAt, onOpe
                 <button type="button" onClick={() => onOpen(l.key)} onPointerEnter={() => setKey(l.key)} onPointerLeave={() => setKey(null)} onFocus={() => setKey(l.key)} onBlur={() => setKey(null)}>
                   {tint === 'kind' ? <i style={{ background: kindColour(t.asset) }} aria-hidden /> : null}
                   <span>{t.short}</span>
-                  <b>{view === 'race' ? (first && last ? signed(last / first - 1) : '') : view === 'mix' ? percent(t.values.at(-1)! / (tracks.reduce((n, o) => n + (!only || o.asset === only ? o.values.at(-1)! : 0), 0) || 1), 0) : hidden ? '' : axisAmount(t.values.at(-1)!)}</b>
+                  <b>{view === 'race' ? (first && last ? signed(last / first - 1) : '') : view === 'mix' ? percent(t.values.at(-1)! / (tracks.reduce((n, o) => n + (!only || o.asset === only ? o.values.at(-1)! : 0), 0) || 1), 0) : hidden ? '' : write.axisAmount(t.values.at(-1)!)}</b>
                 </button>
               </li>
             )

@@ -29,7 +29,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="Your money page and your email">
         <p>
-          The money pages read bank and holdings statements inside your browser. We have no server that receives them, so we never see your
+          The money pages read bank, card and holdings statements inside your browser. We have no server that receives them, so we never see your
           emails, your statements, your passwords or your payments.
         </p>
         <ul>

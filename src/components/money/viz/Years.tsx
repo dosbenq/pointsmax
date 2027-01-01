@@ -3,11 +3,13 @@
 import { useState } from 'react'
 import type { Portfolio } from '@/lib/money/portfolio'
 import { Amount, useHidden } from '../amount'
-import { axisAmount, inShort, percent, signed } from '../words'
+import { inShort, percent, signed } from '../words'
 import { useSeen, useSize } from './kit'
+import { useWords } from '../region'
 
 /** Each year as two steps: what you added, and what the market did with everything you had. */
 export function Years({ p }: { p: Portfolio }) {
+  const write = useWords()
   const [box, { w, h }] = useSize<HTMLDivElement>()
   const [on, setOn] = useState<number | null>(null)
   const seen = useSeen(box)
@@ -35,7 +37,7 @@ export function Years({ p }: { p: Portfolio }) {
             <line x1={0} x2={w} y1={B} y2={B} className="mf-axis" />
             <rect x={0} y={y(first.start)} width={x0 - 10} height={B - y(first.start)} rx={3} className="mv-start" />
             <text x={(x0 - 10) / 2} y={h - 8}>{inShort(first.from)}</text>
-            {hidden ? null : <text x={(x0 - 10) / 2} y={y(first.start) - 8} data-on>{axisAmount(first.start)}</text>}
+            {hidden ? null : <text x={(x0 - 10) / 2} y={y(first.start) - 8} data-on>{write.axisAmount(first.start)}</text>}
             {years.map((v, i) => {
               const x = at(i) + (each - bar * 2 - 3) / 2
               const [a, b, c] = [y(v.start), y(v.start + v.added), y(v.end)]

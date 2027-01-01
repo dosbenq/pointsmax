@@ -7,13 +7,14 @@ import { monthName } from '@/lib/money/dates'
 import type { Money, Row } from '@/lib/money/model'
 import type { MoneyState } from '@/lib/money/money-state'
 import { goalProgress } from '@/lib/money/own'
-import { categoryOf, CATEGORIES, type CategoryId } from '@/lib/money/payees'
+import { CATEGORIES, type CategoryId } from '@/lib/money/payees'
 import type { Portfolio } from '@/lib/money/portfolio'
-import { sourceOf } from '@/lib/money/sources'
+import { accountName } from '@/lib/money/sources'
 import { Amount } from './amount'
 import { CategoryIcon, Line } from './look'
 import type { ChangeMoney } from './QuickAdd'
-import { inFull, percent } from './words'
+import { percent } from './words'
+import { useRegion, useWords } from './region'
 
 const listed = (names: string[]): string => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0])
 /** The kinds most payments turn out to be, offered as one tap; the rest are in the list. */
@@ -28,6 +29,8 @@ const ICON: Record<Exclude<Matter['kind'], 'sort' | 'salary'>, string> = {
 }
 
 function One({ m, onPick, onDone, bring, example }: { m: Matter; onPick(row: Row, id: CategoryId): void; onDone(id: string): void; bring: React.ReactNode; example: boolean }) {
+  const write = useWords()
+  const { base } = useRegion()
   const fine = (label: string) => <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={() => onDone(m.id)}>{label}</button>
   if (m.kind === 'sort') {
     const { payee } = m
@@ -35,10 +38,10 @@ function One({ m, onPick, onDone, bring, example }: { m: Matter; onPick(row: Row
       <li className="ma-one" data-kind="sort">
         <CategoryIcon id="other" />
         <div>
-          <p><strong>What is {payee.name}?</strong> <Amount paise={payee.spent} /> {payee.count > 1 ? `in ${payee.count} payments` : `on ${inFull(payee.last.date)}`}.</p>
+          <p><strong>What is {payee.name}?</strong> <Amount paise={payee.spent} /> {payee.count > 1 ? `in ${payee.count} payments` : `on ${write.inFull(payee.last.date)}`}.</p>
           <div className="ma-picks" role="group" aria-label={`What ${payee.name} is`}>
-            {LIKELY.map((id) => <button key={id} type="button" onClick={() => onPick(payee.last, id)}><CategoryIcon id={id} small />{categoryOf(id).name}</button>)}
-            <select className="mo-pick" aria-label={`Another kind for ${payee.name}`} value="" onChange={(e) => onPick(payee.last, e.target.value as CategoryId)}><option value="" disabled>More</option>{REST.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
+            {LIKELY.map((id) => <button key={id} type="button" onClick={() => onPick(payee.last, id)}><CategoryIcon id={id} small />{write.category(id)}</button>)}
+            <select className="mo-pick" aria-label={`Another kind for ${payee.name}`} value="" onChange={(e) => onPick(payee.last, e.target.value as CategoryId)}><option value="" disabled>More</option>{REST.map((c) => <option key={c.id} value={c.id}>{write.category(c.id)}</option>)}</select>
             <button type="button" className="pm-textbtn" onClick={() => onDone(m.id)}>Skip</button>
           </div>
           {m.more ? <p className="mo-note">{m.more} more to sort.</p> : null}
@@ -51,7 +54,7 @@ function One({ m, onPick, onDone, bring, example }: { m: Matter; onPick(row: Row
       <li className="ma-one">
         <CategoryIcon id="salary" />
         <div>
-          <p><strong>Is {m.row.payee.name} your salary?</strong> <Amount paise={m.row.amount} /> came in on {inFull(m.row.date)}.</p>
+          <p><strong>Is {m.row.payee.name} your salary?</strong> <Amount paise={m.row.amount} /> came in on {write.inFull(m.row.date)}.</p>
           <div className="ma-acts">
             <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={() => onPick(m.row, 'salary')}>Yes</button>
             <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={() => onPick(m.row, 'income')}>No</button>
@@ -61,10 +64,10 @@ function One({ m, onPick, onDone, bring, example }: { m: Matter; onPick(row: Row
     )
   }
   const say = {
-    old: () => <p><strong>Your statements stop at {inFull((m as Extract<Matter, { kind: 'old' }>).to)}.</strong></p>,
-    gap: () => { const g = m as Extract<Matter, { kind: 'gap' }>; return <p><strong>{g.months.length > 2 ? `${g.months.length} months are missing` : `${listed(g.months.map(monthName))} ${g.months.length > 1 ? 'are' : 'is'} missing`}</strong> from {sourceOf(g.source).name} ending {g.last4}, so {g.months.length > 1 ? 'those months read' : 'that month reads'} low.</p> },
+    old: () => <p><strong>Your statements stop at {write.inFull((m as Extract<Matter, { kind: 'old' }>).to)}.</strong></p>,
+    gap: () => { const g = m as Extract<Matter, { kind: 'gap' }>; return <p><strong>{g.months.length > 2 ? `${g.months.length} months are missing` : `${listed(g.months.map(monthName))} ${g.months.length > 1 ? 'are' : 'is'} missing`}</strong> from {accountName(g.account)}, so {g.months.length > 1 ? 'those months read' : 'that month reads'} low.</p> },
     dearer: () => { const d = m as Extract<Matter, { kind: 'dearer' }>; return <p><strong>{d.name} went up by <Amount paise={d.change} />.</strong> It is <Amount paise={d.amount} /> a month now, or <Amount paise={d.amount * 12} /> a year.</p> },
-    stale: () => { const s = m as Extract<Matter, { kind: 'stale' }>; return <p><strong>Is {s.item.name} still <Amount paise={s.item.value} />?</strong> You typed it on {inFull(s.item.on)}.</p> },
+    stale: () => { const s = m as Extract<Matter, { kind: 'stale' }>; return <p><strong>Is {s.item.name} still <Amount paise={s.item.value} />?</strong> You typed it on {write.inFull(s.item.on)}.</p> },
   }[m.kind]
   return (
     <li className="ma-one">
@@ -73,7 +76,7 @@ function One({ m, onPick, onDone, bring, example }: { m: Matter; onPick(row: Row
         {say()}
         <div className="ma-acts">
           {(m.kind === 'old' || m.kind === 'gap') && !example ? bring : null}
-          {m.kind === 'stale' ? <Link className="pm-btn pm-btn--quiet pm-btn--sm" href={`/money/worth${example ? '?example=1' : ''}`}>Update it</Link> : null}
+          {m.kind === 'stale' ? <Link className="pm-btn pm-btn--quiet pm-btn--sm" href={`${base}/worth${example ? '?example=1' : ''}`}>Update it</Link> : null}
           {fine(m.kind === 'dearer' ? 'Fine by me' : m.kind === 'stale' ? 'Still right' : 'Not now')}
         </div>
       </div>
@@ -94,15 +97,17 @@ export function WorthALook({ state, money, today, onPick, onChange, bring, examp
   )
 }
 
-const STEPS: Record<Step['id'], { name: string; gives: string; icon: string }> = {
-  bank: { name: 'Bank statements', gives: 'Where each month went', icon: 'M4 20h16M5 10h14L12 4 5 10zM7 10v7M12 10v7M17 10v7' },
-  portfolio: { name: 'Shares and funds', gives: 'How your investments do', icon: 'M4 18l5.5-6 4 3.5L20 8M15 8h5v5' },
-  own: { name: 'EPF, PPF, gold, loans', gives: 'Your whole net worth', icon: 'M12 4a8 8 0 1 0 8 8h-8V4zM15 3.5A8 8 0 0 1 20.5 9H15V3.5z' },
+const STEPS: Record<Step['id'], { name: string; /** Said another way in America. */ us?: string; gives: string; icon: string }> = {
+  bank: { name: 'Bank statements', us: 'Bank and card files', gives: 'Where each month went', icon: 'M4 20h16M5 10h14L12 4 5 10zM7 10v7M12 10v7M17 10v7' },
+  portfolio: { name: 'Shares and funds', us: 'Stocks and funds', gives: 'How your investments do', icon: 'M4 18l5.5-6 4 3.5L20 8M15 8h5v5' },
+  own: { name: 'EPF, PPF, gold, loans', us: '401(k), home, loans', gives: 'Your whole net worth', icon: 'M12 4a8 8 0 1 0 8 8h-8V4zM15 3.5A8 8 0 0 1 20.5 9H15V3.5z' },
   goal: { name: 'A goal', gives: 'What it is all for', icon: 'M6 21V4M6 5h11l-2.5 4L17 13H6' },
 }
 
 /** What is still missing from the whole picture. Gone once it is all there, or put away. */
 export function SetUp({ state, onChange, bring }: { state: MoneyState; onChange: ChangeMoney; bring(label: string): React.ReactNode }) {
+  const us = useRegion().id === 'us'
+  const { base } = useRegion()
   const steps = setUpSteps(state)
   const left = steps.filter((s) => !s.done).length
   if (!left || state.done.includes('setup')) return null
@@ -113,9 +118,9 @@ export function SetUp({ state, onChange, bring }: { state: MoneyState; onChange:
         {steps.map((s) => (
           <li key={s.id} data-done={s.done ? '' : undefined}>
             <Line d={s.done ? 'M5 12.5l4.5 4.5L19 7.5' : STEPS[s.id].icon} size={22} />
-            <strong>{STEPS[s.id].name}</strong>
+            <strong>{(us && STEPS[s.id].us) || STEPS[s.id].name}</strong>
             <span>{s.done ? 'Added' : STEPS[s.id].gives}</span>
-            {s.done ? null : s.id === 'bank' || s.id === 'portfolio' ? bring(s.id === 'bank' ? 'Add statements' : 'Add NSDL, CDSL or CAMS files') : <Link className="pm-btn pm-btn--quiet pm-btn--sm" href={`/money/worth#${s.id === 'goal' ? 'mo-goals-h' : 'mo-w-h'}`}>{s.id === 'goal' ? 'Set a goal' : 'Add one'}</Link>}
+            {s.done ? null : s.id === 'bank' || s.id === 'portfolio' ? bring(s.id === 'bank' ? us ? 'Add bank files' : 'Add statements' : us ? 'Add broker files' : 'Add NSDL, CDSL or CAMS files') : <Link className="pm-btn pm-btn--quiet pm-btn--sm" href={`${base}/worth#${s.id === 'goal' ? 'mo-goals-h' : 'mo-w-h'}`}>{s.id === 'goal' ? 'Set a goal' : 'Add one'}</Link>}
           </li>
         ))}
       </ul>
@@ -125,6 +130,7 @@ export function SetUp({ state, onChange, bring }: { state: MoneyState; onChange:
 
 /** The goals in short: how far along each is. */
 export function GoalsInShort({ state, money, portfolio, today, example }: { state: MoneyState; money: Money; portfolio: Portfolio | null; today: string; example: boolean }) {
+  const { base } = useRegion()
   const list = state.goals.flatMap((g) => goalProgress(g, money, portfolio, state.own, today) ?? [])
   if (!list.length) return null
   return (
@@ -142,7 +148,7 @@ export function GoalsInShort({ state, money, portfolio, today, example }: { stat
           )
         })}
       </ul>
-      <p className="mo-add-row"><Link className="pm-link" href={`/money/worth${example ? '?example=1' : ''}#mo-goals-h`}>See or change your goals</Link></p>
+      <p className="mo-add-row"><Link className="pm-link" href={`${base}/worth${example ? '?example=1' : ''}#mo-goals-h`}>See or change your goals</Link></p>
     </section>
   )
 }

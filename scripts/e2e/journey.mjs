@@ -574,6 +574,30 @@ async function journey(browser, { width, height, label }) {
     await money.locator('input[type=file]').first().setInputFiles([{ name: 'hdfc.csv', mimeType: 'text/csv', buffer: Buffer.from(rows.join('\n')) }])
     await money.getByRole('heading', { level: 2, name: 'You kept Rs 60,000' }).waitFor({ timeout: 20_000 })
   })
+  await step('US money: the example, then a bank file, beside the Indian page and apart from it', async () => {
+    const indian = await savedMoney()
+    await money.goto(`${BASE}/us/money`)
+    await hydrated(money)
+    await money.getByRole('button', { name: 'See an example first' }).click()
+    await money.getByRole('heading', { level: 1, name: /^\$[\d,]+ (left|over) for / }).waitFor()
+    for (const [page, words] of [['Portfolio', 'Tax if you sold today'], ['Net worth', 'If you keep going'], ['Spending', 'Your everyday limit']]) {
+      await goTo(page)
+      await money.getByRole('heading', { name: words }).waitFor()
+      check(new URL(money.url()).pathname.startsWith('/us/money/'), `${label}: ${page} left the American pages`)
+      check(!/Rs\s?\d|lakh|crore/.test(await money.locator('main').innerText()), `${label}: rupees on the American ${page} page`)
+    }
+    await money.getByRole('button', { name: 'Start with yours' }).click()
+    await money.getByRole('heading', { level: 1, name: 'Know what you can spend.' }).waitFor()
+    const rows = ['Details,Posting Date,Description,Amount,Type,Balance,Check or Slip #', 'DEBIT,11/05/2026,"STARBUCKS STORE 12345 BROOKLYN NY",-10.00,DEBIT_CARD,3190.00,,', 'DEBIT,11/02/2026,"EXAMPLE PROPERTY MGMT RENT WEB ID: 1",-1800.00,ACH_DEBIT,3200.00,,', 'CREDIT,11/01/2026,"EXAMPLE CORP PAYROLL PPD ID: 2",4000.00,ACH_CREDIT,5000.00,,']
+    await money.locator('input[type=file]').first().setInputFiles([{ name: 'Chase4321_Activity_20261130.CSV', mimeType: 'text/csv', buffer: Buffer.from(rows.join('\n')) }])
+    await goTo('Overview')
+    await money.getByRole('heading', { level: 2, name: 'You kept $2,190' }).waitFor({ timeout: 20_000 })
+    await money.reload()
+    await money.getByRole('heading', { level: 2, name: 'You kept $2,190' }).waitFor()
+    check((await savedMoney()) === indian, `${label}: the American page changed the Indian money`)
+    await money.getByRole('link', { name: 'India', exact: true }).click()
+    await money.getByRole('heading', { level: 2, name: 'You kept Rs 60,000' }).waitFor()
+  })
   money.done()
   await purse.close()
 

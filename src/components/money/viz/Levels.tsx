@@ -4,12 +4,14 @@ import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { ASSETS, type AssetId, type Portfolio } from '@/lib/money/portfolio'
 import { Amount } from '../amount'
 import { percent } from '../words'
+import { useWords } from '../region'
 import { clamp, kindColour, useSeen, useSize } from './kit'
 
 type Targets = Partial<Record<AssetId, number>>
 
 /** Each kind of holding as a level, with a line to drag to where it ought to be. */
 export function Levels({ mix, total, targets, onTargets }: { mix: Portfolio['mix']; total: number; targets: Targets; onTargets(t: Targets): void }) {
+  const write = useWords()
   const [box, { w }] = useSize<HTMLDivElement>()
   const [draft, setDraft] = useState<Targets | null>(null)
   const [scaleHeld, setScaleHeld] = useState<number | null>(null)
@@ -21,7 +23,7 @@ export function Levels({ mix, total, targets, onTargets }: { mix: Portfolio['mix
   const has = sum > 0
   const [open, setOpen] = useState(false)
   const setting = open || has
-  const rows = ASSETS.map((a) => mix.find((m) => m.id === a.id) ?? { id: a.id, name: a.name, value: 0, share: 0 }).filter((m) => m.value || now[m.id])
+  const rows = ASSETS.map((a) => mix.find((m) => m.id === a.id) ?? { id: a.id, name: write.asset(a.id), value: 0, share: 0 }).filter((m) => m.value || now[m.id])
   const scale = scaleHeld ?? Math.min(1, Math.max(0.25, ...rows.map((r) => Math.max(r.share, (now[r.id] ?? 0) / 100))) * 1.18)
   const far = has ? rows.map((r) => ({ ...r, off: r.share - (now[r.id] ?? 0) / 100 })).sort((a, b) => Math.abs(b.off) - Math.abs(a.off))[0] : null
 

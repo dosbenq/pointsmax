@@ -5,7 +5,7 @@ import { useState, type CSSProperties } from 'react'
 import { MONEY_SOURCES } from '@/config/money-sources'
 import { cardMonth, cardValue, type CardBack } from '@/lib/money/plan/cards'
 import { SPEND_KINDS, type KindEarn, type Mix, type SpendKind } from '@/lib/money/plan/spending'
-import { rupees } from '../amount'
+import { rupees } from '../words'
 import { Dial, MONTHLY, MOST_MONTHLY } from './Dial'
 
 interface Better { name: string; back: number; mine: boolean }

@@ -18,6 +18,7 @@ describe('legacy redirects', () => {
     ['/in/programs', '/programs'],
     ['/in/profile', '/'],
     ['/us/trips/abc', '/'],
+    ['/us/moneyback', '/'],
     ['/in/card-recommender/x', '/'],
     ['/profile', '/'],
     ['/pricing', '/'],
@@ -41,7 +42,7 @@ describe('legacy redirects', () => {
 
   it.each([
     '/', '/cards', '/programs', '/privacy', '/terms', '/india', '/cards/hdfc-infinia', '/programs/singapore-krisflyer', '/how-we-check', '/api/health', '/ingest/e/',
-    '/compare', '/banks', '/banks/hdfc', '/news', '/wallet',
+    '/us/money', '/us/money/calculators', '/compare', '/banks', '/banks/hdfc', '/news', '/wallet',
   ])(
     'leaves %s alone',
     (path) => {

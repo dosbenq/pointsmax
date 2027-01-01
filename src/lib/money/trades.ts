@@ -111,6 +111,8 @@ export interface Known {
   key: string
   cost: number
   value: number
+  /** Only the broker's total is known: no days, so no return a year and no length held. */
+  undated?: boolean
   /** Gains already taken on units sold. */
   taken: number
   first: string
@@ -188,13 +190,15 @@ export function lifetime(p: Portfolio, trades: Trade[]): Lifetime | null {
   for (const x of p.positions) {
     const k = lotsOf(x, trades, asOf)
     if (k) known.set(x.key, k)
+    else if (x.cost !== undefined) known.set(x.key, { key: x.key, cost: x.cost, value: x.value, undated: true, taken: 0, first: '', rate: null, lots: [], sales: [] })
   }
   if (!known.size) return null
   const all = [...known.values()]
   const codes = new Set(p.positions.filter((x) => known.has(x.key)).flatMap((x) => x.isins))
   const [cost, value] = [all.reduce((n, k) => n + k.cost, 0), all.reduce((n, k) => n + k.value, 0)]
-  const first = all.map((k) => k.first).sort()[0]
-  const long = Date.parse(asOf) - Date.parse(first) >= LEAST_YEARS * 365 * 86_400_000
+  const first = all.map((k) => k.first).filter(Boolean).sort()[0] ?? ''
+  // A return over some of it would pass for the return on all of it.
+  const long = first && !all.some((k) => k.undated) && Date.parse(asOf) - Date.parse(first) >= LEAST_YEARS * 365 * 86_400_000
   return {
     known,
     cost,

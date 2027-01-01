@@ -4,8 +4,10 @@
 
 import { addDays, addMonths, monthOf, weekday } from './dates'
 import type { MoneyState } from './money-state'
+import { REGIONS, type RegionId } from './region'
 import { CATEGORIES, categoryOf, payeeOf, type CategoryId, type Group, type Payee } from './payees'
 import { typedKey } from './quick-add'
+import { snapshots } from './portfolio'
 import { buildTrips, type Travels } from './trips'
 import type { Holding, Txn } from './types'
 
@@ -76,7 +78,7 @@ export interface Money {
   /** Every day a statement covers, in order. */
   days: string[]
   facts: Facts
-  accounts: { id: string; balance: number | null; from: string; to: string; statements: number; adds: boolean; gaps: string[] }[]
+  accounts: { id: string; /** A credit card: its balance is what is owed, below zero. */ card: boolean; balance: number | null; from: string; to: string; statements: number; adds: boolean; gaps: string[] }[]
   holdings: { asOf: string; total: number; items: Holding[]; history: { asOf: string; total: number }[] } | null
 }
 
@@ -92,6 +94,8 @@ function median(values: number[]): number {
 const TRANSFER = /UPI|IMPS|NEFT|RTGS|TPT|TRANSFER|TRF|\bFT\b|\bIB\b|\bMB\b/i
 const REVERSED = /revers|refund|\brvsl?\b|\breturned\b/i
 const OPEN: CategoryId[] = ['income', 'people', 'other']
+/** How American banks word a payment to another bank, a card or a broker. */
+const US_TRANSFER = /transfer|xfer|\bach\b|e-?pay|payment|pmt|zelle|withdrawal|deposit|web|ppd|moneyline/i
 const SMALLEST_MOVE = 100_00
 const SMALLEST_SALARY = 10_000_00
 
@@ -108,9 +112,28 @@ function typedRows(state: MoneyState, rows: Row[]): Row[] {
   })
 }
 
+/**
+ * A credit card's own list says what was bought with it, so paying its bill
+ * from the bank is a move between two accounts and not spending a second time.
+ * A bill with no list behind it stays what was spent.
+ */
+function settleCards(rows: Row[], cards: Set<string>, put: (r: Row, id: CategoryId) => void): void {
+  if (!cards.size) return
+  const received = rows.filter((r) => cards.has(r.account) && r.amount > 0 && r.category === 'moved')
+  const used = new Set<Row>()
+  for (const bill of rows.filter((r) => !cards.has(r.account) && r.amount < 0 && (r.category === 'card' || r.category === 'other'))) {
+    const match = received.find((r) => !used.has(r) && r.amount === -bill.amount && Math.abs(between(r.date, bill.date)) <= 5)
+    if (!match) continue
+    used.add(match)
+    put(bill, 'moved')
+  }
+}
+
 function sortRows(state: MoneyState): Row[] {
+  const { id: region, size } = REGIONS[state.region]
+  const cards = new Set(state.accounts.filter((a) => a.card).map((a) => a.id))
   const rows: Row[] = state.txns.map((t) => {
-    const payee = payeeOf(t.text, t.amount)
+    const payee = payeeOf(t.text, t.amount, region, cards.has(t.account))
     return { ...t, payee, category: payee.category, group: categoryOf(payee.category).group }
   })
   const put = (r: Row, id: CategoryId) => {
@@ -124,10 +147,13 @@ function sortRows(state: MoneyState): Row[] {
     if (match) put(c, match.category)
   }
 
+  if (region === 'us') settleCards(rows, cards, put)
+  const wire = region === 'us' ? US_TRANSFER : TRANSFER
+
   // The same amount leaving one account and reaching another within two days is a move between them.
-  const out = rows.filter((r) => r.amount <= -SMALLEST_MOVE && OPEN.includes(r.category) && TRANSFER.test(r.text))
+  const out = rows.filter((r) => r.amount <= -size(SMALLEST_MOVE) && OPEN.includes(r.category) && wire.test(r.text))
   const used = new Set<Row>()
-  for (const c of rows.filter((r) => r.amount >= SMALLEST_MOVE && r.category === 'income' && TRANSFER.test(r.text))) {
+  for (const c of rows.filter((r) => r.amount >= size(SMALLEST_MOVE) && r.category === 'income' && !cards.has(r.account) && wire.test(r.text))) {
     const match = out
       .filter((d) => !used.has(d) && d.account !== c.account && d.amount === -c.amount && Math.abs(between(d.date, c.date)) <= 2)
       .sort((a, b) => Math.abs(between(a.date, c.date)) - Math.abs(between(b.date, c.date)))[0]
@@ -140,7 +166,7 @@ function sortRows(state: MoneyState): Row[] {
   // The same sender paying in every month is a salary, whether or not the bank says the word.
   if (!rows.some((r) => r.category === 'salary')) {
     const senders = new Map<string, Row[]>()
-    for (const r of rows) if (r.category === 'income' && r.amount >= SMALLEST_SALARY) senders.set(r.payee.key, [...(senders.get(r.payee.key) ?? []), r])
+    for (const r of rows) if (r.category === 'income' && r.amount >= size(SMALLEST_SALARY)) senders.set(r.payee.key, [...(senders.get(r.payee.key) ?? []), r])
     const monthly = [...senders.values()].filter((list) => {
       const months = new Set(list.map((r) => monthOf(r.date))).size
       return months >= 3 && list.length <= months * 1.5
@@ -250,18 +276,25 @@ export function buildMoney(state: MoneyState): Money {
     const to = own.map((s) => s.to).sort().at(-1) ?? ''
     const gaps: string[] = []
     for (let m = monthOf(from); from && m <= monthOf(to); m = addMonths(m, 1)) if (!own.some((s) => monthOf(s.from) <= m && monthOf(s.to) >= m)) gaps.push(m)
-    return { id: a.id, balance: rows.filter((r) => r.account === a.id && r.balance !== null).at(-1)?.balance ?? null, from, to, statements: own.length, adds: own.every((s) => s.adds), gaps }
+    return { id: a.id, card: a.card === true, balance: rows.filter((r) => r.account === a.id && r.balance !== null).at(-1)?.balance ?? null, from, to, statements: own.length, adds: own.every((s) => s.adds), gaps }
   })
 
+  const us = state.region === 'us'
   // The same fund can be in a demat statement and a fund statement: the later one counts.
   const held = new Map<string, { asOf: string; item: Holding }>()
-  const newest = [...new Map(state.holdings.map((h) => [h.source, h])).values()]
-  for (const h of newest) for (const item of h.items) if ((held.get(item.isin)?.asOf ?? '') < h.asOf) held.set(item.isin, { asOf: h.asOf, item })
+  const newest = [...new Map(state.holdings.map((h) => [`${h.source}${h.place ?? ''}`, h])).values()]
+  for (const h of newest) for (const item of h.items) {
+    const had = held.get(item.isin)
+    // Two American brokers each list their own: the same fund at both is held twice.
+    if (us && had) held.set(item.isin, { asOf: h.asOf, item: { ...had.item, units: had.item.units + item.units, value: had.item.value + item.value } })
+    else if ((held.get(item.isin)?.asOf ?? '') < h.asOf) held.set(item.isin, { asOf: h.asOf, item })
+  }
   const items = [...held.values()].map((h) => h.item).sort((a, b) => b.value - a.value)
 
   // Totals over time come from one place: two would count the same fund twice.
-  const places = [...new Set(state.worth.map((w) => w.source))]
+  const places = us ? [] : [...new Set(state.worth.map((w) => w.source))]
   const history = places.map((p) => state.worth.filter((w) => w.source === p)).reduce((a, b) => (b.length > a.length ? b : a), []).map(({ asOf, total }) => ({ asOf, total }))
+  if (us) history.push(...snapshots(state).map((s) => ({ asOf: s.asOf, total: s.items.reduce((n, i) => n + i.value, 0) })))
 
   const repeats = buildRepeats(rows, last)
 
@@ -274,7 +307,7 @@ export function buildMoney(state: MoneyState): Money {
     first,
     last,
     repeats,
-    ...buildTrips(rows, state.travel, { months: months.length, covered: (day) => read.has(day), regular: new Set(repeats.map((r) => r.key)) }),
+    ...buildTrips(rows, state.travel, { months: months.length, covered: (day) => read.has(day), regular: new Set(repeats.map((r) => r.key)), region: state.region }),
     facts: buildFacts(rows, months, byDay, days),
     accounts,
     holdings: items.length ? { asOf: state.holdings.map((h) => h.asOf).sort().at(-1)!, total: items.reduce((n, i) => n + i.value, 0), items, history } : null,
@@ -294,19 +327,20 @@ export function monthToShow(money: Money): Month | undefined {
 // The everyday limit and its calendar
 // ---------------------------------------------------------------------------
 
-export const LIMIT_STEP = 100_00
+export const limitStep = (region: RegionId): number => REGIONS[region].size(100_00)
 
 export function everydayOn(money: Money, day: string): number {
   return Math.max(0, -(money.byDay.get(day) ?? []).filter((r) => r.group === 'everyday').reduce((n, r) => n + r.amount, 0))
 }
 
 /** A first limit: one the reader already keeps on about seven days in ten. */
-export function suggestLimit(money: Money): number {
+export function suggestLimit(money: Money, region: RegionId = 'in'): number {
+  const step = limitStep(region)
   const spent: number[] = []
   for (let d = money.first; d && d <= money.last; d = addDays(d, 1)) if (money.covered(d)) spent.push(everydayOn(money, d))
   spent.sort((a, b) => a - b)
   const at = spent[Math.floor(spent.length * 0.7)] ?? 0
-  return Math.max(LIMIT_STEP, Math.ceil(at / LIMIT_STEP) * LIMIT_STEP)
+  return Math.max(step, Math.ceil(at / step) * step)
 }
 
 /** nothing: no everyday spending. well: half the limit or less. under: within it. over: past it. unread: no statement. */

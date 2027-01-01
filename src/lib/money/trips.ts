@@ -7,6 +7,8 @@ import { PLACES } from '../geo/places'
 import { COUNTRIES, countryById, INDIA, INDIAN_CITIES, MORE_CITIES, type Spot } from '../geo/world'
 import { addDays, monthOf } from './dates'
 import type { Row } from './model'
+import { REGIONS, type RegionId } from './region'
+import { placeAtEnd, US_CITIES } from './us/cities'
 
 /** A trip the visitor typed in. */
 export interface OwnTrip {
@@ -86,6 +88,8 @@ const CITIES: Spot[] = [...PLACES.map(({ id, name, isoN, lat, lon }) => ({ id, n
 const COUNTRY_SPOTS: Spot[] = COUNTRIES.filter((c) => c.isoN !== INDIA).map((c) => countrySpot(c.isoN))
 
 const byName = new Map<string, Spot>()
+// American towns first, so any other place of the same name wins: "Paris" is not in Texas.
+for (const c of US_CITIES) byName.set(plain(c.name), c).set(plain(`${c.name}, ${c.state}`), c)
 // Cities last, so "Singapore" is the city and not the whole country.
 for (const s of [...COUNTRY_SPOTS, ...[...CITIES].reverse()]) for (const n of names(s)) byName.set(n, s)
 byName.set('usa', countrySpot('840')).set('uk', countrySpot('826')).set('uae', countrySpot('784')).set('turkey', countrySpot('792')).set('male', CITIES.find((c) => c.id === 'MLE')!)
@@ -98,8 +102,17 @@ const atTheEnd = new RegExp(`\\b(${alternatives([...MORE_CITIES, ...INDIAN_CITIE
 /** UPI, bank transfers and anything bought online name places the payer never went to. */
 const REMOTE = /\b(UPI|NEFT|IMPS|RTGS|N?ACH|ECOM|SI|PG|ONLINE|WWW)\b|\.(COM|IN|IO|AI|NET|ORG)\b/i
 
+/** The same in American statements. */
+const US_REMOTE = /\b(ZELLE|VENMO|PAYPAL|ACH|PPD|WEB ID|ONLINE|WWW|TRANSFER|BILL|AUTOPAY)\b|\.(COM|NET|ORG|IO|AI)\b/i
+
 /** The city, or failing that the country, a card payment was made in. */
-export function spotIn(text: string): Spot | null {
+export function spotIn(text: string, region: RegionId = 'in'): Spot | null {
+  if (region === 'us') {
+    if (US_REMOTE.test(text)) return null
+    const { city, state } = placeAtEnd(text)
+    // A state at the end says it is at home, whether or not we know the town.
+    if (city || state) return city
+  }
   if (REMOTE.test(text)) return null
   const t = plain(text)
   const name = t.match(anywhere)?.[1] ?? t.match(atTheEnd)?.[1]
@@ -116,10 +129,15 @@ export function stopsIn(name: string): Spot[] {
 }
 
 /** What the "where" field offers: "Bangkok, Thailand", then whole countries. */
-export const PLACE_NAMES: string[] = [
-  ...CITIES.map((s) => (s.name === countryById.get(s.isoN)?.name ? s.name : `${s.name}, ${countryById.get(s.isoN)?.name}`)),
+const placeNames = (cities: Spot[]): string[] => [
+  ...cities.map((s) => (s.name === countryById.get(s.isoN)?.name ? s.name : `${s.name}, ${countryById.get(s.isoN)?.name}`)),
   ...COUNTRY_SPOTS.map((s) => s.name),
 ].filter((n, i, all) => all.indexOf(n) === i).sort((a, b) => a.localeCompare(b))
+const OFFERED: Record<RegionId, string[]> = {
+  in: placeNames(CITIES),
+  us: [...US_CITIES.map((c) => `${c.name}, ${c.state}`), ...placeNames(CITIES.filter((c) => c.isoN !== REGIONS.us.home))].sort((a, b) => a.localeCompare(b)),
+}
+export const placesFor = (region: RegionId): string[] => OFFERED[region]
 
 // ---------------------------------------------------------------------------
 // Trips
@@ -130,7 +148,7 @@ const PAUSE = 10
 /** Days between two places on one trip. */
 const ONWARD = 3
 /** Longer than this is living there. */
-const LONGEST = { abroad: 45, india: 21 }
+const LONGEST = { abroad: 45, home: 21 }
 /** How long before a trip its flight may have been booked. */
 const AHEAD = 90
 
@@ -141,23 +159,23 @@ interface Run {
   to: string
 }
 
-const isIndia = (r: Run) => r.spots[0].isoN === INDIA
+const isAtHome = (r: Run, home: string) => r.spots[0].isoN === home
 export const joined = (list: string[]): string => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`)
 
 /** Stays: payments in one place, days apart at most PAUSE, two or more of them. */
-function findRuns(rows: Row[], months: number): { runs: Run[]; lived: string[] } {
+function findRuns(rows: Row[], months: number, region: RegionId): { runs: Run[]; lived: string[] } {
   const there = new Map<string, { spot: Spot; rows: Row[] }>()
   for (const r of rows) {
     if (r.amount >= 0 || r.category === 'subscriptions' || r.category === 'travel') continue
-    const spot = spotIn(r.text)
+    const spot = spotIn(r.text, region)
     if (spot) there.set(spot.id, { spot, rows: [...(there.get(spot.id)?.rows ?? []), r] })
   }
   const lived = new Set<string>()
   const runs: Run[] = []
   for (const { spot, rows: list } of there.values()) {
-    const india = spot.isoN === INDIA
+    const home = spot.isoN === REGIONS[region].home
     // With a month or two read, the city someone lives in looks like a visit to it.
-    if (india && months < 3) continue
+    if (home && months < 3) continue
     const seen = new Set(list.map((r) => monthOf(r.date))).size
     const own: Run[] = []
     for (const r of list) {
@@ -167,9 +185,9 @@ function findRuns(rows: Row[], months: number): { runs: Run[]; lived: string[] }
         run.to = r.date
       } else own.push({ spots: [spot], rows: [r], from: r.date, to: r.date })
     }
-    const stays = own.some((r) => between(r.from, r.to) > (india ? LONGEST.india : LONGEST.abroad))
+    const stays = own.some((r) => between(r.from, r.to) > (home ? LONGEST.home : LONGEST.abroad))
     if (stays || seen >= 5 || (seen >= 3 && seen >= months * 0.4)) {
-      if (!india) lived.add(spot.isoN)
+      if (!home) lived.add(spot.isoN)
       continue
     }
     runs.push(...own.filter((r) => r.rows.length >= 2))
@@ -178,10 +196,10 @@ function findRuns(rows: Row[], months: number): { runs: Run[]; lived: string[] }
 }
 
 /** One place after another is one trip. */
-function joinRuns(runs: Run[]): Run[] {
+function joinRuns(runs: Run[], home: string): Run[] {
   const all: Run[] = []
   for (const run of runs) {
-    const before = all.findLast((r) => isIndia(r) === isIndia(run))
+    const before = all.findLast((r) => isAtHome(r, home) === isAtHome(run, home))
     if (before && between(before.to, run.from) <= ONWARD) {
       if (!before.spots.some((s) => s.id === run.spots[0].id)) before.spots.push(run.spots[0])
       before.rows.push(...run.rows)
@@ -191,11 +209,12 @@ function joinRuns(runs: Run[]): Run[] {
   return all
 }
 
-export function buildTrips(rows: Row[], travel: Travel, opts: { months: number; covered(day: string): boolean; /** Payees paid every month: rent and the like go on wherever you are. */ regular: ReadonlySet<string> }): Travels {
-  const { runs, lived } = findRuns(rows, opts.months)
+export function buildTrips(rows: Row[], travel: Travel, opts: { months: number; covered(day: string): boolean; /** Payees paid every month: rent and the like go on wherever you are. */ regular: ReadonlySet<string>; region?: RegionId }): Travels {
+  const region = opts.region ?? 'in'
+  const { runs, lived } = findRuns(rows, opts.months, region)
   const hidden = new Set(travel.hidden)
   const typed = travel.trips.map((t) => ({ id: t.id, name: t.name, stops: stopsIn(t.name), from: t.from, to: t.to, by: 'you' as const, named: new Set<Row>() }))
-  const found = joinRuns(runs)
+  const found = joinRuns(runs, REGIONS[region].home)
     .filter((r) => !r.rows.some((x) => hidden.has(x.id)) && !typed.some((t) => t.from <= r.to && t.to >= r.from))
     .map((r) => ({ id: `card:${r.rows[0].id}`, name: joined(r.spots.map((s) => s.name)), stops: r.spots, from: r.from, to: r.to, by: 'card' as const, named: new Set(r.rows) }))
   const all = [...typed, ...found].sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to))
@@ -233,11 +252,11 @@ export interface Visited {
   trips: Trip[]
 }
 
-/** Every country been to beyond India, by name. `marks`: countries marked on the points map. */
-export function visited({ trips, lived }: Travels, travel: Travel, marks: string[] = []): Visited[] {
+/** Every country been to beyond home, by name. `marks`: countries marked on the points map. */
+export function visited({ trips, lived }: Travels, travel: Travel, marks: string[] = [], region: RegionId = 'in'): Visited[] {
   const all = new Set([...travel.been, ...marks, ...lived, ...trips.flatMap((t) => t.stops.map((s) => s.isoN))])
   return [...all]
-    .filter((id) => id !== INDIA && countryById.has(id) && !travel.not.includes(id))
+    .filter((id) => id !== REGIONS[region].home && countryById.has(id) && !travel.not.includes(id))
     .map((isoN) => ({ isoN, name: countryById.get(isoN)!.name, trips: trips.filter((t) => t.stops.some((s) => s.isoN === isoN)) }))
     .sort((a, b) => a.name.localeCompare(b.name))
 }

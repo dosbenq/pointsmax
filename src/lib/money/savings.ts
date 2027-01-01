@@ -1,10 +1,11 @@
 // Putting money to work, month by month: what was invested, what it is worth
 // today, and what is about to leave the bank. Pure; amounts are paise.
 
-import { addDays, addMonths, monthOf } from './dates'
+import { addDays, addMonths, monthOf, weekday } from './dates'
 import type { Money, Repeat } from './model'
 import type { OwnItem } from './own'
 import type { CategoryId } from './payees'
+import type { RegionId } from './region'
 import type { Portfolio } from './portfolio'
 
 export interface Bought {
@@ -68,6 +69,17 @@ export function investedMonths(portfolio: Portfolio | null, money: Money): Inves
 /** Advance tax falls due on these days every year (Income-tax Act 2025, section 408). */
 const ADVANCE_TAX: [string, string][] = [['06-15', 'first'], ['09-15', 'second'], ['12-15', 'third'], ['03-15', 'last']]
 
+/** When Americans pay federal tax on income nothing is withheld from, and when the year's return is due (irs.gov). */
+const US_TAX: [string, string][] = [['01-15', 'Estimated tax, fourth quarter, if you pay it'], ['04-15', 'Federal tax return due'], ['06-15', 'Estimated tax, second quarter, if you pay it'], ['09-15', 'Estimated tax, third quarter, if you pay it']]
+/** A due day on a weekend or a holiday in Washington moves to the next working day: Martin Luther King Day in January, Emancipation Day (16 April) in April. */
+const workday = (day: string): string => {
+  const d = weekday(day)
+  const late = d > 4 ? 7 - d : 0
+  if (day.slice(5) === '01-15') return addDays(day, d === 0 || d > 4 ? late + 1 : 0)
+  if (day.slice(5) === '04-15') return addDays(day, d === 4 || d === 5 ? 7 - d + (d === 5 ? 1 : 0) : d === 6 ? 2 : 0)
+  return addDays(day, late)
+}
+
 export interface Coming {
   on: string
   name: string
@@ -79,7 +91,7 @@ export interface Coming {
 }
 
 /** The next six weeks after `today`: what goes out by itself, a deposit that ends, and the next tax date. */
-export function comingUp(repeats: Repeat[], own: OwnItem[], today: string): Coming[] {
+export function comingUp(repeats: Repeat[], own: OwnItem[], today: string, region: RegionId = 'in'): Coming[] {
   const until = addDays(today, 42)
   const next = (day: string): string => {
     let on = day
@@ -91,7 +103,7 @@ export function comingUp(repeats: Repeat[], own: OwnItem[], today: string): Comi
     return on
   }
   const year = Number(today.slice(0, 4))
-  const tax = [year, year + 1].flatMap((y) => ADVANCE_TAX.map(([d, nth]): Coming => ({ on: `${y}-${d}`, name: `Advance tax, ${nth} part, if you pay it`, amount: null, kind: 'tax' })))
+  const tax = [year, year + 1].flatMap((y) => region === 'us' ? US_TAX.map(([d, name]): Coming => ({ on: workday(`${y}-${d}`), name, amount: null, kind: 'tax' })) : ADVANCE_TAX.map(([d, nth]): Coming => ({ on: `${y}-${d}`, name: `Advance tax, ${nth} part, if you pay it`, amount: null, kind: 'tax' })))
   return [
     ...repeats.map((r): Coming => ({ on: next(r.next), name: r.name, amount: r.amount, kind: r.category === 'invested' ? 'invest' : 'bill', category: r.category })),
     ...own.filter((o) => o.matures).map((o): Coming => ({ on: o.matures!, name: `${o.name} matures`, amount: o.value, kind: 'matures' })),
@@ -111,7 +123,7 @@ export interface Short {
 /** An account whose last known balance does not cover what leaves it by itself in the four weeks after. */
 export function shortAccounts(money: Money): Short[] {
   return money.accounts.flatMap((a) => {
-    if (a.balance === null) return []
+    if (a.balance === null || a.card) return []
     const due = money.repeats.filter((r) => r.account === a.id && r.next > a.to && r.next <= addDays(a.to, 28))
     // Money that reliably arrives each month counts, or an account fed by a standing transfer would always look short.
     const arrives = money.rows.filter((r) => r.account === a.id && r.amount > 0 && monthOf(r.date) === monthOf(a.to)).reduce((n, r) => n + r.amount, 0)

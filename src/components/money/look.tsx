@@ -23,8 +23,8 @@ export const categoryColour = (id: CategoryId): string =>
   id === 'invested' ? partColour('invested') : id === 'salary' || id === 'interest' || id === 'income' ? 'rgb(var(--pm-brand))' : `rgb(var(--pm-c-${TOKEN[id] ?? 'quiet'}))`
 
 export type WorthKind = OwnKind | 'portfolio' | 'bank'
-const WORTH: Partial<Record<WorthKind, string>> = { portfolio: 'portfolio', bank: 'bank', epf: 'epf', ppf: 'ppf', nps: 'nps', fd: 'fd', gold: 'gold', property: 'property' }
-export const worthColour = (kind: WorthKind): string => (WORTH[kind] ? `rgb(var(--pm-w-${WORTH[kind]}))` : 'rgb(var(--pm-c-quiet))')
+const WORTH: Partial<Record<WorthKind, string>> = { portfolio: 'portfolio', bank: 'bank', epf: 'epf', ppf: 'ppf', nps: 'nps', fd: 'fd', gold: 'gold', property: 'property', '401k': 'epf', ira: 'nps', '529': 'ppf', savings: 'fd', cd: 'fd', home: 'property' }
+export const worthColour = (kind: WorthKind): string => (kind === 'hsa' ? 'rgb(var(--pm-k-other))' : WORTH[kind] ? `rgb(var(--pm-w-${WORTH[kind]}))` : 'rgb(var(--pm-c-quiet))')
 
 /** 24-unit line drawings, one stroke weight. */
 const ICONS: Partial<Record<CategoryId, string>> = {

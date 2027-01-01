@@ -10,12 +10,13 @@ import { geoEqualEarth, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Feature, FeatureCollection, Geometry, MultiPolygon } from 'geojson'
 import type { GeometryCollection, Topology } from 'topojson-specification'
-import { countryById, INDIA, type Spot } from '@/lib/geo/world'
+import { countryById, type Spot } from '@/lib/geo/world'
+import { useRegion } from '../region'
 
 const [W, H] = [1000, 500]
-export type ViewId = 'world' | 'asia' | 'europe'
+export type ViewId = 'world' | 'americas' | 'asia' | 'europe'
 /** West, south, east, north. */
-const VIEWS: Record<ViewId, [number, number, number, number]> = { world: [-165, -52, 178, 78], asia: [44, -11, 146, 46], europe: [-24, 34, 45, 66] }
+const VIEWS: Record<ViewId, [number, number, number, number]> = { world: [-165, -52, 178, 78], americas: [-128, -36, -32, 52], asia: [44, -11, 146, 46], europe: [-24, 34, 45, 66] }
 
 let shapes: Promise<FeatureCollection<Geometry>> | null = null
 const load = () =>
@@ -55,6 +56,7 @@ export interface WorldMapProps {
 }
 
 export function WorldMap({ view, been, spots, chosen, onOver, onChoose, label }: WorldMapProps) {
+  const { home } = useRegion()
   const [world, setWorld] = useState<FeatureCollection<Geometry> | null>(null)
   const [failed, setFailed] = useState(false)
   useEffect(() => {
@@ -82,7 +84,7 @@ export function WorldMap({ view, been, spots, chosen, onOver, onChoose, label }:
   // A country too small to see gets a dot, unless a place on a trip already marks it.
   const marked = new Set(spots.map((s) => s.isoN))
   const dots = land.filter((l) => l.small && been.has(l.id) && !marked.has(l.id) && countryById.has(l.id)).map((l) => l.id)
-  const state = (id: string) => (id === INDIA ? 'home' : been.has(id) ? 'been' : undefined)
+  const state = (id: string) => (id === home ? 'home' : been.has(id) ? 'been' : undefined)
   return (
     <svg className="mt-map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} onPointerLeave={() => onOver(null)}>
       {land.map((l) => (

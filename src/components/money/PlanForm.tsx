@@ -3,17 +3,19 @@
 import { useState, type FormEvent } from 'react'
 import { keptBy, type MonthPlan } from '@/lib/money/month-plan'
 import { CATEGORIES, type CategoryId } from '@/lib/money/payees'
+import type { RegionId } from '@/lib/money/region'
 import { Amount } from './amount'
 import { CategoryIcon } from './look'
+import { useRegion, useWords } from './region'
 
 const toPaise = (text: string): number => Math.round(Number(text.replace(/[^\d]/g, '')) || 0) * 100
-const toField = (paise: number): string => (paise ? (paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 }) : '')
 
-const FIELDS: { id: keyof MonthPlan; label: string; like: string }[] = [
-  { id: 'income', label: 'Comes in a month', like: '80,000' },
-  { id: 'bills', label: 'Rent, bills and loans', like: '30,000' },
-  { id: 'invest', label: 'Invested', like: '15,000' },
-  { id: 'everyday', label: 'For everyday things', like: '20,000' },
+/** `like`: a figure to go by, in rupees and in dollars. */
+const FIELDS: { id: keyof MonthPlan; label: string; like: Record<RegionId, string> }[] = [
+  { id: 'income', label: 'Comes in a month', like: { in: '80,000', us: '5,200' } },
+  { id: 'bills', label: 'Rent, bills and loans', like: { in: '30,000', us: '2,100' } },
+  { id: 'invest', label: 'Invested', like: { in: '15,000', us: '600' } },
+  { id: 'everyday', label: 'For everyday things', like: { in: '20,000', us: '1,300' } },
 ]
 
 /** The plan as one bar: what each part takes, and what is left to keep. */
@@ -43,8 +45,10 @@ export function PlanForm({ plan, caps, usual, onSave, onCancel, save = 'Save the
   onCancel(): void
   save?: string
 }) {
-  const [text, setText] = useState<Record<keyof MonthPlan, string>>({ income: toField(plan?.income ?? 0), bills: toField(plan?.bills ?? 0), invest: toField(plan?.invest ?? 0), everyday: toField(plan?.everyday ?? 0) })
-  const [limits, setLimits] = useState<Partial<Record<CategoryId, string>>>(Object.fromEntries(Object.entries(caps ?? {}).map(([id, n]) => [id, toField(n)])))
+  const write = useWords()
+  const region = useRegion()
+  const [text, setText] = useState<Record<keyof MonthPlan, string>>({ income: write.field(plan?.income ?? 0), bills: write.field(plan?.bills ?? 0), invest: write.field(plan?.invest ?? 0), everyday: write.field(plan?.everyday ?? 0) })
+  const [limits, setLimits] = useState<Partial<Record<CategoryId, string>>>(Object.fromEntries(Object.entries(caps ?? {}).map(([id, n]) => [id, write.field(n)])))
   const now: MonthPlan = { income: toPaise(text.income), bills: toPaise(text.bills), invest: toPaise(text.invest), everyday: toPaise(text.everyday) }
   const kept = keptBy(now)
   const ready = now.income > 0 && now.everyday > 0
@@ -59,7 +63,7 @@ export function PlanForm({ plan, caps, usual, onSave, onCancel, save = 'Save the
         {FIELDS.map((f, i) => (
           <div key={f.id} className="mo-field">
             <label className="pm-fieldlabel" htmlFor={`plan-${f.id}`}>{f.label}</label>
-            <span className="mn-rs"><span aria-hidden>Rs</span><input id={`plan-${f.id}`} className="pm-input pm-input--num" inputMode="numeric" autoComplete="off" autoFocus={i === 0} placeholder={f.like} value={text[f.id]} onChange={(e) => setText((t) => ({ ...t, [f.id]: toField(toPaise(e.target.value)) }))} /></span>
+            <span className="mn-rs"><span aria-hidden>{write.sign}</span><input id={`plan-${f.id}`} className="pm-input pm-input--num" inputMode="numeric" autoComplete="off" autoFocus={i === 0} placeholder={f.like[region.id]} value={text[f.id]} onChange={(e) => setText((t) => ({ ...t, [f.id]: write.field(toPaise(e.target.value)) }))} /></span>
           </div>
         ))}
       </div>
@@ -69,7 +73,7 @@ export function PlanForm({ plan, caps, usual, onSave, onCancel, save = 'Save the
           <summary>Limits by kind, if you want them</summary>
           <div className="mn-limits__list">
             {CATEGORIES.filter((c) => c.group === 'everyday' && c.id !== 'cash').map((c) => (
-              <label key={c.id}><CategoryIcon id={c.id} small /><span>{c.name}</span><input className="pm-input pm-input--num" inputMode="numeric" autoComplete="off" aria-label={`${c.name}, rupees a month`} placeholder={usual?.[c.id] ? toField(usual[c.id]!) : 'No limit'} value={limits[c.id] ?? ''} onChange={(e) => setLimits((l) => ({ ...l, [c.id]: toField(toPaise(e.target.value)) }))} /></label>
+              <label key={c.id}><CategoryIcon id={c.id} small /><span>{write.category(c.id)}</span><input className="pm-input pm-input--num" inputMode="numeric" autoComplete="off" aria-label={`${write.category(c.id)}, ${region.coin} a month`} placeholder={usual?.[c.id] ? write.field(usual[c.id]!) : 'No limit'} value={limits[c.id] ?? ''} onChange={(e) => setLimits((l) => ({ ...l, [c.id]: write.field(toPaise(e.target.value)) }))} /></label>
             ))}
           </div>
         </details>

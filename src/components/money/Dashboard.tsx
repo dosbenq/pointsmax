@@ -7,7 +7,7 @@ import { netWorth, usualMonth } from '@/lib/money/own'
 import { buildPortfolio } from '@/lib/money/portfolio'
 import { buildMoney, TYPED, isPartMonth, monthToShow, suggestLimit, type Row } from '@/lib/money/model'
 import type { MoneyState } from '@/lib/money/money-state'
-import { categoryOf, type CategoryId } from '@/lib/money/payees'
+import { type CategoryId } from '@/lib/money/payees'
 import { Accounts } from './Accounts'
 import { comingUp } from '@/lib/money/savings'
 import { HideAmounts } from './amount'
@@ -27,6 +27,7 @@ import { TravelPage } from './travel/TravelPage'
 import { TripsLine } from './travel/TripsLine'
 import { GoodToKnow } from './Wealth'
 import { WorthPage } from './Worth'
+import { useRegion, useWords } from './region'
 
 export interface DashboardProps {
   page: Exclude<MoneyPage, 'portfolio'>
@@ -43,8 +44,10 @@ export interface DashboardProps {
 
 /** The pages about the bank, once there is something to show. */
 export function Dashboard({ page, today, state, onChange, example, onConnect, onChoose, onClear }: DashboardProps) {
+  const write = useWords()
   const money = useMemo(() => buildMoney(state), [state])
   const portfolio = useMemo(() => buildPortfolio(state), [state])
+  const region = useRegion().id
   const [chosen, setChosen] = useState<string | null>(null)
   const [hidden] = useHideAmounts()
   const month = money.months.find((m) => m.month === chosen) ?? monthToShow(money)
@@ -53,13 +56,13 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
     if (row.account === TYPED) {
       const put = (category: CategoryId) => onChange((s) => ({ ...s, typed: s.typed.map((t) => (t.id === row.id ? { ...t, category } : t)) }))
       put(id)
-      showToast({ text: `${row.payee.name} now counts as ${categoryOf(id).name}.`, action: { label: 'Undo', onClick: () => put(row.category) } })
+      showToast({ text: `${row.payee.name} now counts as ${write.category(id)}.`, action: { label: 'Undo', onClick: () => put(row.category) } })
       return
     }
     const before = state.categories[row.payee.key]
     onChange((s) => ({ ...s, categories: { ...s.categories, [row.payee.key]: id } }))
     showToast({
-      text: `${row.payee.name} now counts as ${categoryOf(id).name}, everywhere.`,
+      text: `${row.payee.name} now counts as ${write.category(id)}, everywhere.`,
       action: {
         label: 'Undo',
         onClick: () =>
@@ -75,7 +78,7 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
 
   const actions = (
     <>
-      {example ? null : <ConnectMailbox again onConnect={onConnect} onChoose={onChoose} files="Add statement files" />}
+      {example ? null : <ConnectMailbox again onConnect={onConnect} onChoose={onChoose} files={region === 'us' ? 'Add files' : 'Add statement files'} />}
     </>
   )
 
@@ -104,7 +107,7 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
               <section className="mo-section" aria-labelledby="mo-lim-h">
                 <h2 id="mo-lim-h" className="pm-h2">A daily limit, if you want one</h2>
                 <div className="pm-panel mo-ask">
-                                    <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={() => onChange((s) => ({ ...s, limit: suggestLimit(money) }))}>Set a daily limit</button>
+                                    <button type="button" className="pm-btn pm-btn--quiet pm-btn--sm" onClick={() => onChange((s) => ({ ...s, limit: suggestLimit(money, region) }))}>Set a daily limit</button>
                 </div>
               </section>
             ) : (
@@ -126,7 +129,7 @@ export function Dashboard({ page, today, state, onChange, example, onConnect, on
   }
 
   const pick = (row: Row, id: CategoryId) => setCategory(row, id)
-  const glance = <AtAGlance portfolio={portfolio} worth={netWorth(money, portfolio, state.own)} next={comingUp(money.repeats, state.own, today).find((c) => c.kind === 'bill' || c.kind === 'invest')} example={example} />
+  const glance = <AtAGlance portfolio={portfolio} worth={netWorth(money, portfolio, state.own, region)} next={comingUp(money.repeats, state.own, today, region).find((c) => c.kind === 'bill' || c.kind === 'invest')} example={example} />
   return (
     <HideAmounts value={hidden}>
       <Today state={state} money={money} today={today} onChange={onChange} actions={actions} glance={glance} />

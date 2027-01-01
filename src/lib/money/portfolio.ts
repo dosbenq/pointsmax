@@ -8,6 +8,7 @@
 
 import { addMonths, monthOf } from './dates'
 import type { MoneyState } from './money-state'
+import { REGIONS, type RegionId } from './region'
 import type { SourceId } from './sources'
 import type { Holding, HoldingsInfo } from './types'
 
@@ -22,7 +23,7 @@ export const ASSETS: { id: AssetId; name: string }[] = [
   { id: 'cash', name: 'Liquid funds' },
   { id: 'other', name: 'Everything else' },
 ]
-export const assetName = (id: AssetId): string => ASSETS.find((a) => a.id === id)!.name
+export const assetName = (id: AssetId, region: RegionId = 'in'): string => REGIONS[region].assets[id] ?? ASSETS.find((a) => a.id === id)!.name
 
 /** What kind of thing a holding is, from its code and its own name. */
 export function assetOf(h: Pick<Holding, 'kind' | 'name'>): AssetId {
@@ -32,8 +33,8 @@ export function assetOf(h: Pick<Holding, 'kind' | 'name'>): AssetId {
   if (h.kind === 'share') return 'shares'
   if (h.kind !== 'fund') return 'other'
   if (/liquid|overnight|money market|\bcash\b/i.test(h.name)) return 'cash'
-  if (/hybrid|balanced|multi.?asset|asset allocat|equity savings|arbitrage|retirement|children/i.test(h.name)) return 'mixed'
-  if (/debt|\bbond|gilt|duration|credit risk|floater|floating|\bincome\b|fixed (maturity|term)|\bfmp\b|g-?sec|\bsdl\b|banking (&|and) psu|short term|treasury/i.test(h.name)) return 'debt'
+  if (/hybrid|balanced|multi.?asset|asset allocat|equity savings|arbitrage|target date|target 20\d\d|freedom|\blife ?path|(?<!\()retirement|children/i.test(h.name)) return 'mixed'
+  if (/debt|\bbond|gilt|duration|aggregate|fixed income|\btips\b|municipal|credit risk|floater|floating|\bincome\b|fixed (maturity|term)|\bfmp\b|g-?sec|\bsdl\b|banking (&|and) psu|short term|treasury/i.test(h.name)) return 'debt'
   return 'equity'
 }
 
@@ -80,6 +81,8 @@ export interface Position {
   /** Zero once sold. */
   value: number
   units: number
+  /** What was paid for what is held now, where the broker says. */
+  cost?: number
   share: number
   start: number
   added: number
@@ -139,7 +142,8 @@ const isDepository = (id: SourceId) => id === 'nsdl' || id === 'cdsl'
  * holds, so adding them up would count it twice: the place with the most
  * statements is used, and the other depository only fills its gaps.
  */
-export function snapshots(state: Pick<MoneyState, 'holdings'>): Snapshot[] {
+export function snapshots(state: Pick<MoneyState, 'holdings'> & Partial<Pick<MoneyState, 'region'>>): Snapshot[] {
+  if (state.region === 'us') return addedUp(state.holdings)
   const count = new Map<SourceId, number>()
   for (const h of state.holdings) count.set(h.source, (count.get(h.source) ?? 0) + 1)
   const ranked = [...count].sort((a, b) => Number(isDepository(b[0])) - Number(isDepository(a[0])) || b[1] - a[1]).map(([id]) => id)
@@ -148,6 +152,20 @@ export function snapshots(state: Pick<MoneyState, 'holdings'>): Snapshot[] {
   const months = new Map<string, Snapshot>()
   for (const source of [...use].reverse()) for (const h of state.holdings) if (h.source === source) months.set(monthOf(h.asOf), { ...h, month: monthOf(h.asOf) })
   return [...months.values()].sort((a, b) => a.asOf.localeCompare(b.asOf))
+}
+
+/**
+ * American brokers each list only what is held with them, so a month is all of
+ * them together. One with no list that month counts as it last stood.
+ */
+function addedUp(holdings: HoldingsInfo[]): Snapshot[] {
+  const at = new Map<string, HoldingsInfo>()
+  const months = new Map<string, Snapshot>()
+  for (const h of holdings) {
+    at.set(`${h.source}${h.place ?? ''}`, h)
+    months.set(monthOf(h.asOf), { source: h.source, asOf: h.asOf, items: [...at.values()].flatMap((x) => x.items), printed: null, month: monthOf(h.asOf) })
+  }
+  return [...months.values()]
 }
 
 const YEAR_MS = 365 * 86_400_000
@@ -193,7 +211,7 @@ function follow(snaps: Snapshot[]): Map<string, Holding>[] {
       }
       const key = keyOf.get(h.isin) ?? h.isin
       const twice = out.get(key)
-      out.set(key, twice ? { ...h, units: h.units + twice.units, value: h.value + twice.value } : h)
+      out.set(key, twice ? { ...h, units: h.units + twice.units, value: h.value + twice.value, cost: h.cost !== undefined && twice.cost !== undefined ? h.cost + twice.cost : undefined } : h)
     }
     return out
   })
@@ -241,7 +259,7 @@ export interface Scope {
 }
 
 /** Everything the portfolio page says about a stretch of time, for all of it or for one kind of holding. */
-export function buildPortfolio(state: Pick<MoneyState, 'holdings'>, { from, asset }: Scope = {}): Portfolio | null {
+export function buildPortfolio(state: Pick<MoneyState, 'holdings'> & Partial<Pick<MoneyState, 'region'>>, { from, asset }: Scope = {}): Portfolio | null {
   const all = snapshots(state)
   const followed = follow(all)
   let first = from ? all.findIndex((s) => s.month >= from) : 0
@@ -308,6 +326,7 @@ export function buildPortfolio(state: Pick<MoneyState, 'holdings'>, { from, asse
       asset: assetOf(latest),
       value,
       units: now?.units ?? 0,
+      ...(now?.cost !== undefined ? { cost: now.cost } : {}),
       share: last.total ? value / last.total : 0,
       start,
       added,
@@ -337,7 +356,7 @@ export function buildPortfolio(state: Pick<MoneyState, 'holdings'>, { from, asse
     years,
     positions,
     sold: every.filter((p) => p.value === 0),
-    mix: ASSETS.map(({ id, name }) => ({ id, name, value: positions.filter((p) => p.asset === id).reduce((n, p) => n + p.value, 0) }))
+    mix: ASSETS.map(({ id }) => ({ id, name: assetName(id, state.region), value: positions.filter((p) => p.asset === id).reduce((n, p) => n + p.value, 0) }))
       .filter((a) => a.value > 0)
       .map((a) => ({ ...a, share: a.value / last.total }))
       .sort((a, b) => b.value - a.value),
@@ -367,7 +386,7 @@ export function sameMoneyIn(p: Portfolio, priceIn: (month: string) => number | u
 }
 
 /** Which statements are in, month by month, and which months have none. */
-export function statementsRead(state: Pick<MoneyState, 'holdings' | 'worth' | 'depository' | 'seen' | 'reread'>): { read: number; found: number; unread: number; totalsOnly: number; matched: number; checked: number; gaps: string[] } {
+export function statementsRead(state: Pick<MoneyState, 'region' | 'holdings' | 'worth' | 'depository' | 'seen' | 'reread'>): { read: number; found: number; unread: number; totalsOnly: number; matched: number; checked: number; gaps: string[] } {
   const snaps = snapshots(state)
   const seen = new Set(state.seen)
   const unread = state.depository.filter((id) => !seen.has(id)).length

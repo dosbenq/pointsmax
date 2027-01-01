@@ -1,8 +1,9 @@
 'use client'
 
 import type { CSSProperties } from 'react'
-import { axisAmount, axisSteps } from '../words'
+import { axisSteps } from '../words'
 import { everyFor, named, reading } from './reading'
+import { useWords } from '../region'
 
 export interface GrowthBar {
   year: number
@@ -19,6 +20,7 @@ export interface GrowthBar {
  * the cards paid in on top. Pointing, touching or the arrow keys read a year.
  */
 export function Growth({ bars, at, onAt, takeover, label }: { bars: GrowthBar[]; at: number | null; onAt(i: number | null): void; takeover: number | null; label: string }) {
+  const write = useWords()
   const steps = axisSteps(Math.max(...bars.map((b) => b.worth + b.cards), 1), 3)
   const top = steps.at(-1) || 1
   const every = everyFor(bars.length)
@@ -26,10 +28,10 @@ export function Growth({ bars, at, onAt, takeover, label }: { bars: GrowthBar[];
   return (
     <div className="mk-growth" data-reading={at !== null ? '' : undefined}>
       <div className="mk-growth__plot">
-        {steps.slice(1).map((s) => <span key={s} className="mk-growth__rule" style={{ bottom: `${(s / top) * 100}%` }} aria-hidden><b>{axisAmount(s)}</b></span>)}
+        {steps.slice(1).map((s) => <span key={s} className="mk-growth__rule" style={{ bottom: `${(s / top) * 100}%` }} aria-hidden><b>{write.axisAmount(s)}</b></span>)}
         <div
           className="mk-growth__bars" style={{ '--n': bars.length } as CSSProperties} aria-label={label} {...reading(bars.length, at, onAt)}
-          aria-valuetext={`${shown.name}: put in Rs ${axisAmount(shown.paid)}, worth Rs ${axisAmount(shown.worth + shown.cards)}`}
+          aria-valuetext={`${shown.name}: put in ${write.axisSaid(shown.paid)}, worth ${write.axisSaid(shown.worth + shown.cards)}`}
         >
           {bars.map((b, i) => {
             const paid = Math.min(b.paid, b.worth)

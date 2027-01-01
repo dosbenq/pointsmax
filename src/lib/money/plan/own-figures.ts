@@ -4,6 +4,7 @@
 import { buildMoney, type Month } from '../model'
 import { isEmptyMoney, type MoneyState } from '../money-state'
 import { usualMonth, type OwnKind } from '../own'
+import { REGIONS } from '../region'
 import { buildPortfolio } from '../portfolio'
 
 export interface OwnFigures {
@@ -31,16 +32,17 @@ export interface OwnFigures {
   typedIds: Partial<Record<OwnKind, string[]>>
 }
 
-const step = (n: number): number => Math.round(n / 500_00) * 500_00
+const step = (n: number, size: number): number => Math.round(n / size) * size
 
-/** The middle month, to the nearest Rs 500; null with fewer than three to go by. */
-function usual(months: number[]): number | null {
+/** The middle month, to the nearest Rs 500 or $25; null with fewer than three to go by. */
+function usualTo(size: number, months: number[]): number | null {
   const v = months.filter((n) => n > 0).sort((a, b) => a - b)
-  return v.length < 3 ? null : step(v[v.length >> 1]) || null
+  return v.length < 3 ? null : step(v[v.length >> 1], size) || null
 }
 
 export function ownFigures(state: MoneyState): OwnFigures | null {
   if (isEmptyMoney(state)) return null
+  const usual = (list: number[]) => usualTo(REGIONS[state.region].size(500_00), list)
   const money = buildMoney(state)
   const portfolio = buildPortfolio(state)
   const months = money.months.slice(-12)
@@ -65,7 +67,7 @@ export function ownFigures(state: MoneyState): OwnFigures | null {
     pay: usual([...pay.values()].slice(-12)),
     spends: card ? { amount: card, from: 'card' } : everyday ? { amount: everyday, from: 'everyday' } : null,
     groceries: card ? null : usual(months.map((m) => inCategory(m, 'groceries'))),
-    homeLoan: state.own.filter((o) => o.kind === 'loan' && /home|house|housing|flat|apartment/i.test(o.name)).reduce((n, o) => n + o.value, 0) || null,
+    homeLoan: state.own.filter((o) => (o.kind === 'mortgage' || (o.kind === 'loan' && /home|house|housing|flat|apartment/i.test(o.name)))).reduce((n, o) => n + o.value, 0) || null,
     month: money.months.length ? usualMonth(money) : null,
     typed,
     typedIds,

@@ -3,6 +3,7 @@
 
 import { addDays, addMonths, monthOf } from './dates'
 import { everydayOn, isPartMonth, type Money } from './model'
+import { REGIONS, type RegionId } from './region'
 import { CATEGORIES, type CategoryId } from './payees'
 
 /** What a month is meant to do. What none of it uses is kept. */
@@ -28,10 +29,10 @@ const round = (n: number, to: number): number => Math.round(Math.max(0, n) / to)
 const wholeMonths = (money: Money) => money.months.filter((m) => money.covered(`${m.month}-01`) && !isPartMonth(money, m.month)).slice(-6)
 
 /** A plan worked out from the last whole months: the usual one. Null without any. */
-export function usualPlan(money: Money): MonthPlan | null {
+export function usualPlan(money: Money, region: RegionId = 'in'): MonthPlan | null {
   const whole = wholeMonths(money)
   if (!whole.length) return null
-  const usual = (pick: (m: (typeof whole)[number]) => number, to: number) => round(median(whole.map(pick)), to)
+  const usual = (pick: (m: (typeof whole)[number]) => number, to: number) => round(median(whole.map(pick)), REGIONS[region].size(to))
   const plan = { income: usual((m) => m.in, 100_00), bills: usual((m) => m.planned, 100_00), invest: usual((m) => m.invested, 100_00), everyday: usual((m) => m.everyday, 500_00) }
   return plan.income || plan.everyday ? plan : null
 }
@@ -71,8 +72,8 @@ export interface ThisMonth {
 }
 
 /** Where this month stands. Null when there is neither a plan nor a usual month to go by. */
-export function thisMonth(money: Money, plan: MonthPlan | null, caps: Partial<Record<CategoryId, number>>, today: string): ThisMonth | null {
-  const goal = plan ?? usualPlan(money)
+export function thisMonth(money: Money, plan: MonthPlan | null, caps: Partial<Record<CategoryId, number>>, today: string, region: RegionId = 'in'): ThisMonth | null {
+  const goal = plan ?? usualPlan(money, region)
   if (!goal) return null
   const month = monthOf(today)
   const end = addDays(`${addMonths(month, 1)}-01`, -1)
@@ -89,8 +90,8 @@ export function thisMonth(money: Money, plan: MonthPlan | null, caps: Partial<Re
 }
 
 /** The usual month of each everyday category, to suggest a limit from. */
-export function usualByCategory(money: Money): Partial<Record<CategoryId, number>> {
+export function usualByCategory(money: Money, region: RegionId = 'in'): Partial<Record<CategoryId, number>> {
   const whole = wholeMonths(money)
   if (!whole.length) return {}
-  return Object.fromEntries(CATEGORIES.filter((c) => c.group === 'everyday').map((c) => [c.id, round(median(whole.map((m) => m.categories.find((x) => x.id === c.id)?.spent ?? 0)), 100_00)] as const).filter(([, n]) => n > 0))
+  return Object.fromEntries(CATEGORIES.filter((c) => c.group === 'everyday').map((c) => [c.id, round(median(whole.map((m) => m.categories.find((x) => x.id === c.id)?.spent ?? 0)), REGIONS[region].size(100_00))] as const).filter(([, n]) => n > 0))
 }

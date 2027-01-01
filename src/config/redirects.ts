@@ -79,8 +79,10 @@ export const LEGACY_REDIRECTS: Redirect[] = [
   })),
   { source: '/how-it-works', destination: '/how-we-check', permanent: true },
   { source: `/${REGION}/how-it-works`, destination: '/how-we-check', permanent: true },
-  // Everything else under /in and /us (including /in itself) goes home.
-  { source: `/${REGION}/:path*`, destination: '/', permanent: true },
+  // Everything else under /in and /us (including both themselves) goes home, except the American money pages.
+  { source: '/in/:path*', destination: '/', permanent: true },
+  { source: '/us', destination: '/', permanent: true },
+  { source: '/us/:path((?!money$|money/).*)', destination: '/', permanent: true },
   ...REMOVED_PAGES.map((page) => ({ source: `/${page}/:path*`, destination: '/', permanent: true as const })),
   // Guides retired in v2: each goes to the page that now answers its question.
   ...RETIRED_GUIDES.map(([slug, destination]) => ({ source: `/guides/${slug}`, destination, permanent: true as const })),

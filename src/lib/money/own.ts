@@ -4,8 +4,10 @@
 import { addMonths, monthOf } from './dates'
 import type { Money } from './model'
 import type { Portfolio } from './portfolio'
+import type { RegionId } from './region'
+import { US_OWN_KINDS } from './us/own'
 
-export type OwnKind = 'epf' | 'ppf' | 'nps' | 'fd' | 'gold' | 'property' | 'other' | 'loan'
+export type OwnKind = '401k' | 'ira' | 'hsa' | '529' | 'savings' | 'cd' | 'home' | 'mortgage' | 'epf' | 'ppf' | 'nps' | 'fd' | 'gold' | 'property' | 'other' | 'loan'
 
 export const OWN_KINDS: { id: OwnKind; name: string }[] = [
   { id: 'epf', name: 'EPF' },
@@ -17,7 +19,14 @@ export const OWN_KINDS: { id: OwnKind; name: string }[] = [
   { id: 'other', name: 'Something else' },
   { id: 'loan', name: 'Loan' },
 ]
-export const ownKindName = (id: OwnKind): string => OWN_KINDS.find((k) => k.id === id)!.name
+export const ownKinds = (region: RegionId) => (region === 'us' ? US_OWN_KINDS : OWN_KINDS)
+const kindNames = new Map([...OWN_KINDS, ...US_OWN_KINDS].map((k) => [k.id, k.name]))
+export const isOwnKind = (id: unknown): id is OwnKind => kindNames.has(id as OwnKind)
+export const ownKindName = (id: OwnKind): string => kindNames.get(id)!
+/** Kinds that are owed, not owned. */
+export const isOwed = (id: OwnKind): boolean => id === 'loan' || id === 'mortgage'
+/** Kinds with a day they end. */
+export const canMature = (id: OwnKind): boolean => id === 'fd' || id === 'cd'
 
 export interface OwnItem {
   id: string
@@ -60,15 +69,17 @@ export interface NetWorth {
   total: number
 }
 
-export function netWorth(money: Money, portfolio: Portfolio | null, own: OwnItem[]): NetWorth | null {
-  const banks = money.accounts.filter((a) => a.balance !== null)
+export function netWorth(money: Money, portfolio: Portfolio | null, own: OwnItem[], region: RegionId = 'in'): NetWorth | null {
+  const banks = money.accounts.filter((a) => a.balance !== null && !a.card)
+  const cards = money.accounts.filter((a) => a.card && a.balance)
   const parts: WorthPart[] = [
-    ...(portfolio ? [{ id: 'portfolio', name: 'Shares, funds and bonds', value: portfolio.total, asOf: portfolio.points.at(-1)!.asOf, from: 'portfolio' as const, kind: 'portfolio' as const }] : []),
+    ...(portfolio ? [{ id: 'portfolio', name: region === 'us' ? 'Stocks, funds and bonds' : 'Shares, funds and bonds', value: portfolio.total, asOf: portfolio.points.at(-1)!.asOf, from: 'portfolio' as const, kind: 'portfolio' as const }] : []),
     ...(banks.length ? [{ id: 'bank', name: banks.length === 1 ? 'Bank account' : `${banks.length} bank accounts`, value: banks.reduce((n, a) => n + a.balance!, 0), asOf: banks.map((a) => a.to).sort()[0], from: 'bank' as const, kind: 'bank' as const }] : []),
+    ...(cards.length ? [{ id: 'cards', name: cards.length === 1 ? 'Credit card' : `${cards.length} credit cards`, value: cards.reduce((n, a) => n + a.balance!, 0), asOf: cards.map((a) => a.to).sort()[0], from: 'bank' as const, kind: 'loan' as const }] : []),
     ...own.map((o) => ({ id: `o:${o.id}`, name: o.name || ownKindName(o.kind), value: o.value, asOf: o.on, from: 'typed' as const, kind: o.kind })),
   ]
   if (!parts.length) return null
-  const loans = new Set(own.filter((o) => o.kind === 'loan').map((o) => `o:${o.id}`))
+  const loans = new Set(own.filter((o) => isOwed(o.kind)).map((o) => `o:${o.id}`))
   // An overdrawn account is money owed.
   const owed = (p: WorthPart) => loans.has(p.id) || p.value < 0
   const has = parts.filter((p) => !owed(p)).sort((a, b) => b.value - a.value)
@@ -100,9 +111,9 @@ export function goalProgress(goal: Goal, money: Money, portfolio: Portfolio | nu
   if (goal.unit === 'months' && !month) return null
   const needs = goal.unit === 'months' ? goal.target * month! : goal.target
   const has = goal.from.reduce((n, id) => {
-    if (id === 'bank') return n + money.accounts.reduce((m, a) => m + (a.balance ?? 0), 0)
+    if (id === 'bank') return n + money.accounts.reduce((m, a) => m + (a.card ? 0 : (a.balance ?? 0)), 0)
     if (id.startsWith('h:')) return n + (portfolio?.positions.find((p) => p.key === id.slice(2))?.value ?? 0)
-    return n + (own.find((o) => o.id === id.slice(2) && o.kind !== 'loan')?.value ?? 0)
+    return n + (own.find((o) => o.id === id.slice(2) && !isOwed(o.kind))?.value ?? 0)
   }, 0)
   let left = 0
   if (goal.by) for (let m = monthOf(today); m < goal.by; m = addMonths(m, 1)) left++

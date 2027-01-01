@@ -139,7 +139,7 @@ export interface Behaviours {
 }
 
 const GROWS: AssetId[] = ['equity', 'shares', 'mixed']
-const isIndexFund = (t: Track): boolean => t.asset === 'equity' && /nifty\s*(50|100|500)\b|sensex/i.test(t.name) && !/next\s*50|equal|alpha|momentum|quality|value|low vol/i.test(t.name)
+const isIndexFund = (t: Track): boolean => t.asset === 'equity' && /nifty\s*(50|100|500)\b|sensex|\b500 index|s ?& ?p 500|total (stock|us|u\.s\.)/i.test(t.name) && !/next\s*50|equal|alpha|momentum|quality|value|low vol/i.test(t.name)
 
 /** The visitor's own index fund if there is one, else all their shares and equity funds together. */
 function marketOf(tracks: Track[], points: number): Pick<Behaviours, 'market' | 'marketName' | 'marketKey'> {

@@ -305,3 +305,9 @@
    sentences, pictures and boxes, so they are blurred where they stand. A box
    shows its figure while it is being typed in. */
 .mk:has(.mo-eye[aria-pressed='true']) :is(.mk-pic__figure, .mk-pic__line, .mk-growth__rule b, .mk-sums dd, .mk-into p, .mk-live b, .mk-live span, .mk-dial__value[data-kind='money']:not(:focus-within) input, .mk-fixed, .mk-notes strong, .mk-notes span, .mk-hide, .mk-cardrow small, .mk-target p, .mk-side__fig, .mk-side__name small, .mk-all__on b, .mk-all__rule b, .mk-all__need b, .mk-earns__what, .mk-earns__rest b, .mk-earns__sum b, .mk-earns__read, .mk-cards__fig, .mk-cards__name small, .mo-say:not(.mk-plain)) { filter: blur(0.45em); user-select: none; }
+
+/* Two cards, and what each is for. */
+.mk-pair { display: grid; gap: 1rem 2rem; margin: 1.25rem 0 0; }
+.mk-pair dt { font-weight: 600; }
+.mk-pair dd { margin: 0.2rem 0 0; color: rgb(var(--pm-fg-muted)); }
+@media (min-width: 40rem) { .mk-pair { grid-template-columns: 1fr 1fr; } }

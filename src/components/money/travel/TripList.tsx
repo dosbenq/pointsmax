@@ -1,17 +1,18 @@
 'use client'
 
 import { useState } from 'react'
-import { monthShort } from '@/lib/money/dates'
 import type { Row } from '@/lib/money/model'
 import type { OwnTrip, Trip } from '@/lib/money/trips'
 import { Amount } from '../amount'
 import { CategoryIcon } from '../look'
 import { TripForm } from './TripForm'
-import { count, span } from './words'
+import { count } from './words'
+import { useWords } from '../region'
 
 const FIRST = 6
 
 function Paid({ title, rows, spent, onOut }: { title: string; rows: Row[]; spent: number; onOut(r: Row): void }) {
+  const write = useWords()
   const [all, setAll] = useState(false)
   if (!rows.length) return null
   const biggest = [...rows].sort((a, b) => a.amount - b.amount)
@@ -22,9 +23,9 @@ function Paid({ title, rows, spent, onOut }: { title: string; rows: Row[]; spent
         {(all ? biggest : biggest.slice(0, FIRST)).map((r) => (
           <li key={r.id}>
             <CategoryIcon id={r.category} small />
-            <span className="mt-paid__name">{r.payee.name}<span className="pm-muted"> {Number(r.date.slice(8))} {monthShort(r.date)}</span></span>
+            <span className="mt-paid__name">{r.payee.name}<span className="pm-muted"> {write.dayShort(r.date)}</span></span>
             <Amount paise={-r.amount} />
-            <button type="button" className="mt-out" aria-label={`Leave out ${r.payee.name}, ${Number(r.date.slice(8))} ${monthShort(r.date)}`} title="Not part of this trip" onClick={() => onOut(r)}><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+            <button type="button" className="mt-out" aria-label={`Leave out ${r.payee.name}, ${write.dayShort(r.date)}`} title="Not part of this trip" onClick={() => onOut(r)}><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg></button>
           </li>
         ))}
       </ul>
@@ -45,6 +46,7 @@ export interface TripListProps {
 
 /** Every trip and what it cost: what was booked ahead, and what was paid there. */
 export function TripList({ trips, today, open, onOpen, onSave, onRemove, onOut }: TripListProps) {
+  const write = useWords()
   const [editing, setEditing] = useState<string | null>(null)
   const most = Math.max(...trips.map((t) => t.spent), 1)
   return (
@@ -57,7 +59,7 @@ export function TripList({ trips, today, open, onOpen, onSave, onRemove, onOut }
               <CategoryIcon id="travel" />
               <span className="mo-cat__name">{t.name}</span>
               <span className="mo-cat__amt">{t.read ? <Amount paise={t.spent} /> : <span className="mt-trip__none">No statement</span>}</span>
-              <span className="mt-trip__when">{span(t.from, t.to)}, {count(t.days, 'day')}</span>
+              <span className="mt-trip__when">{write.span(t.from, t.to)}, {count(t.days, 'day')}</span>
               {t.read ? <span className="mt-trip__bar" aria-hidden><i data-part="planned" style={{ width: `${(t.bookedSpent / most) * 100}%` }} /><i data-part="everyday" style={{ width: `${(t.thereSpent / most) * 100}%` }} /></span> : null}
             </button>
             {isOpen ? (
