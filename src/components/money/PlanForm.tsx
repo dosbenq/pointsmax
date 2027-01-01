@@ -9,11 +9,11 @@ import { CategoryIcon } from './look'
 const toPaise = (text: string): number => Math.round(Number(text.replace(/[^\d]/g, '')) || 0) * 100
 const toField = (paise: number): string => (paise ? (paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 }) : '')
 
-const FIELDS: { id: keyof MonthPlan; label: string; hint: string; like: string }[] = [
-  { id: 'income', label: 'Comes in a month', hint: 'Your pay, after tax', like: '80,000' },
-  { id: 'bills', label: 'Rent, bills and loans', hint: 'What is decided ahead', like: '30,000' },
-  { id: 'invest', label: 'Invested', hint: 'SIPs, PPF, deposits', like: '15,000' },
-  { id: 'everyday', label: 'For everyday things', hint: 'Food, shops, cabs', like: '20,000' },
+const FIELDS: { id: keyof MonthPlan; label: string; like: string }[] = [
+  { id: 'income', label: 'Comes in a month', like: '80,000' },
+  { id: 'bills', label: 'Rent, bills and loans', like: '30,000' },
+  { id: 'invest', label: 'Invested', like: '15,000' },
+  { id: 'everyday', label: 'For everyday things', like: '20,000' },
 ]
 
 /** The plan as one bar: what each part takes, and what is left to keep. */
@@ -59,12 +59,11 @@ export function PlanForm({ plan, caps, usual, onSave, onCancel, save = 'Save the
         {FIELDS.map((f, i) => (
           <div key={f.id} className="mo-field">
             <label className="pm-fieldlabel" htmlFor={`plan-${f.id}`}>{f.label}</label>
-            <span className="mn-rs"><span aria-hidden>Rs</span><input id={`plan-${f.id}`} className="pm-input pm-input--num" inputMode="numeric" autoComplete="off" autoFocus={i === 0} placeholder={f.like} aria-describedby={`plan-${f.id}-h`} value={text[f.id]} onChange={(e) => setText((t) => ({ ...t, [f.id]: toField(toPaise(e.target.value)) }))} /></span>
-            <p id={`plan-${f.id}-h`} className="mo-note">{f.hint}</p>
+            <span className="mn-rs"><span aria-hidden>Rs</span><input id={`plan-${f.id}`} className="pm-input pm-input--num" inputMode="numeric" autoComplete="off" autoFocus={i === 0} placeholder={f.like} value={text[f.id]} onChange={(e) => setText((t) => ({ ...t, [f.id]: toField(toPaise(e.target.value)) }))} /></span>
           </div>
         ))}
       </div>
-      <p className="mn-form__say" role="status" data-short={now.income && kept < 0 ? '' : undefined}>{!now.income ? 'Rough numbers are fine. You can change them any time.' : kept < 0 ? <>That is <Amount paise={-kept} /> more than comes in.</> : <>That leaves <strong><Amount paise={kept} /></strong> to keep each month.</>}</p>
+      <p className="mn-form__say" role="status" data-short={now.income && kept < 0 ? '' : undefined}>{!now.income ? null : kept < 0 ? <>That is <Amount paise={-kept} /> more than comes in.</> : <>That leaves <strong><Amount paise={kept} /></strong> to keep each month.</>}</p>
       {caps ? (
         <details className="mn-limits" open={Object.keys(caps).length > 0}>
           <summary>Limits by kind, if you want them</summary>
@@ -73,7 +72,6 @@ export function PlanForm({ plan, caps, usual, onSave, onCancel, save = 'Save the
               <label key={c.id}><CategoryIcon id={c.id} small /><span>{c.name}</span><input className="pm-input pm-input--num" inputMode="numeric" autoComplete="off" aria-label={`${c.name}, rupees a month`} placeholder={usual?.[c.id] ? toField(usual[c.id]!) : 'No limit'} value={limits[c.id] ?? ''} onChange={(e) => setLimits((l) => ({ ...l, [c.id]: toField(toPaise(e.target.value)) }))} /></label>
             ))}
           </div>
-          {usual && Object.keys(usual).length ? <p className="mo-note">The grey figures are what you usually spend. An empty box means no limit.</p> : null}
         </details>
       ) : null}
       <div className="mo-form__acts">

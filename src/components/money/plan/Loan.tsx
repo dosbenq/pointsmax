@@ -107,9 +107,9 @@ export function Loan({ v, set, own, example, today, filled }: AskProps) {
           <p className="mk-live" aria-hidden><b>{saved > 0 ? said(saved) : rupees(each)}</b><span>{saved > 0 ? `saved, ${spell(sooner)} early` : `a month, ${years(v.loanYears)}`}</span></p>
           {filled}
           <Dial kind="money" stops={AMOUNT.slice(5)} least={10_000_00} label="To borrow, or still owed" value={v.loanAmount} onChange={put('loanAmount')} />
-          <Dial kind="percent" min={0.06} max={0.14} step={0.0005} label="Interest a year" value={v.loanRate} onChange={put('loanRate')} hint="SBI starts at 8% and HDFC Bank at 8.6%. Yours is on your loan statement." />
+          <Dial kind="percent" min={0.06} max={0.14} step={0.0005} label="Interest a year" value={v.loanRate} onChange={put('loanRate')} hint="SBI starts at 8%, HDFC Bank at 8.6%." />
           <Dial kind="years" min={1} max={30} step={1} label="Years left to pay" value={v.loanYears} onChange={put('loanYears')} />
-          <Dial kind="money" stops={MONTHLY} most={Math.min(MOST_MONTHLY, v.loanAmount)} label="Pay more each month" value={loan.extra} onChange={put('loanExtra')} hint={loan.extra ? undefined : 'Slide this to see years drop off the end.'} />
+          <Dial kind="money" stops={MONTHLY} most={Math.min(MOST_MONTHLY, v.loanAmount)} label="Pay more each month" value={loan.extra} onChange={put('loanExtra')} />
           <div className="mk-slab" role="group" aria-label="Which tax rules you use">
             <span>Which tax rules you use</span>
             <div className="pm-chips">
@@ -117,15 +117,15 @@ export function Loan({ v, set, own, example, today, filled }: AskProps) {
               {OLD_SLABS.map((s) => <button key={s} type="button" className="pm-chip" aria-pressed={slab === s} onClick={() => { put('oldTax')(true); put('slab')(s) }}>Old, {percent(s, 0)}</button>)}
             </div>
           </div>
-          <p className="mk-fixed">{slab ? <>The interest takes <b>{said(taxOff(openYear.interest, slab))}</b> off your tax in the first year, if you live in the home. The comparison below counts it.</> : 'The new rules take nothing off your tax for the loan on a home you live in. The old ones do.'}</p>
+          <p className="mk-fixed">{slab ? <>The interest takes <b>{said(taxOff(openYear.interest, slab))}</b> off your tax in the first year, if you live in the home.</> : 'Nothing off your tax for a home you live in.'}</p>
         </div>
 
         <ul className="mk-notes">
           {plan.months > thirteenth.months ? <li className="pm-panel"><strong>{said(plan.interest - thirteenth.interest)}</strong><span>is what one more payment a year would save, spread over the months. It would be over {spell(plan.months - thirteenth.months)} sooner.</span></li>
-            : <li className="pm-panel"><strong>{spell(plan.months)}</strong><span>is how soon it would be over. Keep something back for a bad month before you pay a loan this fast.</span></li>}
+            : <li className="pm-panel"><strong>{spell(plan.months)}</strong><span>is how soon it would be over.</span></li>}
           <li className="pm-panel"><strong>{rupees(dearer.emi - plan.emi)}</strong><span>more a month if the rate goes up half a point. {stretched === null ? 'At the same payment, it would never end.' : stretched > plan.months ? `Or ${spell(stretched - plan.months)} longer at the same payment.` : ''}</span></li>
           {own?.pay ? <li className="pm-panel"><strong>{percent(each / own.pay, 0)}</strong><span>of the usual pay in {example ? 'the example’s' : 'your'} statements would go on this payment.</span></li>
-            : interestShare >= 0.2 ? <li className="pm-panel"><strong>{percent(interestShare, 0)}</strong><span>of what you pay in the first year is interest. That is why paying more early on does the most.</span></li> : null}
+            : interestShare >= 0.2 ? <li className="pm-panel"><strong>{percent(interestShare, 0)}</strong><span>of what you pay in the first year is interest.</span></li> : null}
         </ul>
       </section>
 
@@ -134,8 +134,8 @@ export function Loan({ v, set, own, example, today, filled }: AskProps) {
         <p className="mo-say" aria-live="polite">With {rupees(extra)} more a month and a fund growing {rate(v.fundRate)} a year, <strong>{wins === 'fund' ? 'the fund' : 'paying the loan'} ends {said(gap)} ahead</strong>. {two.even >= 0.399 ? '' : <>Below {percent(two.even)} the loan wins.</>}</p>
         <div className="pm-panel mk-side mk-either">
           <div className="mk-side__set">
-            <Dial kind="money" stops={MONTHLY.slice(1)} most={Math.min(MOST_MONTHLY, v.loanAmount)} least={500_00} label="More each month" value={extra} onChange={put('loanExtra')} hint="This also sets the loan above." />
-            <Dial kind="percent" min={0} max={0.15} step={0.005} label="The fund grows, a year" value={v.fundRate} onChange={put('fundRate')} hint="Your guess. No fund can promise one." />
+            <Dial kind="money" stops={MONTHLY.slice(1)} most={Math.min(MOST_MONTHLY, v.loanAmount)} least={500_00} label="More each month" value={extra} onChange={put('loanExtra')} />
+            <Dial kind="percent" min={0} max={0.15} step={0.005} label="The fund grows, a year" value={v.fundRate} onChange={put('fundRate')} hint="Your guess." />
           </div>
           <ul>
             <li data-plan="loan"><div>
@@ -149,9 +149,8 @@ export function Loan({ v, set, own, example, today, filled }: AskProps) {
               <span className="mk-side__fig">{said(two.fund)}</span>
             </div></li>
           </ul>
-          <p className="mk-fixed">What you have after tax when the {years(v.loanYears)} are up. What the loan saves is certain while its rate holds. What a fund grows is a guess, and it has to hold for all {years(v.loanYears)}.</p>
+          <p className="mk-fixed">After {years(v.loanYears)}, after tax. The fund’s growth is a guess.</p>
         </div>
-        <p className="mo-note mk-after">A floating rate loan can be paid early with no charge. {slab ? 'Tax the interest saves goes into the fund as well, both ways.' : 'If you use the old tax rules, set them above: they can tip this towards the fund.'}</p>
       </section>
     </>
   )

@@ -111,7 +111,7 @@ export function Together({ tracks, b, onOpen }: TogetherProps) {
           <p className="mb__say" aria-live="polite">
             {one && own ? (
               <><strong>{one.short}</strong>{near && near.r > 0.35 ? <> moves most like {byKey.get(near.key)!.short}.</> : own.others.length ? <> keeps its own time.</> : <> is too new here to compare.</>} {one.key === b.marketKey ? 'It stands for the market here.' : own.pull === null ? null : Math.abs(own.pull) < 0.1 ? 'What the market does hardly touches it.' : own.pull < 0 ? `When the market falls 10%, it tends to rise about ${percent(-own.pull / 10, 0)}.` : `When the market falls 10%, it tends to fall about ${percent(own.pull / 10, 0)}.`}</>
-            ) : <>Each bubble is a holding, as large as its worth. Those that rise and fall in the same months sit together{largest.keys.length > 1 ? <>: {percent(largest.value / total, 0)} of your money is really one bet.</> : '.'}</>}
+            ) : largest.keys.length > 1 ? <>{percent(largest.value / total, 0)} of your money is really one bet.</> : 'Each one moves on its own.'}
           </p>
           <div className="mb__if">
             <label htmlFor={`${id}r`}>{by === 0 ? 'Drag to move the market' : `If the market ${by < 0 ? 'fell' : 'rose'} ${percent(Math.abs(by), 0)}`}</label>
@@ -153,7 +153,6 @@ export function Together({ tracks, b, onOpen }: TogetherProps) {
           ) : null}
         </div>
       </div>
-      <p className="mo-note">From how each moved with {b.marketKey ? `your ${b.marketName}, which stands for the market here,` : b.marketName} in the months you held it. A real fall can be worse than any here.</p>
     </section>
   )
 }

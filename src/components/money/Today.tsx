@@ -18,7 +18,7 @@ import { axisAmount } from './words'
 function Days({ now }: { now: ThisMonth }) {
   const [at, setAt] = useState<number | null>(null)
   const hidden = useHidden()
-  const even = now.plan.everyday / now.days.length
+  const even = Math.floor(now.plan.everyday / now.days.length / 100) * 100
   // One expensive day, or a rich last week, should not flatten the rest: it reaches the top and says its figure when pointed at.
   const ahead = now.days.some((x) => x.when === 'ahead') ? (now.known ? now.perDay : even) : 0
   const most = Math.max(even * 1.5, Math.min(even * 3, Math.max(ahead * 1.15, ...now.days.map((x) => x.spent))), 1)
@@ -28,7 +28,7 @@ function Days({ now }: { now: ThisMonth }) {
   const here = now.days.findIndex((x) => x.when === 'today')
   return (
     <div className="mn-days">
-      <p className="mo-read" aria-live="off">{d ? <><strong>{dayName(d.day)}</strong>: {d.when === 'ahead' ? now.perDay ? <><Amount paise={now.perDay} /> to spend.</> : 'nothing left for it.' : d.spent ? <><Amount paise={d.spent} /> spent.</> : 'nothing spent.'}</> : <>Each column is a day. The line is an even <Amount paise={Math.round(even / 100) * 100} /> a day.</>}</p>
+      <p className="mo-read" aria-live="off">{d ? <><strong>{dayName(d.day)}</strong>: {d.when === 'ahead' ? now.perDay ? <><Amount paise={now.perDay} /> to spend.</> : 'nothing left for it.' : d.spent ? <><Amount paise={d.spent} /> spent.</> : 'nothing spent.'}</> : <>An even day is <Amount paise={Math.round(even / 100) * 100} />.</>}</p>
       <div className="mn-days__pic">
         <div className="mn-days__cols" aria-hidden>
           <span className="mn-days__even" style={{ bottom: tall(even) }} />
@@ -92,10 +92,8 @@ function Added({ money, month, today, onChange }: { money: Money; month: string;
   )
 }
 
-const upTo = (day: string): string => `${Number(day.slice(8))} ${monthName(day)}`
-
 /** The overview's one dark block: what can still be spent this month, and the plan it comes from. */
-export function Today({ state, money, today, onChange, actions, glance, example }: { state: MoneyState; money: Money; today: string; onChange: ChangeMoney; actions: React.ReactNode; /** More figures on the dark block. */ glance: React.ReactNode; example: boolean }) {
+export function Today({ state, money, today, onChange, actions, glance }: { state: MoneyState; money: Money; today: string; onChange: ChangeMoney; actions: React.ReactNode; /** More figures on the dark block. */ glance: React.ReactNode }) {
   const now = thisMonth(money, state.plan, state.caps, today)
   const [editing, setEditing] = useState(false)
   const month = monthName(today)
@@ -111,7 +109,7 @@ export function Today({ state, money, today, onChange, actions, glance, example 
           {!now ? 'What can you spend this month?' : over ? <><span className="pm-settle" key={now.left}><Amount paise={-now.left} /></span> over for {month}</> : now.known ? <><span className="pm-settle" key={now.left}><Amount paise={now.left} /></span> left for {month}</> : <><Amount paise={now.plan.everyday} /> for everyday things in {month}</>}
         </h1>
         <p className="pm-lead">
-          {!now ? 'Four rough numbers are enough to find out.' : over ? <>Everyday spending has passed the <Amount paise={now.plan.everyday} /> set aside for it.{keptBy(now.plan) + now.left > 0 ? <> It comes out of the <Amount paise={keptBy(now.plan)} /> you meant to keep.</> : null}</> : !now.known ? <>About <Amount paise={even} /> a day. Add payments as you make them and this counts down.</> : now.daysLeft === 1 ? <>Today is the last day of the month. What you do not spend is yours to keep.</> : <>That is <strong><Amount paise={now.perDay} /> a day</strong> for the next {now.daysLeft} days, for food, shops, cabs and going out.</>}
+          {!now ? null : over ? <>Everyday spending has passed the <Amount paise={now.plan.everyday} /> set aside for it.{keptBy(now.plan) + now.left > 0 ? <> It comes out of the <Amount paise={keptBy(now.plan)} /> you meant to keep.</> : null}</> : !now.known ? <>About <Amount paise={even} /> a day.</> : now.daysLeft === 1 ? <>Today is the last day.</> : <>That is <strong><Amount paise={now.perDay} /> a day</strong> for the next {now.daysLeft} days.</>}
         </p>
         {glance}
       </div>
@@ -132,7 +130,6 @@ export function Today({ state, money, today, onChange, actions, glance, example 
                 <button type="button" className="pm-textbtn" onClick={() => setEditing(true)}>Change it</button>
               </div>
               <PlanBar plan={now.plan} />
-              {now.own ? null : <p className="mo-note">Worked out from {example ? 'the example’s' : 'your'} last few months. Change it to what you want a month to be.</p>}
             </>
           )}
         </div>
@@ -140,7 +137,6 @@ export function Today({ state, money, today, onChange, actions, glance, example 
           <h2 className="pm-h3">Add a payment</h2>
           <QuickAdd state={state} today={today} onChange={onChange} />
           <Added money={money} month={today.slice(0, 7)} today={today} onChange={onChange} />
-          {now?.known || state.statements.length ? <p className="mo-note">{now?.readTo ? `Counts your statements up to ${upTo(now.readTo)}, and what you add. ` : 'No statement covers this month yet, so this counts what you add. '}When a statement shows a payment you added, it is counted once.</p> : null}
         </div>
       </div>
     </section>

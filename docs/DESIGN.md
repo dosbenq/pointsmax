@@ -139,7 +139,7 @@ Its spending and net worth pages (`components/money/portfolio.css`) add these.
 | `mo-blocks` | Net worth as one block cut into its parts (`--pm-w-*`), and under it how much is owed, hatched. |
 | `mo-stats` | Up to four figures in one panel: label, figure, one muted line that says what it allows for. |
 | `mo-inv` | A square a month, a row a year: the more put in, the deeper the jade. A month without is a quiet gap. |
-| `mo-say` | One sentence under a heading that says what the chart shows, so no chart has to be decoded. |
+| `mo-say` | One short answer with a figure in it, under a heading. Never how the page, the chart or the sum works: a label or a key does that, or the chart is redrawn. |
 
 The overview (`components/money/today.css`) opens on today, not on the past:
 

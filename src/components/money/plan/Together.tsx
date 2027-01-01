@@ -37,7 +37,7 @@ export function Together({ input, own, example, today, onAge }: { input: Omit<To
   const said1 = (r: typeof end) => `${first + r.year}: ${said(r.total)}, enough to pay ${rupees(paysOut(r.total))} a month`
   return (
     <section className="mo-section" aria-labelledby="mk-all-h">
-      <h2 id="mk-all-h" className="pm-h2">All of it together, against a month of your life</h2>
+      <h2 id="mk-all-h" className="pm-h2">All of it together</h2>
       <p className="mo-say mk-all__say" aria-live="polite">
         {seen ? <>{said1(seen)}.</>
           : !on.length ? 'Choose at least one place below.'
@@ -46,7 +46,7 @@ export function Together({ input, own, example, today, onAge }: { input: Omit<To
       </p>
       <div className="pm-panel mk-all">
         <div className="mk-all__set">
-          <Dial kind="money" stops={MONTHLY.slice(1)} most={MOST_MONTHLY} label="A month costs you" value={month} onChange={(n) => { setAt(null); setTyped(n) }} hint={typed === null && own?.month ? `The usual month in ${example ? 'the example’s' : 'your'} statements, everything included.` : undefined} />
+          <Dial kind="money" stops={MONTHLY.slice(1)} most={MOST_MONTHLY} label="A month costs you" value={month} onChange={(n) => { setAt(null); setTyped(n) }} hint={typed === null && own?.month ? `The usual month in ${example ? 'the example’s' : 'your'} statements.` : undefined} />
           <Dial kind="years" min={5} max={40} step={1} label="Years ahead" value={years} onChange={(n) => { setAt(null); setYears(n) }} />
           <div className="mk-all__on" role="group" aria-label="What to count">
             {[...TOGETHER].reverse().map((id) => (
@@ -75,7 +75,7 @@ export function Together({ input, own, example, today, onAge }: { input: Omit<To
           </div>
         </div>
       </div>
-      <p className="mo-note mk-after">In today’s money, with prices rising {percent(input.inflation, 0)} a year, before the tax due when it is taken out. “Enough” means taking out {percent(TAKE)} of it a year, a cautious rule of thumb for savings that have to last. It uses the figures set in each calculator above. EPF and NPS mostly stay locked until you stop work. <button type="button" className="pm-textbtn" onClick={() => onAge({ cost: month, saved: sum(0), saves: Math.round(sum(1) / 500_00) * 500_00 })}>See the age you could stop on this</button></p>
+      <p className="mo-note mk-after">In today’s money, before tax, taking out {percent(TAKE)} a year. <button type="button" className="pm-textbtn" onClick={() => onAge({ cost: month, saved: sum(0), saves: Math.round(sum(1) / 500_00) * 500_00 })}>See the age you could stop on this</button></p>
     </section>
   )
 }

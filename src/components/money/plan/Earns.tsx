@@ -54,7 +54,7 @@ export function Earns({ card, mix, use, cards, held, guessed, onSet, winner }: {
   return (
     <section className="mo-section" aria-labelledby="mk-earns-h" data-plan="fund">
       <h2 id="mk-earns-h" className="pm-h2">Where {card.name} stops paying</h2>
-      <p className="mo-say" aria-live="polite">{dead ? <><strong>{rupees(dead)}</strong> of this month earns nothing on it.</> : 'All of this month earns something on it.'} {guessed ? 'The split is our guess, so set your own.' : ''}</p>
+      <p className="mo-say" aria-live="polite">{dead ? <><strong>{rupees(dead)}</strong> of this month earns nothing on it.</> : 'All of this month earns something on it.'} {guessed ? 'The split is our guess.' : ''}</p>
       <div className="pm-panel mk-earns">
         <p className="mk-live" aria-hidden><b>{rupees(month.back)} back</b><span>on {rupees(total)} this month</span></p>
         <div className="mk-earns__bar" onPointerLeave={() => setOn(null)} aria-hidden>
@@ -85,7 +85,7 @@ export function Earns({ card, mix, use, cards, held, guessed, onSet, winner }: {
         ) : null}
         <p className="mk-earns__sum"><span>This month</span><b>{rupees(month.back)} back</b></p>
         {winner ? <p className="mk-fixed">For a month like this, <b>{winner.name}</b> leaves you more: {rupees(winner.net)} a year after its fee. <button type="button" className="pm-textbtn" onClick={winner.onLook}>Look at it</button></p> : null}
-        <p className="mk-earns__small">{card.excluded.length ? <>The bank’s own list of what earns nothing: {card.excluded.join(', ')}.</> : 'This card’s page prints no list of what earns nothing.'} {hdfc ? <><a className="pm-link" href={MONEY_SOURCES.hdfcCards.url} target="_blank" rel="noreferrer">HDFC Bank says</a> rent earns nothing on any of its cards, and groceries stop at {card.limits.points.groceries!.toLocaleString('en-IN')} points a month on this one. </> : null}{left ? `We leave out ${left}, because nearly every other card does.` : ''} Counted at the card’s ordinary rate, without the higher rates some banks pay on their own travel sites, or points for reaching a yearly target. <Link className="pm-link" href={`/cards/${card.slug}`}>More about the card</Link></p>
+        <p className="mk-earns__small">{card.excluded.length ? <>Earns nothing on: {card.excluded.join(', ')}.</> : null} {hdfc ? <><a className="pm-link" href={MONEY_SOURCES.hdfcCards.url} target="_blank" rel="noreferrer">HDFC Bank</a>: nothing on rent; groceries stop at {card.limits.points.groceries!.toLocaleString('en-IN')} points a month. </> : null}{left ? `Assumed: nothing on ${left}. ` : ''}<Link className="pm-link" href={`/cards/${card.slug}`}>More about the card</Link></p>
       </div>
     </section>
   )

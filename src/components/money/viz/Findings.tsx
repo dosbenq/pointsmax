@@ -134,7 +134,6 @@ export function Findings({ found, tracks, b, points, onOpen }: { found: Finding[
   return (
     <section className="mo-section" aria-labelledby="mo-found-h">
       <h2 id="mo-found-h" className="pm-h2">Worth a look</h2>
-      <p className="mo-say">What stands out in your holdings right now. Each one opens the holding behind it.</p>
       <ul className="mf" ref={box} data-seen={seen ? '' : undefined}>
         {found.map((f) => (
           <li key={f.kind + f.key}>

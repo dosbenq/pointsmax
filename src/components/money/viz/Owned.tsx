@@ -38,7 +38,7 @@ export function Owned({ p, data, onOpen }: { p: Portfolio; data: InsideData | nu
     <section className="mo-section" aria-labelledby="mo-in-h">
       <h2 id="mo-in-h" className="pm-h2">What you really own</h2>
       <p className="mo-sub mb__line" aria-live="polite">
-        {one ? <><strong>{shortName(one.name)}</strong>, {one.sector.toLowerCase()}: <Amount paise={one.value} />, or {percent(one.share)} of your equity{one.ways > 1 ? `, held ${one.ways} ways` : one.direct ? ', as shares' : ', through one fund'}.</> : <>Your funds opened up, down to the companies. The largest is {shortName(top.name)}, {percent(top.share)} of your equity{top.ways > 1 ? `, held ${top.ways} ways` : ''}.{pair && pair.share >= 0.2 ? <> {shortName(pair.a)} and {shortName(pair.b)} are {percent(pair.share, 0)} the same.</> : null}</>}
+        {one ? <><strong>{shortName(one.name)}</strong>, {one.sector.toLowerCase()}: <Amount paise={one.value} />, or {percent(one.share)} of your equity{one.ways > 1 ? `, held ${one.ways} ways` : one.direct ? ', as shares' : ', through one fund'}.</> : <>The largest is {shortName(top.name)}, {percent(top.share)} of your equity{top.ways > 1 ? `, held ${top.ways} ways` : ''}.{pair && pair.share >= 0.2 ? <> {shortName(pair.a)} and {shortName(pair.b)} are {percent(pair.share, 0)} the same.</> : null}</>}
       </p>
       <div ref={box} className="mt" data-seen={seen ? '' : undefined} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setOn(null) }}>
         {laid.map((s, n) => (

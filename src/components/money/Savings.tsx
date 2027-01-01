@@ -86,7 +86,6 @@ export function ComingUp({ money, own, today, state }: { money: Money; own: OwnI
   return (
     <section aria-labelledby="mo-next-h">
       <h2 id="mo-next-h" className="pm-h2">Coming up</h2>
-      <p className="mo-say">{list.some((c) => c.kind === 'bill' || c.kind === 'invest') ? 'The next payment of each kind, from what repeats on your statements.' : 'Dates worth knowing. Payments that repeat join them once your statements are in.'}</p>
       {short.map((s) => {
         const account = state.accounts.find((a) => a.id === s.account)!
         return <div key={s.account} className="pm-notice pm-notice--warn mo-short"><p>{sourceOf(account.source).name} ending {account.last4} had <Amount paise={s.balance} />, and <Amount paise={s.due} /> usually leaves it by {inShort(s.by)}.</p></div>
@@ -159,7 +158,7 @@ export function PaidToYou({ money }: { money: Money }) {
   return (
     <section className="mo-section" aria-labelledby="mo-paid-h">
       <h2 id="mo-paid-h" className="pm-h2">Dividends and interest</h2>
-      <p className="mo-say"><Amount paise={p.total} /> reached your bank from {inShort(p.from)} to {inShort(p.to)}. It is not part of the growth above.</p>
+      <p className="mo-say"><Amount paise={p.total} /> reached your bank from {inShort(p.from)} to {inShort(p.to)}.</p>
       <ul className="pm-panel mo-lines mo-lines--panel">{p.list.map((x) => <li key={x.key}><span>{x.name}<span className="pm-muted"> {x.times === 1 ? 'once' : `${x.times} times`}</span></span><Amount paise={x.amount} /></li>)}</ul>
     </section>
   )

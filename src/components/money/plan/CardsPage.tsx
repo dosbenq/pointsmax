@@ -73,7 +73,6 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
       <MoneyNav page="cards" example={example} />
       <header className="mk-head">
         <h1 className="pm-h1">See what your cards pay you</h1>
-        <p className="pm-lead">What your spending earns in a year, less the fee, and what it becomes if you invest it.</p>
       </header>
 
       <section className="mk-pay" data-plan="fund" aria-labelledby="mk-card-h">
@@ -91,7 +90,7 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
               <p>Put that into a fund, <b>{rupees(at.year.monthly)}</b> a month, and in {YEARS} years it could be <b>{said(grown)}</b>, at {percent(FUND, 0)} a year before tax.</p>
               <Link href={calc}>Add it to your plan</Link>
             </div>
-          ) : <div className="mk-into"><p>{spend ? 'At this spending there is nothing left to invest. Try a card with a lower fee from the list.' : 'What a card gives back can go straight into a fund.'}</p></div>}
+          ) : <div className="mk-into"><p>{spend ? 'At this spending there is nothing left to invest. Try a card with a lower fee from the list.' : null}</p></div>}
           <dl className="mk-sums">
             <div><dt>Gives back</dt><dd>{said(at.year.back)}</dd></div>
             <div><dt>Yearly fee, with GST</dt><dd>{at.year.waived ? 'Waived' : at.card.fee === null ? 'Not stated' : at.card.fee ? rupees(at.year.fee) : 'None'}</dd></div>
@@ -101,7 +100,7 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
 
         <div className="pm-panel mk-set">
           <p className="mk-live" aria-hidden><b>{said(at.year.net)}</b><span>a year on {at.card.name}</span></p>
-          <Dial kind="money" stops={MONTHLY.slice(1)} most={MOST_MONTHLY} label="Spent on the card each month" value={spend} onChange={setTyped} hint={typed === null && own?.spends ? own.spends.from === 'card' ? `The usual card bill in ${example ? 'the example’s' : 'your'} statements.` : `The usual everyday spending in ${example ? 'the example’s' : 'your'} statements, as if it all went on a card.` : 'Everything the card pays for. What it is spent on is set further down.'} />
+          <Dial kind="money" stops={MONTHLY.slice(1)} most={MOST_MONTHLY} label="Spent on the card each month" value={spend} onChange={setTyped} hint={typed === null && own?.spends ? own.spends.from === 'card' ? `The usual card bill in ${example ? 'the example’s' : 'your'} statements.` : `The usual everyday spending in ${example ? 'the example’s' : 'your'} statements.` : undefined} />
           <div className="mk-slab" role="group" aria-label="How you use the points">
             <span>Points are used</span>
             <div className="pm-chips">
@@ -109,10 +108,10 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
               <button type="button" className="pm-chip" aria-pressed={use === 'plain'} onClick={() => setUse('plain')}>The plainest way</button>
             </div>
           </div>
-          <p className="mk-fixed"><b>{value.use[0].toUpperCase() + value.use.slice(1)}</b>{value.perPoint ? `: Rs ${value.perPoint} a point, the bank’s own figure,` : ', at the bank’s own rate,'} or Rs {Number(value.per100.toFixed(2))} on Rs 100. Miles are left out, because a mile has no fixed price in rupees.</p>
+          <p className="mk-fixed"><b>{value.use[0].toUpperCase() + value.use.slice(1)}</b>{value.perPoint ? `: Rs ${value.perPoint} a point, the bank’s own figure,` : ', at the bank’s own rate,'} or Rs {Number(value.per100.toFixed(2))} on Rs 100.</p>
           {waiting > 0 ? <p className="mk-fixed"><b>{said(waiting)}</b> is waiting in the points you hold now. <Link className="pm-link" href="/wallet">Your wallet</Link></p>
-            : <p className="mk-own"><Link className="pm-link" href="/wallet">{wallet.cards.length ? 'Add your points' : 'Add the cards you hold'}</Link> and they lead this page.</p>}
-          {unknown ? <p className="mk-own">{unknown === 1 ? 'One card' : `${unknown} cards`} in your wallet {unknown === 1 ? 'is' : 'are'} not here: the bank gives no rupee value for the points.</p> : null}
+            : <p className="mk-own"><Link className="pm-link" href="/wallet">{wallet.cards.length ? 'Add your points' : 'Add the cards you hold'}</Link></p>}
+          {unknown ? <p className="mk-own">{unknown === 1 ? 'One card' : `${unknown} cards`} in your wallet {unknown === 1 ? 'is' : 'are'} not here.</p> : null}
         </div>
       </section>
 
@@ -124,7 +123,7 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
 
       <section className="mo-section" aria-labelledby="mk-list-h">
         <h2 id="mk-list-h" className="pm-h2">The same spending on each card</h2>
-        <p className="mo-say">A year of the month above, {rupees(spend)}. {held.length ? 'Yours come first, then the rest by what is left after the fee.' : 'Sorted by what is left after the fee.'}</p>
+        <p className="mo-say">{rupees(spend)} a month, after the fee.</p>
         <ul className="pm-panel mk-cards">
           {shown.map(({ card, held: mine, year, dead }) => (
             <li key={card.slug}>
@@ -147,7 +146,7 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
         <div className="pm-panel mk-owed">
           <div className="mk-owed__set">
             <Dial kind="money" stops={AMOUNT.slice(1)} label="Left unpaid on the card" value={owed} onChange={setOwed} />
-            <Dial kind="percent" min={0.01} max={0.045} step={0.0005} label="Charge a month" value={charge} onChange={setCharge} hint="Printed on your card statement. The bar adds GST, and each month’s charge being charged on in turn." />
+            <Dial kind="percent" min={0.01} max={0.045} step={0.0005} label="Charge a month" value={charge} onChange={setCharge} hint="On your card statement, before GST." />
           </div>
           <ul className="mk-owed__rows" aria-label="Rates a year">
             {rates.map((r) => <li key={r.name} data-plan={r.plan} data-owed={r.plan ? undefined : ''}><span>{r.name}</span><span aria-hidden><i style={{ width: `${(r.rate / Math.max(yearly, FUND)) * 100}%` }} /></span><b>{percent(r.rate, r.rate > 0.2 || r.rate === FUND ? 0 : r.rate === EPF.rate ? 2 : 1)}</b></li>)}
@@ -158,9 +157,9 @@ export function CardsPage({ cards }: { cards: CardBack[] }) {
       <section className="mo-section" aria-labelledby="mk-pays-h">
         <h2 id="mk-pays-h" className="pm-h2">Can a card pay for it?</h2>
         <ul className="pm-panel mk-pays">
-          <li><strong>NPS, Tier I</strong><span className="pm-tag pm-tag--warn">Yes, at a cost</span><span>It costs about 0.9% of what you pay in, and many cards give no points for it. Check yours first. <a className="pm-link" href={MONEY_SOURCES.npsByCard.url} target="_blank" rel="noreferrer">{MONEY_SOURCES.npsByCard.name}</a></span></li>
+          <li><strong>NPS, Tier I</strong><span className="pm-tag pm-tag--warn">Yes, at a cost</span><span>About 0.9%, and many cards give no points. <a className="pm-link" href={MONEY_SOURCES.npsByCard.url} target="_blank" rel="noreferrer">{MONEY_SOURCES.npsByCard.name}</a></span></li>
           <li><strong>NPS, Tier II</strong><span className="pm-tag">No</span><span>Stopped in 2022. <a className="pm-link" href={MONEY_SOURCES.npsTierTwo.url} target="_blank" rel="noreferrer">{MONEY_SOURCES.npsTierTwo.name}</a></span></li>
-          <li><strong>Mutual funds</strong><span className="pm-tag">No</span><span>They are paid from your own bank account. A card can still help: pay the bill in full and send what it gives back to the fund.</span></li>
+          <li><strong>Mutual funds</strong><span className="pm-tag">No</span><span>Only from your bank account.</span></li>
         </ul>
       </section>
     </div>

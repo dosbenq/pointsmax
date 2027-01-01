@@ -28,7 +28,7 @@ export function Years({ p }: { p: Portfolio }) {
   return (
     <section className="mo-section" aria-labelledby="mo-years-h">
       <h2 id="mo-years-h" className="pm-h2">Year by year</h2>
-      <p className="mo-sub mb__line" aria-live="polite">{one ? <><strong>{one.year}</strong>: you added <Amount paise={one.added} />, and the market {one.grew < 0 ? 'took' : 'added'} <Amount paise={Math.abs(one.grew)} />, {signed(one.rate, 1)} on what you had.</> : years.length > 1 ? <>{best.year} was the best, {signed(best.rate, 0)}. The grey step is what you added, the coloured one what the market did with it.</> : <>The grey step is what you added, the coloured one what the market did with it.</>}</p>
+      <p className="mo-sub mb__line" aria-live="polite">{one ? <><strong>{one.year}</strong>: you added <Amount paise={one.added} />, and the market {one.grew < 0 ? 'took' : 'added'} <Amount paise={Math.abs(one.grew)} />, {signed(one.rate, 1)} on what you had.</> : <>{best.year} was the best, {signed(best.rate, 0)}.</>}</p>
       <div ref={box} className="mv" data-seen={seen ? '' : undefined} onPointerLeave={() => setOn(null)}>
         {w && h ? (
           <svg width={w} height={h} role="img" aria-label="What was added and what the market did, a step for each">
@@ -54,6 +54,7 @@ export function Years({ p }: { p: Portfolio }) {
           </svg>
         ) : null}
       </div>
+      <ul className="mo-key"><li><i style={{ background: 'rgb(var(--pm-rule-strong))' }} />You added</li><li><i style={{ background: 'rgb(var(--pm-up))' }} />The market added</li>{years.some((v) => v.grew < 0) ? <li><i style={{ background: 'rgb(var(--pm-down))' }} />The market took</li> : null}</ul>
       {last.to.slice(5, 7) !== '12' ? <p className="mo-note">{last.year} is up to {inShort(last.to)}. It has grown {percent(p.change)} in all since {inShort(first.from)}, before allowing for when money went in.</p> : null}
     </section>
   )
