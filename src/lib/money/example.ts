@@ -40,7 +40,7 @@ const TRIPS: { back: number; day: number; days: number; before: Shop; shops: Sho
 ]
 
 /** Small, repeatable random numbers (mulberry32). */
-function dice(seed: number): () => number {
+export function dice(seed: number): () => number {
   let a = seed
   return () => {
     a = (a + 0x6d2b79f5) | 0

@@ -19,6 +19,7 @@ describe('usPayeeOf', () => {
     ['CHASE CREDIT CRD AUTOPAY PPD ID: 4760039224', 'Card payment', 'card'],
     ['FID BKG SVC LLC MONEYLINE PPD ID: 123', 'Fidelity', 'invested'],
     ['Zelle payment to Jo Example JPM99a1b2c3', 'Jo Example', 'people'],
+    ['ZELLE PAYMENT TO EXAMPLE PROPERTY MGMT RENT', 'Example Property Mgmt Rent', 'home'],
     ['ATM WITHDRAWAL 001234 11/03 5TH AVE', 'Cash withdrawal', 'cash'],
     ['Online Transfer to SAV ...1234 transaction#: 111', 'Transfer', 'moved'],
     ['CHECK 1042', 'Check 1042', 'other'],

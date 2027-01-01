@@ -10,7 +10,7 @@ import type { Holding, HoldingsInfo } from './types'
 
 export const EXAMPLE_MONTHS = 47
 
-interface Made {
+export interface Made {
   isin: string
   name: string
   kind: Holding['kind']
@@ -100,18 +100,19 @@ export function exampleIndex(today: string): Record<string, number> {
 /** The bonds have no purchases on file, as happens with anything moved in from elsewhere. */
 const UNFILED = new Set(['IN0000EX0091', 'INE00EX07013'])
 
-export function exampleHoldings(today: string): { holdings: HoldingsInfo[]; trades: Trade[] } {
+/** `made`: what is held. `source`: whose statement says so. `unfiled`: codes with no purchases on file. */
+export function exampleHoldings(today: string, made: Made[] = MADE, source: HoldingsInfo['source'] = 'nsdl', unfiled = UNFILED): { holdings: HoldingsInfo[]; trades: Trade[] } {
   const last = addMonths(monthOf(today), -1)
   const months = Array.from({ length: EXAMPLE_MONTHS }, (_, i) => addMonths(last, i - EXAMPLE_MONTHS + 1))
   const moves = market()
   const shared = themes()
   const lists: Holding[][] = months.map(() => [])
   const trades: Trade[] = []
-  MADE.forEach((made, n) => {
+  made.forEach((made, n) => {
     const roll = noise(1009 + n * 37)
     let { price, units, isin } = made
     const trade = (date: string, n: number, at: number) => {
-      if (UNFILED.has(made.isin) || !n) return
+      if (unfiled.has(made.isin) || !n) return
       trades.push({ id: `${isin} ${date}`, isin, date, units: n, amount: Math.round(n * Math.round(at * 100)), from: made.kind === 'fund' ? 'statement' : 'broker' })
     }
     const before = 8 + ((n * 7) % 23)
@@ -134,12 +135,13 @@ export function exampleHoldings(today: string): { holdings: HoldingsInfo[]; trad
   const holdings = lists.flatMap((items, i): HoldingsInfo[] => {
     if (i === LOST) return []
     items.sort((a, b) => b.value - a.value)
-    return [{ source: 'nsdl', asOf: monthEnd(months[i]), items, printed: items.reduce((n, h) => n + h.value, 0) }]
+    return [{ source, asOf: monthEnd(months[i]), items, printed: items.reduce((n, h) => n + h.value, 0) }]
   })
   return { holdings, trades: trades.sort((a, b) => a.date.localeCompare(b.date)) }
 }
 
-const COMPANIES: [string, string, 'large' | 'mid' | 'small'][] = [
+export type Firm = [name: string, sector: string, size: 'large' | 'mid' | 'small']
+const COMPANIES: Firm[] = [
   ['Example Industries', 'Oil and gas', 'large'], ['Example Bank', 'Banks and finance', 'large'], ['Example Software', 'IT services', 'large'], ['Example Motors', 'Cars and parts', 'large'], ['Example Power', 'Power', 'mid'],
   ['Example Second Bank', 'Banks and finance', 'large'], ['Example Telecom', 'Telecom', 'large'], ['Example Foods', 'Everyday goods', 'large'], ['Example Pharma', 'Health', 'large'], ['Example Engineering', 'Building and engineering', 'large'],
   ['Example Lending', 'Banks and finance', 'large'], ['Example Consulting', 'IT services', 'large'], ['Example Hotels', 'Travel and leisure', 'mid'], ['Example Hospitals', 'Health', 'mid'], ['Example Tyres', 'Cars and parts', 'mid'],

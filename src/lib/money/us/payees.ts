@@ -176,7 +176,7 @@ export function usNameIn(text: string): string {
 /** Someone paid through an app: "ZELLE PAYMENT TO JO SMITH JPM99A1B2". */
 const PERSON = /\b(?:zelle|venmo|cash ?app|apple cash|popmoney)\b/i
 const personIn = (text: string): string => {
-  const named = text.match(/\b(?:to|from)\s+([A-Za-z][A-Za-z.'-]*(?:\s+[A-Za-z][A-Za-z.'-]*){0,2})(?=\s+(?:\w*\d|on|conf|for|ref|id)|\s*[;,(]|\s*$)/i)?.[1]
+  const named = text.match(/\b(?:to|from)\s+([A-Za-z][A-Za-z.'-]*(?:\s+[A-Za-z][A-Za-z.'-]*){0,3})(?=\s+(?:\w*\d|on|conf|for|ref|id)|\s*[;,(]|\s*$)/i)?.[1]
   return named && !/^(chk|checking|sav|savings|my|acct)\b/i.test(named) ? titled(named) : ''
 }
 
@@ -197,6 +197,7 @@ export function usPayeeOf(text: string, amount: number, card = false): Payee {
   } else if (/\batm\b|cash withdrawal|cash advance/i.test(text)) return make('Cash withdrawal', 'cash')
   if (PERSON.test(text)) {
     const who = personIn(text) || text.match(PERSON)![0].replace(/^./, (c) => c.toUpperCase())
+    if (out && /\brent\b|property (mgmt|management)|landlord|\bhoa\b/i.test(text)) return make(who, 'home')
     return make(who, out ? 'people' : 'income')
   }
   if (out && /^check( ?#? ?\d+| paid)?$|^check\b.*\d{3,}/i.test(text.trim())) return make(`Check${text.match(/\d{2,}/)?.[0] ? ` ${text.match(/\d{2,}/)![0]}` : ''}`, 'other')
